@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/pregunta_admin.schema.json",
+  "title": "Pregunta completa para el admin: GET /v1/admin/preguntas y PATCH /v1/admin/preguntas/{id}",
+  "description": "Todo lo de pregunta, más la correcta, la explicación, las fuentes y el estado de revisión. Una pregunta aprobada siempre tiene la cita verificada.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80,
+      "description": "Las semillas conservan su id (p. ej. «alterado-p1»); las demás las crea la API."
+    },
+    "tipo": {
+      "enum": [
+        "opcion_multiple",
+        "verdadero_falso"
+      ],
+      "description": "opcion_multiple: 4 opciones (5 como máximo). verdadero_falso: dos opciones, «Verdadero» y «Falso»."
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "opciones": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 2,
+      "maxItems": 5,
+      "description": "En opcion_multiple, 4 o 5; en verdadero_falso, «Verdadero» y «Falso»."
+    },
+    "habilidad": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Id en la tabla habilidades (p. ej. «manejo_conflicto»). Con ella el motor actualiza el dominio; null si la pregunta no entrena una habilidad del motor."
+    },
+    "curso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80,
+      "description": "Id del curso al que pertenece, p. ej. «curso-alterado». Agrupa el examen de 5 preguntas de cada curso; null si la pregunta no es de un curso."
+    },
+    "correcta": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Índice de la opción correcta, desde 0. Siempre menor que el número de opciones."
+    },
+    "explicacion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Por qué la correcta es la correcta, en lenguaje claro."
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "aprobada",
+        "descartada"
+      ],
+      "description": "Solo las aprobadas llegan a los usuarios. Las que propone la IA nacen en borrador."
+    },
+    "origen": {
+      "enum": [
+        "semilla",
+        "manual",
+        "ia"
+      ],
+      "description": "semilla: cargada desde los cursos de ejemplo. manual: la escribió un admin. ia: la propuso la IA a partir de un documento."
+    },
+    "grupo": {
+      "enum": [
+        "tecnica",
+        "socioemocional",
+        "estrategica"
+      ],
+      "description": "Grupo de habilidades de la hoja del reto: técnicas, socioemocionales o estratégicas."
+    },
+    "documento_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid",
+      "description": "Documento del que la sacó la IA; null en las demás."
+    },
+    "cita_verificada": {
+      "type": "boolean",
+      "description": "La calcula la API, nunca el front. true si cada fuente de tipo documento trae un texto que aparece literal en su documento (las semillas y las que escribe un admin sin citar un documento salen en true). En false, la pregunta queda «sin cita» y no se puede aprobar."
+    },
+    "creada": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actualizada": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dificultad_b": {
+      "type": "number",
+      "description": "Dificultad tipo Elo (SPEC §8.2). La mueve el motor."
+    }
+  },
+  "required": [
+    "id",
+    "tipo",
+    "enunciado",
+    "opciones",
+    "habilidad",
+    "curso",
+    "correcta",
+    "explicacion",
+    "fuentes",
+    "estado",
+    "origen",
+    "grupo",
+    "documento_id",
+    "cita_verificada",
+    "creada",
+    "actualizada",
+    "dificultad_b"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "verdadero_falso"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opciones": {
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "opcion_multiple"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opciones": {
+            "minItems": 4
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "opciones": {
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "opciones"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correcta": {
+            "maximum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "opciones": {
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "opciones"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correcta": {
+            "maximum": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "opciones": {
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "opciones"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correcta": {
+            "maximum": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "estado": {
+            "const": "aprobada"
+          }
+        },
+        "required": [
+          "estado"
+        ]
+      },
+      "then": {
+        "properties": {
+          "cita_verificada": {
+            "const": true
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,35 @@
+{
+  "usuarios": [
+    {
+      "perfil": {
+        "id": "1f0c6c1e-7a52-4c1b-9d8e-2b6a1d3c4e5f",
+        "correo": "laura.gomez@ejemplo.test",
+        "nombre": "Laura Gómez",
+        "rol": "usuario",
+        "proveedor": "google",
+        "es_demo": false,
+        "entidad": "Secretaría de Movilidad"
+      },
+      "racha": 12,
+      "ultima_practica": "2026-12-12"
+    },
+    {
+      "perfil": {
+        "id": "6b8e2f4a-1c3d-4e5f-8a9b-0c1d2e3f4a5b",
+        "correo": "marta.ruiz@ejemplo.test",
+        "nombre": "Marta Ruiz",
+        "rol": "admin",
+        "proveedor": "azure",
+        "es_demo": false,
+        "entidad": "Secretaría General"
+      },
+      "racha": null,
+      "ultima_practica": null
+    }
+  ],
+  "conteo": {
+    "todos": 2,
+    "admin": 1,
+    "usuario": 1
+  }
+}

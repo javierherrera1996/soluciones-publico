@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/lista_usuarios.schema.json",
+  "title": "GET /v1/admin/usuarios?rol=&q=",
+  "type": "object",
+  "properties": {
+    "usuarios": {
+      "type": "array",
+      "items": {
+        "$ref": "usuario_admin.schema.json"
+      }
+    },
+    "conteo": {
+      "type": "object",
+      "properties": {
+        "todos": {
+          "type": "integer"
+        },
+        "admin": {
+          "type": "integer"
+        },
+        "usuario": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "todos",
+        "admin",
+        "usuario"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "usuarios",
+    "conteo"
+  ],
+  "additionalProperties": false
+}

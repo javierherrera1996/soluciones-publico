@@ -1,0 +1,82 @@
+{
+  "preguntas": [
+    {
+      "id": "ia-7c1e9a2b",
+      "tipo": "verdadero_falso",
+      "enunciado": "Según la circular, los puntos de atención abren los sábados en la mañana.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "correcta": 1,
+      "explicacion": "La circular dice que los puntos abren de lunes a viernes, en jornada continua; no menciona los sábados.",
+      "fuentes": [
+        {
+          "tipo": "documento",
+          "referencia": "Circular de horarios de atención (documento de ejemplo), párrafo 2",
+          "texto": "Los puntos de atención abren de lunes a viernes de 7:00 a. m. a 4:30 p. m. en jornada continua.",
+          "documento_id": "4d5e6f70-8192-4a3b-9c4d-5e6f7a8b9c0d"
+        }
+      ],
+      "estado": "borrador",
+      "origen": "ia",
+      "grupo": "tecnica",
+      "documento_id": "4d5e6f70-8192-4a3b-9c4d-5e6f7a8b9c0d",
+      "cita_verificada": true,
+      "creada": "2026-12-12T15:30:00-05:00",
+      "actualizada": "2026-12-12T15:30:00-05:00",
+      "dificultad_b": 0.0
+    },
+    {
+      "id": "alterado-p1",
+      "tipo": "opcion_multiple",
+      "enunciado": "Un ciudadano le grita porque su trámite se demoró. ¿Qué le dice primero?",
+      "opciones": [
+        "\"Cálmese, por favor, así no lo puedo atender.\"",
+        "\"Entiendo su molestia. Estoy aquí para ayudarle.\"",
+        "\"No me grite, yo no tengo la culpa.\"",
+        "\"Tranquilo, eso pasa siempre.\""
+      ],
+      "habilidad": "manejo_conflicto",
+      "curso": "curso-alterado",
+      "correcta": 1,
+      "explicacion": "El Manual pide reconocer la emoción con frases de contención y evitar \"cálmese\", \"tranquilo\" o \"no grite\", porque empeoran el conflicto.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual V3, capítulo III, página 60",
+          "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual V3, capítulo III, página 60",
+          "texto": "“Entiendo su molestia”",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 1
+        }
+      ],
+      "estado": "aprobada",
+      "origen": "semilla",
+      "grupo": "socioemocional",
+      "documento_id": null,
+      "cita_verificada": true,
+      "creada": "2026-12-12T10:00:00-05:00",
+      "actualizada": "2026-12-12T10:00:00-05:00",
+      "dificultad_b": 0.0
+    }
+  ],
+  "conteo": {
+    "todas": 26,
+    "borrador": 1,
+    "aprobada": 25,
+    "descartada": 0
+  }
+}

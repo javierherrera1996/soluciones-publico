@@ -1,0 +1,18 @@
+{
+  "id": "caso-peticion-sin-soporte",
+  "titulo": "Una petición que llegó sin el documento de soporte",
+  "habilidades": [
+    "gestion_peticiones",
+    "lenguaje_claro"
+  ],
+  "enunciado": "Pedí por la página un certificado a nombre de mi mamá y me contestaron «solicitud incompleta, falta documento soporte». ¿Cuál documento? Ella está enferma y no puede ir.",
+  "canal": "digital",
+  "perfil": {
+    "animo": "preocupado y confundido",
+    "prisa": "media",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": 0.0,
+  "respuesta_modelo": "Lamento que su mamá esté enferma, y tiene razón: esa respuesta no explica nada. No tienen que venir. Como el certificado es a nombre de ella, falta una autorización: una hoja escrita a mano y firmada por su mamá que diga que usted puede pedirlo. Tómele una foto y envíela respondiendo este mensaje. Al recibirla, le mandamos el certificado por correo en 10 días hábiles.",
+  "orden": 3
+}

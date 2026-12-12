@@ -1,0 +1,236 @@
+/* A1 · Panel (acceso a Personas) y A2 · Usuarios y roles. Celular primero (SPEC §15). */
+
+/* Oculto a la vista, visible para lectores de pantalla. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Campo/Texto */
+.campo-texto {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--linea);
+  border-radius: 14px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+  font-size: 17px;
+}
+.campo-texto::placeholder { color: var(--apagado); }
+.campo-texto:focus { border-color: var(--azul); }
+
+/* A2 · Usuarios */
+.usuarios { display: grid; gap: 16px; max-width: 1040px; min-width: 0; }
+.usuarios-encabezado { display: grid; gap: 4px; }
+.usuarios-panel { min-width: 0; }
+.usuarios-panel:focus { outline: none; }
+
+.usuarios-filtros { display: grid; gap: 12px; }
+.usuarios-pestanas { display: flex; flex-wrap: wrap; gap: 8px; }
+.usuarios-pestana {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid var(--linea);
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--secundario);
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+}
+.usuarios-pestana:hover { border-color: var(--apagado); }
+.usuarios-pestana-activa,
+.usuarios-pestana-activa:hover { background: var(--azul-fondo); border-color: var(--azul); color: var(--azul-texto); }
+
+/* Cada fila es una tarjeta en celular y tableta. */
+.usuarios-tabla { display: block; width: 100%; border-collapse: collapse; }
+.usuarios-tabla thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.usuarios-tabla tbody { display: grid; gap: 12px; }
+.usuarios-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "persona persona rol"
+    "entidad entidad entidad"
+    "racha ultima accion";
+  gap: 8px 12px;
+  padding: 14px 16px;
+  background: var(--tarjeta);
+  border: 3px solid var(--linea);
+  border-bottom-width: 7px;
+  border-radius: 20px;
+}
+.usuarios-fila > td { display: block; padding: 0; min-width: 0; }
+.usuarios-celda-persona { grid-area: persona; }
+.usuarios-celda-rol { grid-area: rol; justify-self: end; align-self: start; }
+.usuarios-celda-entidad { grid-area: entidad; padding-left: 52px !important; font-size: 15px; color: var(--secundario); }
+.usuarios-celda-racha { grid-area: racha; }
+.usuarios-celda-ultima { grid-area: ultima; }
+.usuarios-celda-accion { grid-area: accion; justify-self: end; align-self: end; }
+.usuarios-celda-racha,
+.usuarios-celda-ultima { display: grid !important; gap: 2px; align-content: start; font-size: 15px; }
+.usuarios-etiqueta { font-size: 13px; color: var(--secundario); }
+
+.usuarios-persona { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.usuarios-persona-texto { display: grid; gap: 2px; min-width: 0; }
+.usuarios-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.usuarios-nombre strong { font-weight: 900; }
+.usuarios-correo { font-size: 13px; color: var(--secundario); overflow-wrap: anywhere; }
+.usuarios-apagado { color: var(--secundario); font-size: 15px; }
+.usuarios-cambiar { min-height: 44px; font-weight: 900; white-space: nowrap; }
+
+@media (min-width: 768px) {
+  .usuarios { gap: 24px; }
+  .usuarios-tabla tbody { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+}
+
+/* Computador ancho: pestañas y buscador en una fila, y tabla. Con la barra lateral de 260 px, caben desde 1200 px. */
+@media (min-width: 1200px) {
+  .usuarios-filtros {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    grid-template-areas: "pestanas buscador";
+    align-items: center;
+  }
+  .usuarios-buscador { grid-area: buscador; }
+  .usuarios-pestanas { grid-area: pestanas; }
+  .usuarios-tabla-marco {
+    background: var(--tarjeta);
+    border: 3px solid var(--linea);
+    border-bottom-width: 7px;
+    border-radius: 20px;
+    overflow-x: auto;
+  }
+  .usuarios-tabla { display: table; }
+  .usuarios-tabla thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    display: table-header-group;
+  }
+  .usuarios-tabla tbody { display: table-row-group; }
+  .usuarios-tabla th {
+    padding: 16px 14px 12px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secundario);
+  }
+  .usuarios-fila {
+    display: table-row;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .usuarios-fila > td,
+  .usuarios-celda-racha,
+  .usuarios-celda-ultima {
+    display: table-cell !important;
+    padding: 12px 14px;
+    border-top: 2px solid var(--linea);
+    vertical-align: middle;
+    /* En celular estas celdas usan align-content: start; en una celda de tabla le ganaría a vertical-align. */
+    align-content: normal;
+    font-size: 15px;
+  }
+  .usuarios-tabla th:first-child,
+  .usuarios-fila > td:first-child { padding-left: 20px; }
+  .usuarios-tabla th:last-child,
+  .usuarios-fila > td:last-child { padding-right: 20px; text-align: right; }
+  .usuarios-celda-entidad { padding-left: 14px !important; color: var(--texto); }
+  .usuarios-celda-persona { min-width: 240px; }
+  .usuarios-nombre strong { font-size: 17px; }
+  .usuarios-etiqueta { display: none; }
+}
+
+.usuarios-nota {
+  padding: 12px 16px;
+  border: 3px solid var(--azul);
+  border-radius: 16px;
+  background: var(--azul-fondo);
+  color: var(--azul-texto);
+  font-size: 15px;
+}
+
+.usuarios-error {
+  padding: 10px 14px;
+  border: 2px solid var(--rojo);
+  border-radius: 14px;
+  background: var(--rojo-fondo);
+  color: var(--rojo-texto);
+  font-size: 15px;
+}
+
+/* Aviso de «Listo» tras cambiar un rol: arriba de la navegación en celular, abajo a la derecha en computador. */
+.usuarios-aviso-zona {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--alto-nav) + 16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.usuarios-aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(480px, 100%);
+  padding: 12px 16px;
+  border: 3px solid var(--verde);
+  border-bottom-width: 6px;
+  border-radius: 16px;
+  background: var(--verde-fondo);
+  color: var(--verde-texto);
+  font-weight: 900;
+}
+.usuarios-aviso .enlace { color: var(--verde-texto); }
+@media (min-width: 768px) {
+  .usuarios-aviso-zona { left: calc(var(--ancho-lateral) + 40px); right: 40px; bottom: 32px; justify-items: end; }
+}
+
+/* Diálogo de cambio de rol */
+.dialogo-rol {
+  width: min(460px, calc(100vw - 32px));
+  padding: 20px;
+  border: 3px solid var(--linea);
+  border-bottom-width: 7px;
+  border-radius: 20px;
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+.dialogo-rol[open] { display: grid; gap: 12px; }
+.dialogo-rol::backdrop { background: rgb(19 31 36 / 0.55); }
+.dialogo-rol-acciones { display: grid; gap: 12px; margin-top: 8px; }
+
+/* A1 · Panel: acceso a Personas */
+.panel-fila { display: grid; gap: 16px; align-items: start; }
+.acceso-personas { gap: 10px; }
+.acceso-personas-cifras { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+.acceso-personas-cifras div { display: flex; flex-direction: column-reverse; }
+.acceso-personas-cifras dd { margin: 0; font-weight: 900; font-size: 48px; line-height: 1; color: var(--morado-texto); }
+.acceso-personas-cifras dt { font-size: 15px; color: var(--texto); }
+.acceso-personas-enlace { margin-top: 6px; text-decoration: none; }
+@media (min-width: 768px) {
+  .panel-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

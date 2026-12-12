@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROPUESTA (no está en contratos/): ítem del juego ¿Qué le faltó?",
+  "description": "El servidor lee la respuesta de un colega ficticio y toca lo que le faltó. Los criterios son los de contenido/rubrica.json.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^qlf-[a-z0-9-]+$" },
+    "titulo": { "type": "string", "minLength": 1 },
+    "canal": { "enum": ["ventanilla", "telefono", "digital"] },
+    "habilidades": {
+      "type": "array",
+      "items": { "enum": ["empatia", "lenguaje_claro", "manejo_conflicto", "gestion_peticiones"] },
+      "minItems": 1, "uniqueItems": true
+    },
+    "enunciado": { "type": "string", "minLength": 1, "description": "Lo que dijo el ciudadano, en primera persona, 1 a 3 frases" },
+    "respuesta_colega": { "type": "string", "minLength": 1, "description": "La respuesta con lo que le falta, máximo 70 palabras" },
+    "opciones": {
+      "type": "array", "minItems": 4, "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "texto": { "type": "string", "minLength": 1, "description": "Lo que se puede tocar: «el plazo», «el saludo», «el paso siguiente»..." },
+          "falta": { "type": "boolean" },
+          "criterio": { "enum": ["empatia", "claridad", "solucion", "plazo"] }
+        },
+        "required": ["id", "texto", "falta", "criterio"],
+        "additionalProperties": false
+      },
+      "contains": { "type": "object", "properties": { "falta": { "const": true } }, "required": ["falta"] }
+    },
+    "explicacion": { "type": "string", "minLength": 1, "description": "Por qué falta, en una o dos frases, con la regla del Manual" },
+    "respuesta_mejorada": { "type": "string", "minLength": 1, "description": "La misma respuesta con lo que faltaba, máximo 70 palabras" },
+    "dificultad_b": { "type": "number", "minimum": -3, "maximum": 3 }
+  },
+  "required": ["id", "titulo", "canal", "habilidades", "enunciado", "respuesta_colega", "opciones", "explicacion", "respuesta_mejorada", "dificultad_b"],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "id": "caso-cobro-no-reconocido",
+  "titulo": "Un cobro que la persona no reconoce",
+  "habilidades": [
+    "manejo_conflicto",
+    "gestion_peticiones"
+  ],
+  "enunciado": "Me llegó una cuenta de cobro por 380.000 pesos de algo que yo nunca pedí. ¿Me están robando o qué? Yo eso no lo pago.",
+  "canal": "telefono",
+  "perfil": {
+    "animo": "desconfiado y alterado",
+    "prisa": "media",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": 0.5,
+  "respuesta_modelo": "Entiendo que le preocupe: nadie quiere pagar algo que no reconoce. Vamos a revisarlo. Ya registré su reclamo y le envié por mensaje de texto el número de radicado. ¿Me confirma que le llegó? Con ese número revisamos de dónde salió el cobro y le respondemos por correo en 10 días hábiles. Mientras tanto, guarde la carta del cobro.",
+  "orden": 4
+}

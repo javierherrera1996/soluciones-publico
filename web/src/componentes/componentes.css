@@ -1,0 +1,198 @@
+/* Componentes del SPEC §15: tarjeta, botón, pill, avatar y marco con navegación. */
+
+/* Tarjeta: radio 20, borde de 3 px y de 7 px abajo, relleno de 14 × 16. */
+.tarjeta {
+  background: var(--tarjeta);
+  border: 3px solid var(--linea);
+  border-bottom-width: 7px;
+  border-radius: 20px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.tarjeta-verde { background: var(--verde-fondo); border-color: var(--verde); }
+.tarjeta-azul { background: var(--azul-fondo); border-color: var(--azul); }
+.tarjeta-naranja { background: var(--naranja-fondo); border-color: var(--naranja); }
+.tarjeta-rojo { background: var(--rojo-fondo); border-color: var(--rojo); }
+.tarjeta-morado { background: var(--morado-fondo); border-color: var(--morado); }
+.tarjeta-verde h2 { color: var(--verde-texto); }
+.tarjeta-azul h2 { color: var(--azul-texto); }
+.tarjeta-naranja h2 { color: var(--naranja-texto); }
+.tarjeta-rojo h2 { color: var(--rojo-texto); }
+.tarjeta-morado h2 { color: var(--morado-texto); }
+
+/* Botón: radio 18, alto 62, mayúsculas con espaciado de 4 %. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 0 20px;
+  border-radius: 18px;
+  border: 3px solid;
+  border-bottom-width: 7px;
+  font-weight: 900;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 60ms ease, filter 60ms ease;
+}
+.boton:active:not(:disabled) { transform: translateY(2px); filter: brightness(0.97); }
+.boton:disabled { opacity: 0.6; cursor: not-allowed; }
+.boton-icono { display: inline-flex; }
+.boton-principal {
+  background: var(--verde);
+  border-color: var(--verde);
+  border-bottom-color: var(--verde-borde);
+  color: var(--verde-sobre);
+}
+.boton-secundario {
+  background: var(--tarjeta);
+  border-color: var(--linea);
+  color: var(--azul-texto);
+}
+.boton-secundario:hover:not(:disabled) { background: var(--fondo); }
+
+/* Botón con aspecto de enlace (p. ej. «Cerrar sesión»). */
+.enlace {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--azul-texto);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+}
+.enlace:hover { text-decoration: underline; }
+
+/* Pill: radio completo y borde de 2 px. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 3px 12px;
+  border: 2px solid;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.pill-naranja { background: var(--naranja-fondo); border-color: var(--naranja); color: var(--naranja-texto); }
+.pill-azul { background: var(--azul-fondo); border-color: var(--azul); color: var(--azul-texto); }
+.pill-morado { background: var(--morado-fondo); border-color: var(--morado); color: var(--morado-texto); }
+.pill-verde { background: var(--verde-fondo); border-color: var(--verde); color: var(--verde-texto); }
+.pill-gris { background: var(--fondo); border-color: var(--linea); color: var(--secundario); }
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--verde-texto);
+  color: #fff;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.marca { font-weight: 900; font-size: 20px; color: var(--verde-texto); }
+.marca-grande { font-size: 32px; }
+
+/* Pantallas de carga y de error. */
+.pantalla-estado {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.pantalla-estado-tarjeta { max-width: 420px; text-align: left; }
+.pantalla-estado-acciones { display: grid; gap: 12px; width: min(420px, 100%); }
+
+/* Marco: en celular, una columna con cabecera corta y navegación abajo. */
+.marco { min-height: 100vh; }
+.marco-lateral { display: none; }
+.marco-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--tarjeta);
+  border-bottom: 2px solid var(--linea);
+}
+.marco-cabecera .marca { font-size: 17px; }
+.marco-cabecera-derecha { display: flex; align-items: center; gap: 12px; }
+.marco-contenido {
+  padding: 20px 16px calc(var(--alto-nav) + 24px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+.nav-inferior {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: calc(var(--alto-nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--tarjeta);
+  border-top: 2px solid var(--linea);
+}
+.nav-inferior a {
+  display: grid;
+  place-items: center;
+  color: var(--secundario);
+  font-weight: 900;
+  font-size: 15px;
+  text-decoration: none;
+}
+.nav-inferior a.active { color: var(--verde-texto); }
+
+/* 768 px o más: barra lateral de 260 px. */
+@media (min-width: 768px) {
+  .marco { display: grid; grid-template-columns: var(--ancho-lateral) minmax(0, 1fr); }
+  .marco-cabecera, .nav-inferior { display: none; }
+  .marco-lateral {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 24px 28px;
+    background: var(--tarjeta);
+    border-right: 3px solid var(--linea);
+  }
+  .marco-lateral-arriba { display: grid; gap: 10px; }
+  .marco-lateral .marca { font-size: 24px; }
+  .marco-contenido { padding: 40px 40px 48px; }
+}
+.lateral-nav { display: grid; gap: 8px; }
+.lateral-nav a {
+  display: block;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  color: var(--secundario);
+  text-decoration: none;
+}
+.lateral-nav a:hover { background: var(--fondo); }
+.lateral-nav a.active {
+  background: var(--azul-fondo);
+  border-color: var(--azul);
+  color: var(--azul-texto);
+  font-weight: 900;
+}
+.lateral-persona { margin-top: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lateral-persona-texto { display: grid; gap: 2px; min-width: 0; }
+.lateral-persona-texto strong { font-weight: 900; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

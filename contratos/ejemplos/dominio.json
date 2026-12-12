@@ -1,0 +1,28 @@
+{
+  "habilidades": [
+    {
+      "id": "empatia",
+      "nombre": "Empatía",
+      "p_dominio": 0.96,
+      "nivel": "dominada"
+    },
+    {
+      "id": "gestion_peticiones",
+      "nombre": "Gestión de peticiones",
+      "p_dominio": 0.3,
+      "nivel": "aprendiendo"
+    },
+    {
+      "id": "lenguaje_claro",
+      "nombre": "Lenguaje claro",
+      "p_dominio": 0.71,
+      "nivel": "en_camino"
+    },
+    {
+      "id": "manejo_conflicto",
+      "nombre": "Manejo de conflicto",
+      "p_dominio": 0.45,
+      "nivel": "aprendiendo"
+    }
+  ]
+}

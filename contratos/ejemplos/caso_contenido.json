@@ -1,0 +1,18 @@
+{
+  "id": "caso-ventanilla-prisa",
+  "titulo": "Un ciudadano con prisa en ventanilla",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "enunciado": "Llevo dos horas esperando y nadie me dice qué papel me falta.",
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": 0.4,
+  "respuesta_modelo": "Entiendo su molestia, dos horas es mucho tiempo. Le falta el certificado de residencia: lo pide en la ventanilla 4 y no tiene que volver a hacer fila. Con ese papel, su trámite sale hoy antes de las 5 p. m.",
+  "orden": 1
+}

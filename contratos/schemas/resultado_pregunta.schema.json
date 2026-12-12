@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/resultado_pregunta.schema.json",
+  "title": "Salida de POST /v1/preguntas/{id}/respuesta: si acertó, cuál era y por qué",
+  "type": "object",
+  "properties": {
+    "correcta": {
+      "type": "boolean",
+      "description": "true si la opción elegida es la correcta."
+    },
+    "indice_correcto": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "explicacion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Por qué la correcta es la correcta, en lenguaje claro."
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "correcta",
+    "indice_correcto",
+    "explicacion",
+    "fuentes"
+  ],
+  "additionalProperties": false
+}

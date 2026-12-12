@@ -1,0 +1,23 @@
+{
+  "notificaciones": [
+    {
+      "id": "2b3c4d5e-6f70-4a81-9b2c-3d4e5f6a7b8c",
+      "tipo": "racha_en_riesgo",
+      "titulo": "¡Tu racha de 12 días está en riesgo!",
+      "cuerpo": "Responde una pregunta antes de medianoche para no perderla.",
+      "url": "/inicio",
+      "creada": "2026-12-12T19:00:00-05:00",
+      "leida": false
+    },
+    {
+      "id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+      "tipo": "sistema",
+      "titulo": "Bienvenida a Cuidadores Play",
+      "cuerpo": "Practica cinco minutos al día y sube tu racha.",
+      "url": null,
+      "creada": "2026-12-11T08:00:00-05:00",
+      "leida": true
+    }
+  ],
+  "sin_leer": 1
+}

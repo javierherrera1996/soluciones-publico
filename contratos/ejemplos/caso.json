@@ -1,0 +1,16 @@
+{
+  "id": "caso-ventanilla-prisa",
+  "titulo": "Un ciudadano con prisa en ventanilla",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "enunciado": "Llevo dos horas esperando y nadie me dice qué papel me falta.",
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": 0.4
+}

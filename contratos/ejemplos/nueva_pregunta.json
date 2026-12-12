@@ -1,0 +1,26 @@
+{
+  "tipo": "opcion_multiple",
+  "enunciado": "Un ciudadano dice que lo está grabando con el celular mientras usted lo atiende. ¿Qué hace?",
+  "opciones": [
+    "Le pide que deje de grabar o no lo atiende.",
+    "Sigue atendiendo con normalidad: grabar a un servidor en sus funciones es lícito.",
+    "Llama a seguridad para que le quiten el celular.",
+    "Deja de hablar hasta que guarde el celular."
+  ],
+  "correcta": 1,
+  "explicacion": "El Manual cita el Concepto 434291 de 2021 de la Función Pública: grabar a un servidor mientras atiende es lícito.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual V3, capítulo III, página 63",
+      "texto": "Concepto 434291 de 2021 del Departamento Administrativo de la Función Pública indica que las grabaciones realizadas a empleados públicos en ejercicio de sus funciones son lícitas",
+      "capitulo": "III",
+      "pagina": 63,
+      "entrada": "III-2.7-riesgo",
+      "cita": 7
+    }
+  ],
+  "grupo": "socioemocional",
+  "habilidad": "manejo_conflicto",
+  "curso": "curso-alterado"
+}

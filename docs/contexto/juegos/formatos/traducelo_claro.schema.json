@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROPUESTA (no está en contratos/): ítem del juego Tradúcelo claro",
+  "description": "Aparece una frase de funcionario y hay que reescribirla en lenguaje claro antes de que se acabe el tiempo, sin perder ningún dato.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^tc-[a-z0-9-]+$" },
+    "titulo": { "type": "string", "minLength": 1 },
+    "contexto": { "type": "string", "minLength": 1, "description": "Quién la dice, a quién y por qué canal, en una frase" },
+    "frase_funcionario": { "type": "string", "minLength": 1, "description": "La frase difícil, máximo 45 palabras" },
+    "problemas": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["jerga", "siglas", "frase_larga", "voz_pasiva", "sin_paso_siguiente", "lenguaje_no_incluyente", "tono_distante"] }
+    },
+    "datos_obligatorios": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Los datos que la versión clara no puede perder (fecha, lugar, documento, plazo...)"
+    },
+    "version_clara": { "type": "string", "minLength": 1, "description": "Una versión de referencia, frases cortas y trato de «usted»" },
+    "tiempo_s": { "type": "integer", "minimum": 20, "maximum": 120 },
+    "habilidades": {
+      "type": "array",
+      "items": { "enum": ["empatia", "lenguaje_claro", "manejo_conflicto", "gestion_peticiones"] },
+      "minItems": 1, "uniqueItems": true
+    },
+    "dificultad_b": { "type": "number", "minimum": -3, "maximum": 3 }
+  },
+  "required": ["id", "titulo", "contexto", "frase_funcionario", "problemas", "datos_obligatorios", "version_clara", "tiempo_s", "habilidades", "dificultad_b"],
+  "additionalProperties": false
+}

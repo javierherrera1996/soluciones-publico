@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/caso_contenido.schema.json",
+  "title": "Caso tal como se escribe en contenido/casos/ (con respuesta modelo y orden)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^caso-[a-z0-9-]+$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "empatia",
+          "lenguaje_claro",
+          "manejo_conflicto",
+          "gestion_peticiones"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canal": {
+      "enum": [
+        "ventanilla",
+        "telefono",
+        "digital"
+      ]
+    },
+    "perfil": {
+      "type": "object",
+      "properties": {
+        "animo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prisa": {
+          "enum": [
+            "baja",
+            "media",
+            "alta"
+          ]
+        },
+        "conocimiento_tramite": {
+          "enum": [
+            "bajo",
+            "medio",
+            "alto"
+          ]
+        }
+      },
+      "required": [
+        "animo"
+      ],
+      "additionalProperties": true
+    },
+    "dificultad_b": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3
+    },
+    "respuesta_modelo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "orden": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "id",
+    "titulo",
+    "habilidades",
+    "enunciado",
+    "canal",
+    "dificultad_b",
+    "respuesta_modelo",
+    "orden"
+  ],
+  "additionalProperties": false
+}

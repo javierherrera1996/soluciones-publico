@@ -1,0 +1,7 @@
+{
+  "error": {
+    "codigo": "NO_AUTENTICADO",
+    "mensaje": "Tu sesión venció. Vuelve a entrar.",
+    "reintentable": false
+  }
+}

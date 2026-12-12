@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/pregunta.schema.json",
+  "title": "Pregunta para practicar: GET /v1/preguntas/siguiente (sin la respuesta correcta)",
+  "description": "Lo que ve el usuario. La correcta, la explicación y las fuentes llegan en resultado_pregunta, después de responder.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80,
+      "description": "Las semillas conservan su id (p. ej. «alterado-p1»); las demás las crea la API."
+    },
+    "tipo": {
+      "enum": [
+        "opcion_multiple",
+        "verdadero_falso"
+      ],
+      "description": "opcion_multiple: 4 opciones (5 como máximo). verdadero_falso: dos opciones, «Verdadero» y «Falso»."
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "opciones": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 2,
+      "maxItems": 5,
+      "description": "En opcion_multiple, 4 o 5; en verdadero_falso, «Verdadero» y «Falso»."
+    },
+    "habilidad": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Id en la tabla habilidades (p. ej. «manejo_conflicto»). Con ella el motor actualiza el dominio; null si la pregunta no entrena una habilidad del motor."
+    },
+    "curso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80,
+      "description": "Id del curso al que pertenece, p. ej. «curso-alterado». Agrupa el examen de 5 preguntas de cada curso; null si la pregunta no es de un curso."
+    }
+  },
+  "required": [
+    "id",
+    "tipo",
+    "enunciado",
+    "opciones"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "verdadero_falso"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opciones": {
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "opcion_multiple"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opciones": {
+            "minItems": 4
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

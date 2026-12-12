@@ -1,0 +1,44 @@
+{
+  "respuesta_id": "9c2d4e6f-8a0b-4c1d-9e2f-3a4b5c6d7e8f",
+  "respuesta_modelo": "Entiendo su molestia, dos horas es mucho tiempo. Le falta el certificado de residencia: lo pide en la ventanilla 4 y no tiene que volver a hacer fila. Con ese papel, su trámite sale hoy antes de las 5 p. m.",
+  "rubrica": {
+    "criterios": [
+      {
+        "id": "empatia",
+        "nombre": "Empatía",
+        "anclas": {
+          "0": "Ignora la emoción",
+          "0.5": "La nombra de pasada",
+          "1": "La reconoce antes de explicar"
+        }
+      },
+      {
+        "id": "claridad",
+        "nombre": "Claridad",
+        "anclas": {
+          "0": "Usa tecnicismos",
+          "0.5": "Se entiende con esfuerzo",
+          "1": "Frases cortas y concretas"
+        }
+      },
+      {
+        "id": "solucion",
+        "nombre": "Solución",
+        "anclas": {
+          "0": "No da un paso a seguir",
+          "0.5": "Paso vago",
+          "1": "Paso concreto y verificable"
+        }
+      },
+      {
+        "id": "plazo",
+        "nombre": "Plazo",
+        "anclas": {
+          "0": "No menciona tiempos",
+          "0.5": "Tiempo impreciso",
+          "1": "Dice cuándo y por qué medio"
+        }
+      }
+    ]
+  }
+}

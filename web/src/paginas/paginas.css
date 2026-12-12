@@ -1,0 +1,31 @@
+/* Páginas. Celular primero; 768 px o más cambia a la vista de computador. */
+
+.pagina { display: grid; gap: 16px; max-width: 960px; }
+.pagina-encabezado { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pagina-acciones { display: grid; max-width: 420px; }
+
+/* 01 · Inicio */
+.inicio-fila { display: grid; gap: 16px; align-items: start; }
+.racha-numero { font-weight: 900; font-size: 88px; line-height: 1; color: var(--naranja); }
+.meta-diaria { display: grid; gap: 6px; margin-top: 8px; }
+.barra { height: 16px; border-radius: 999px; background: var(--linea); overflow: hidden; }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--verde); }
+@media (min-width: 768px) {
+  .inicio-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pagina { gap: 24px; }
+}
+
+/* 07 · Perfil */
+.perfil-persona { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+.perfil-datos { display: grid; gap: 4px; min-width: 0; }
+.perfil-datos p { overflow-wrap: anywhere; }
+
+/* Aviso de error dentro de una página (lo usa 00 · Ingreso; el resto de su estilo está en ingresar.css). */
+.aviso-error {
+  padding: 10px 14px;
+  border: 2px solid var(--rojo);
+  border-radius: 14px;
+  background: var(--rojo-fondo);
+  color: var(--rojo-texto);
+  font-size: 15px;
+}

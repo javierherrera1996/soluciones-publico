@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/nueva_respuesta.schema.json",
+  "title": "NuevaRespuesta: POST /v1/respuestas",
+  "type": "object",
+  "properties": {
+    "caso_id": {
+      "type": "string"
+    },
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "caso_id",
+    "texto"
+  ],
+  "additionalProperties": false
+}

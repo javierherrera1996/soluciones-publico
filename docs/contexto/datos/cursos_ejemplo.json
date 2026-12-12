@@ -1,0 +1,1986 @@
+{
+ "version": "2026-12-12",
+ "que_es": "Cursos de ejemplo para la plataforma. Cada curso tiene lecciones cortas (tarjetas), un caso del Manual, un examen de 5 preguntas y un reto para el ciudadano simulado.",
+ "como_esta_hecho": "Las tarjetas y las preguntas están escritas por el equipo. Cada una trae sus fuentes con el texto exacto copiado por programa del índice del Manual, de los reportes de peticiones o del Modelo de Seguimiento. Si una tarjeta no tiene fuente, no va.",
+ "aprobar": "Provisional: 4 de 5 respuestas correctas. Lo decide el equipo.",
+ "manual_url": "https://sdmujer.gov.co/sites/default/files/2026-03/manual_servicio_a_la_ciudadania_distrito_capital_v3.pdf",
+ "cursos": [
+  {
+   "id": "curso-alterado",
+   "titulo": "Cuando el ciudadano llega alterado",
+   "bloque": "Exploración del SER en el Servicio",
+   "habilidad": "Habilidades Socioemocionales",
+   "por_que": "Es lo que más piden los servidores: \"aquí vienen y me tratan mal, denme herramientas\" (mentoría del 12 de diciembre). El Manual tiene un protocolo para esto.",
+   "refuerza_sesiones": [
+    "Exploración del Ser en el Servicio: La arquitectura de la contención",
+    "Exploración del Ser en el Servicio: La arquitectura de la contención Presencial"
+   ],
+   "lecciones": [
+    {
+     "id": "alterado-1",
+     "titulo": "Escuchar primero",
+     "tarjetas": [
+      {
+       "texto": "Escuche sin interrumpir, aunque la persona esté alterada, y reconozca lo que siente.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 0,
+         "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+         "capitulo": "III",
+         "pagina": 59,
+         "referencia": "Manual V3, capítulo III, página 59"
+        }
+       ]
+      },
+      {
+       "texto": "Deje que se desahogue, incluso si sube la voz.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 5,
+         "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "No lo tome personal: su papel es ayudar a encontrar la solución.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7-contencion",
+         "cita": 6,
+         "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "alterado-2",
+     "titulo": "Frases que calman y frases que encienden",
+     "tarjetas": [
+      {
+       "texto": "Diga: \"Entiendo su molestia\".",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 1,
+         "texto": "“Entiendo su molestia”",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "No diga \"cálmese\", \"tranquilo\" ni \"no grite\": empeoran el conflicto.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 2,
+         "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "Diga: \"Estoy aquí para ayudarle\".",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 3,
+         "texto": "“Estoy aquí para ayudarle”",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "No discuta quién tiene la razón.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 6,
+         "texto": "No entre en debates sobre quién tiene la razón.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "No prometa lo que no está en sus manos.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7",
+         "cita": 7,
+         "texto": "No prometa soluciones que no están dentro de sus competencias.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "alterado-3",
+     "titulo": "Si la situación escala",
+     "tarjetas": [
+      {
+       "texto": "Pida que lo acompañe un compañero o alguien de seguridad, sin alterar más a la persona.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7-riesgo",
+         "cita": 0,
+         "texto": "Solicite el acompañamiento de un compañero o personal de seguridad, sin alertar o alterar más a la persona.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "Mantenga una distancia segura y no confronte.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7-riesgo",
+         "cita": 1,
+         "texto": "Mantenga una distancia segura, sin confrontar.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "Si sigue escalando, diga que necesita ausentarse un momento y pida apoyo.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7-riesgo",
+         "cita": 2,
+         "texto": "Si la situación escala, indique que necesita ausentarse un momento y solicite apoyo.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      },
+      {
+       "texto": "Avise a la persona líder del punto de atención.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.7-riesgo",
+         "cita": 4,
+         "texto": "Informe a la persona líder del punto de atención.",
+         "capitulo": "III",
+         "pagina": 60,
+         "referencia": "Manual V3, capítulo III, página 60"
+        }
+       ]
+      }
+     ],
+     "caso": {
+      "tipo": "manual_caso",
+      "entrada": "III-2.7",
+      "resumen": "Esther, víctima del conflicto, acude al Centro de Encuentro a actualizar su Registro Único de Víctimas; al saber que el trámite puede tardar varias semanas eleva la voz, llora, expresa desconfianza y dice que está grabando todo con su celular. El servidor la escucha, valida sus emociones con frases de contención, la invita a un espacio reservado, no la contradice ni discute, explica el proceso y los tiempos sin excusas, le entrega información sobre ayudas y no impide ni cuestiona la grabación.",
+      "capitulo": "III",
+      "pagina": 62,
+      "referencia": "Manual V3, capítulo III, página 62 (caso práctico)",
+      "nota": "El resumen es nuestro; el caso está en esa página del Manual."
+     }
+    }
+   ],
+   "examen": [
+    {
+     "id": "alterado-p1",
+     "tipo": "opcion_multiple",
+     "enunciado": "Un ciudadano le grita porque su trámite se demoró. ¿Qué le dice primero?",
+     "opciones": [
+      "\"Cálmese, por favor, así no lo puedo atender.\"",
+      "\"Entiendo su molestia. Estoy aquí para ayudarle.\"",
+      "\"No me grite, yo no tengo la culpa.\"",
+      "\"Tranquilo, eso pasa siempre.\""
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide reconocer la emoción con frases de contención y evitar \"cálmese\", \"tranquilo\" o \"no grite\", porque empeoran el conflicto.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 1,
+       "texto": "“Entiendo su molestia”",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 2,
+       "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 3,
+       "texto": "“Estoy aquí para ayudarle”",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      }
+     ]
+    },
+    {
+     "id": "alterado-p2",
+     "tipo": "verdadero_falso",
+     "enunciado": "Si la persona sube la voz, lo correcto es pedirle de inmediato que baje el tono.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide ser paciente y dejar que la persona se desahogue, incluso si eleva la voz.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 5,
+       "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      }
+     ]
+    },
+    {
+     "id": "alterado-p3",
+     "tipo": "opcion_multiple",
+     "enunciado": "La persona exige que le prometa que su trámite sale hoy, pero eso no depende de usted. ¿Qué hace?",
+     "opciones": [
+      "Se lo promete para que se calme.",
+      "Le explica qué puede hacer usted y qué no, sin prometer lo que no está en sus manos.",
+      "Le dice que eso no es problema suyo.",
+      "Le pide que vuelva otro día."
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual dice que no se prometen soluciones que no están dentro de sus competencias.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 7,
+       "texto": "No prometa soluciones que no están dentro de sus competencias.",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      }
+     ]
+    },
+    {
+     "id": "alterado-p4",
+     "tipo": "verdadero_falso",
+     "enunciado": "Si la persona sigue con lenguaje ofensivo o invade su espacio, debe informar a la persona líder del punto.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 0,
+     "explicacion": "Ante una conducta agresiva que persiste, el Manual pide informar a la persona líder del punto de atención.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7-riesgo",
+       "cita": 3,
+       "texto": "Si persiste la conducta agresiva: es decir, aumento del tono de voz con lenguaje ofensivo, invasión del espacio personal o actitudes amenazantes o gestos violentos:",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7-riesgo",
+       "cita": 4,
+       "texto": "Informe a la persona líder del punto de atención.",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      }
+     ]
+    },
+    {
+     "id": "alterado-p5",
+     "tipo": "verdadero_falso",
+     "enunciado": "La persona dice que lo está grabando con el celular. Según el Manual, la Función Pública considera lícitas las grabaciones a empleados públicos en ejercicio de sus funciones.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 0,
+     "explicacion": "El Manual cita el Concepto 434291 de 2021 del Departamento Administrativo de la Función Pública.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7-riesgo",
+       "cita": 7,
+       "texto": "Concepto 434291 de 2021 del Departamento Administrativo de la Función Pública indica que las grabaciones realizadas a empleados públicos en ejercicio de sus funciones son lícitas",
+       "capitulo": "III",
+       "pagina": 63,
+       "referencia": "Manual V3, capítulo III, página 63"
+      }
+     ]
+    }
+   ],
+   "reto": {
+    "situacion": "En un SuperCADE, un ciudadano lleva dos horas esperando y llega al módulo gritando porque le dijeron que le falta un documento.",
+    "quiere": "Que le resuelvan hoy, sin volver.",
+    "se_evalua": [
+     {
+      "tipo": "manual",
+      "entrada": "III-2.7",
+      "cita": 0,
+      "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+      "capitulo": "III",
+      "pagina": 59,
+      "referencia": "Manual V3, capítulo III, página 59"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.7",
+      "cita": 2,
+      "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+      "capitulo": "III",
+      "pagina": 60,
+      "referencia": "Manual V3, capítulo III, página 60"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.7",
+      "cita": 6,
+      "texto": "No entre en debates sobre quién tiene la razón.",
+      "capitulo": "III",
+      "pagina": 60,
+      "referencia": "Manual V3, capítulo III, página 60"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.7",
+      "cita": 7,
+      "texto": "No prometa soluciones que no están dentro de sus competencias.",
+      "capitulo": "III",
+      "pagina": 60,
+      "referencia": "Manual V3, capítulo III, página 60"
+     }
+    ]
+   }
+  },
+  {
+   "id": "curso-cuidarme",
+   "titulo": "Cuidarme para cuidar",
+   "bloque": "Exploración del SER en el Servicio",
+   "habilidad": "Habilidades Socioemocionales",
+   "por_que": "En la mentoría lo describieron así: un turno completo de 8 horas recibiendo la emoción de la gente \"es muy desgastante\". El Manual tiene un protocolo para la sobrecarga del propio servidor.",
+   "refuerza_sesiones": [
+    "Exploración del Ser en el Servicio: Caminos de Cuidado e Inteligencia",
+    "Exploración del Ser en el Servicio: Habilidades para la vida Red Cade S2"
+   ],
+   "lecciones": [
+    {
+     "id": "cuidarme-1",
+     "titulo": "Cuando el que se desborda es usted",
+     "tarjetas": [
+      {
+       "texto": "Deténgase unos segundos y respire profundo tres veces.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6",
+         "cita": 0,
+         "texto": "Deténgase por unos segundos: respire profundamente tres veces.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57"
+        }
+       ]
+      },
+      {
+       "texto": "Póngale nombre a lo que siente: \"me siento tenso, pero puedo manejar esto\".",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6",
+         "cita": 1,
+         "texto": "Reconozca la emoción, por ejemplo: “me siento tenso/a, pero puedo manejar esta situación”.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57"
+        }
+       ]
+      },
+      {
+       "texto": "La molestia del ciudadano no es contra usted.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6",
+         "cita": 2,
+         "texto": "Recuerde que la incomodidad de la ciudadanía no es personal hacia usted.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cuidarme-2",
+     "titulo": "Respirar 4-4-6",
+     "tarjetas": [
+      {
+       "texto": "Inhale por la nariz 4 segundos, sostenga el aire 4 segundos y bote el aire por la boca en 6 segundos. Repita tres veces. Es la técnica que aparece en los casos prácticos del Manual.",
+       "fuentes": [
+        {
+         "tipo": "manual_caso",
+         "entrada": "III-2.5",
+         "resumen": "Pablo acude por un trámite al SuperCADE Américas, empieza a llorar y presenta síntomas de ansiedad por una situación personal delicada. El servidor le ofrece un espacio privado, usa un tono bajo y calmado, valida sus emociones, lo invita a respirar juntos (inhalar 4 segundos, sostener 4 y exhalar en 6, tres veces), pide apoyo especializado si es necesario y no lo deja solo hasta que llegue.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57 (caso práctico)",
+         "nota": "El resumen es nuestro; el caso está en esa página del Manual."
+        },
+        {
+         "tipo": "manual_caso",
+         "entrada": "III-2.6",
+         "resumen": "Margarita trabaja en el SuperCADE Manitas y, en una jornada de alta demanda, atiende a varios ciudadanos molestos por la demora; uno levanta la voz, hace comentarios despectivos sobre su trabajo y exige solución inmediata, y ella empieza a sentirse tensa e irritada. Reconoce su estado, pide relevo a un compañero, se retira un momento, respira con la técnica 4-4-6, recuerda que la molestia no es personal, retoma con actitud neutral y al final de la jornada informa a su líder y pide acompañamiento psicosocial.",
+         "capitulo": "III",
+         "pagina": 58,
+         "referencia": "Manual V3, capítulo III, página 58 (caso práctico)",
+         "nota": "El resumen es nuestro; el caso está en esa página del Manual."
+        }
+       ]
+      }
+     ],
+     "caso": {
+      "tipo": "manual_caso",
+      "entrada": "III-2.6",
+      "resumen": "Margarita trabaja en el SuperCADE Manitas y, en una jornada de alta demanda, atiende a varios ciudadanos molestos por la demora; uno levanta la voz, hace comentarios despectivos sobre su trabajo y exige solución inmediata, y ella empieza a sentirse tensa e irritada. Reconoce su estado, pide relevo a un compañero, se retira un momento, respira con la técnica 4-4-6, recuerda que la molestia no es personal, retoma con actitud neutral y al final de la jornada informa a su líder y pide acompañamiento psicosocial.",
+      "capitulo": "III",
+      "pagina": 58,
+      "referencia": "Manual V3, capítulo III, página 58 (caso práctico)",
+      "nota": "El resumen es nuestro; el caso está en esa página del Manual."
+     }
+    },
+    {
+     "id": "cuidarme-3",
+     "titulo": "Pedir relevo no es fallar",
+     "tarjetas": [
+      {
+       "texto": "Si lo necesita, pida relevo temporal a un compañero o al coordinador.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6",
+         "cita": 3,
+         "texto": "Si es necesario, pida apoyo, solicite relevo temporal a un compañero/a o al coordinador.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57"
+        }
+       ]
+      },
+      {
+       "texto": "Vuelva a la atención con actitud neutral y voz calmada.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6",
+         "cita": 4,
+         "texto": "Retome la atención con actitud neutral y voz calmada.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57"
+        }
+       ]
+      },
+      {
+       "texto": "Si después sigue afectado, cuénteselo a su líder o pida acompañamiento psicosocial.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6",
+         "cita": 5,
+         "texto": "Después del evento, informe al líder o solicite acompañamiento psicosocial si el impacto emocional persiste.",
+         "capitulo": "III",
+         "pagina": 57,
+         "referencia": "Manual V3, capítulo III, página 57"
+        }
+       ]
+      },
+      {
+       "texto": "Nunca culpe al sistema, al equipo ni a sus jefes frente a la ciudadanía.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6-pautas",
+         "cita": 0,
+         "texto": "Nunca culpe al sistema, al equipo de trabajo o superiores frente a la ciudadanía.",
+         "capitulo": "III",
+         "pagina": 58,
+         "referencia": "Manual V3, capítulo III, página 58"
+        }
+       ]
+      },
+      {
+       "texto": "Su calma cambia la reacción de la otra persona.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.6-pautas",
+         "cita": 4,
+         "texto": "Mantenga la calma. La actitud del servidor/a impacta directamente en la respuesta emocional de la ciudadanía.",
+         "capitulo": "III",
+         "pagina": 58,
+         "referencia": "Manual V3, capítulo III, página 58"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "examen": [
+    {
+     "id": "cuidarme-p1",
+     "tipo": "opcion_multiple",
+     "enunciado": "Lleva seis horas atendiendo y un ciudadano hace comentarios despectivos sobre su trabajo. Se siente irritado. ¿Qué hace primero?",
+     "opciones": [
+      "Le responde para defender su trabajo.",
+      "Se detiene unos segundos y respira profundo tres veces.",
+      "Sigue atendiendo como si nada.",
+      "Le dice que es irrespetuoso y cierra el módulo."
+     ],
+     "correcta": 1,
+     "explicacion": "Lo primero que pide el Manual es detenerse unos segundos y respirar profundo tres veces.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6",
+       "cita": 0,
+       "texto": "Deténgase por unos segundos: respire profundamente tres veces.",
+       "capitulo": "III",
+       "pagina": 57,
+       "referencia": "Manual V3, capítulo III, página 57"
+      }
+     ]
+    },
+    {
+     "id": "cuidarme-p2",
+     "tipo": "verdadero_falso",
+     "enunciado": "Pedir relevo a un compañero cuando uno está desbordado va contra el protocolo.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual dice que, si es necesario, se pide relevo temporal a un compañero o al coordinador.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6",
+       "cita": 3,
+       "texto": "Si es necesario, pida apoyo, solicite relevo temporal a un compañero/a o al coordinador.",
+       "capitulo": "III",
+       "pagina": 57,
+       "referencia": "Manual V3, capítulo III, página 57"
+      }
+     ]
+    },
+    {
+     "id": "cuidarme-p3",
+     "tipo": "opcion_multiple",
+     "enunciado": "El sistema se cayó y la fila crece. ¿Qué frase sí puede decir?",
+     "opciones": [
+      "\"Esto siempre falla.\"",
+      "\"No sé qué hacer.\"",
+      "\"El sistema no está funcionando en este momento. Le explico qué podemos hacer mientras vuelve.\"",
+      "\"Es culpa de los de sistemas, no mía.\""
+     ],
+     "correcta": 2,
+     "explicacion": "El Manual pide no culpar al sistema ni al equipo, evitar \"no sé qué hacer\" o \"esto siempre falla\", e informar con honestidad y en lenguaje sencillo.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6-pautas",
+       "cita": 0,
+       "texto": "Nunca culpe al sistema, al equipo de trabajo o superiores frente a la ciudadanía.",
+       "capitulo": "III",
+       "pagina": 58,
+       "referencia": "Manual V3, capítulo III, página 58"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6-pautas",
+       "cita": 1,
+       "texto": "Evite frases como: \"no sé qué hacer\" o \"esto siempre falla\".",
+       "capitulo": "III",
+       "pagina": 58,
+       "referencia": "Manual V3, capítulo III, página 58"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6-pautas",
+       "cita": 5,
+       "texto": "Use un lenguaje claro, sencillo y sin tecnicismos. Informe la situación con honestidad.",
+       "capitulo": "III",
+       "pagina": 58,
+       "referencia": "Manual V3, capítulo III, página 58"
+      }
+     ]
+    },
+    {
+     "id": "cuidarme-p4",
+     "tipo": "verdadero_falso",
+     "enunciado": "La incomodidad del ciudadano no es algo personal contra usted.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 0,
+     "explicacion": "El Manual lo dice así en el protocolo de sobrecarga emocional.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6",
+       "cita": 2,
+       "texto": "Recuerde que la incomodidad de la ciudadanía no es personal hacia usted.",
+       "capitulo": "III",
+       "pagina": 57,
+       "referencia": "Manual V3, capítulo III, página 57"
+      }
+     ]
+    },
+    {
+     "id": "cuidarme-p5",
+     "tipo": "opcion_multiple",
+     "enunciado": "Después de una atención difícil, al día siguiente todavía se siente afectado. ¿Qué recomienda el Manual?",
+     "opciones": [
+      "Guardárselo para no parecer débil.",
+      "Contárselo a su líder o pedir acompañamiento psicosocial.",
+      "Pedir traslado de inmediato.",
+      "Esperar a que se le pase."
+     ],
+     "correcta": 1,
+     "explicacion": "Si el impacto emocional sigue, el Manual pide informar al líder o solicitar acompañamiento psicosocial.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.6",
+       "cita": 5,
+       "texto": "Después del evento, informe al líder o solicite acompañamiento psicosocial si el impacto emocional persiste.",
+       "capitulo": "III",
+       "pagina": 57,
+       "referencia": "Manual V3, capítulo III, página 57"
+      }
+     ]
+    }
+   ],
+   "reto": {
+    "situacion": "Es viernes a las 3:00 p. m., el sistema está lento y el quinto ciudadano seguido llega molesto por la espera.",
+    "quiere": "Saber por qué se demora tanto y que lo atiendan ya.",
+    "se_evalua": [
+     {
+      "tipo": "manual",
+      "entrada": "III-2.6",
+      "cita": 0,
+      "texto": "Deténgase por unos segundos: respire profundamente tres veces.",
+      "capitulo": "III",
+      "pagina": 57,
+      "referencia": "Manual V3, capítulo III, página 57"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.6-pautas",
+      "cita": 0,
+      "texto": "Nunca culpe al sistema, al equipo de trabajo o superiores frente a la ciudadanía.",
+      "capitulo": "III",
+      "pagina": 58,
+      "referencia": "Manual V3, capítulo III, página 58"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.6-pautas",
+      "cita": 3,
+      "texto": "Valide la molestia o inconformidad de la persona sin desautorizar la institución o la entidad.",
+      "capitulo": "III",
+      "pagina": 58,
+      "referencia": "Manual V3, capítulo III, página 58"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.6-pautas",
+      "cita": 5,
+      "texto": "Use un lenguaje claro, sencillo y sin tecnicismos. Informe la situación con honestidad.",
+      "capitulo": "III",
+      "pagina": 58,
+      "referencia": "Manual V3, capítulo III, página 58"
+     }
+    ]
+   }
+  },
+  {
+   "id": "curso-respuestas",
+   "titulo": "Respuestas que cumplen",
+   "bloque": "Gestión de Peticiones Ciudadanas",
+   "habilidad": "Habilidades Técnicas",
+   "por_que": "Cada mes la Secretaría General revisa una muestra de respuestas con cinco criterios. En los reportes de octubre a diciembre de 2025, el motivo de incumplimiento más común es registrar la respuesta tarde en el sistema.",
+   "refuerza_sesiones": [
+    "Gestión de peticiones en Lenguaje Claro",
+    "Gestión de Peticiones Ciudadanas: Departamento Administrativo de la Defensoría del Espacio Público DADEP"
+   ],
+   "lecciones": [
+    {
+     "id": "respuestas-1",
+     "titulo": "Los cinco criterios",
+     "tarjetas": [
+      {
+       "texto": "Coherencia: la respuesta corresponde a lo que el ciudadano pidió.",
+       "fuentes": [
+        {
+         "tipo": "modelo_seguimiento",
+         "texto": "Coherencia: Relación que debe existir entre la respuesta emitida por la respectiva entidad y el requerimiento de la ciudadanía.",
+         "pagina_pdf": 11,
+         "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+         "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+        }
+       ]
+      },
+      {
+       "texto": "Claridad: la respuesta se entiende.",
+       "fuentes": [
+        {
+         "tipo": "modelo_seguimiento",
+         "texto": "Claridad: Hace referencia a que la respuesta emitida por la entidad se brinde en un lenguaje comprensible para la ciudadanía.",
+         "pagina_pdf": 11,
+         "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+         "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+        }
+       ]
+      },
+      {
+       "texto": "Calidez: el trato es digno, amable y respetuoso.",
+       "fuentes": [
+        {
+         "tipo": "modelo_seguimiento",
+         "texto": "Calidez: Atributo entendido como el trato digno, amable y respetuoso que se brinda a la ciudadanía con la respuesta a su requerimiento.",
+         "pagina_pdf": 11,
+         "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+         "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+        }
+       ]
+      },
+      {
+       "texto": "Oportunidad: la respuesta llega dentro de los términos de ley.",
+       "fuentes": [
+        {
+         "tipo": "modelo_seguimiento",
+         "texto": "Oportunidad: Hace relación a que la respuesta emitida por la entidad se brinde dentro de los términos legales, según sea el tipo de solicitud.",
+         "pagina_pdf": 12,
+         "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+         "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+        }
+       ]
+      },
+      {
+       "texto": "Manejo del sistema: Bogotá Te Escucha se usa bien.",
+       "fuentes": [
+        {
+         "tipo": "modelo_seguimiento",
+         "texto": "Manejo del Sistema: Se refiere a la correcta utilización o no del Sistema Distrital para la Gestión de Peticiones Ciudadanas – Bogotá te escucha, por parte de quienes operan la plataforma dentro de la Entidad evaluada.",
+         "pagina_pdf": 12,
+         "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+         "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "respuestas-2",
+     "titulo": "Los errores que más se repiten",
+     "tarjetas": [
+      {
+       "texto": "Registrar la respuesta tarde en el sistema, aunque se haya respondido a tiempo.",
+       "fuentes": [
+        {
+         "tipo": "reporte_peticiones",
+         "criterio": "manejo_sistema",
+         "motivo": "Se registra la respuesta en el sistema extemporáneamente",
+         "respuestas": 139,
+         "periodo": "octubre a diciembre de 2025",
+         "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+         "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 139 respuestas con este motivo"
+        }
+       ]
+      },
+      {
+       "texto": "Responder fuera de los términos legales.",
+       "fuentes": [
+        {
+         "tipo": "reporte_peticiones",
+         "criterio": "oportunidad",
+         "motivo": "Responden fuera de los términos legales",
+         "respuestas": 91,
+         "periodo": "octubre a diciembre de 2025",
+         "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+         "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 91 respuestas con este motivo"
+        }
+       ]
+      },
+      {
+       "texto": "Trasladar la petición a otra entidad fuera de los términos.",
+       "fuentes": [
+        {
+         "tipo": "reporte_peticiones",
+         "criterio": "oportunidad",
+         "motivo": "Realizan y/o informan el traslado de la petición a otra entidad fuera de los términos legales",
+         "respuestas": 39,
+         "periodo": "octubre a diciembre de 2025",
+         "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+         "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 39 respuestas con este motivo"
+        }
+       ]
+      },
+      {
+       "texto": "Cerrar con respuesta definitiva cuando había que pedir ampliación.",
+       "fuentes": [
+        {
+         "tipo": "reporte_peticiones",
+         "criterio": "coherencia",
+         "motivo": "Se requería solicitar ampliación y no cierre por respuesta definitiva",
+         "respuestas": 20,
+         "periodo": "octubre a diciembre de 2025",
+         "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+         "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 20 respuestas con este motivo"
+        }
+       ]
+      },
+      {
+       "texto": "Responder solo \"se trasladó a otra área\", sin dar respuesta de fondo.",
+       "fuentes": [
+        {
+         "tipo": "reporte_peticiones",
+         "criterio": "claridad",
+         "motivo": "Emiten respuesta que no es de fondo al indicar solo el traslado a otra área y/o dependencia",
+         "respuestas": 12,
+         "periodo": "octubre a diciembre de 2025",
+         "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+         "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 12 respuestas con este motivo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "respuestas-3",
+     "titulo": "Cuando no se puede resolver ya",
+     "tarjetas": [
+      {
+       "texto": "Explique por qué no se puede resolver de inmediato, cuándo se atenderá y por qué medio le responderán.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "II-no-resuelto-inmediato",
+         "cita": 0,
+         "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+         "capitulo": "II",
+         "pagina": 12,
+         "referencia": "Manual V3, capítulo II, página 12"
+        }
+       ]
+      },
+      {
+       "texto": "Diga qué dependencia o entidad responderá y en qué términos de ley.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "II-no-resuelto-inmediato",
+         "cita": 1,
+         "texto": "Brindar información de cuál será la dependencia, entidad o área que le dará respuesta a su solicitud y los términos de ley para dar la respuesta.",
+         "capitulo": "II",
+         "pagina": 18,
+         "referencia": "Manual V3, capítulo II, página 18"
+        }
+       ]
+      },
+      {
+       "texto": "Si no es de su entidad, remítala a la entidad encargada y avísele al ciudadano.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "II-no-competencia",
+         "cita": 0,
+         "texto": "Analizar si la solicitud compete a la entidad; de lo contrario, remitirla a la entidad encargada e informar de ello a la ciudadana o ciudadano.",
+         "capitulo": "II",
+         "pagina": 7,
+         "referencia": "Manual V3, capítulo II, página 7"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "examen": [
+    {
+     "id": "respuestas-p1",
+     "tipo": "opcion_multiple",
+     "enunciado": "Respondió a tiempo, pero registró la respuesta en el sistema tres días después. ¿Qué criterio incumple?",
+     "opciones": [
+      "Coherencia",
+      "Calidez",
+      "Manejo del sistema",
+      "Claridad"
+     ],
+     "correcta": 2,
+     "explicacion": "Registrar tarde la respuesta es un motivo de \"manejo del sistema\", y es el más común en los reportes.",
+     "fuentes": [
+      {
+       "tipo": "reporte_peticiones",
+       "criterio": "manejo_sistema",
+       "motivo": "Se registra la respuesta en el sistema extemporáneamente",
+       "respuestas": 139,
+       "periodo": "octubre a diciembre de 2025",
+       "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+       "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 139 respuestas con este motivo"
+      },
+      {
+       "tipo": "modelo_seguimiento",
+       "texto": "Manejo del Sistema: Se refiere a la correcta utilización o no del Sistema Distrital para la Gestión de Peticiones Ciudadanas – Bogotá te escucha, por parte de quienes operan la plataforma dentro de la Entidad evaluada.",
+       "pagina_pdf": 12,
+       "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+       "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+      }
+     ]
+    },
+    {
+     "id": "respuestas-p2",
+     "tipo": "opcion_multiple",
+     "enunciado": "Le llega una petición que no es de su entidad. ¿Qué hace?",
+     "opciones": [
+      "La cierra con la respuesta \"no es de nuestra competencia\".",
+      "La traslada a la entidad competente dentro de los términos y le avisa al ciudadano.",
+      "Le pide al ciudadano que la radique otra vez en la otra entidad.",
+      "La deja abierta hasta que alguien la reclame."
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide remitirla a la entidad encargada e informar al ciudadano. Trasladarla fuera de los términos es un motivo de incumplimiento.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "II-no-competencia",
+       "cita": 0,
+       "texto": "Analizar si la solicitud compete a la entidad; de lo contrario, remitirla a la entidad encargada e informar de ello a la ciudadana o ciudadano.",
+       "capitulo": "II",
+       "pagina": 7,
+       "referencia": "Manual V3, capítulo II, página 7"
+      },
+      {
+       "tipo": "reporte_peticiones",
+       "criterio": "oportunidad",
+       "motivo": "Realizan y/o informan el traslado de la petición a otra entidad fuera de los términos legales",
+       "respuestas": 39,
+       "periodo": "octubre a diciembre de 2025",
+       "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+       "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 39 respuestas con este motivo"
+      }
+     ]
+    },
+    {
+     "id": "respuestas-p3",
+     "tipo": "verdadero_falso",
+     "enunciado": "Si a la petición le falta información, lo correcto es cerrarla con respuesta definitiva.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 1,
+     "explicacion": "En los reportes, cerrar con respuesta definitiva cuando había que pedir ampliación es un incumplimiento de coherencia.",
+     "fuentes": [
+      {
+       "tipo": "reporte_peticiones",
+       "criterio": "coherencia",
+       "motivo": "Se requería solicitar ampliación y no cierre por respuesta definitiva",
+       "respuestas": 20,
+       "periodo": "octubre a diciembre de 2025",
+       "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+       "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 20 respuestas con este motivo"
+      }
+     ]
+    },
+    {
+     "id": "respuestas-p4",
+     "tipo": "opcion_multiple",
+     "enunciado": "La respuesta solo dice: \"Su petición fue trasladada al área de cartera\". ¿Qué criterio falla?",
+     "opciones": [
+      "Claridad",
+      "Oportunidad",
+      "Calidez",
+      "Manejo del sistema"
+     ],
+     "correcta": 0,
+     "explicacion": "En los reportes, una respuesta que solo informa el traslado a otra área no es de fondo y se cuenta en claridad.",
+     "fuentes": [
+      {
+       "tipo": "reporte_peticiones",
+       "criterio": "claridad",
+       "motivo": "Emiten respuesta que no es de fondo al indicar solo el traslado a otra área y/o dependencia",
+       "respuestas": 12,
+       "periodo": "octubre a diciembre de 2025",
+       "archivo": "datos/indicadores/motivos_incumplimiento.csv",
+       "referencia": "Reportes de gestión de peticiones de la Secretaría General, octubre a diciembre de 2025: 12 respuestas con este motivo"
+      }
+     ]
+    },
+    {
+     "id": "respuestas-p5",
+     "tipo": "verdadero_falso",
+     "enunciado": "Cuando una solicitud no se puede resolver de inmediato, hay que explicar por qué, decir la fecha en que se atenderá y por qué medio se responderá.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 0,
+     "explicacion": "Es lo que pide el Manual para las solicitudes que no se resuelven de inmediato.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "II-no-resuelto-inmediato",
+       "cita": 0,
+       "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+       "capitulo": "II",
+       "pagina": 12,
+       "referencia": "Manual V3, capítulo II, página 12"
+      }
+     ]
+    }
+   ],
+   "reto": {
+    "situacion": "Una ciudadana escribe por Bogotá Te Escucha pidiendo información de un subsidio que maneja otra entidad. A la petición le falta su barrio.",
+    "quiere": "Saber si puede recibir el subsidio y dónde pedirlo.",
+    "se_evalua": [
+     {
+      "tipo": "modelo_seguimiento",
+      "texto": "Coherencia: Relación que debe existir entre la respuesta emitida por la respectiva entidad y el requerimiento de la ciudadanía.",
+      "pagina_pdf": 11,
+      "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+      "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+     },
+     {
+      "tipo": "modelo_seguimiento",
+      "texto": "Claridad: Hace referencia a que la respuesta emitida por la entidad se brinde en un lenguaje comprensible para la ciudadanía.",
+      "pagina_pdf": 11,
+      "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+      "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+     },
+     {
+      "tipo": "modelo_seguimiento",
+      "texto": "Oportunidad: Hace relación a que la respuesta emitida por la entidad se brinde dentro de los términos legales, según sea el tipo de solicitud.",
+      "pagina_pdf": 12,
+      "referencia": "Modelo de Seguimiento, Acompañamiento y Evaluación del Servicio a la Ciudadanía (Secretaría General, 2025)",
+      "url": "https://secretariageneral.gov.co/sites/default/files/documentos_normativa/2025-07/Modelo%20de%20Seguimiento%2C%20acompa%C3%B1amiento%20y%20evaluaci%C3%B3n%20del%20servicio%20a%20la%20ciudadan%C3%ADa._1.pdf"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "II-no-competencia",
+      "cita": 0,
+      "texto": "Analizar si la solicitud compete a la entidad; de lo contrario, remitirla a la entidad encargada e informar de ello a la ciudadana o ciudadano.",
+      "capitulo": "II",
+      "pagina": 7,
+      "referencia": "Manual V3, capítulo II, página 7"
+     }
+    ]
+   }
+  },
+  {
+   "id": "curso-discapacidad",
+   "titulo": "Atender a personas con discapacidad",
+   "bloque": "Protocolos de Servicio a la Ciudadanía",
+   "habilidad": "Habilidades Técnicas",
+   "por_que": "Discapacidad y accesibilidad es el asunto que más se repite en las sesiones de Cuidadores de 2026: 13 temas.",
+   "refuerza_sesiones": [
+    "Protocolos de Servicio a la Ciudadanía: Buenas prácticas de accesibilidad",
+    "Protocolos de Servicio a la ciudadanía: Lengua de Señas Colombiana (LSC)",
+    "Protocolos de Servicio a la Ciudadanía: Accesibilidad física"
+   ],
+   "lecciones": [
+    {
+     "id": "discapacidad-1",
+     "titulo": "Las palabras correctas",
+     "tarjetas": [
+      {
+       "texto": "Diga siempre \"persona con discapacidad\". Nunca \"minusválido\", \"inválido\", \"lisiado\" ni \"persona en condición de discapacidad\".",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 0,
+         "texto": "Siempre se debe usar el término personas con discapacidad y nunca términos como minusválido, inválido, persona en condición de discapacidad, lisiado u otros que atenten contra su imagen y capacidades.",
+         "capitulo": "III",
+         "pagina": 24,
+         "referencia": "Manual V3, capítulo III, página 24"
+        }
+       ]
+      },
+      {
+       "texto": "Diga \"persona ciega\", \"persona sorda\" o \"persona de talla baja\", no \"el ciego\", \"el sordo\" ni \"enano\".",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10-terminologia",
+         "cita": 1,
+         "texto": "Expresión incorrecta Discapacitado Persona en condición de discapacidad Minusválido Enano Retardado mental Enfermo mental Mongólico Inválido Lisiado Paralítico La y el ciego La y el sordo",
+         "capitulo": "III",
+         "pagina": 30,
+         "referencia": "Manual V3, capítulo III, página 30"
+        },
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10-terminologia",
+         "cita": 2,
+         "texto": "Expresión correcta Persona con discapacidad Persona de talla baja Persona con discapacidad intelectual Persona con discapacidad física Persona ciega Persona con discapacidad visual Persona sorda Persona con discapacidad auditiva",
+         "capitulo": "III",
+         "pagina": 30,
+         "referencia": "Manual V3, capítulo III, página 30"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "discapacidad-2",
+     "titulo": "Preguntar antes de ayudar",
+     "tarjetas": [
+      {
+       "texto": "Pregunte si necesita ayuda para desplazarse. Si dice que sí, ayúdele.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 1,
+         "texto": "Preguntarle a la persona si requiere ayuda para desplazarse por el lugar y en caso de que la respuesta sea afirmativa, debe brindar la ayuda necesaria.",
+         "capitulo": "III",
+         "pagina": 24,
+         "referencia": "Manual V3, capítulo III, página 24"
+        }
+       ]
+      },
+      {
+       "texto": "No sobreproteja: ayude en lo que la persona necesita o le pide.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 3,
+         "texto": "Evitar el proteccionismo excesivo, las personas con discapacidad no necesitan ser sobre atendidas, excepto para necesidades concretas o que ellas mismas pueden indicar.",
+         "capitulo": "III",
+         "pagina": 24,
+         "referencia": "Manual V3, capítulo III, página 24"
+        }
+       ]
+      },
+      {
+       "texto": "Pregunte si quiere que la guíe hasta el módulo o si prefiere solo indicaciones.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 4,
+         "texto": "Preguntar a la persona si desea ser guiada hasta la sala de espera o el módulo de atención, o si solamente desea recibir indicaciones de ubicación.",
+         "capitulo": "III",
+         "pagina": 26,
+         "referencia": "Manual V3, capítulo III, página 26"
+        }
+       ]
+      },
+      {
+       "texto": "Si viene con un acompañante, inclúyalo, pero la persona atendida es ella.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 2,
+         "texto": "Si la persona con discapacidad asiste acompañada de cuidador o cuidadora, familiar o acompañante, brinde también retroalimentación a esta persona, siempre teniendo en cuenta que la o el usuario se sienta incluida en la atención",
+         "capitulo": "III",
+         "pagina": 24,
+         "referencia": "Manual V3, capítulo III, página 24"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "discapacidad-3",
+     "titulo": "Cada persona se comunica a su manera",
+     "tarjetas": [
+      {
+       "texto": "Pregúntele a la persona cómo quiere comunicarse.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 6,
+         "texto": "es necesario que se le pregunte a la persona cómo desea comunicarse",
+         "capitulo": "III",
+         "pagina": 27,
+         "referencia": "Manual V3, capítulo III, página 27"
+        }
+       ]
+      },
+      {
+       "texto": "Con una persona sorda, háblele a ella, no a su intérprete ni a su acompañante.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 5,
+         "texto": "Dirigirse directamente a la persona con discapacidad auditiva y no a su intérprete o acompañante.",
+         "capitulo": "III",
+         "pagina": 27,
+         "referencia": "Manual V3, capítulo III, página 27"
+        }
+       ]
+      },
+      {
+       "texto": "Con una persona en silla de ruedas, ubíquese al frente, cerca y a la altura de sus ojos.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 7,
+         "texto": "Ubicarse frente a la persona usuaria de silla de ruedas, a corta distancia, a la altura de sus ojos y sin posturas forzadas.",
+         "capitulo": "III",
+         "pagina": 28,
+         "referencia": "Manual V3, capítulo III, página 28"
+        }
+       ]
+      },
+      {
+       "texto": "Haga preguntas cortas, en lenguaje claro y sencillo.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-1.10",
+         "cita": 9,
+         "texto": "Hacer preguntas cortas, en lenguaje claro y sencillo, para identificar la necesidad de la persona.",
+         "capitulo": "III",
+         "pagina": 29,
+         "referencia": "Manual V3, capítulo III, página 29"
+        }
+       ]
+      }
+     ],
+     "caso": {
+      "tipo": "manual_caso",
+      "entrada": "III-1.10",
+      "resumen": "Laura, persona sorda de nacimiento que se comunica solo en Lengua de Señas Colombiana, llega sin cita al CADE Engativá; el funcionario no sabe lengua de señas ni tiene intérprete, le dice que espere y pasan 20 minutos sin que nadie la atienda, por lo que se siente ignorada. La acción indicada: calma y empatía, no gritar, usar papel, celular o gestos básicos, avisar al coordinador, buscar intérprete virtual o presencial o agendar cita prioritaria con intérprete, acompañarla y entregarle la información por escrito.",
+      "capitulo": "III",
+      "pagina": 31,
+      "referencia": "Manual V3, capítulo III, página 31 (caso práctico)",
+      "nota": "El resumen es nuestro; el caso está en esa página del Manual."
+     }
+    }
+   ],
+   "examen": [
+    {
+     "id": "discapacidad-p1",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Cuál es el término correcto?",
+     "opciones": [
+      "Persona en condición de discapacidad",
+      "Discapacitado",
+      "Persona con discapacidad",
+      "Minusválido"
+     ],
+     "correcta": 2,
+     "explicacion": "El Manual pide usar siempre \"persona con discapacidad\".",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-1.10",
+       "cita": 0,
+       "texto": "Siempre se debe usar el término personas con discapacidad y nunca términos como minusválido, inválido, persona en condición de discapacidad, lisiado u otros que atenten contra su imagen y capacidades.",
+       "capitulo": "III",
+       "pagina": 24,
+       "referencia": "Manual V3, capítulo III, página 24"
+      }
+     ]
+    },
+    {
+     "id": "discapacidad-p2",
+     "tipo": "opcion_multiple",
+     "enunciado": "Llega una persona sorda con su intérprete. ¿A quién le habla?",
+     "opciones": [
+      "Al intérprete, que es quien entiende.",
+      "A la persona sorda, directamente.",
+      "Al acompañante, por escrito.",
+      "A quien esté más cerca."
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide dirigirse directamente a la persona con discapacidad auditiva y no a su intérprete o acompañante.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-1.10",
+       "cita": 5,
+       "texto": "Dirigirse directamente a la persona con discapacidad auditiva y no a su intérprete o acompañante.",
+       "capitulo": "III",
+       "pagina": 27,
+       "referencia": "Manual V3, capítulo III, página 27"
+      }
+     ]
+    },
+    {
+     "id": "discapacidad-p3",
+     "tipo": "verdadero_falso",
+     "enunciado": "Con una persona con discapacidad, lo mejor es ayudarle en todo aunque no lo pida.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide evitar el proteccionismo excesivo: se ayuda en necesidades concretas o en lo que la persona indique.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-1.10",
+       "cita": 3,
+       "texto": "Evitar el proteccionismo excesivo, las personas con discapacidad no necesitan ser sobre atendidas, excepto para necesidades concretas o que ellas mismas pueden indicar.",
+       "capitulo": "III",
+       "pagina": 24,
+       "referencia": "Manual V3, capítulo III, página 24"
+      }
+     ]
+    },
+    {
+     "id": "discapacidad-p4",
+     "tipo": "opcion_multiple",
+     "enunciado": "Atiende a una persona en silla de ruedas. ¿Dónde se ubica?",
+     "opciones": [
+      "De pie, detrás del módulo.",
+      "Al frente, cerca y a la altura de sus ojos.",
+      "A su lado, mirando la pantalla.",
+      "Donde a usted le quede más cómodo."
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide ubicarse frente a la persona, a corta distancia y a la altura de sus ojos.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-1.10",
+       "cita": 7,
+       "texto": "Ubicarse frente a la persona usuaria de silla de ruedas, a corta distancia, a la altura de sus ojos y sin posturas forzadas.",
+       "capitulo": "III",
+       "pagina": 28,
+       "referencia": "Manual V3, capítulo III, página 28"
+      }
+     ]
+    },
+    {
+     "id": "discapacidad-p5",
+     "tipo": "verdadero_falso",
+     "enunciado": "Antes de guiar a una persona hasta el módulo, hay que preguntarle si quiere ser guiada o si prefiere solo indicaciones.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 0,
+     "explicacion": "Es lo que pide el Manual.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-1.10",
+       "cita": 4,
+       "texto": "Preguntar a la persona si desea ser guiada hasta la sala de espera o el módulo de atención, o si solamente desea recibir indicaciones de ubicación.",
+       "capitulo": "III",
+       "pagina": 26,
+       "referencia": "Manual V3, capítulo III, página 26"
+      }
+     ]
+    }
+   ],
+   "reto": {
+    "situacion": "Llega sin cita una persona sorda que se comunica en Lengua de Señas Colombiana. En el punto no hay intérprete en ese momento.",
+    "quiere": "Hacer su trámite hoy.",
+    "se_evalua": [
+     {
+      "tipo": "manual",
+      "entrada": "III-1.10",
+      "cita": 6,
+      "texto": "es necesario que se le pregunte a la persona cómo desea comunicarse",
+      "capitulo": "III",
+      "pagina": 27,
+      "referencia": "Manual V3, capítulo III, página 27"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-1.10",
+      "cita": 5,
+      "texto": "Dirigirse directamente a la persona con discapacidad auditiva y no a su intérprete o acompañante.",
+      "capitulo": "III",
+      "pagina": 27,
+      "referencia": "Manual V3, capítulo III, página 27"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-1.10",
+      "cita": 9,
+      "texto": "Hacer preguntas cortas, en lenguaje claro y sencillo, para identificar la necesidad de la persona.",
+      "capitulo": "III",
+      "pagina": 29,
+      "referencia": "Manual V3, capítulo III, página 29"
+     }
+    ]
+   },
+   "nota_reto": "En el reto por texto, el ciudadano simulado escribe; sirve para practicar preguntar cómo quiere comunicarse y usar frases cortas."
+  },
+  {
+   "id": "curso-pap",
+   "titulo": "Primeros auxilios psicológicos en la ventanilla",
+   "bloque": "Exploración del SER en el Servicio",
+   "habilidad": "Habilidades Socioemocionales",
+   "por_que": "El Manual pide aplicar primeros auxilios psicológicos cuando un ciudadano tiene una crisis emocional (capítulo III, página 56). Cuidadores ya los enseña, y la página oficial los anuncia como tema socioemocional.",
+   "refuerza_sesiones": [
+    "La arquitectura de la contención (14 y 26 de octubre de 2026)",
+    "Servir en la emergencia, Prepararnos también es cuidarnos (19 de agosto de 2026)"
+   ],
+   "nota_sesiones": "La página de Cuidadores anuncia \"Primeros Auxilios Psicológicos\" como tema, pero en 2026 no hubo una sesión con ese nombre.",
+   "lecciones": [
+    {
+     "id": "pap-1",
+     "titulo": "Qué es y qué no es",
+     "tarjetas": [
+      {
+       "texto": "Es apoyo humano y práctico: ver qué necesita la persona, escucharla y ayudarla a calmarse.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 3,
+         "pagina_pdf": 10,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 3",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "No es terapia. No se le pide a la persona que cuente ni que analice lo que le pasó.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 3,
+         "pagina_pdf": 10,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 3",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "No se le impone a quien no la quiere: se ofrece.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 4,
+         "pagina_pdf": 11,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 4",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "No hace falta ser psicólogo para darla.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 3,
+         "pagina_pdf": 10,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 3",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        },
+        {
+         "tipo": "guia_oms",
+         "pagina": 12,
+         "pagina_pdf": 19,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 12",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Pida apoyo experto de inmediato si la persona está herida, si está tan alterada que no puede cuidarse, o si puede hacerse daño o hacer daño a otros.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 5,
+         "pagina_pdf": 12,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 5",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pap-2",
+     "titulo": "Observar, escuchar y conectar",
+     "tarjetas": [
+      {
+       "texto": "Los tres pasos de la primera ayuda psicológica son observar, escuchar y conectar.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 18,
+         "pagina_pdf": 25,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 18",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Observar: ¿la persona está segura? ¿Necesita algo urgente?",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 18,
+         "pagina_pdf": 25,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 18",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Escuchar: acérquese, pregunte qué necesita y qué le preocupa, y ayúdele a calmarse.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 18,
+         "pagina_pdf": 25,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 18",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Conectar: ayúdele con lo práctico, dele información y póngala en contacto con su gente o con los servicios.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 18,
+         "pagina_pdf": 25,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 18",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "En la ventanilla: ofrezca, si se puede, un espacio privado para escucharla.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.5",
+         "cita": 1,
+         "texto": "Brinde un espacio privado, si es posible, donde pueda realizar un ejercicio de escucha activa.",
+         "capitulo": "III",
+         "pagina": 56,
+         "referencia": "Manual V3, capítulo III, página 56"
+        }
+       ]
+      },
+      {
+       "texto": "No la toque ni invada su espacio.",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.5",
+         "cita": 3,
+         "texto": "No toque ni invada el espacio personal.",
+         "capitulo": "III",
+         "pagina": 56,
+         "referencia": "Manual V3, capítulo III, página 56"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pap-3",
+     "titulo": "Calmar sin empeorar, y cuidarse después",
+     "tarjetas": [
+      {
+       "texto": "Hable bajo y despacio. Puede decir: \"Está seguro aquí. Respiremos juntos lentamente\".",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.5",
+         "cita": 2,
+         "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+         "capitulo": "III",
+         "pagina": 56,
+         "referencia": "Manual V3, capítulo III, página 56"
+        },
+        {
+         "tipo": "guia_oms",
+         "pagina": 23,
+         "pagina_pdf": 30,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 23",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Si la persona se siente desconectada, pídale que apoye los pies en el suelo y note el contacto.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 23,
+         "pagina_pdf": 30,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 23",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "No la presione para que cuente, no la juzgue y no le prometa lo que no sabe. Si no sabe algo, dígalo y ofrezca averiguarlo.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 15,
+         "pagina_pdf": 22,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 15",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Si no logra calmarse, pida apoyo de personal capacitado y no la deje sola hasta que llegue (Línea 123, servicios médicos o alguien de su familia).",
+       "fuentes": [
+        {
+         "tipo": "manual",
+         "entrada": "III-2.5",
+         "cita": 4,
+         "texto": "Pida apoyo de personal capacitado si la persona no logra calmarse después de realizar los tres pasos anteriores.",
+         "capitulo": "III",
+         "pagina": 56,
+         "referencia": "Manual V3, capítulo III, página 56"
+        },
+        {
+         "tipo": "manual",
+         "entrada": "III-2.5",
+         "cita": 5,
+         "texto": "No deje sola a la persona hasta que llegue apoyo especializado (Línea 123, servicios médicos) o alguna persona que haga parte de su red de apoyo (familiar o amigo/a).",
+         "capitulo": "III",
+         "pagina": 56,
+         "referencia": "Manual V3, capítulo III, página 56"
+        }
+       ]
+      },
+      {
+       "texto": "Después, cuídese usted: descanse aunque sea un rato y hable con alguien de confianza.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 39,
+         "pagina_pdf": 46,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 39",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      },
+      {
+       "texto": "Si pasa más de un mes y le cuesta dormir o no se le quitan los recuerdos, hable con un profesional.",
+       "fuentes": [
+        {
+         "tipo": "guia_oms",
+         "pagina": 40,
+         "pagina_pdf": 47,
+         "url": "https://www.who.int/es/publications/i/item/9789241548205",
+         "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 40",
+         "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+        }
+       ]
+      }
+     ],
+     "caso": {
+      "tipo": "manual_caso",
+      "entrada": "III-2.5",
+      "resumen": "Pablo acude por un trámite al SuperCADE Américas, empieza a llorar y presenta síntomas de ansiedad por una situación personal delicada. El servidor le ofrece un espacio privado, usa un tono bajo y calmado, valida sus emociones, lo invita a respirar juntos (inhalar 4 segundos, sostener 4 y exhalar en 6, tres veces), pide apoyo especializado si es necesario y no lo deja solo hasta que llegue.",
+      "capitulo": "III",
+      "pagina": 57,
+      "referencia": "Manual V3, capítulo III, página 57 (caso práctico)",
+      "nota": "El resumen es nuestro; el caso está en esa página del Manual."
+     }
+    }
+   ],
+   "examen": [
+    {
+     "id": "pap-p1",
+     "tipo": "opcion_multiple",
+     "enunciado": "Una ciudadana empieza a llorar en el módulo por una situación personal. ¿Qué hace primero?",
+     "opciones": [
+      "Le pide que se calme para poder seguir con el trámite.",
+      "Le ofrece, si se puede, un lugar más privado y la escucha.",
+      "Le pregunta con detalle qué le pasó, para entenderla.",
+      "La abraza para consolarla."
+     ],
+     "correcta": 1,
+     "explicacion": "El Manual pide ofrecer un espacio privado y escuchar, sin tocar ni invadir el espacio. La guía de la OMS dice que no se presiona a la persona para que cuente lo que le pasó.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.5",
+       "cita": 1,
+       "texto": "Brinde un espacio privado, si es posible, donde pueda realizar un ejercicio de escucha activa.",
+       "capitulo": "III",
+       "pagina": 56,
+       "referencia": "Manual V3, capítulo III, página 56"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.5",
+       "cita": 3,
+       "texto": "No toque ni invada el espacio personal.",
+       "capitulo": "III",
+       "pagina": 56,
+       "referencia": "Manual V3, capítulo III, página 56"
+      },
+      {
+       "tipo": "guia_oms",
+       "pagina": 3,
+       "pagina_pdf": 10,
+       "url": "https://www.who.int/es/publications/i/item/9789241548205",
+       "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 3",
+       "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+      }
+     ]
+    },
+    {
+     "id": "pap-p2",
+     "tipo": "verdadero_falso",
+     "enunciado": "En primeros auxilios psicológicos hay que pedirle a la persona que cuente todo lo que le pasó, para que se desahogue.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 1,
+     "explicacion": "La guía de la OMS dice que no se le pide a la persona que analice ni cuente lo ocurrido: se la escucha si quiere hablar.",
+     "fuentes": [
+      {
+       "tipo": "guia_oms",
+       "pagina": 3,
+       "pagina_pdf": 10,
+       "url": "https://www.who.int/es/publications/i/item/9789241548205",
+       "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 3",
+       "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+      }
+     ]
+    },
+    {
+     "id": "pap-p3",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Cuáles son los tres pasos de la primera ayuda psicológica?",
+     "opciones": [
+      "Observar, escuchar y conectar",
+      "Calmar, resolver y cerrar",
+      "Preguntar, anotar y remitir",
+      "Escuchar, aconsejar y despedir"
+     ],
+     "correcta": 0,
+     "explicacion": "Son los tres principios de actuación de la guía de la OMS.",
+     "fuentes": [
+      {
+       "tipo": "guia_oms",
+       "pagina": 18,
+       "pagina_pdf": 25,
+       "url": "https://www.who.int/es/publications/i/item/9789241548205",
+       "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 18",
+       "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+      }
+     ]
+    },
+    {
+     "id": "pap-p4",
+     "tipo": "verdadero_falso",
+     "enunciado": "Si la persona no logra calmarse, se pide apoyo de personal capacitado y no se la deja sola hasta que llegue.",
+     "opciones": [
+      "Verdadero",
+      "Falso"
+     ],
+     "correcta": 0,
+     "explicacion": "Es lo que pide el Manual en el protocolo de crisis emocional.",
+     "fuentes": [
+      {
+       "tipo": "manual",
+       "entrada": "III-2.5",
+       "cita": 4,
+       "texto": "Pida apoyo de personal capacitado si la persona no logra calmarse después de realizar los tres pasos anteriores.",
+       "capitulo": "III",
+       "pagina": 56,
+       "referencia": "Manual V3, capítulo III, página 56"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.5",
+       "cita": 5,
+       "texto": "No deje sola a la persona hasta que llegue apoyo especializado (Línea 123, servicios médicos) o alguna persona que haga parte de su red de apoyo (familiar o amigo/a).",
+       "capitulo": "III",
+       "pagina": 56,
+       "referencia": "Manual V3, capítulo III, página 56"
+      }
+     ]
+    },
+    {
+     "id": "pap-p5",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Cuál de estas frases NO conviene decir?",
+     "opciones": [
+      "\"Está seguro aquí. Respiremos juntos lentamente.\"",
+      "\"No sé la respuesta, pero voy a averiguarla.\"",
+      "\"Le prometo que todo se le va a solucionar hoy.\"",
+      "\"Estoy aquí para ayudarle.\""
+     ],
+     "correcta": 2,
+     "explicacion": "La guía de la OMS pide no hacer falsas promesas, y el Manual pide no prometer lo que no está en sus manos. Las otras tres frases sí las recomiendan.",
+     "fuentes": [
+      {
+       "tipo": "guia_oms",
+       "pagina": 15,
+       "pagina_pdf": 22,
+       "url": "https://www.who.int/es/publications/i/item/9789241548205",
+       "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 15",
+       "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 7,
+       "texto": "No prometa soluciones que no están dentro de sus competencias.",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.5",
+       "cita": 2,
+       "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+       "capitulo": "III",
+       "pagina": 56,
+       "referencia": "Manual V3, capítulo III, página 56"
+      },
+      {
+       "tipo": "manual",
+       "entrada": "III-2.7",
+       "cita": 3,
+       "texto": "“Estoy aquí para ayudarle”",
+       "capitulo": "III",
+       "pagina": 60,
+       "referencia": "Manual V3, capítulo III, página 60"
+      }
+     ]
+    }
+   ],
+   "reto": {
+    "situacion": "En un CADE, una ciudadana se pone a llorar mientras usted revisa sus documentos: le acaban de negar un subsidio y dice que no sabe qué va a hacer.",
+    "quiere": "Que alguien la escuche y saber qué opciones le quedan.",
+    "se_evalua": [
+     {
+      "tipo": "manual",
+      "entrada": "III-2.5",
+      "cita": 1,
+      "texto": "Brinde un espacio privado, si es posible, donde pueda realizar un ejercicio de escucha activa.",
+      "capitulo": "III",
+      "pagina": 56,
+      "referencia": "Manual V3, capítulo III, página 56"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.5",
+      "cita": 2,
+      "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+      "capitulo": "III",
+      "pagina": 56,
+      "referencia": "Manual V3, capítulo III, página 56"
+     },
+     {
+      "tipo": "manual",
+      "entrada": "III-2.5",
+      "cita": 4,
+      "texto": "Pida apoyo de personal capacitado si la persona no logra calmarse después de realizar los tres pasos anteriores.",
+      "capitulo": "III",
+      "pagina": 56,
+      "referencia": "Manual V3, capítulo III, página 56"
+     },
+     {
+      "tipo": "guia_oms",
+      "pagina": 18,
+      "pagina_pdf": 25,
+      "url": "https://www.who.int/es/publications/i/item/9789241548205",
+      "referencia": "OMS, War Trauma Foundation y Visión Mundial Internacional (2012). Primera ayuda psicológica: guía para trabajadores de campo, página 18",
+      "nota": "Se cita la página y se cuenta la idea con palabras propias. La OMS se reserva todos los derechos: para reproducir o traducir su texto hay que pedirle autorización."
+     }
+    ]
+   },
+   "otras_fuentes": [
+    {
+     "referencia": "Cruz Roja Colombiana, curso virtual \"Primeros auxilios psicológicos\": 40 horas, 7 módulos, con certificado, de pago",
+     "url": "https://www.crc.edu.co"
+    },
+    {
+     "referencia": "Ministerio de Salud y Protección Social (2025). Orientaciones técnicas para el fortalecimiento de capacidades en Primeros Auxilios Psicológicos",
+     "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/orientaciones-tecnicas-fortalecimiento-pap-herramienta-salud-mental.pdf",
+     "nota": "No la leímos todavía"
+    },
+    {
+     "referencia": "Centro de Referencia para el Apoyo Psicosocial de la FICR (2018). Primeros Auxilios Psicológicos, módulo 2: PAP básicos",
+     "url": "https://mhpsshub.org/wp-content/uploads/2023/03/PAP-modulo-2.pdf",
+     "nota": "Pide contactar al Centro antes de traducir o adaptar su material"
+    }
+   ]
+  }
+ ]
+}

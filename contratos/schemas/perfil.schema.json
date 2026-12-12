@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/perfil.schema.json",
+  "title": "Perfil de quien entra (SPEC §14)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "correo": {
+      "type": "string",
+      "format": "email"
+    },
+    "nombre": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rol": {
+      "enum": [
+        "admin",
+        "usuario"
+      ]
+    },
+    "proveedor": {
+      "enum": [
+        "google",
+        "azure",
+        "email",
+        null
+      ]
+    },
+    "es_demo": {
+      "type": "boolean"
+    },
+    "entidad": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "correo",
+    "nombre",
+    "rol",
+    "proveedor",
+    "es_demo",
+    "entidad"
+  ],
+  "additionalProperties": false
+}

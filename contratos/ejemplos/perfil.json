@@ -1,0 +1,9 @@
+{
+  "id": "1f0c6c1e-7a52-4c1b-9d8e-2b6a1d3c4e5f",
+  "correo": "laura.gomez@ejemplo.test",
+  "nombre": "Laura Gómez",
+  "rol": "usuario",
+  "proveedor": "google",
+  "es_demo": false,
+  "entidad": "Secretaría de Movilidad"
+}

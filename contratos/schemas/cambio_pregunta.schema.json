@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/cambio_pregunta.schema.json",
+  "title": "PATCH /v1/admin/preguntas/{id}: aprobar, descartar o editar",
+  "description": "Todos los campos son opcionales; llega al menos uno. Aprobar es {\"estado\": \"aprobada\"}. La API revisa que la correcta quede dentro de las opciones que resulten y guarda revisada_por.",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "enum": [
+        "opcion_multiple",
+        "verdadero_falso"
+      ],
+      "description": "opcion_multiple: 4 opciones (5 como máximo). verdadero_falso: dos opciones, «Verdadero» y «Falso»."
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "opciones": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 2,
+      "maxItems": 5,
+      "description": "En opcion_multiple, 4 o 5; en verdadero_falso, «Verdadero» y «Falso»."
+    },
+    "correcta": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Índice de la opción correcta, desde 0. Siempre menor que el número de opciones."
+    },
+    "explicacion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Por qué la correcta es la correcta, en lenguaje claro."
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "grupo": {
+      "enum": [
+        "tecnica",
+        "socioemocional",
+        "estrategica"
+      ],
+      "description": "Grupo de habilidades de la hoja del reto: técnicas, socioemocionales o estratégicas."
+    },
+    "habilidad": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Id en la tabla habilidades (p. ej. «manejo_conflicto»). Con ella el motor actualiza el dominio; null si la pregunta no entrena una habilidad del motor."
+    },
+    "curso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80,
+      "description": "Id del curso al que pertenece, p. ej. «curso-alterado». Agrupa el examen de 5 preguntas de cada curso; null si la pregunta no es de un curso."
+    },
+    "dificultad_b": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3,
+      "description": "Dificultad inicial del Elo (SPEC §8.2)."
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "aprobada",
+        "descartada"
+      ],
+      "description": "Solo las aprobadas llegan a los usuarios. Las que propone la IA nacen en borrador."
+    }
+  },
+  "minProperties": 1,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "verdadero_falso"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opciones": {
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "opcion_multiple"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opciones": {
+            "minItems": 4
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "opciones": {
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "opciones"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correcta": {
+            "maximum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "opciones": {
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "opciones"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correcta": {
+            "maximum": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "opciones": {
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "opciones"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correcta": {
+            "maximum": 3
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

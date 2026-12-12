@@ -1,0 +1,18 @@
+{
+  "id": "caso-llamada-molesto",
+  "titulo": "Una llamada de alguien muy molesto",
+  "habilidades": [
+    "manejo_conflicto",
+    "empatia"
+  ],
+  "enunciado": "¡Es la tercera vez que llamo y cada persona me dice una cosa distinta! Ya me cansé. Si hoy no me resuelven, pongo la queja y lo publico en redes.",
+  "canal": "telefono",
+  "perfil": {
+    "animo": "muy molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 1.0,
+  "respuesta_modelo": "Tiene toda la razón: tres llamadas con respuestas distintas es demasiado, y le pido disculpas. Desde ahora yo me encargo de su caso para que no tenga que repetirlo. Ya veo su solicitud: falta que otra área la apruebe. Hoy la marco como prioritaria y mañana antes de las 12 m. le escribo por correo con la respuesta. Si quiere poner la queja, también se la recibo ahora.",
+  "orden": 5
+}

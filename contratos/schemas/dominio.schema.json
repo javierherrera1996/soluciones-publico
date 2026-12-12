@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/dominio.schema.json",
+  "title": "GET /v1/dominio: cuánto domina el usuario cada habilidad",
+  "description": "Trae todas las habilidades de la tabla habilidades; las que el usuario no ha practicado salen con P(L0) = 0,30.",
+  "type": "object",
+  "properties": {
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "p_dominio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "P(L) del BKT (SPEC §8.1)."
+          },
+          "nivel": {
+            "enum": [
+              "aprendiendo",
+              "en_camino",
+              "dominada"
+            ],
+            "description": "aprendiendo: p_dominio < 0,60. en_camino: de 0,60 a menos de 0,95. dominada: 0,95 o más (SPEC §8.1)."
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "p_dominio",
+          "nivel"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "habilidades"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": "alterado-p1",
+  "tipo": "opcion_multiple",
+  "enunciado": "Un ciudadano le grita porque su trámite se demoró. ¿Qué le dice primero?",
+  "opciones": [
+    "\"Cálmese, por favor, así no lo puedo atender.\"",
+    "\"Entiendo su molestia. Estoy aquí para ayudarle.\"",
+    "\"No me grite, yo no tengo la culpa.\"",
+    "\"Tranquilo, eso pasa siempre.\""
+  ],
+  "habilidad": "manejo_conflicto",
+  "curso": "curso-alterado",
+  "correcta": 1,
+  "explicacion": "El Manual pide reconocer la emoción con frases de contención y evitar \"cálmese\", \"tranquilo\" o \"no grite\", porque empeoran el conflicto.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual V3, capítulo III, página 60",
+      "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+      "capitulo": "III",
+      "pagina": 60,
+      "entrada": "III-2.7",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual V3, capítulo III, página 60",
+      "texto": "“Entiendo su molestia”",
+      "capitulo": "III",
+      "pagina": 60,
+      "entrada": "III-2.7",
+      "cita": 1
+    }
+  ],
+  "estado": "aprobada",
+  "origen": "semilla",
+  "grupo": "socioemocional",
+  "documento_id": null,
+  "cita_verificada": true,
+  "creada": "2026-12-12T10:00:00-05:00",
+  "actualizada": "2026-12-12T10:00:00-05:00",
+  "dificultad_b": 0.0
+}

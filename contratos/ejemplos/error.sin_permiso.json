@@ -1,0 +1,7 @@
+{
+  "error": {
+    "codigo": "SIN_PERMISO",
+    "mensaje": "Tu rol no permite hacer esto.",
+    "reintentable": false
+  }
+}

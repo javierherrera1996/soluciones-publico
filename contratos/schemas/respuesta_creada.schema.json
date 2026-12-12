@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/respuesta_creada.schema.json",
+  "title": "Salida de POST /v1/respuestas: la respuesta modelo y la rúbrica para autoevaluarse",
+  "type": "object",
+  "properties": {
+    "respuesta_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "respuesta_modelo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubrica": {
+      "$ref": "rubrica.schema.json"
+    }
+  },
+  "required": [
+    "respuesta_id",
+    "respuesta_modelo",
+    "rubrica"
+  ],
+  "additionalProperties": false
+}

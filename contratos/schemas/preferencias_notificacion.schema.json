@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/preferencias_notificacion.schema.json",
+  "title": "GET y PUT /v1/notificaciones/preferencias",
+  "description": "Quien no las ha guardado recibe los valores por defecto: recordatorio activo, sin hora y sin push.",
+  "type": "object",
+  "properties": {
+    "recordatorio_activo": {
+      "type": "boolean",
+      "description": "Si recibe el recordatorio diario."
+    },
+    "hora_recordatorio": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hora del recordatorio, en hora de Bogotá; null si no eligió."
+    },
+    "push_activo": {
+      "type": "boolean",
+      "description": "Si además del aviso en la app quiere notificaciones push."
+    }
+  },
+  "required": [
+    "recordatorio_activo",
+    "hora_recordatorio",
+    "push_activo"
+  ],
+  "additionalProperties": false
+}

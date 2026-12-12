@@ -1,0 +1,82 @@
+{
+ "fuente": "Página oficial Cuidadores de la Confianza 2026, Secretaría General de la Alcaldía Mayor de Bogotá",
+ "url": "https://secretariageneral.gov.co/node/33347",
+ "leida": "2026-12-12",
+ "copia_local": "datos/insumos/Cuidadores_de_la_Confianza_2026_pagina.html",
+ "uso": "Contenido mínimo que la herramienta debe mostrar. Textos copiados tal cual de la página, salvo los campos nota, que son nuestros.",
+ "portada": {
+  "titulo": "Cuidadores de la Confianza",
+  "periodo": "Bogotá - Segundo Semestre 2026",
+  "descripcion": "Certificamos a servidores(as) y colaboradores(as) distritales que fortalecen sus habilidades para brindar el mejor servicio a la ciudadanía bogotana.",
+  "cifras": [
+   {"valor": "1.600", "texto": "Servidores a certificar"},
+   {"valor": "3", "texto": "Ciclos de formación"},
+   {"valor": "33", "texto": "Miércoles de servicio"},
+   {"valor": "6%", "texto": "Meta por entidad"}
+  ],
+  "aviso": "Para certificarte en 2026 debes registrar asistencia en mínimo 3 espacios de formación",
+  "nota": "El CONPES D.C. 42 de 2026 habla de 10 % del equipo de servicio por entidad; la página dice 6 %. Falta preguntar cuál aplica."
+ },
+ "estrategia": {
+  "titulo": "Nuestra Estrategia 2026",
+  "subtitulo": "Tres ciclos progresivos de formación para transformar el servicio a la ciudadanía",
+  "ciclos": [
+   {"numero": 1, "nombre": "RECONOCER el Servicio", "estado": "Completado. Ciclo Desarrollado. 1ra graduación", "fechas": "Marzo a mayo de 2026", "nota": "Las fechas del ciclo 1 salen del Diagnóstico y cronograma de Entrenamiento 2026; la página no las muestra"},
+   {"numero": 2, "nombre": "VIVIR el Servicio", "fechas": "Junio – Agosto 2026"},
+   {"numero": 3, "nombre": "POTENCIAR el Servicio", "fechas": "Septiembre – Noviembre 2026"}
+  ],
+  "oferta_especial": "Oferta especial: habilidades para el territorio"
+ },
+ "habilidades": {
+  "titulo": "Habilidades a desarrollar",
+  "subtitulo": "Formación integral en tres grandes dimensiones del servicio público",
+  "grupos": [
+   {"nombre": "Habilidades Técnicas", "temas": [
+    {"tema": "Protocolos de Servicio a la Ciudadanía", "detalle": "Socialización Manual de Servicio a la Ciudadanía V3"},
+    {"tema": "Gestión de Peticiones Ciudadanas", "detalle": "Respuestas en lenguaje claro a peticiones ciudadanas"}
+   ]},
+   {"nombre": "Habilidades Socioemocionales", "temas": [
+    {"tema": "Exploración del Ser en el Servicio"},
+    {"tema": "Primeros Auxilios Psicológicos"}
+   ]},
+   {"nombre": "Habilidades Estratégicas", "temas": [
+    {"tema": "Voces Expertas en el Servicio", "detalle": "Manejo de espacios multitudinarios"},
+    {"tema": "Liderazgo en el Servicio", "detalle": "Liderazgo transformador orientado al ciudadano"},
+    {"tema": "Charlas con Expertos Temáticos", "detalle": "Conversaciones con referentes distritales y nacionales en innovación y servicio"}
+   ]}
+  ],
+  "nota": "En la página, cada tema trae una línea debajo; la tomamos como detalle del tema. Los dos temas socioemocionales no traen detalle."
+ },
+ "entrenamientos": {
+  "titulo": "Próximos Entrenamientos 2026",
+  "texto": "Potencia tus capacidades y mantente actualizado durante este segundo semestre. Para certificarte debes asistir a mínimo 3 espacios de formación.",
+  "boton": "Agendate a nuestros próximos entrenamientos",
+  "enlace_agenda": "https://outlook.office.com/book/CuidadoresdelaConfianza2026@alcaldiabogota.gov.co/",
+  "nota": "La agenda es un calendario de reservas de Microsoft. Las sesiones de 2026 con fecha están en el Diagnóstico y cronograma de Entrenamiento 2026 (documento interno)."
+ },
+ "comunidad": {
+  "titulo": "Comunidad de Práctica",
+  "texto": "¡Súmate a nuestro ecosistema de aprendizaje colaborativo e intercambio de experiencias!",
+  "detalle": "Espacio exclusivo para interactuar con otros Cuidadores de la Confianza, compartir saberes y enterarte de primera mano de las novedades del segundo semestre.",
+  "boton": "Unirse al grupo de Wapp",
+  "enlace": "https://chat.whatsapp.com/KdDF5eBDrxD8aLP1uujDxT",
+  "nota": "Es el enlace público de la página oficial. Decidir con la Alcaldía si la herramienta lo muestra o solo enlaza a su página."
+ },
+ "certificacion": {
+  "titulo": "Certificación del Programa",
+  "texto": "Requisitos clave para consolidar tu proceso como Cuidador de la Confianza en este segundo semestre de 2026.",
+  "premio": "Para lucir tu escarapela digital y recibir el certificado oficial en 2026, ten en cuenta:",
+  "requisitos": [
+   "Haber asistido al menos en 3 sesiones y haber registrado la participación.",
+   "Cuidar activamente la confianza ciudadana.",
+   "Estar vinculado a alguna entidad del distrito."
+  ]
+ },
+ "meta": {
+  "boton": "¿Como va la meta?",
+  "enlace": "https://app.powerbi.com/view?r=eyJrIjoiOTg2ZjY3NjItMDZlOC00NWExLWJiZDktYzc3NDYwN2JiMDg3IiwidCI6ImYzNTFhN2NiLWY5NGEtNGRmMC05NjI3LWFlMDMwY2NlZjdjNCIsImMiOjR9",
+  "lo_que_mostraba_el_12_dic": "5.773 servidores entrenados en 116 sesiones diferentes; 1.621 servidores listos para certificarse; fecha de actualización mes 11/26",
+  "paginas": ["Home", "Entidades", "Servidores", "Certificate"]
+ },
+ "pie": "Cuidadores de la Confianza 2026. Programa de Fortalecimiento de Habilidades de Servicio al Ciudadano. Alcaldía Mayor de Bogotá"
+}

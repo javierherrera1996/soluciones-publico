@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/lista_preguntas_admin.schema.json",
+  "title": "GET /v1/admin/preguntas?estado=&origen=&q=",
+  "type": "object",
+  "properties": {
+    "preguntas": {
+      "type": "array",
+      "items": {
+        "$ref": "pregunta_admin.schema.json"
+      }
+    },
+    "conteo": {
+      "type": "object",
+      "description": "Cuántas hay en total y por estado, sin importar el filtro.",
+      "properties": {
+        "todas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "borrador": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aprobada": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "descartada": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "todas",
+        "borrador",
+        "aprobada",
+        "descartada"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "preguntas",
+    "conteo"
+  ],
+  "additionalProperties": false
+}

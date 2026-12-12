@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/nuevo_documento.schema.json",
+  "title": "POST /v1/admin/documentos: un admin sube un texto para sacar preguntas",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200000,
+      "description": "Texto plano, hasta 200.000 caracteres."
+    }
+  },
+  "required": [
+    "titulo",
+    "texto"
+  ],
+  "additionalProperties": false
+}

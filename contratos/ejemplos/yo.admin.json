@@ -1,0 +1,12 @@
+{
+  "perfil": {
+    "id": "6b8e2f4a-1c3d-4e5f-8a9b-0c1d2e3f4a5b",
+    "correo": "marta.ruiz@ejemplo.test",
+    "nombre": "Marta Ruiz",
+    "rol": "admin",
+    "proveedor": "azure",
+    "es_demo": false,
+    "entidad": "Secretaría General"
+  },
+  "juego": null
+}

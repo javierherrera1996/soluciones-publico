@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/respuesta_pregunta.schema.json",
+  "title": "POST /v1/preguntas/{id}/respuesta: la opción que eligió el usuario",
+  "type": "object",
+  "properties": {
+    "elegida": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Índice de la opción, desde 0."
+    }
+  },
+  "required": [
+    "elegida"
+  ],
+  "additionalProperties": false
+}

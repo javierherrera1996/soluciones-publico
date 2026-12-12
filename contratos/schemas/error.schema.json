@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/error.schema.json",
+  "title": "Error de la API (SPEC §5.2)",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "object",
+      "properties": {
+        "codigo": {
+          "enum": [
+            "NO_AUTENTICADO",
+            "SIN_PERMISO",
+            "NO_ENCONTRADO",
+            "VALIDACION",
+            "SESION_CERRADA",
+            "LIMITE",
+            "LLM_NO_DISPONIBLE",
+            "SALIDA_INVALIDA",
+            "NO_DISPONIBLE"
+          ]
+        },
+        "mensaje": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reintentable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "codigo",
+        "mensaje",
+        "reintentable"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/suscripcion_push.schema.json",
+  "title": "POST y DELETE /v1/notificaciones/suscripcion: la suscripción push del navegador",
+  "description": "Es lo que devuelve PushSubscription.toJSON() en el navegador; se manda tal cual.",
+  "type": "object",
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 2000
+    },
+    "expirationTime": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Lo manda PushSubscription.toJSON(); la API no lo usa."
+    },
+    "keys": {
+      "type": "object",
+      "properties": {
+        "p256dh": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+={0,2}$",
+          "maxLength": 200
+        },
+        "auth": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+={0,2}$",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "p256dh",
+        "auth"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "endpoint",
+    "keys"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/notificacion.schema.json",
+  "title": "Un aviso para quien entra (los dos roles)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tipo": {
+      "enum": [
+        "recordatorio",
+        "racha_en_riesgo",
+        "repaso",
+        "preguntas_nuevas",
+        "rol_cambiado",
+        "sistema"
+      ],
+      "description": "recordatorio: la práctica del día. racha_en_riesgo: no ha practicado hoy y tiene racha. repaso: preguntas para repasar (1, 3 y 7 días). preguntas_nuevas: para el admin, borradores por revisar. rol_cambiado: un admin cambió su rol. sistema: avisos generales."
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "cuerpo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^/(?![/\\\\])",
+      "maxLength": 300,
+      "description": "Ruta interna de la app a la que lleva el aviso, p. ej. «/inicio». Nunca un enlace externo."
+    },
+    "creada": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "leida": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "tipo",
+    "titulo",
+    "cuerpo",
+    "url",
+    "creada",
+    "leida"
+  ],
+  "additionalProperties": false
+}

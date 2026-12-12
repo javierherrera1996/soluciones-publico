@@ -1,0 +1,65 @@
+/* 00 · Ingreso (SPEC §15; marcos 19:12 y 19:34 en Figma). Celular primero; 768 px o más, dos mitades. */
+
+.ingreso {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: clamp(48px, 12vh, 112px) 32px 28px;
+  background: var(--tarjeta);
+}
+.ingreso-presentacion { display: grid; gap: 16px; align-content: start; }
+.ingreso-titulo { font-size: clamp(34px, 10.2vw, 40px); line-height: 1.1; color: var(--verde-texto); }
+.ingreso-frase { color: var(--secundario); font-size: 17px; }
+.ingreso-tarjetas { display: grid; gap: 20px; }
+
+.ingreso-formulario { display: grid; gap: 14px; align-content: end; }
+.ingreso-encabezado { display: grid; gap: 8px; }
+.ingreso-formulario-titulo { font-size: 24px; }
+.boton-proveedor { color: var(--texto); }
+.ingreso-ayuda { color: var(--secundario); font-size: 13px; }
+.ingreso-separador { display: flex; align-items: center; gap: 12px; color: var(--secundario); font-size: 13px; }
+.ingreso-separador::before, .ingreso-separador::after { content: ""; flex: 1; height: 2px; background: var(--linea); }
+.ingreso-nota { color: var(--apagado); font-size: 13px; text-align: center; }
+
+@media (max-width: 767.98px) {
+  /* En celular el formulario no repite el título: la marca ya está arriba. */
+  .ingreso-formulario-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (min-width: 768px) {
+  .ingreso-solo-celular { display: none; }
+  .ingreso {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    max-width: none;
+    padding: 0;
+    background: var(--fondo);
+  }
+  .ingreso-presentacion {
+    grid-template-rows: auto auto auto 1fr;
+    gap: 24px;
+    padding: clamp(40px, 8.5vh, 68px) clamp(32px, 5.3vw, 68px);
+    background: var(--verde-fondo);
+  }
+  .ingreso-titulo { font-size: clamp(40px, 4.4vw, 56px); }
+  .ingreso-frase { color: var(--texto); font-size: 20px; max-width: 440px; }
+  .ingreso-tarjetas { align-self: end; max-width: 490px; }
+  .ingreso-formulario {
+    align-self: center;
+    justify-self: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 464px;
+    padding: 48px 32px;
+  }
+  .ingreso-encabezado { gap: 12px; margin-bottom: 4px; }
+  .ingreso-formulario-titulo { font-size: 32px; }
+  .ingreso-nota { text-align: left; }
+}

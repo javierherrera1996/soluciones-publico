@@ -1,0 +1,40 @@
+/* Colores y letra del SPEC §15. Los componentes están en componentes/componentes.css y las páginas en paginas/paginas.css. */
+:root {
+  --verde: #58cc02; --verde-texto: #2b7a00; --verde-fondo: #e7f8d8; --verde-borde: #46a302; --verde-sobre: #132a00;
+  --azul: #1cb0f6; --azul-texto: #0a6ea8; --azul-fondo: #ddf4ff;
+  --naranja: #ff9600; --naranja-texto: #a65800; --naranja-fondo: #fff0db;
+  --rojo: #ff4b4b; --rojo-texto: #b81c1c; --rojo-fondo: #ffe3e3;
+  --morado: #ce82ff; --morado-texto: #7b3bb0; --morado-fondo: #f5e8ff;
+  --linea: #e5e5e5; --texto: #3c3c3c; --secundario: #6f6f6f; --apagado: #afafaf;
+  --tarjeta: #fdfdfb; --fondo: #f7f7f5; --oscuro: #131f24;
+  --ancho-lateral: 260px;
+  --alto-nav: 64px;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { font-weight: 900; font-size: 24px; color: var(--texto); }
+h2 { font-weight: 900; font-size: 20px; color: var(--texto); }
+button { font: inherit; color: inherit; }
+a { color: var(--azul-texto); }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.secundario { color: var(--secundario); font-size: 15px; }
+.etiqueta { font-size: 13px; }
+
+/* Solo en computador (768 px o más). */
+@media (max-width: 767.98px) {
+  .solo-web { display: none !important; }
+}
+@media (min-width: 768px) {
+  h1 { font-size: 32px; }
+}

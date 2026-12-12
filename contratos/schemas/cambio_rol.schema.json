@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/cambio_rol.schema.json",
+  "title": "PATCH /v1/admin/usuarios/{id}",
+  "type": "object",
+  "properties": {
+    "rol": {
+      "enum": [
+        "admin",
+        "usuario"
+      ]
+    }
+  },
+  "required": [
+    "rol"
+  ],
+  "additionalProperties": false
+}

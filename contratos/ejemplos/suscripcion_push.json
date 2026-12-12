@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://push.ejemplo.test/suscripciones/abc123-ejemplo",
+  "expirationTime": null,
+  "keys": {
+    "p256dh": "BClave-p256dh-de-ejemplo_no-es-real",
+    "auth": "auth-de-ejemplo"
+  }
+}

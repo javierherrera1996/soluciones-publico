@@ -1,0 +1,27 @@
+/* Estados dentro de una página: carga, vacío y error. */
+.estado-seccion {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 16px;
+  text-align: center;
+}
+.estado-seccion-puntos { display: inline-flex; gap: 8px; }
+.estado-seccion-puntos span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--azul);
+  animation: estado-seccion-latido 1s ease-in-out infinite;
+}
+.estado-seccion-puntos span:nth-child(2) { animation-delay: 0.15s; }
+.estado-seccion-puntos span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes estado-seccion-latido {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estado-seccion-puntos span { animation: none; opacity: 0.6; }
+}
+.estado-seccion-tarjeta { gap: 8px; }
+.estado-seccion-acciones { display: grid; max-width: 320px; margin-top: 4px; }

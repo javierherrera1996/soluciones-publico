@@ -1,0 +1,28 @@
+canal,pregunta,respuestas,pct_5,pct_4,pct_1_a_3,pct_4_y_5,n_1,n_2,n_3,n_4,n_5
+presencial,"Acceso al punto físico (rampas, escaleras, puertas)",9908,82.2,14.1,3.7,96.3,45,50,268,1398,8147
+presencial,Tiempo de espera para ser atendido,9908,79.6,14.4,6.0,94.0,126,101,371,1428,7882
+presencial,Nivel de satisfacción general con el espacio físico,9908,83.8,12.9,3.3,96.7,49,40,234,1281,8304
+presencial,"Nivel de satisfacción con el trato recibido por parte del personal que lo atendió (Incluyendo amabilidad, comprensión y respeto)",9908,87.9,9.3,2.9,97.1,84,36,166,917,8705
+presencial,¿Cómo califica la Claridad en el lenguaje y la información brindada?,9433,86.7,11.7,1.7,98.3,12,14,130,1099,8178
+presencial,Facilidad para acceder a la consulta trámite o servicio,9433,85.0,12.6,2.4,97.6,20,28,176,1189,8020
+presencial,Pertinencia de la respuesta (Si la información recibida correspondió a lo que usted preguntó.),9433,86.7,11.5,1.8,98.2,10,19,139,1088,8177
+presencial,"Tiempo invertido en la atención. (Desde que realizó la consulta, trámite o servicio hasta que recibió la respuesta o solución).",9433,84.5,12.7,2.8,97.2,31,39,195,1201,7967
+telefonico,Acceso a la llamada telefónica,2276,65.8,14.2,20.0,80.0,201,78,176,323,1498
+telefonico,Tiempo de espera para ser atendido,2276,59.6,14.8,25.7,74.3,233,120,231,336,1356
+telefonico,Calidad de la llamada,2276,69.8,13.5,16.7,83.3,175,63,142,308,1588
+telefonico,Lenguaje claro y comprensible del menú de opciones.,2276,70.9,13.4,15.7,84.3,170,56,132,304,1614
+telefonico,"Nivel de satisfacción con el trato recibido por parte del personal que lo atendió (Incluyendo amabilidad, comprensión y respeto)",2276,76.6,9.8,13.6,86.4,199,37,73,223,1744
+telefonico,¿Cómo califica la Claridad en el lenguaje y la información brindada?,1836,86.5,10.5,3.0,97.0,10,10,35,192,1589
+telefonico,Facilidad para acceder a la consulta trámite o servicio,1836,79.2,12.8,8.0,92.0,23,27,97,235,1454
+telefonico,Pertinencia de la respuesta (Si la información recibida correspondió a lo que usted preguntó.),1836,85.7,10.7,3.5,96.5,10,11,44,197,1574
+telefonico,"Tiempo invertido en la atención. (Desde que realizó la consulta, trámite o servicio hasta que recibió la respuesta o solución).",1836,80.1,12.8,7.1,92.9,30,24,76,235,1471
+virtual,Acceso al chat,352,48.9,17.0,34.1,65.9,82,18,20,60,172
+virtual,Acceso al portal web,441,43.1,29.7,27.2,72.8,34,23,63,131,190
+virtual,Facilidad de interacción con el portal web,441,41.3,24.5,34.2,65.8,47,38,66,108,182
+virtual,Tiempo de espera para ser atendido,352,41.8,18.2,40.1,59.9,88,19,34,64,147
+virtual,Calidad de la conexión,793,48.8,22.6,28.6,71.4,107,38,82,179,387
+virtual,Lenguaje claro y comprensible del menú de opciones.,793,48.7,20.7,30.6,69.4,121,48,74,164,386
+virtual,¿Cómo califica la Claridad en el lenguaje y la información brindada?,550,64.7,26.0,9.3,90.7,3,5,43,143,356
+virtual,Facilidad para acceder a la consulta trámite o servicio,550,60.2,26.7,13.1,86.9,8,9,55,147,331
+virtual,Pertinencia de la respuesta (Si la información recibida correspondió a lo que usted preguntó.),550,63.3,26.7,10.0,90.0,3,11,41,147,348
+virtual,"Tiempo invertido en la atención. (Desde que realizó la consulta, trámite o servicio hasta que recibió la respuesta o solución).",550,61.3,24.9,13.8,86.2,6,14,56,137,337

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/usuario_admin.schema.json",
+  "title": "Una persona en la lista del admin",
+  "type": "object",
+  "properties": {
+    "perfil": {
+      "$ref": "perfil.schema.json"
+    },
+    "racha": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ultima_practica": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    }
+  },
+  "required": [
+    "perfil",
+    "racha",
+    "ultima_practica"
+  ],
+  "additionalProperties": false
+}

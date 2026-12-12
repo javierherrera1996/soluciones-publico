@@ -1,0 +1,40 @@
+{
+  "criterios": [
+    {
+      "id": "empatia",
+      "nombre": "Empatía",
+      "anclas": {
+        "0": "No menciona cómo se siente la persona, o la contradice («cálmese», «así es el proceso»).",
+        "0.5": "Nombra la emoción con una fórmula genérica («lamentamos las molestias») o solo después de explicar.",
+        "1": "Antes de explicar, nombra lo que la persona siente y por qué («Entiendo su molestia: dos horas es mucho tiempo»)."
+      }
+    },
+    {
+      "id": "claridad",
+      "nombre": "Claridad",
+      "anclas": {
+        "0": "Usa términos técnicos o siglas sin explicar («radicación», «acto administrativo») o frases que hay que leer dos veces.",
+        "0.5": "Se entiende, pero deja una palabra técnica sin explicar o una frase de más de 25 palabras.",
+        "1": "Frases cortas, palabras de uso diario y trato de «usted»; si nombra un término del trámite, dice qué significa."
+      }
+    },
+    {
+      "id": "solucion",
+      "nombre": "Solución",
+      "anclas": {
+        "0": "No dice qué sigue, o remite sin más («acérquese a otra dependencia», «consulte la página»).",
+        "0.5": "Da un paso, pero no dice qué, dónde o con quién («traiga los papeles que faltan»).",
+        "1": "Da un paso concreto que la persona puede comprobar: qué hacer, dónde y con qué («pida el certificado en la ventanilla 4»)."
+      }
+    },
+    {
+      "id": "plazo",
+      "nombre": "Plazo",
+      "anclas": {
+        "0": "No dice cuándo tendrá respuesta ni por qué medio.",
+        "0.5": "Da un tiempo impreciso («pronto», «en unos días») o dice el tiempo sin el medio, o el medio sin el tiempo.",
+        "1": "Dice cuándo y por qué medio tendrá respuesta («le respondemos por correo en 10 días hábiles»)."
+      }
+    }
+  ]
+}

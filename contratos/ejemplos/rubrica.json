@@ -1,0 +1,40 @@
+{
+  "criterios": [
+    {
+      "id": "empatia",
+      "nombre": "Empatía",
+      "anclas": {
+        "0": "Ignora la emoción",
+        "0.5": "La nombra de pasada",
+        "1": "La reconoce antes de explicar"
+      }
+    },
+    {
+      "id": "claridad",
+      "nombre": "Claridad",
+      "anclas": {
+        "0": "Usa tecnicismos",
+        "0.5": "Se entiende con esfuerzo",
+        "1": "Frases cortas y concretas"
+      }
+    },
+    {
+      "id": "solucion",
+      "nombre": "Solución",
+      "anclas": {
+        "0": "No da un paso a seguir",
+        "0.5": "Paso vago",
+        "1": "Paso concreto y verificable"
+      }
+    },
+    {
+      "id": "plazo",
+      "nombre": "Plazo",
+      "anclas": {
+        "0": "No menciona tiempos",
+        "0.5": "Tiempo impreciso",
+        "1": "Dice cuándo y por qué medio"
+      }
+    }
+  ]
+}

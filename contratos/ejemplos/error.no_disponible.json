@@ -1,0 +1,7 @@
+{
+  "error": {
+    "codigo": "NO_DISPONIBLE",
+    "mensaje": "El servicio no está disponible en este momento. Intenta en un momento.",
+    "reintentable": true
+  }
+}

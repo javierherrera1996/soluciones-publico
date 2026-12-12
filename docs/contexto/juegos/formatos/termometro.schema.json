@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROPUESTA (no está en contratos/): ítem del juego Termómetro del ciudadano",
+  "description": "Conversación con opciones. El ánimo va de 0 (furioso) a 100 (tranquilo) y cambia con cada respuesta. Las ramas se juntan: en cada turno hay un nodo «mejoró» y uno «empeoró», para no pasar de 7 nodos.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^term-[a-z0-9-]+$" },
+    "titulo": { "type": "string", "minLength": 1 },
+    "canal": { "enum": ["ventanilla", "telefono", "digital"] },
+    "perfil": {
+      "type": "object",
+      "properties": {
+        "animo": { "type": "string", "minLength": 1 },
+        "prisa": { "enum": ["baja", "media", "alta"] },
+        "conocimiento_tramite": { "enum": ["bajo", "medio", "alto"] }
+      },
+      "required": ["animo"],
+      "additionalProperties": false
+    },
+    "habilidades": {
+      "type": "array",
+      "items": { "enum": ["empatia", "lenguaje_claro", "manejo_conflicto", "gestion_peticiones"] },
+      "minItems": 1, "uniqueItems": true
+    },
+    "animo_inicial": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "meta": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Ánimo con el que se gana" },
+    "inicio": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "nodos": {
+      "type": "array", "minItems": 3, "maxItems": 7,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "ciudadano": { "type": "string", "minLength": 1, "description": "Lo que dice el ciudadano en este turno, máximo 40 palabras" },
+          "fin": { "type": "boolean" },
+          "opciones": {
+            "type": "array", "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": { "type": "string", "minLength": 1 },
+                "efecto": { "type": "integer", "minimum": -40, "maximum": 40 },
+                "va_a": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "retro": { "type": "string", "minLength": 1, "description": "Por qué sube o baja, en una frase" },
+                "cita": {
+                  "type": "object",
+                  "properties": {
+                    "entrada": { "type": "string", "minLength": 1 },
+                    "pagina_impresa": { "type": "integer", "minimum": 1 }
+                  },
+                  "required": ["entrada", "pagina_impresa"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["texto", "efecto", "va_a", "retro", "cita"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "ciudadano", "fin", "opciones"],
+        "additionalProperties": false
+      }
+    },
+    "dificultad_b": { "type": "number", "minimum": -3, "maximum": 3 }
+  },
+  "required": ["id", "titulo", "canal", "perfil", "habilidades", "animo_inicial", "meta", "inicio", "nodos", "dificultad_b"],
+  "additionalProperties": false
+}

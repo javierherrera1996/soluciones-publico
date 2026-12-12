@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/fuente.schema.json",
+  "title": "Fuente: la cita que respalda una pregunta",
+  "description": "Regla: una pregunta sin fuente no entra. Toda regla del Manual se cita con su capítulo y página.",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "enum": [
+        "manual",
+        "documento",
+        "otra"
+      ],
+      "description": "manual: Manual de Servicio a la Ciudadanía V3. documento: un texto que subió un admin (lleva documento_id). otra: cualquier otra fuente pública, como la guía de la OMS, el Modelo de Seguimiento o los reportes de peticiones."
+    },
+    "referencia": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Cómo se cita en pantalla, p. ej. «Manual V3, capítulo III, página 60»."
+    },
+    "texto": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Cita exacta, copiada tal cual. Obligatoria en manual y documento. En otra puede faltar cuando el texto no se puede copiar (la guía de la OMS se cuenta con palabras propias) o la fuente es un conteo (reportes de peticiones)."
+    },
+    "capitulo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "Capítulo del Manual en romanos, p. ej. «III»."
+    },
+    "pagina": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Página impresa."
+    },
+    "pagina_pdf": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Página del archivo PDF, cuando no coincide con la impresa."
+    },
+    "entrada": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Id de la entrada en manual_indice.json, p. ej. «III-2.7»."
+    },
+    "cita": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Posición de la cita en su entrada de manual_indice.json, desde 0."
+    },
+    "documento_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid",
+      "description": "Documento subido por un admin del que sale la cita."
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 2000,
+      "description": "Enlace público a la fuente."
+    },
+    "nota": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Aviso para quien lee, p. ej. sobre derechos de autor."
+    },
+    "detalle": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Otros datos de la fuente, tal como vienen, para no perderlos. Al cargar cursos_ejemplo.json: tipo_original (guia_oms, modelo_seguimiento o reporte_peticiones), criterio, motivo, respuestas, periodo y archivo."
+    }
+  },
+  "required": [
+    "tipo",
+    "referencia"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "enum": [
+              "manual",
+              "documento"
+            ]
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "texto": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "texto"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "documento"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "documento_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "documento_id"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

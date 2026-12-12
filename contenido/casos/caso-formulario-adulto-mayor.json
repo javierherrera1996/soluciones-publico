@@ -1,0 +1,18 @@
+{
+  "id": "caso-formulario-adulto-mayor",
+  "titulo": "Un adulto mayor que no entiende el formulario",
+  "habilidades": [
+    "lenguaje_claro",
+    "empatia"
+  ],
+  "enunciado": "Disculpe la molestia, es que no veo bien esta letra tan chiquita. Aquí dice «calidad en la que actúa» y yo no sé qué poner.",
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "confundido y apenado",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.5,
+  "respuesta_modelo": "No es ninguna molestia, con gusto le ayudo: ese formulario confunde a mucha gente. «Calidad en la que actúa» quiere decir si hace el trámite para usted o para otra persona. Si es para usted, marque «en nombre propio». Lo llenamos juntos aquí mismo y le entrego el radicado. En 10 días hábiles le llamamos a su celular con la respuesta.",
+  "orden": 2
+}

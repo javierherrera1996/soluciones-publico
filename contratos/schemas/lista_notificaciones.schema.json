@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/lista_notificaciones.schema.json",
+  "title": "GET /v1/notificaciones: las más recientes primero",
+  "type": "object",
+  "properties": {
+    "notificaciones": {
+      "type": "array",
+      "items": {
+        "$ref": "notificacion.schema.json"
+      }
+    },
+    "sin_leer": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Cuántas hay sin leer en total, para el globo de la campana."
+    }
+  },
+  "required": [
+    "notificaciones",
+    "sin_leer"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+{
+  "correcta": true,
+  "indice_correcto": 1,
+  "explicacion": "El Manual pide reconocer la emoción con frases de contención y evitar \"cálmese\", \"tranquilo\" o \"no grite\", porque empeoran el conflicto.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual V3, capítulo III, página 60",
+      "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+      "capitulo": "III",
+      "pagina": 60,
+      "entrada": "III-2.7",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual V3, capítulo III, página 60",
+      "texto": "“Entiendo su molestia”",
+      "capitulo": "III",
+      "pagina": 60,
+      "entrada": "III-2.7",
+      "cita": 1
+    }
+  ]
+}

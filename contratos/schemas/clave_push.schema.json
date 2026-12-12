@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/clave_push.schema.json",
+  "title": "GET /v1/notificaciones/clave: la llave pública VAPID para suscribirse",
+  "type": "object",
+  "properties": {
+    "clave_publica": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "VAPID_CLAVE_PUBLICA en base64url, para applicationServerKey."
+    }
+  },
+  "required": [
+    "clave_publica"
+  ],
+  "additionalProperties": false
+}

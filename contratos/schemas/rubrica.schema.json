@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/rubrica.schema.json",
+  "title": "Rúbrica: cuatro criterios con anclas de 0, 0,5 y 1",
+  "type": "object",
+  "properties": {
+    "criterios": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "empatia",
+              "claridad",
+              "solucion",
+              "plazo"
+            ]
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anclas": {
+            "type": "object",
+            "properties": {
+              "0": {
+                "type": "string",
+                "minLength": 1
+              },
+              "0.5": {
+                "type": "string",
+                "minLength": 1
+              },
+              "1": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "0",
+              "0.5",
+              "1"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "anclas"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "criterios"
+  ],
+  "additionalProperties": false
+}

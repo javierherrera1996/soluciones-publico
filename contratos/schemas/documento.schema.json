@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/documento.schema.json",
+  "title": "Un documento subido por un admin (sin su texto)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "estado": {
+      "enum": [
+        "procesando",
+        "listo",
+        "error"
+      ],
+      "description": "procesando: la IA está sacando preguntas. listo: guardado y sin nada en curso. error: falló la última generación (ver error)."
+    },
+    "creado": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "preguntas_generadas": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Preguntas en borrador que ha propuesto la IA con este documento."
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Qué falló, en lenguaje claro; null si no hubo error."
+    }
+  },
+  "required": [
+    "id",
+    "titulo",
+    "estado",
+    "creado",
+    "preguntas_generadas",
+    "error"
+  ],
+  "additionalProperties": false
+}

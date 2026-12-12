@@ -1,0 +1,187 @@
+/* Flujo de práctica (HAC-13): 01 · Inicio, 02 · Reto, 03a · Autoevaluación, logro y resumen del perfil.
+   Celular primero (390 px); 768 px o más, computador (SPEC §15). */
+
+/* Piezas comunes */
+.practica-barra { height: 16px; border-radius: 999px; background: var(--linea); overflow: hidden; }
+.practica-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--verde); transition: width 300ms ease; }
+.practica-foco { scroll-margin-top: 72px; }
+.practica-foco:focus { outline: none; }
+.practica-foco:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 8px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.aviso {
+  padding: 10px 14px;
+  border: 2px solid var(--rojo);
+  border-radius: 14px;
+  background: var(--rojo-fondo);
+  color: var(--rojo-texto);
+  font-size: 15px;
+}
+.aviso strong { font-weight: 900; }
+
+.meta { gap: 10px; }
+.meta-fila { display: flex; align-items: center; gap: 12px; }
+.meta-fila .practica-barra { flex: 1; }
+.meta-cifra { font-weight: 900; font-size: 15px; white-space: nowrap; }
+
+/* 01 · Inicio */
+.tablero { display: grid; gap: 16px; }
+.tablero-fila { display: grid; gap: 16px; align-items: stretch; }
+.racha-cifra { font-weight: 900; font-size: 88px; line-height: 1; color: var(--naranja); }
+.reto-del-dia { gap: 10px; }
+.reto-del-dia-titulo { font-size: 17px; }
+.reto-del-dia-boton { margin-top: 6px; }
+
+/* Encabezado de cada paso */
+.paso { display: grid; gap: 16px; max-width: 960px; }
+.paso-encabezado { display: grid; gap: 10px; }
+.paso-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.paso-etiqueta { color: var(--azul-texto); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+.paso-fila .enlace { flex: none; }
+.paso-acciones { display: grid; max-width: 420px; }
+
+/* 02 · Reto */
+.reto { display: grid; gap: 16px; align-items: start; }
+.reto-chat { display: grid; gap: 20px; min-width: 0; }
+.reto-lateral { display: grid; gap: 16px; }
+.burbuja { margin: 0; display: grid; gap: 8px; max-width: 34em; }
+.burbuja figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--secundario); font-size: 13px; font-weight: 900; }
+.burbuja blockquote {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--tarjeta);
+  border: 3px solid var(--linea);
+  border-radius: 6px 20px 20px 20px;
+  font-size: 17px;
+}
+.campo { display: grid; gap: 8px; }
+.campo label { font-weight: 900; font-size: 17px; }
+.campo textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 3px solid var(--linea);
+  border-radius: 20px;
+  resize: vertical;
+}
+.campo textarea::placeholder { color: var(--apagado); }
+.campo textarea:focus-visible { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px var(--azul-fondo); }
+.campo textarea[aria-invalid="true"] { border-color: var(--rojo); }
+.campo-contador { justify-self: end; color: var(--secundario); font-size: 13px; }
+.campo .boton { margin-top: 4px; }
+.caso-datos { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; }
+.caso-datos dt { color: var(--secundario); font-size: 15px; }
+.caso-datos dd { margin: 0; }
+.lista-criterios { display: grid; gap: 10px; }
+.lista-criterios li { display: grid; gap: 2px; }
+.lista-criterios strong { font-weight: 900; }
+
+/* 03a · Autoevaluación */
+.respuestas { display: grid; gap: 16px; align-items: stretch; }
+.respuesta-titulo { font-size: 15px; }
+.tarjeta-azul .respuesta-titulo { color: var(--azul-texto); }
+.texto-respuesta { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rubrica { display: grid; gap: 20px; }
+.rubrica-encabezado { display: grid; gap: 4px; }
+.criterio { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.criterio legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-weight: 900; font-size: 17px; }
+.opciones { clear: both; display: grid; gap: 8px; }
+.opcion { position: relative; display: grid; cursor: pointer; }
+/* El radio queda oculto a la vista pero sigue siendo el control (teclado y lector de pantalla). */
+.opcion-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcion-caja {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  align-items: start;
+  height: 100%;
+  padding: 10px 14px;
+  background: var(--tarjeta);
+  border: 2px solid var(--linea);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+}
+.opcion-circulo {
+  grid-row: span 2;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 2px solid var(--apagado);
+  border-radius: 50%;
+  background: var(--tarjeta);
+}
+.opcion-nombre { font-weight: 900; }
+.opcion-cifra { margin-left: 4px; color: var(--secundario); font-size: 13px; }
+.opcion-ancla { color: var(--secundario); font-size: 15px; }
+.opcion:hover .opcion-caja { background: var(--fondo); }
+.opcion-input:focus-visible + .opcion-caja { outline: 3px solid var(--azul); outline-offset: 2px; }
+.opcion-input:disabled + .opcion-caja { opacity: 0.7; }
+.opcion-input:checked + .opcion-caja .opcion-circulo { border-width: 6px; }
+.opcion-rojo .opcion-input:checked + .opcion-caja { border-color: var(--rojo); background: var(--rojo-fondo); }
+.opcion-rojo .opcion-input:checked + .opcion-caja .opcion-circulo { border-color: var(--rojo); }
+.opcion-rojo .opcion-input:checked + .opcion-caja .opcion-nombre { color: var(--rojo-texto); }
+.opcion-naranja .opcion-input:checked + .opcion-caja { border-color: var(--naranja); background: var(--naranja-fondo); }
+.opcion-naranja .opcion-input:checked + .opcion-caja .opcion-circulo { border-color: var(--naranja); }
+.opcion-naranja .opcion-input:checked + .opcion-caja .opcion-nombre { color: var(--naranja-texto); }
+.opcion-verde .opcion-input:checked + .opcion-caja { border-color: var(--verde); background: var(--verde-fondo); }
+.opcion-verde .opcion-input:checked + .opcion-caja .opcion-circulo { border-color: var(--verde); }
+.opcion-verde .opcion-input:checked + .opcion-caja .opcion-nombre { color: var(--verde-texto); }
+.opcion-input:checked + .opcion-caja .opcion-ancla { color: var(--texto); }
+
+/* Logro */
+.logro { max-width: 720px; }
+.logro-tarjeta { justify-items: center; gap: 8px; padding: 28px 20px; text-align: center; }
+.logro-tarjeta h1 { color: var(--naranja-texto); }
+.logro-dias { color: var(--naranja-texto); font-size: 17px; }
+.logro-mensaje { max-width: 30em; }
+.cifra-racha {
+  display: inline-grid;
+  margin: 8px 0 0;
+  font-weight: 900;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--naranja);
+}
+.cifra-racha > span { grid-area: 1 / 1; text-align: center; }
+/* Si la racha sube: la cifra vieja sale hacia arriba, la nueva entra desde abajo y todo da un salto. */
+.cifra-racha--sube .cifra-racha-antes { animation: racha-sale 450ms ease-in 500ms both; }
+.cifra-racha--sube .cifra-racha-nueva { animation: racha-entra 650ms cubic-bezier(0.2, 1.5, 0.4, 1) 650ms both; }
+@keyframes racha-sale {
+  to { transform: translateY(-70%) scale(0.6); opacity: 0; }
+}
+@keyframes racha-entra {
+  0% { transform: translateY(70%) scale(0.6); opacity: 0; }
+  60% { transform: translateY(0) scale(1.3); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cifra-racha--sube .cifra-racha-antes { display: none; }
+  .cifra-racha--sube .cifra-racha-antes,
+  .cifra-racha--sube .cifra-racha-nueva { animation: none; }
+  .practica-barra > span { transition: none; }
+}
+
+/* 07 · Perfil: resumen del juego */
+.resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.resumen-dato { display: grid; gap: 2px; padding: 10px 12px; border: 2px solid var(--linea); border-radius: 14px; background: var(--fondo); }
+.resumen-dato dt { color: var(--secundario); font-size: 13px; }
+.resumen-dato dd { margin: 0; font-weight: 900; font-size: 20px; }
+.resumen-racha { border-color: var(--naranja); background: var(--naranja-fondo); }
+.resumen-racha dt, .resumen-racha dd { color: var(--naranja-texto); }
+.resumen-liga { border-color: var(--morado); background: var(--morado-fondo); }
+.resumen-liga dt, .resumen-liga dd { color: var(--morado-texto); }
+.perfil-columnas { display: grid; gap: 16px; align-items: start; }
+
+/* 768 px o más: computador */
+@media (min-width: 768px) {
+  .tablero, .paso { gap: 24px; }
+  .tablero-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reto { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
+  .reto-lateral { position: sticky; top: 40px; }
+  .respuestas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opciones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .perfil-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
