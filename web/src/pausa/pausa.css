@@ -21,17 +21,10 @@
 .respiracion-exhala span, .respiracion-quieto span { transform: scale(0.5); }
 .respiracion-sosten span { box-shadow: 0 0 0 10px rgb(20 99 169 / 0.18); }
 
-.figura .figura-brazo { transform-box: view-box; }
-.figura-brazo-izq { transform-origin: 48px 56px; }
-.figura-brazo-der { transform-origin: 72px 56px; }
-.figura-animada .figura-brazo-izq { animation: brazo-izq 8s ease-in-out infinite; }
-.figura-animada .figura-brazo-der { animation: brazo-der 8s ease-in-out infinite; }
-@keyframes brazo-izq { 0%, 10% { transform: rotate(0); } 40%, 60% { transform: rotate(168deg); } 90%, 100% { transform: rotate(0); } }
-@keyframes brazo-der { 0%, 10% { transform: rotate(0); } 40%, 60% { transform: rotate(-168deg); } 90%, 100% { transform: rotate(0); } }
+/* La figura (img) es SVG con SMIL; Figuras.tsx usa la versión quieta si se pide menos movimiento. */
+.figura { display: block; max-width: 100%; height: auto; flex-shrink: 0; }
+.pausa-tarjeta .figura { margin: 0 auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .respiracion-circulo span, .pausa-progreso span { transition: none; }
-  .figura-animada .figura-brazo-izq, .figura-animada .figura-brazo-der { animation: none; }
-  .figura-animada .figura-brazo-izq { transform: rotate(168deg); }
-  .figura-animada .figura-brazo-der { transform: rotate(-168deg); }
 }

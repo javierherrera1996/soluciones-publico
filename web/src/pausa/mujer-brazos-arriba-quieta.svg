@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -85 540 509" width="540" height="509">
+<title>Mujer levantando los brazos</title>
+<defs>
+<linearGradient id="jean" x2="0" y2="1"><stop stop-color="#334897"/><stop offset="1" stop-color="#020209"/></linearGradient>
+<linearGradient id="pantalon" x2="0" y2="1"><stop stop-color="#242d56"/><stop offset="1" stop-color="#020209"/></linearGradient>
+</defs>
+
+<path fill="url(#pantalon)" d="M309 310H378L413 425H289Z"/>
+<path fill="url(#jean)" d="M289 310H383Q365 378 329 425H245Q250 372 289 310Z"/>
+<g transform="translate(330 322)"><g transform="rotate(6.000)"><g transform="translate(-330 -322)">
+<g transform="translate(283 214)"><g transform="rotate(84.061)">
+<g transform="scale(1.15 1)" fill="#b9825c">
+<path fill="#b01422" d="M2 -21 C27 -19 29 20 2 22 Q-40 22 -88 9 Q-104 4 -99 -17 Q-91 -35 -43 -27Z"/>
+<path fill="#971423" d="M19 6 Q12 25 -88 0 L-88 9 Q10 37 19 6"/>
+<g transform="translate(-87 -8)"><g transform="rotate(-4.000)">
+<path fill="#b01422" d="M 0 -18 Q 13 -13 11 5 Q 9 22 -12 17 Q-50 16 -70 7 L-71 -17 Q-53 -24 0 -18Z"/>
+<path fill="#971423" d="M-70 0 Q-39 10 -13 9 L-22 5 L6 13 Q-2 25 -70 7Z"/>
+<g transform="translate(-75 -5)"><g transform="rotate(3.935)">
+<path d="M 3 9 L -46 2 Q -55 1 -52 -6 C -61 -9 -57 -17 -49 -15 Q -48 -20 -42 -20 L -23 -18 L -29 -24 C -35 -33 -25 -35 -17 -29 Q -8 -24 -4 -16 L 4 -9 Z"/>
+</g></g><rect x="-79" y="-18" width="12" height="26" rx="2" fill="#8a1021"/></g></g></g></g></g>
+<g transform="translate(303 167)"><g transform="rotate(6.000)"><g transform="translate(-303 -167)">
+<g transform="translate(302 100)"><g transform="rotate(-5.836)">
+<path fill="#673327" d="M-5 4 C5 -19 35 -14 44 13 S61 67 91 57 C70 86 33 74 24 40 Q15 10 -5 9Z"/>
+<path fill="#a25132" d="M5 0 Q28 -10 40 24 T70 60 Q47 60 34 30 T5 0"/>
+<path fill="#ff775a" d="M0 -5Q9 -1 6 13L0 13Q3 1 -5 -2Z"/>
+</g></g>
+<path fill="#efbe92" d="M291 180 L278 137 Q259 141 259 119 L253 117 L256 110 L253 89 Q274 66 301 94 C301 126 308 145 326 170Z"/>
+<path fill="#773718" d="M253 92 Q263 92 272 87 Q276 98 285 110 C286 99 297 102 291 113 Q299 126 308 126 Q301 116 305 100 L299 86 L258 84Z"/>
+<path fill="#e6ea20" d="M252 91 Q255 69 276 68 Q297 67 300 90 L321 91 Q326 92 322 96 L252 92Z"/>
+<path fill="#642a13" d="M253 81L269 82L268 87H252Z"/>
+<ellipse cx="278" cy="68" rx="3" ry="1.6" fill="#aa541c"/>
+<circle cx="266" cy="105" r="2.45" fill="#431c12"/><circle cx="257" cy="106" r="1.55" fill="#431c12"/>
+<circle cx="290" cy="114" r="2.8" fill="#fff6ad"/><path d="M263 99Q267 96 271 99 M266 105L262 103 M261 124 Q265 129 271 122" fill="none" stroke="#773728" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="266" cy="125" rx="3.1" ry="4" fill="#703213"/>
+</g></g></g>
+<path fill="#df1e2a" d="M274 147 Q295 151 318 141 L326 159 Q375 161 376 195 Q370 251 392 316 Q396 332 270 324 Q274 274 256 239 Q239 209 264 185 L277 164Z"/>
+<path fill="#b51625" d="M274 147 Q300 157 318 141 L326 159 Q292 178 277 164Z M299 323 Q380 321 373 302 L360 249 L376 235 L392 316 Q392 329 299 323"/>
+<path fill="#ed3037" d="M284 170 Q310 175 333 162 L340 247 Q301 244 278 231 Q260 211 284 170"/>
+<path fill="none" stroke="#371f28" stroke-width="4" d="M280 149 L282 166 Q246 209 263 240 Q279 280 276 325 M314 263L337 310"/>
+<path fill="none" stroke="#efb4a5" stroke-width="1" d="M280 149 L282 166 Q246 209 263 240 Q279 280 276 325 M314 263L337 310"/>
+<path stroke="#2a1920" stroke-width="5" d="M280 150L281 159 M315 264L319 273"/>
+<g transform="translate(353 194)"><g transform="rotate(77.000)">
+<g transform="scale(1.03 1)" fill="#d49e75">
+<path fill="#f1373b" d="M2 -21 C27 -19 29 20 2 22 Q-40 22 -88 9 Q-104 4 -99 -17 Q-91 -35 -43 -27Z"/>
+<path fill="#d41c2b" d="M19 6 Q12 25 -88 0 L-88 9 Q10 37 19 6"/>
+<g transform="translate(-87 -8)"><g transform="rotate(-4.000)">
+<path fill="#f1373b" d="M 0 -18 Q 13 -13 11 5 Q 9 22 -12 17 Q-50 16 -70 7 L-71 -17 Q-53 -24 0 -18Z"/>
+<path fill="#d41c2b" d="M-70 0 Q-39 10 -13 9 L-22 5 L6 13 Q-2 25 -70 7Z"/>
+<g transform="translate(-75 -5)"><g transform="rotate(3.935)">
+<path d="M 3 9 L -46 2 Q -55 1 -52 -6 C -61 -9 -57 -17 -49 -15 Q -48 -20 -42 -20 L -23 -18 L -29 -24 C -35 -33 -25 -35 -17 -29 Q -8 -24 -4 -16 L 4 -9 Z"/>
+</g></g><rect x="-79" y="-18" width="12" height="26" rx="2" fill="#bd1525"/></g></g></g></g></g>
+</g></g></g>
+</svg>

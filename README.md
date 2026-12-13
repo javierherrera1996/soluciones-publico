@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://cuidadores-play.vercel.app"><strong>Probar la app</strong></a> ·
-  <a href="presentacion/ConfIA-presentacion.pdf">Presentación</a> ·
+  <a href="presentacion/ConfiApp-presentacion.pdf">Presentación</a> ·
   <a href="docs/PRD.md">PRD</a> ·
   <a href="docs/SPEC.md">Especificación técnica</a>
 </p>
@@ -215,7 +215,7 @@ Sin `ANTHROPIC_API_KEY`, los juegos con IA responden con un aviso y el resto fun
 | --- | --- |
 | [docs/PRD.md](docs/PRD.md) | **Qué** se construyó y **por qué**: problema, usuarios, requisitos, juegos, arquitectura, Azure y costos, viabilidad y riesgos |
 | [docs/SPEC.md](docs/SPEC.md) | **Cómo** está construido: API, base de datos, algoritmos, agentes de IA, despliegue y sistema de diseño |
-| [presentacion/](presentacion/) | Presentación para el jurado en [PDF](presentacion/ConfIA-presentacion.pdf) y en HTML (`index.html`, se abre en el navegador), y el grafo del proyecto (`grafo.html`) |
+| [presentacion/](presentacion/) | Presentación para el jurado en [PDF](presentacion/ConfiApp-presentacion.pdf) y en HTML (`index.html`, se abre en el navegador), y el grafo del proyecto (`grafo.html`) |
 | [contratos/](contratos/) | Contratos de la API en JSON Schema |
 | [AGENTS.md](AGENTS.md) | Reglas para los agentes de código que trabajan en el repositorio |
 | [Figma](https://www.figma.com/design/a1O1v2WufF0j3bmauVz9VK) | Pantallas del MVP y referencias de diseño |

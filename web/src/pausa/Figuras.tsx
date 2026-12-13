@@ -1,37 +1,22 @@
+import mujerAnimada from "./mujer-brazos-arriba.svg";
+import mujerQuieta from "./mujer-brazos-arriba-quieta.svg";
 import "./pausa.css";
 
 type Props = { lado?: number; animada?: boolean };
 
 /**
- * Ilustración propia (SVG, sin personas reales): una figura sentada que sube los brazos por encima de la cabeza.
- * Con `animada`, los brazos suben y bajan despacio (4 s arriba, 4 s abajo). Sin movimiento si el sistema lo pide.
+ * Ilustración propia (SVG, sin personas reales): una mujer de chaqueta roja que sube los brazos por encima de la cabeza.
+ * Con `animada`, los brazos suben y bajan (ciclo de 3,2 s). Si el sistema pide menos movimiento, se muestra quieta.
  */
 export function FiguraEstiramiento({ lado = 160, animada = false }: Props) {
+  const alto = Math.round((lado * 509) / 540);
+  const quieta = <img className="figura" src={mujerQuieta} width={lado} height={alto} alt="" aria-hidden="true" />;
+  if (!animada) return quieta;
   return (
-    <svg
-      className={animada ? "figura figura-animada" : "figura"}
-      width={lado}
-      height={lado}
-      viewBox="0 0 120 140"
-      aria-hidden="true"
-    >
-      {/* Silla */}
-      <rect x="30" y="100" width="62" height="8" rx="4" fill="#afafaf" />
-      <rect x="34" y="106" width="6" height="30" rx="3" fill="#afafaf" />
-      <rect x="82" y="106" width="6" height="30" rx="3" fill="#afafaf" />
-      <rect x="84" y="62" width="7" height="44" rx="3.5" fill="#afafaf" />
-      {/* Piernas */}
-      <path d="M48 100 L46 132 M72 100 L74 132" stroke="#0b3479" strokeWidth="11" strokeLinecap="round" />
-      {/* Brazos (detrás del torso) */}
-      <line className="figura-brazo figura-brazo-izq" x1="48" y1="56" x2="40" y2="96" stroke="#e8b48a" strokeWidth="9" strokeLinecap="round" />
-      <line className="figura-brazo figura-brazo-der" x1="72" y1="56" x2="80" y2="96" stroke="#e8b48a" strokeWidth="9" strokeLinecap="round" />
-      {/* Torso */}
-      <path d="M44 52 Q60 46 76 52 L78 100 Q60 106 42 100 Z" fill="#80c0fa" stroke="#011c6b" strokeWidth="2.5" strokeLinejoin="round" />
-      {/* Cabeza */}
-      <circle cx="60" cy="32" r="14" fill="#e8b48a" />
-      <path d="M46 30 Q48 16 60 16 Q73 16 74 30 Q66 24 58 25 Q51 26 46 30 Z" fill="#3c3c3c" />
-      <path d="M55 37 Q60 41 65 37" stroke="#3c3c3c" strokeWidth="2" fill="none" strokeLinecap="round" />
-    </svg>
+    <picture>
+      <source srcSet={mujerQuieta} media="(prefers-reduced-motion: reduce)" />
+      <img className="figura figura-animada" src={mujerAnimada} width={lado} height={alto} alt="" aria-hidden="true" />
+    </picture>
   );
 }
 

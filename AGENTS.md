@@ -26,6 +26,10 @@ Lee esto antes de escribir código. Después lee [docs/SPEC.md](docs/SPEC.md) y 
 - Las pruebas del motor deben reproducir los valores del SPEC (§8).
 - Deja el PR con un resumen corto: qué cambió, cómo se probó y qué falta.
 
+## Despliegue
+- Solo `main` despliega (Vercel, dos proyectos: `cuidadores-play` y `cuidadores-api`).
+- Vercel bloquea el despliegue de un commit cuyo autor no está en el equipo de Vercel; GitHub lo marca «Deployment was blocked». Si alguien de fuera del equipo fusiona en `main`, su cambio sale a producción con la siguiente fusión de alguien del equipo: avísale a Javier para que la haga.
+
 ## Trabajar en paralelo
 Cada issue va en su propio *worktree* para que dos agentes no toquen los mismos archivos:
 

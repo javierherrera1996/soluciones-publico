@@ -159,7 +159,7 @@ function Estirar({ alTerminar }: { alTerminar: () => void }) {
   return (
     <Tarjeta className="pausa-tarjeta" aria-labelledby="titulo-estirar">
       <h2 id="titulo-estirar">Brazos arriba</h2>
-      <FiguraEstiramiento lado={180} animada />
+      <FiguraEstiramiento lado={260} animada />
       <ol className="secundario" style={{ textAlign: "left", display: "grid", gap: 6 }}>
         <li>1. Siéntate derecho, con los pies en el piso.</li>
         <li>2. Sube los brazos despacio, por encima de la cabeza, y estira hacia el techo.</li>
