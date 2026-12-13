@@ -1,0 +1,104 @@
+[
+  {
+    "id": "reclamo",
+    "dimension": "Socioemocional",
+    "titulo": "La tercera visita",
+    "transcripcion": "Don Jorge llega por tercera vez por el mismo trámite. Está molesto y levanta la voz.",
+    "pregunta": "¿Cómo empezarías a atenderlo?",
+    "opciones": [
+      "Señor, cálmese y después hablamos.",
+      "Entiendo su molestia. Cuénteme qué pasó en las visitas anteriores y revisamos qué podemos resolver.",
+      "Si ya vino dos veces, debe esperar a que lo llamen."
+    ],
+    "correcta": 1,
+    "continua": {
+      "transcripcion": "Gracias por escucharme. La vez pasada me dieron un número, pero no sé dónde consultar mi solicitud.",
+      "pregunta": "¿Cómo dejas un siguiente paso claro?",
+      "opciones": [
+        "Revise en internet. Ahí aparece todo.",
+        "Si me muestra el número de radicado, le ayudo a buscarlo y le indico dónde puede volver a consultar.",
+        "Vuelva mañana con todos sus documentos."
+      ],
+      "correcta": 1
+    },
+    "repara": {
+      "transcripcion": "Ya vine tres veces. Siento que me están despachando otra vez. ¿Me va a escuchar o no?",
+      "pregunta": "¿Cómo reparas la conversación?",
+      "opciones": [
+        "Tiene razón en pedir que lo escuche. Cuénteme qué quedó pendiente y revisemos el radicado.",
+        "Yo no atendí las visitas anteriores, así que no puedo ayudarle.",
+        "Primero baje la voz y después revisamos."
+      ],
+      "correcta": 0
+    },
+    "ejemplo": "El Manual propone otra cosa: escuchar sin interrumpir y validar. «Entiendo su molestia. Estoy aquí para ayudarle.»"
+  },
+  {
+    "id": "orientacion",
+    "dimension": "Estratégica",
+    "titulo": "Antes de cerrar",
+    "transcripcion": "Lo fácil es decir: «vuelva mañana». Pero Marcela pidió permiso en su trabajo para venir hoy.",
+    "pregunta": "El trámite es complejo y queda poco tiempo. ¿Qué haces?",
+    "opciones": [
+      "Le pido que vuelva mañana antes de revisar qué necesita.",
+      "Le prometo que todo quedará resuelto hoy.",
+      "Aclaro qué necesita, resuelvo lo que esté a mi alcance y le explico el siguiente paso."
+    ],
+    "correcta": 2,
+    "continua": {
+      "transcripcion": "Traje el formulario y mi documento. Si falta algo, dígame qué puedo adelantar hoy.",
+      "pregunta": "¿Cómo aprovechas el tiempo disponible?",
+      "opciones": [
+        "Le pido volver con otra persona para que le explique.",
+        "Reviso lo que trajo, le digo qué se puede dejar listo y le explico cómo completar lo que falte.",
+        "Le recibo todo y doy por terminado el trámite."
+      ],
+      "correcta": 1
+    },
+    "repara": {
+      "transcripcion": "Pedí permiso en el trabajo para venir. Necesito saber qué sí puedo resolver antes de irme.",
+      "pregunta": "¿Cómo ajustas la expectativa?",
+      "opciones": [
+        "Reconozco el tiempo que invirtió, reviso lo que puede avanzar hoy y aclaro qué falta y dónde hacerlo.",
+        "Le digo que se lo resolverán en cuanto alguien tenga tiempo.",
+        "Le sugiero que vuelva sin revisar sus documentos."
+      ],
+      "correcta": 0
+    },
+    "ejemplo": "A veces es resolver. A veces es explicarle con claridad el siguiente paso."
+  },
+  {
+    "id": "fila",
+    "dimension": "Técnica",
+    "titulo": "La fila de la ventanilla",
+    "transcripcion": "Un joven que llegó primero y tiene prisa. Una mujer embarazada. Un señor de ochenta años con bastón. Una persona en silla de ruedas.",
+    "pregunta": "¿Cómo organizas la atención?",
+    "opciones": [
+      "Aplico la atención preferente a quienes tienen derecho a ella y les explico a todos cómo funciona el turno.",
+      "Llamo primero al joven porque tiene prisa.",
+      "Llamo a todas las personas por orden de llegada."
+    ],
+    "correcta": 0,
+    "continua": {
+      "transcripcion": "Entiendo que hay atención preferente. Tengo prisa. ¿Cómo sé en qué momento me toca?",
+      "pregunta": "¿Cómo aclaras el turno sin prometer un tiempo que no sabes?",
+      "opciones": [
+        "Le prometo que lo atienden en cinco minutos.",
+        "Le digo que espere, sin más detalles.",
+        "Le explico cómo se anuncian los turnos y le indico dónde consultar el suyo."
+      ],
+      "correcta": 2
+    },
+    "repara": {
+      "transcripcion": "Disculpe. Llevo un rato de pie y me cuesta esperar. ¿Hay atención preferente?",
+      "pregunta": "¿Cómo corriges la atención?",
+      "opciones": [
+        "Mantengo el orden de llegada para evitar una discusión.",
+        "Aplico la atención preferente, ofrezco un asiento si está disponible y explico cómo seguirá la fila.",
+        "Le digo que espere a que otra persona le ceda su turno."
+      ],
+      "correcta": 1
+    },
+    "ejemplo": "Pero la ley dice que toda persona en estos grupos tiene derecho a atención especial y preferente. Y si las sillas prioritarias se ocupan, se ceden las otras."
+  }
+]

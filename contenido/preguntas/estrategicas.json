@@ -1,0 +1,298 @@
+{
+  "preguntas": [
+    {
+      "id": "m-orientacion-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Hay fila y el sistema está lento. Una ciudadana te pregunta por un trámite que tu entidad sí atiende. Según la competencia «Orientación a la ciudadanía», ¿qué guía lo que haces?",
+      "opciones": [
+        "Despacharla rápido para que baje la fila, aunque se vaya con dudas.",
+        "Dirigir tus decisiones a ella, con empatía, respeto y dignidad, y buscar resolver su inquietud de forma eficiente.",
+        "Seguir el orden del sistema, aunque la respuesta no le sirva para su caso.",
+        "Pedirle que vuelva otro día, cuando haya menos gente."
+      ],
+      "correcta": 1,
+      "explicacion": "El Manual define la orientación a la ciudadanía como dirigir las decisiones y acciones a la ciudadanía con empatía, respeto y dignidad, procurando resolver sus inquietudes de manera eficiente. Ir rápido no sirve si la persona se va sin solución.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Orientación a la ciudadanía: dirigir las decisiones y acciones a la ciudadanía de manera empática, con respeto y dignidad, procurando dar solución a sus inquietudes de manera eficiente",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-orientacion-ciudadania",
+          "cita": 0
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "orientacion_ciudadania",
+      "curso": null,
+      "dificultad_b": -0.8,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-orientacion-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Según el Manual, orientarse a la ciudadanía es darle a cada persona lo que pida, aunque no esté entre las responsabilidades de la entidad y sin pensar en los enfoques diferencial, poblacional, territorial y de género.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual dice que la orientación a la ciudadanía se ejerce de conformidad con las responsabilidades públicas de la entidad y teniendo en cuenta los enfoques diferencial, poblacional, territorial y de género.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Orientación a la ciudadanía: dirigir las decisiones y acciones a la ciudadanía de manera empática, con respeto y dignidad, procurando dar solución a sus inquietudes de manera eficiente",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-orientacion-ciudadania",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "de conformidad con las responsabilidades públicas asignadas a la entidad y teniendo en cuenta los enfoques diferencial, poblacional, territorial y de género.",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-orientacion-ciudadania",
+          "cita": 1
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "orientacion_ciudadania",
+      "curso": null,
+      "dificultad_b": -0.2,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-orientacion-03",
+      "tipo": "opcion_multiple",
+      "enunciado": "En una reunión, tu equipo discute si cambiar el horario de atención del punto. Según el principio «Ciudadanía como razón de ser», ¿qué debe pesar más en la decisión?",
+      "opciones": [
+        "Lo que le quede más cómodo al equipo.",
+        "Las necesidades y expectativas de la ciudadanía que usa el punto.",
+        "Lo que hagan otras entidades, para no ser distintos.",
+        "Lo que decida la persona con más antigüedad en el equipo."
+      ],
+      "correcta": 1,
+      "explicacion": "Para el Manual, la ciudadanía es el eje central y el propósito de la gestión pública: todas las acciones y decisiones se orientan a satisfacer sus necesidades y expectativas de forma ágil, eficiente y efectiva.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 4",
+          "texto": "Ciudadanía como razón de ser: Reconoce a los ciudadanos como el eje central y propósito de la gestión pública, orientando todas las acciones y decisiones hacia la satisfacción ágil, eficiente y efectiva de sus necesidades y expectativas.",
+          "capitulo": "I",
+          "pagina": 4,
+          "pagina_pdf": 4,
+          "entrada": "I-competencia-orientacion-ciudadania",
+          "cita": 2
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "orientacion_ciudadania",
+      "curso": null,
+      "dificultad_b": 0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-equipo-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Atiendes a una persona habitante de calle y lo que pide no es de competencia de tu entidad. Según la pauta «Trabaje en equipo y coordinadamente», ¿qué haces?",
+      "opciones": [
+        "Le dices que eso no es aquí y llamas el siguiente turno.",
+        "La orientas hacia la entidad que corresponde, con un trabajo colaborativo entre entidades.",
+        "Le pasas el caso a un compañero para no tener que atenderla tú.",
+        "Recibes la solicitud y le prometes resolverla, aunque no sea de tu entidad."
+      ],
+      "correcta": 1,
+      "explicacion": "El protocolo pide trabajar en equipo y coordinadamente: si el trámite no es de tu competencia, orientas a la persona hacia la entidad correspondiente, con un trabajo interadministrativo y colaborativo.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 9",
+          "texto": "Trabaje en equipo y coordinadamente: Si el trámite o solicitud no es de su competencia, oriente a la persona hacia la entidad correspondiente, a través de un trabajo interadministrativo y colaborativo.",
+          "capitulo": "III",
+          "pagina": 9,
+          "pagina_pdf": 57,
+          "entrada": "III-1.3",
+          "cita": 6
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "trabajo_equipo",
+      "curso": null,
+      "dificultad_b": 0.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-equipo-02",
+      "tipo": "opcion_multiple",
+      "enunciado": "Se cae la plataforma mientras atiendes. Ya le avisaste a la ciudadana y terminaste su atención con las herramientas que tenías. Según el protocolo de caída de canales tecnológicos, ¿qué te falta hacer?",
+      "opciones": [
+        "Nada: si la atención terminó, la falla ya no importa.",
+        "Avisarle al coordinador o líder del punto para que la falla quede registrada en la mesa de servicio.",
+        "Contarle a la siguiente persona de la fila que el sistema siempre falla.",
+        "Reiniciar el computador hasta que funcione, sin decirle a nadie."
+      ],
+      "correcta": 1,
+      "explicacion": "El protocolo cierra con notificar al coordinador o líder del punto para que se registre la incidencia en la mesa de servicio. Así el equipo sabe de la falla y la puede resolver para todos.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+          "texto": "Realizar la atención a la ciudadanía con las herramientas establecidas.",
+          "capitulo": "III",
+          "pagina": 54,
+          "pagina_pdf": 102,
+          "entrada": "III-2.2",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+          "texto": "Notificar al coordinador o líder del punto de atención para que se registre la incidencia o dificultad en la mesa de servicio.",
+          "capitulo": "III",
+          "pagina": 54,
+          "pagina_pdf": 102,
+          "entrada": "III-2.2",
+          "cita": 4
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "trabajo_equipo",
+      "curso": null,
+      "dificultad_b": -0.4,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-equipo-03",
+      "tipo": "verdadero_falso",
+      "enunciado": "Según el principio de corresponsabilidad del Manual, resolver los problemas de interés social le toca solo a la entidad: la ciudadanía no tiene ninguna parte en eso.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La corresponsabilidad compromete al gobierno, a las entidades y a la ciudadanía a actuar juntos y con solidaridad en la solución de problemas de interés social.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 5",
+          "texto": "Corresponsabilidad: Compromete al gobierno, las entidades y la ciudadanía a actuar conjuntamente y con solidaridad en la solución de problemas de interés social.",
+          "capitulo": "I",
+          "pagina": 5,
+          "pagina_pdf": 5,
+          "entrada": "I-competencia-trabajo-equipo",
+          "cita": 1
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "trabajo_equipo",
+      "curso": null,
+      "dificultad_b": -0.5,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-aprendizaje-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Sale una norma nueva que cambia los requisitos de un trámite que atiendes todos los días. Según la competencia «Aprendizaje continuo», ¿qué haces?",
+      "opciones": [
+        "Sigues pidiendo los requisitos de antes hasta que alguien te diga otra cosa.",
+        "Esperas a que un ciudadano reclame para enterarte del cambio.",
+        "La lees, entiendes qué cambia y lo aplicas en tus atenciones para mantener al día tu trabajo.",
+        "Le pides a la ciudadanía que traiga los requisitos de antes y los nuevos, por si acaso."
+      ],
+      "correcta": 2,
+      "explicacion": "El aprendizaje continuo es identificar, incorporar y aplicar conocimientos nuevos sobre las regulaciones vigentes, para mantener actualizada la efectividad de tu trabajo. Pedir de más también es una barrera para la ciudadanía.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Aprendizaje continuo: Identificar, incorporar y aplicar nuevos conocimientos sobre regulaciones vigentes, tecnologías disponibles,",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-aprendizaje-continuo",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 7",
+          "texto": "métodos y programas de trabajo, para mantener actualizada la efectividad de sus prácticas laborales y su visión del contexto.",
+          "capitulo": "I",
+          "pagina": 7,
+          "pagina_pdf": 7,
+          "entrada": "I-competencia-aprendizaje-continuo",
+          "cita": 1
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "adaptacion_aprendizaje",
+      "curso": null,
+      "dificultad_b": 0.2,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-aprendizaje-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Según el principio de innovación del Manual, lo mejor es no cambiar nunca la forma de atender, porque los cambios confunden a la ciudadanía.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El principio de innovación fomenta una cultura creativa, colaborativa y abierta al cambio, para responder de forma ágil y efectiva a las necesidades cambiantes de la ciudadanía.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 20",
+          "texto": "Este principio fomenta una cultura creativa, colaborativa y abierta al cambio, enfocada en responder de manera ágil y efectiva a las necesidades cambiantes de la ciudadanía.",
+          "capitulo": "I",
+          "pagina": 20,
+          "pagina_pdf": 20,
+          "entrada": "I-competencia-adaptacion-cambio",
+          "cita": 1
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "adaptacion_aprendizaje",
+      "curso": null,
+      "dificultad_b": -0.9,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-aprendizaje-03",
+      "tipo": "opcion_multiple",
+      "enunciado": "Hoy reorganizaron el punto y te tocó atender el canal telefónico, que no conoces bien. Según la competencia «Adaptación al cambio», ¿qué haces?",
+      "opciones": [
+        "Atiendes de mala gana para que noten que no estás de acuerdo.",
+        "No atiendes hasta que te devuelvan a tu módulo de siempre.",
+        "Le dices a cada persona que llama que no es tu área y que llame otro día.",
+        "Asumes el cambio con flexibilidad: preguntas lo que no sabes y atiendes lo mejor que puedes."
+      ],
+      "correcta": 3,
+      "explicacion": "El Manual define la adaptación al cambio como enfrentar con flexibilidad las situaciones nuevas, con un manejo positivo y constructivo de los cambios. Preguntar lo que no sabes es parte de eso.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Adaptación al cambio: Enfrentar con flexibilidad las situaciones nuevas asumiendo un manejo positivo y constructivo de los cambios.",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-adaptacion-cambio",
+          "cita": 0
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "adaptacion_aprendizaje",
+      "curso": null,
+      "dificultad_b": -0.6,
+      "estado": "aprobada"
+    }
+  ]
+}

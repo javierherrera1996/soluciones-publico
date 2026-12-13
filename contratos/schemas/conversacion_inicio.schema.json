@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_inicio.schema.json",
+  "title": "Respuesta de POST /v1/conversaciones: el caso y el primer mensaje del ciudadano",
+  "description": "La conversación nunca entrega la respuesta modelo del caso. Abrirla no llama a la IA.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "caso": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^caso-[a-z0-9-]+$"
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canal": {
+          "enum": [
+            "ventanilla",
+            "telefono",
+            "digital"
+          ]
+        },
+        "habilidades": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "canal",
+        "habilidades"
+      ],
+      "additionalProperties": false
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "El momento de la sesión del día que abrió el juego, o null si se abrió suelto."
+    },
+    "turnos": {
+      "type": "array",
+      "items": {
+        "$ref": "conversacion_turno.schema.json"
+      },
+      "minItems": 1
+    },
+    "animo": {
+      "$ref": "conversacion_animo.schema.json"
+    },
+    "max_turnos": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "turnos_restantes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "estado": {
+      "enum": [
+        "abierta",
+        "calificada"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "caso",
+    "momento",
+    "turnos",
+    "animo",
+    "max_turnos",
+    "turnos_restantes",
+    "estado"
+  ],
+  "additionalProperties": false
+}

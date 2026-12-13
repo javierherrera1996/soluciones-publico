@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/traducelo_respuesta.schema.json",
+  "title": "Entrada de POST /v1/traducelo/{frase_id}/respuesta",
+  "type": "object",
+  "properties": {
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "segundos": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3600,
+      "description": "Cuánto tardó la persona. Si pasa del tiempo de la frase, se califica pero no mueve el motor."
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "El momento de la sesión del día que abrió el juego, o null si se abrió suelto."
+    }
+  },
+  "required": [
+    "texto"
+  ],
+  "additionalProperties": false
+}

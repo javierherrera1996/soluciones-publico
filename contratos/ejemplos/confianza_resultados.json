@@ -1,0 +1,80 @@
+{
+  "resultados": [
+    {
+      "ronda": "base",
+      "juego": "dictador",
+      "nombre": "Reparte",
+      "fichas": 9,
+      "contraparte": "colega",
+      "explicacion": "Diste 4 fichas y te quedaste con 6. Tu colega te dio 3 fichas.",
+      "detalle": {
+        "como_quien_da": {
+          "diste": 4,
+          "te_quedaste": 6
+        },
+        "como_quien_recibe": {
+          "recibiste": 3
+        }
+      },
+      "decidido": "2026-12-12T14:05:00Z",
+      "pagado": "2026-12-13T12:00:00Z"
+    },
+    {
+      "ronda": "base",
+      "juego": "ultimatum",
+      "nombre": "La oferta",
+      "fichas": 5,
+      "contraparte": "colega",
+      "explicacion": "Ofreciste 5 fichas y tu colega aceptó: ganaste 5. Te ofrecieron 2, menos de tu mínimo (3), y no aceptaste.",
+      "detalle": {
+        "como_quien_propone": {
+          "ofreciste": 5,
+          "aceptada": true,
+          "ganaste": 5
+        },
+        "como_quien_responde": {
+          "te_ofrecieron": 2,
+          "tu_minimo": 3,
+          "aceptaste": false,
+          "ganaste": 0
+        }
+      },
+      "decidido": "2026-12-12T14:05:00Z",
+      "pagado": "2026-12-13T12:00:00Z"
+    },
+    {
+      "ronda": "base",
+      "juego": "confianza",
+      "nombre": "Confía y triplica",
+      "fichas": 21,
+      "contraparte": "sintetico",
+      "explicacion": "Enviaste 6, llegaron 18 y te devolvieron 7. Te enviaron 5, recibiste 15 y devolviste 5.",
+      "detalle": {
+        "como_quien_envia": {
+          "enviaste": 6,
+          "llego_triplicado": 18,
+          "te_devolvieron": 7,
+          "ganaste": 11
+        },
+        "como_quien_recibe": {
+          "te_enviaron": 5,
+          "recibiste_triplicado": 15,
+          "devolviste": 5,
+          "ganaste": 10
+        }
+      },
+      "decidido": "2026-12-12T14:05:00Z",
+      "pagado": "2026-12-13T12:00:00Z"
+    }
+  ],
+  "pendientes": [
+    {
+      "ronda": "base",
+      "juego": "bienes_publicos",
+      "nombre": "Fondo común",
+      "listo_desde": "2026-12-14"
+    }
+  ],
+  "fichas_totales": 35,
+  "xp_bonus": 35
+}

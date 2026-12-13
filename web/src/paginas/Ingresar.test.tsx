@@ -2,7 +2,7 @@
 // 00 · Ingreso con la sesión real (fuenteSupabase) sobre un Supabase simulado y una API simulada con fetch.
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import yoAdmin from "../../../contratos/ejemplos/yo.admin.json";
@@ -86,7 +86,7 @@ function abrir({ supabase = supabaseFalso(), fetch = apiFalsa() } = {}) {
             <Route element={<GuardaInvitado />}>
               <Route path="/ingresar" element={<Ingresar />} />
             </Route>
-            <Route path="/inicio" element={<h1>Inicio</h1>} />
+            <Route path="/sesion" element={<h1>Sesión de hoy</h1>} />
             <Route path="/panel" element={<h1>Panel</h1>} />
           </Routes>
           <Ubicacion />
@@ -101,9 +101,21 @@ const ubicacion = () => screen.getByTestId("ubicacion").textContent;
 const boton = (nombre: RegExp) => screen.findByRole("button", { name: nombre });
 
 describe("00 · Ingreso", () => {
-  it("«Probar como admin» pide la sesión demo, la carga con setSession y lleva a /panel", async () => {
+  it("el héroe dice qué es Cuidadores Play; «Probar como usuario» es el botón principal y el admin, un enlace discreto", async () => {
+    abrir();
+    expect(await screen.findByRole("heading", { level: 1, name: "Cuidadores Play" })).toBeTruthy();
+    expect(screen.getByText(/práctica diaria de 5 minutos para servidores públicos/i)).toBeTruthy();
+    expect(screen.getByText(/basados en el Manual de Servicio a la Ciudadanía. No sirve para evaluar a nadie/i)).toBeTruthy();
+    expect(within(screen.getByRole("list", { name: "Beneficios" })).getAllByRole("listitem")).toHaveLength(3);
+    expect((await boton(/probar como usuario/i)).className).toContain("boton-principal");
+    const admin = await boton(/ver panel de administración \(demo\)/i);
+    expect(admin.className).not.toContain("boton");
+    expect(admin.closest("p")?.textContent).toMatch(/¿eres de la secretaría\?/i);
+  });
+
+  it("el enlace «Ver panel de administración (demo)» pide la sesión demo, la carga con setSession y lleva a /panel", async () => {
     const { supabase, fetch } = abrir();
-    fireEvent.click(await boton(/probar como admin/i));
+    fireEvent.click(await boton(/ver panel de administración/i));
 
     await waitFor(() => expect(ubicacion()).toBe("/panel"));
     const [url, init] = fetch.mock.calls[0];
@@ -114,11 +126,11 @@ describe("00 · Ingreso", () => {
     expect(fetch.mock.calls.some(([u]) => u === `${API}/v1/yo`)).toBe(true);
   });
 
-  it("«Probar como usuario» lleva a /inicio", async () => {
+  it("«Probar como usuario» lleva a la sesión de hoy (/sesion)", async () => {
     const { supabase } = abrir();
     fireEvent.click(await boton(/probar como usuario/i));
 
-    await waitFor(() => expect(ubicacion()).toBe("/inicio"));
+    await waitFor(() => expect(ubicacion()).toBe("/sesion"));
     expect(supabase.auth.setSession).toHaveBeenCalledWith({ access_token: "token-usuario", refresh_token: "refresco-usuario" });
   });
 
@@ -133,18 +145,18 @@ describe("00 · Ingreso", () => {
     for (const b of screen.getAllByRole("button")) expect((b as HTMLButtonElement).disabled).toBe(true);
 
     responder(Response.json({ access_token: "token-usuario", refresh_token: "r" }));
-    await waitFor(() => expect(ubicacion()).toBe("/inicio"));
+    await waitFor(() => expect(ubicacion()).toBe("/sesion"));
   });
 
   it("si la API de la demo falla, muestra el aviso en español y no llama setSession", async () => {
     const fetch = apiFalsa({ demo: () => Response.json({ error: { codigo: "LLM_NO_DISPONIBLE", mensaje: "x", reintentable: true } }, { status: 503 }) });
     const { supabase } = abrir({ fetch });
-    fireEvent.click(await boton(/probar como admin/i));
+    fireEvent.click(await boton(/ver panel de administración/i));
 
     expect((await screen.findByRole("alert")).textContent).toBe(MENSAJE_DEMO_NO_DISPONIBLE);
     expect(supabase.auth.setSession).not.toHaveBeenCalled();
     expect(ubicacion()).toBe("/ingresar");
-    expect(((await boton(/probar como admin/i)) as HTMLButtonElement).disabled).toBe(false);
+    expect(((await boton(/ver panel de administración/i)) as HTMLButtonElement).disabled).toBe(false);
   });
 
   it("si la API de la demo no está, muestra el mismo aviso", async () => {

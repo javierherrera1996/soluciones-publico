@@ -1,0 +1,557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/aprendizaje_panel.schema.json",
+  "title": "GET /v1/panel/aprendizaje: panel de aprendizaje del admin",
+  "description": "Solo agregados de 10 personas o más; nunca datos de una persona. GET /v1/panel/aprendizaje.csv devuelve lo mismo en CSV.",
+  "type": "object",
+  "properties": {
+    "generado": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "minimo_grupo": {
+      "const": 10
+    },
+    "sinteticos": {
+      "type": "object",
+      "properties": {
+        "incluidos": {
+          "type": "boolean"
+        },
+        "personas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aviso": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "«Datos sintéticos de demostración» cuando se incluyen."
+        }
+      },
+      "required": [
+        "incluidos",
+        "personas",
+        "aviso"
+      ],
+      "additionalProperties": false
+    },
+    "indicadores": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "uso_activo_mensual",
+              "recordacion_3_meses",
+              "cuidadores_recurrentes",
+              "satisfaccion_laboral"
+            ]
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Porcentaje (0 a 100) o puntos de variación en la escala de 1 a 5. null si es grupo pequeño o pendiente."
+          },
+          "unidad": {
+            "enum": [
+              "porcentaje",
+              "puntos"
+            ]
+          },
+          "denominador": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "denominador_texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "periodo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "enum": [
+              "dato_real",
+              "sinteticos",
+              "pendiente"
+            ],
+            "description": "pendiente: aún no hay con qué medirlo («pendiente de medir»)."
+          },
+          "pequeno": {
+            "type": "boolean"
+          },
+          "definicion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nota": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detalle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "valor",
+          "unidad",
+          "denominador",
+          "denominador_texto",
+          "periodo",
+          "estado",
+          "pequeno",
+          "definicion",
+          "nota",
+          "detalle"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Los 4 indicadores oficiales del reto, en este orden: uso activo mensual, recordación a 3 meses, cuidadores recurrentes y satisfacción laboral."
+    },
+    "uso": {
+      "type": "object",
+      "properties": {
+        "semanas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "semana": {
+                "type": "string",
+                "format": "date"
+              },
+              "personas_activas": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "pequeno": {
+                "type": "boolean",
+                "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+              }
+            },
+            "required": [
+              "semana",
+              "personas_activas",
+              "pequeno"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "activo_mensual": {
+          "type": "object",
+          "properties": {
+            "personas": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "personas_activas": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "porcentaje": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "habito_pct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "racha_media": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "pequeno": {
+              "type": "boolean",
+              "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+            }
+          },
+          "required": [
+            "personas",
+            "personas_activas",
+            "porcentaje",
+            "habito_pct",
+            "racha_media",
+            "pequeno"
+          ],
+          "additionalProperties": false,
+          "description": "Uso activo mensual (indicador oficial): personas con práctica en los últimos 30 días sobre las registradas."
+        }
+      },
+      "required": [
+        "semanas",
+        "activo_mensual"
+      ],
+      "additionalProperties": false
+    },
+    "entidades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entidad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "personas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "activas_semana": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "practicas_semana": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "practicas_por_persona": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "habilidad_mas_debil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pequeno": {
+            "type": "boolean",
+            "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+          }
+        },
+        "required": [
+          "entidad",
+          "personas",
+          "activas_semana",
+          "practicas_semana",
+          "practicas_por_persona",
+          "habilidad_mas_debil",
+          "pequeno"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dimensiones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "personas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "p_dominio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dominadas_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "pequeno": {
+            "type": "boolean",
+            "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "personas",
+          "p_dominio",
+          "dominadas_pct",
+          "pequeno"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "personas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "p_dominio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dominadas_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "pequeno": {
+            "type": "boolean",
+            "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+          },
+          "dimension": {
+            "enum": [
+              "tecnica",
+              "socioemocional",
+              "estrategica"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "personas",
+          "p_dominio",
+          "dominadas_pct",
+          "pequeno",
+          "dimension"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recordacion": {
+      "type": "object",
+      "properties": {
+        "dias": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "respuestas": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "personas": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "aciertos_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pequeno": {
+          "type": "boolean",
+          "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+        }
+      },
+      "required": [
+        "dias",
+        "respuestas",
+        "personas",
+        "aciertos_pct",
+        "pequeno"
+      ],
+      "additionalProperties": false,
+      "description": "Recordación a 3 meses: aciertos en las preguntas de repaso de 90 días."
+    },
+    "repasos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dias": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "respuestas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "personas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "aciertos_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "pequeno": {
+            "type": "boolean",
+            "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+          }
+        },
+        "required": [
+          "dias",
+          "respuestas",
+          "personas",
+          "aciertos_pct",
+          "pequeno"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "juegos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "juego": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo": {
+            "enum": [
+              "rapido",
+              "decidir",
+              "producir",
+              "pausa",
+              "medicion"
+            ]
+          },
+          "partidas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "personas": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "pequeno": {
+            "type": "boolean",
+            "description": "Menos de 10 personas: las cifras van en null y el front muestra «grupo pequeño»."
+          }
+        },
+        "required": [
+          "juego",
+          "nombre",
+          "tipo",
+          "partidas",
+          "personas",
+          "pequeno"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "generado",
+    "minimo_grupo",
+    "sinteticos",
+    "indicadores",
+    "uso",
+    "entidades",
+    "dimensiones",
+    "habilidades",
+    "recordacion",
+    "repasos",
+    "juegos"
+  ],
+  "additionalProperties": false
+}

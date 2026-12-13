@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_que_le_falto.schema.json",
+  "title": "¿Qué le faltó?: GET /v1/juegos/que_le_falto/siguiente (sin la respuesta)",
+  "description": "Qué falta, la explicación y la respuesta mejorada llegan en juego_que_le_falto_resultado, después de responder.",
+  "type": "object",
+  "properties": {
+    "juego": {
+      "const": "que_le_falto"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^qlf-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "canal": {
+      "enum": [
+        "ventanilla",
+        "telefono",
+        "digital"
+      ]
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocolos_atencion",
+          "atencion_diferencial",
+          "gestion_peticiones",
+          "lenguaje_claro",
+          "empatia",
+          "manejo_conflicto",
+          "autocuidado",
+          "orientacion_ciudadania",
+          "trabajo_equipo",
+          "adaptacion_aprendizaje"
+        ],
+        "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "respuesta_colega": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "opciones": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id",
+          "texto"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ficticio": {
+      "const": true,
+      "description": "Todo caso es inventado y la app lo dice en pantalla."
+    }
+  },
+  "required": [
+    "juego",
+    "id",
+    "titulo",
+    "canal",
+    "habilidades",
+    "enunciado",
+    "respuesta_colega",
+    "opciones",
+    "ficticio"
+  ],
+  "additionalProperties": false
+}

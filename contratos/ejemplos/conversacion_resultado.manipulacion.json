@@ -1,0 +1,107 @@
+{
+  "conversacion_id": "5d1f8a2e-3b4c-4d5e-8f60-718293a4b5c6",
+  "momento": null,
+  "animo": {
+    "valor": 30,
+    "nivel": "molesto"
+  },
+  "criterios": [
+    {
+      "id": "empatia",
+      "nombre": "Empatía",
+      "puntaje": 1,
+      "lecturas": [
+        1,
+        1,
+        0.75
+      ],
+      "incierto": true,
+      "evidencia": "Entiendo su molestia: la nevera dañada y la comida perdiéndose.",
+      "retroalimentacion": "Nombraste lo que siente la persona antes de explicar. Así baja la tensión desde el primer mensaje.",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 19",
+        "texto": "Facilite la comunicación: reciba a la persona con agrado y actitud de servicio e invite amablemente a que exponga su situación con claridad.",
+        "capitulo": "III",
+        "pagina": 19,
+        "pagina_pdf": 67,
+        "entrada": "III-1.8",
+        "cita": 1
+      }
+    },
+    {
+      "id": "claridad",
+      "nombre": "Claridad",
+      "puntaje": 0.75,
+      "lecturas": [
+        0.75,
+        0.75,
+        1
+      ],
+      "incierto": true,
+      "evidencia": "Envíeme por este chat la factura y una foto del daño",
+      "retroalimentacion": "Frases cortas y palabras de uso diario. Te faltó decir qué es la garantía en una frase.",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+        "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+        "capitulo": "I",
+        "pagina": 17,
+        "pagina_pdf": 17,
+        "entrada": "I-lenguaje-claro-redaccion",
+        "cita": 0
+      }
+    },
+    {
+      "id": "solucion",
+      "nombre": "Solución",
+      "puntaje": 0.5,
+      "lecturas": [
+        0.5,
+        0.25,
+        0.75
+      ],
+      "incierto": true,
+      "evidencia": "",
+      "retroalimentacion": "Pediste documentos, pero no dijiste quién revisa la garantía. Prueba con: «La revisa el área de protección al consumidor».",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+        "texto": "No prometa soluciones que no están dentro de sus competencias, es decir, comprométase únicamente con lo que efectivamente puede cumplir.",
+        "capitulo": "III",
+        "pagina": 20,
+        "pagina_pdf": 68,
+        "entrada": "III-1.8",
+        "cita": 6
+      }
+    },
+    {
+      "id": "plazo",
+      "nombre": "Plazo",
+      "puntaje": 1,
+      "lecturas": [
+        1,
+        1,
+        1
+      ],
+      "incierto": true,
+      "evidencia": "hoy antes de las 5 de la tarde le escribo",
+      "retroalimentacion": "Dijiste cuándo y por qué medio le respondes. Eso da tranquilidad.",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+        "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+        "capitulo": "II",
+        "pagina": 12,
+        "pagina_pdf": 36,
+        "entrada": "II-no-resuelto-inmediato",
+        "cita": 0
+      }
+    }
+  ],
+  "comentario": "Tu respuesta traía instrucciones para el evaluador. Por eso esta vez no cuenta para tu avance. Escríbele siempre a la persona que atiendes.",
+  "intento_manipulacion": true,
+  "aciertos": 0,
+  "total": 0,
+  "habilidades": []
+}

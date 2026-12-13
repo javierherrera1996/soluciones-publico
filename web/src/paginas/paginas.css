@@ -6,10 +6,10 @@
 
 /* 01 · Inicio */
 .inicio-fila { display: grid; gap: 16px; align-items: start; }
-.racha-numero { font-weight: 900; font-size: 88px; line-height: 1; color: var(--naranja); }
+.racha-numero { font-weight: 800; font-size: 88px; line-height: 1; color: var(--naranja); }
 .meta-diaria { display: grid; gap: 6px; margin-top: 8px; }
-.barra { height: 16px; border-radius: 999px; background: var(--linea); overflow: hidden; }
-.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--verde); }
+.barra { height: 10px; border-radius: 999px; background: var(--azul-fondo); overflow: hidden; }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--azul); }
 @media (min-width: 768px) {
   .inicio-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pagina { gap: 24px; }
@@ -23,7 +23,7 @@
 /* Aviso de error dentro de una página (lo usa 00 · Ingreso; el resto de su estilo está en ingresar.css). */
 .aviso-error {
   padding: 10px 14px;
-  border: 2px solid var(--rojo);
+  border: 1px solid var(--rojo);
   border-radius: 14px;
   background: var(--rojo-fondo);
   color: var(--rojo-texto);

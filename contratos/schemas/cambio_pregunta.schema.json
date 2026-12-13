@@ -17,6 +17,17 @@
       "minLength": 1,
       "maxLength": 1000
     },
+    "imagen": {
+      "oneOf": [
+        {
+          "$ref": "imagen.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Opcional: escena que acompaña el enunciado."
+    },
     "opciones": {
       "type": "array",
       "items": {
@@ -54,7 +65,7 @@
         "socioemocional",
         "estrategica"
       ],
-      "description": "Grupo de habilidades de la hoja del reto: técnicas, socioemocionales o estratégicas."
+      "description": "Dimensión de la habilidad (la hoja del reto: técnicas, socioemocionales o estratégicas). No se escribe a mano: la API y el cargador la copian de habilidades.dimension (SPEC §4, «Dos ejes»). Si la pregunta tiene habilidad, la API la reemplaza por la de la habilidad."
     },
     "habilidad": {
       "type": [
@@ -62,7 +73,7 @@
         "null"
       ],
       "pattern": "^[a-z][a-z0-9_]*$",
-      "description": "Id en la tabla habilidades (p. ej. «manejo_conflicto»). Con ella el motor actualiza el dominio; null si la pregunta no entrena una habilidad del motor."
+      "description": "Id en la tabla habilidades (p. ej. «manejo_conflicto»). null solo en un borrador: una pregunta aprobada siempre lleva habilidad (la API responde VALIDACION)."
     },
     "curso": {
       "type": [

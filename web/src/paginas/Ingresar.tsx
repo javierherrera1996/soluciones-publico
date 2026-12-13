@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Boton } from "../componentes/Boton";
 import { LogoGoogle, LogoMicrosoft } from "../componentes/Logos";
 import { Pill } from "../componentes/Pill";
-import { Tarjeta } from "../componentes/Tarjeta";
 import { config } from "../config";
 import { MENSAJE_DEMO_NO_DISPONIBLE } from "../lib/demo";
 import { entrarConProveedor, IngresoNoConfigurado, type ProveedorOAuth } from "../lib/supabase";
@@ -11,18 +10,20 @@ import { useSesion } from "../sesion/sesion";
 import "./paginas.css";
 import "./ingresar.css";
 
-const PRESENTACION = [
-  { titulo: "Reel del día", texto: "Un video corto sobre lo que más te cuesta." },
-  { titulo: "Ciudadano simulado", texto: "Practica sin riesgo con una IA que responde como un ciudadano." },
-  { titulo: "Tu progreso", texto: "Racha, liga semanal y dominio por habilidad." },
+const BENEFICIOS = [
+  { icono: <IconoReloj />, titulo: "5 minutos al día", texto: "Calentamiento, reto y bonus: una práctica corta que cabe en tu jornada." },
+  { icono: <IconoManual />, titulo: "Basado en el Manual", texto: "Juegos hechos con el Manual de Servicio a la Ciudadanía." },
+  { icono: <IconoEscudo />, titulo: "Sin evaluaciones", texto: "No sirve para evaluar a nadie: practicas sin riesgo y a tu ritmo." },
 ];
 
 /** Botón que está trabajando: un proveedor (Google o Microsoft) o una cuenta demo. */
 type Opcion = ProveedorOAuth | Rol;
 
 /**
- * 00 · Ingreso (SPEC §14 y §15). En computador, presentación a la izquierda y formulario a la derecha;
- * en celular, una columna. Después de entrar, las guardas piden GET /v1/yo y llevan a /inicio o /panel.
+ * 00 · Ingreso (SPEC §14 y §15), estilo «Azul vidrio». Héroe corto con qué es Cuidadores Play, 3 beneficios y la
+ * tarjeta de ingreso: «Probar como usuario» es el botón principal de la demo; el panel admin (demo) queda como enlace
+ * discreto. En computador, héroe a la izquierda e ingreso a la derecha; en celular, una columna.
+ * Después de entrar, las guardas piden GET /v1/yo y llevan a /sesion o /panel.
  */
 export function Ingresar() {
   const { entrarDemo, aviso, descartarAviso } = useSesion();
@@ -70,30 +71,37 @@ export function Ingresar() {
 
   return (
     <div className="ingreso">
-      <section className="ingreso-presentacion">
-        <Pill color="verde" className="solo-web">
+      <section className="ingreso-heroe" aria-labelledby="titulo-app">
+        <Pill color="azul" className="ingreso-pill">
           GovTech 2026 · Alcaldía de Bogotá
         </Pill>
-        <h1 className="ingreso-titulo">Cuidadores Play</h1>
-        <p className="ingreso-frase solo-web">Lo que se aprende en Cuidadores de la Confianza, practicado 5 minutos cada día.</p>
-        <p className="ingreso-frase ingreso-solo-celular">Practica 5 minutos al día y atiende mejor a la ciudadanía.</p>
-        <ul className="ingreso-tarjetas solo-web">
-          {PRESENTACION.map((p) => (
-            <Tarjeta como="li" key={p.titulo}>
-              <h2>{p.titulo}</h2>
-              <p className="secundario">{p.texto}</p>
-            </Tarjeta>
-          ))}
-        </ul>
+        <h1 id="titulo-app" className="ingreso-titulo">
+          Cuidadores Play
+        </h1>
+        <p className="ingreso-frase">Práctica diaria de 5 minutos para servidores públicos de atención a la ciudadanía.</p>
+        <p className="ingreso-subfrase">
+          Juegos basados en el Manual de Servicio a la Ciudadanía. No sirve para evaluar a nadie: es para practicar.
+        </p>
       </section>
 
+      <ul className="ingreso-beneficios" aria-label="Beneficios">
+        {BENEFICIOS.map((b) => (
+          <li key={b.titulo} className="ingreso-beneficio">
+            <span className="ingreso-beneficio-icono" aria-hidden="true">
+              {b.icono}
+            </span>
+            <div>
+              <h2>{b.titulo}</h2>
+              <p className="secundario">{b.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
       <section className="ingreso-formulario" aria-labelledby="titulo-ingreso">
-        <div className="ingreso-encabezado">
-          <h2 id="titulo-ingreso" className="ingreso-formulario-titulo">
-            Entra a tu cuenta
-          </h2>
-          <p className="secundario solo-web">Los usuarios practican cada día. Los admin ven el panel y gestionan personas y casos.</p>
-        </div>
+        <h2 id="titulo-ingreso" className="ingreso-formulario-titulo">
+          Entra a practicar
+        </h2>
 
         {mensaje && (
           <p className="aviso-error" role="alert">
@@ -101,6 +109,14 @@ export function Ingresar() {
           </p>
         )}
 
+        <Boton onClick={() => void probar("usuario")} disabled={ocupado} aria-busy={entrando === "usuario"}>
+          {entrando === "usuario" ? "Entrando…" : "Probar como usuario"}
+        </Boton>
+        <p className="ingreso-nota">Cuenta de prueba con datos ficticios. Ningún dato es de ciudadanos reales.</p>
+
+        <div className="ingreso-separador" role="presentation">
+          <span>o entra con tu cuenta</span>
+        </div>
         <Boton
           variante="secundario"
           className="boton-proveedor"
@@ -123,21 +139,50 @@ export function Ingresar() {
             {entrando === "azure" ? "Abriendo Microsoft…" : "Entrar con Microsoft"}
           </Boton>
         )}
-        <p className="ingreso-ayuda ingreso-solo-celular">
+        <p className="ingreso-ayuda">
           Entras con tu cuenta {proveedores}. La primera vez quedas como usuario; un admin puede cambiar tu rol.
         </p>
 
-        <div className="ingreso-separador" role="presentation">
-          <span>o prueba la demo</span>
-        </div>
-        <Boton variante="secundario" onClick={() => void probar("usuario")} disabled={ocupado} aria-busy={entrando === "usuario"}>
-          {entrando === "usuario" ? "Entrando…" : "Probar como usuario"}
-        </Boton>
-        <Boton variante="secundario" onClick={() => void probar("admin")} disabled={ocupado} aria-busy={entrando === "admin"}>
-          {entrando === "admin" ? "Entrando…" : "Probar como admin"}
-        </Boton>
-        <p className="ingreso-nota">Cuentas de prueba con datos ficticios. Ningún dato es de ciudadanos reales.</p>
+        <p className="ingreso-admin">
+          ¿Eres de la Secretaría?{" "}
+          <button
+            type="button"
+            className="ingreso-admin-enlace"
+            onClick={() => void probar("admin")}
+            disabled={ocupado}
+            aria-busy={entrando === "admin"}
+          >
+            {entrando === "admin" ? "Entrando…" : "Ver panel de administración (demo)"}
+          </button>
+        </p>
       </section>
     </div>
+  );
+}
+
+const svg = { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+function IconoReloj() {
+  return (
+    <svg {...svg}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+function IconoManual() {
+  return (
+    <svg {...svg}>
+      <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+      <path d="M4 21V5M9 7h6M9 11h6" />
+    </svg>
+  );
+}
+function IconoEscudo() {
+  return (
+    <svg {...svg}>
+      <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
   );
 }

@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-095",
+  "titulo": "Una tarifa que no cuadra",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "telefono",
+  "perfil": {
+    "animo": "confundido",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.3,
+  "enunciado": "Buenas tardes. Es que me cobraron en un parqueadero más de lo que decía el aviso y no sé a quién le toca revisar eso. Estoy muy confundida, ¿me pueden ayudar?",
+  "respuesta_modelo": "Buenas tardes. Entiendo su confusión: es difícil saber a quién acudir cuando el cobro no coincide con el aviso. Yo le ayudo. Le explico: una queja es contarle a la entidad lo que pasó para que lo revise. Hoy mismo la registro con lo que usted me cuente. La respuesta le llega a su correo antes del viernes. ¿Me cuenta qué decía el aviso y cuánto le cobraron?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 49",
+      "texto": "Incorpore el lenguaje incluyente en cada una de las formas de comunicación con la ciudadanía.",
+      "capitulo": "III",
+      "pagina": 49,
+      "pagina_pdf": 97,
+      "entrada": "III-1.15",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 49",
+      "texto": "No refuerce comportamientos, prácticas y actitudes machistas, y reconozca a las mujeres desde sus diferencias y diversidades.",
+      "capitulo": "III",
+      "pagina": 49,
+      "pagina_pdf": 97,
+      "entrada": "III-1.15",
+      "cita": 5
+    }
+  ],
+  "orden": 10
+}

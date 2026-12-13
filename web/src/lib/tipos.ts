@@ -43,7 +43,8 @@ export type CodigoError =
   | "SESION_CERRADA"
   | "LIMITE"
   | "LLM_NO_DISPONIBLE"
-  | "SALIDA_INVALIDA";
+  | "SALIDA_INVALIDA"
+  | "NO_DISPONIBLE";
 
 export type CuerpoError = {
   error: { codigo: CodigoError; mensaje: string; reintentable: boolean };

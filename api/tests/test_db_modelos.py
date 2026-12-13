@@ -13,7 +13,13 @@ SCHEMAS = pathlib.Path(__file__).resolve().parents[2] / "contratos" / "schemas"
 
 def test_modelos_de_todas_las_tablas():
     assert set(modelos.Base.metadata.tables) == set(modelos.TABLAS)
-    assert set(modelos.TABLAS) == {*modelos.TABLAS_SPRINT_1, *modelos.TABLAS_SPRINT_3}
+    assert set(modelos.TABLAS) == {
+        *modelos.TABLAS_SPRINT_1, *modelos.TABLAS_SPRINT_3, *modelos.TABLAS_CONFIANZA, *modelos.TABLAS_JUEGOS_IA,
+        *modelos.TABLAS_SESION,
+        *modelos.TABLAS_GAMIFICACION,
+        *modelos.TABLAS_JUEGOS,
+        *modelos.TABLAS_IMPACTO,
+    }
     for tabla in modelos.Base.metadata.sorted_tables:
         CreateTable(tabla).compile(dialect=postgresql.dialect())
         for indice in tabla.indexes:
@@ -71,3 +77,8 @@ def test_lo_que_es_del_perfil_se_borra_con_el_y_lo_demas_queda_en_null():
     assert ondelete(modelos.Documento, "subido_por") == "SET NULL"
     assert ondelete(modelos.Pregunta, "creada_por") == "SET NULL" and ondelete(modelos.Pregunta, "revisada_por") == "SET NULL"
     assert ondelete(modelos.Pregunta, "documento_id") == "SET NULL"
+
+
+def test_imagen_vacia_se_guarda_como_null_de_sql():
+    # El null de JSON lo rechazaría preguntas_imagen_check; sin imagen debe ir NULL de SQL.
+    assert modelos.Pregunta.__table__.c.imagen.type.none_as_null is True

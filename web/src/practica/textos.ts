@@ -18,11 +18,18 @@ export function fraseCanal(canal: string): string {
   return CANALES[canal]?.frase ?? canal;
 }
 
+/** Las diez habilidades de la tabla `habilidades` (migración 0007), con el nombre que guarda la API. */
 const HABILIDADES: Record<string, string> = {
-  empatia: "Empatía",
-  lenguaje_claro: "Lenguaje claro",
-  manejo_conflicto: "Manejo de conflicto",
+  protocolos_atencion: "Protocolos de atención",
+  atencion_diferencial: "Atención diferencial",
   gestion_peticiones: "Gestión de peticiones",
+  lenguaje_claro: "Lenguaje claro",
+  empatia: "Empatía",
+  manejo_conflicto: "Manejo de conflicto",
+  autocuidado: "Autocuidado",
+  orientacion_ciudadania: "Orientación a la ciudadanía",
+  trabajo_equipo: "Trabajo en equipo",
+  adaptacion_aprendizaje: "Adaptación y aprendizaje",
 };
 
 export function nombreHabilidad(habilidad: string): string {

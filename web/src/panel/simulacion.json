@@ -1,0 +1,530 @@
+{
+  "generado": "2026-12-12",
+  "parametros": {
+    "aprendices": 200,
+    "sesiones": 40,
+    "retos_por_sesion": 5,
+    "habilidades": 10,
+    "retos_por_habilidad": 24,
+    "semilla": 2026
+  },
+  "umbral": 0.95,
+  "estrategias": {
+    "adaptativo": {
+      "nombre": "Motor adaptativo",
+      "sesiones_hasta_dominar": {
+        "mediana": 15,
+        "promedio": 15.8,
+        "dominaron_pct": 100.0
+      },
+      "error_bkt_final": 0.0,
+      "curva": [
+        {
+          "sesion": 0,
+          "dominio_real": 0.316,
+          "dominio_estimado": 0.3,
+          "error_bkt": 0.426
+        },
+        {
+          "sesion": 1,
+          "dominio_real": 0.356,
+          "dominio_estimado": 0.343,
+          "error_bkt": 0.402
+        },
+        {
+          "sesion": 2,
+          "dominio_real": 0.408,
+          "dominio_estimado": 0.389,
+          "error_bkt": 0.382
+        },
+        {
+          "sesion": 3,
+          "dominio_real": 0.453,
+          "dominio_estimado": 0.435,
+          "error_bkt": 0.358
+        },
+        {
+          "sesion": 4,
+          "dominio_real": 0.493,
+          "dominio_estimado": 0.48,
+          "error_bkt": 0.345
+        },
+        {
+          "sesion": 5,
+          "dominio_real": 0.542,
+          "dominio_estimado": 0.523,
+          "error_bkt": 0.326
+        },
+        {
+          "sesion": 6,
+          "dominio_real": 0.589,
+          "dominio_estimado": 0.575,
+          "error_bkt": 0.305
+        },
+        {
+          "sesion": 7,
+          "dominio_real": 0.644,
+          "dominio_estimado": 0.628,
+          "error_bkt": 0.286
+        },
+        {
+          "sesion": 8,
+          "dominio_real": 0.678,
+          "dominio_estimado": 0.673,
+          "error_bkt": 0.266
+        },
+        {
+          "sesion": 9,
+          "dominio_real": 0.727,
+          "dominio_estimado": 0.724,
+          "error_bkt": 0.252
+        },
+        {
+          "sesion": 10,
+          "dominio_real": 0.775,
+          "dominio_estimado": 0.771,
+          "error_bkt": 0.231
+        },
+        {
+          "sesion": 11,
+          "dominio_real": 0.81,
+          "dominio_estimado": 0.814,
+          "error_bkt": 0.208
+        },
+        {
+          "sesion": 12,
+          "dominio_real": 0.844,
+          "dominio_estimado": 0.852,
+          "error_bkt": 0.182
+        },
+        {
+          "sesion": 13,
+          "dominio_real": 0.868,
+          "dominio_estimado": 0.88,
+          "error_bkt": 0.155
+        },
+        {
+          "sesion": 14,
+          "dominio_real": 0.895,
+          "dominio_estimado": 0.897,
+          "error_bkt": 0.13
+        },
+        {
+          "sesion": 15,
+          "dominio_real": 0.92,
+          "dominio_estimado": 0.92,
+          "error_bkt": 0.108
+        },
+        {
+          "sesion": 16,
+          "dominio_real": 0.933,
+          "dominio_estimado": 0.936,
+          "error_bkt": 0.087
+        },
+        {
+          "sesion": 17,
+          "dominio_real": 0.947,
+          "dominio_estimado": 0.945,
+          "error_bkt": 0.072
+        },
+        {
+          "sesion": 18,
+          "dominio_real": 0.958,
+          "dominio_estimado": 0.958,
+          "error_bkt": 0.058
+        },
+        {
+          "sesion": 19,
+          "dominio_real": 0.967,
+          "dominio_estimado": 0.967,
+          "error_bkt": 0.048
+        },
+        {
+          "sesion": 20,
+          "dominio_real": 0.97,
+          "dominio_estimado": 0.973,
+          "error_bkt": 0.037
+        },
+        {
+          "sesion": 21,
+          "dominio_real": 0.977,
+          "dominio_estimado": 0.978,
+          "error_bkt": 0.03
+        },
+        {
+          "sesion": 22,
+          "dominio_real": 0.983,
+          "dominio_estimado": 0.981,
+          "error_bkt": 0.024
+        },
+        {
+          "sesion": 23,
+          "dominio_real": 0.985,
+          "dominio_estimado": 0.986,
+          "error_bkt": 0.019
+        },
+        {
+          "sesion": 24,
+          "dominio_real": 0.989,
+          "dominio_estimado": 0.99,
+          "error_bkt": 0.015
+        },
+        {
+          "sesion": 25,
+          "dominio_real": 0.99,
+          "dominio_estimado": 0.992,
+          "error_bkt": 0.013
+        },
+        {
+          "sesion": 26,
+          "dominio_real": 0.992,
+          "dominio_estimado": 0.994,
+          "error_bkt": 0.01
+        },
+        {
+          "sesion": 27,
+          "dominio_real": 0.993,
+          "dominio_estimado": 0.994,
+          "error_bkt": 0.008
+        },
+        {
+          "sesion": 28,
+          "dominio_real": 0.994,
+          "dominio_estimado": 0.995,
+          "error_bkt": 0.006
+        },
+        {
+          "sesion": 29,
+          "dominio_real": 0.995,
+          "dominio_estimado": 0.997,
+          "error_bkt": 0.006
+        },
+        {
+          "sesion": 30,
+          "dominio_real": 0.995,
+          "dominio_estimado": 0.997,
+          "error_bkt": 0.005
+        },
+        {
+          "sesion": 31,
+          "dominio_real": 0.997,
+          "dominio_estimado": 0.998,
+          "error_bkt": 0.004
+        },
+        {
+          "sesion": 32,
+          "dominio_real": 0.998,
+          "dominio_estimado": 0.999,
+          "error_bkt": 0.003
+        },
+        {
+          "sesion": 33,
+          "dominio_real": 0.998,
+          "dominio_estimado": 0.999,
+          "error_bkt": 0.002
+        },
+        {
+          "sesion": 34,
+          "dominio_real": 0.998,
+          "dominio_estimado": 0.999,
+          "error_bkt": 0.002
+        },
+        {
+          "sesion": 35,
+          "dominio_real": 0.998,
+          "dominio_estimado": 0.999,
+          "error_bkt": 0.002
+        },
+        {
+          "sesion": 36,
+          "dominio_real": 0.999,
+          "dominio_estimado": 0.999,
+          "error_bkt": 0.002
+        },
+        {
+          "sesion": 37,
+          "dominio_real": 0.999,
+          "dominio_estimado": 1.0,
+          "error_bkt": 0.001
+        },
+        {
+          "sesion": 38,
+          "dominio_real": 0.999,
+          "dominio_estimado": 1.0,
+          "error_bkt": 0.001
+        },
+        {
+          "sesion": 39,
+          "dominio_real": 1.0,
+          "dominio_estimado": 0.999,
+          "error_bkt": 0.001
+        },
+        {
+          "sesion": 40,
+          "dominio_real": 1.0,
+          "dominio_estimado": 1.0,
+          "error_bkt": 0.0
+        }
+      ]
+    },
+    "orden_fijo": {
+      "nombre": "Orden fijo",
+      "sesiones_hasta_dominar": {
+        "mediana": 26,
+        "promedio": 22.5,
+        "dominaron_pct": 78.5
+      },
+      "error_bkt_final": 0.015,
+      "curva": [
+        {
+          "sesion": 0,
+          "dominio_real": 0.316,
+          "dominio_estimado": 0.3,
+          "error_bkt": 0.426
+        },
+        {
+          "sesion": 1,
+          "dominio_real": 0.379,
+          "dominio_estimado": 0.356,
+          "error_bkt": 0.401
+        },
+        {
+          "sesion": 2,
+          "dominio_real": 0.44,
+          "dominio_estimado": 0.412,
+          "error_bkt": 0.365
+        },
+        {
+          "sesion": 3,
+          "dominio_real": 0.495,
+          "dominio_estimado": 0.459,
+          "error_bkt": 0.332
+        },
+        {
+          "sesion": 4,
+          "dominio_real": 0.544,
+          "dominio_estimado": 0.505,
+          "error_bkt": 0.304
+        },
+        {
+          "sesion": 5,
+          "dominio_real": 0.581,
+          "dominio_estimado": 0.549,
+          "error_bkt": 0.282
+        },
+        {
+          "sesion": 6,
+          "dominio_real": 0.618,
+          "dominio_estimado": 0.592,
+          "error_bkt": 0.258
+        },
+        {
+          "sesion": 7,
+          "dominio_real": 0.651,
+          "dominio_estimado": 0.624,
+          "error_bkt": 0.235
+        },
+        {
+          "sesion": 8,
+          "dominio_real": 0.683,
+          "dominio_estimado": 0.664,
+          "error_bkt": 0.218
+        },
+        {
+          "sesion": 9,
+          "dominio_real": 0.712,
+          "dominio_estimado": 0.689,
+          "error_bkt": 0.203
+        },
+        {
+          "sesion": 10,
+          "dominio_real": 0.74,
+          "dominio_estimado": 0.716,
+          "error_bkt": 0.187
+        },
+        {
+          "sesion": 11,
+          "dominio_real": 0.76,
+          "dominio_estimado": 0.745,
+          "error_bkt": 0.169
+        },
+        {
+          "sesion": 12,
+          "dominio_real": 0.777,
+          "dominio_estimado": 0.77,
+          "error_bkt": 0.151
+        },
+        {
+          "sesion": 13,
+          "dominio_real": 0.796,
+          "dominio_estimado": 0.789,
+          "error_bkt": 0.139
+        },
+        {
+          "sesion": 14,
+          "dominio_real": 0.812,
+          "dominio_estimado": 0.804,
+          "error_bkt": 0.123
+        },
+        {
+          "sesion": 15,
+          "dominio_real": 0.823,
+          "dominio_estimado": 0.823,
+          "error_bkt": 0.113
+        },
+        {
+          "sesion": 16,
+          "dominio_real": 0.838,
+          "dominio_estimado": 0.835,
+          "error_bkt": 0.107
+        },
+        {
+          "sesion": 17,
+          "dominio_real": 0.85,
+          "dominio_estimado": 0.847,
+          "error_bkt": 0.094
+        },
+        {
+          "sesion": 18,
+          "dominio_real": 0.865,
+          "dominio_estimado": 0.86,
+          "error_bkt": 0.087
+        },
+        {
+          "sesion": 19,
+          "dominio_real": 0.873,
+          "dominio_estimado": 0.87,
+          "error_bkt": 0.081
+        },
+        {
+          "sesion": 20,
+          "dominio_real": 0.88,
+          "dominio_estimado": 0.884,
+          "error_bkt": 0.072
+        },
+        {
+          "sesion": 21,
+          "dominio_real": 0.887,
+          "dominio_estimado": 0.891,
+          "error_bkt": 0.068
+        },
+        {
+          "sesion": 22,
+          "dominio_real": 0.895,
+          "dominio_estimado": 0.9,
+          "error_bkt": 0.058
+        },
+        {
+          "sesion": 23,
+          "dominio_real": 0.9,
+          "dominio_estimado": 0.906,
+          "error_bkt": 0.055
+        },
+        {
+          "sesion": 24,
+          "dominio_real": 0.912,
+          "dominio_estimado": 0.911,
+          "error_bkt": 0.053
+        },
+        {
+          "sesion": 25,
+          "dominio_real": 0.918,
+          "dominio_estimado": 0.917,
+          "error_bkt": 0.05
+        },
+        {
+          "sesion": 26,
+          "dominio_real": 0.922,
+          "dominio_estimado": 0.924,
+          "error_bkt": 0.046
+        },
+        {
+          "sesion": 27,
+          "dominio_real": 0.929,
+          "dominio_estimado": 0.928,
+          "error_bkt": 0.043
+        },
+        {
+          "sesion": 28,
+          "dominio_real": 0.934,
+          "dominio_estimado": 0.934,
+          "error_bkt": 0.04
+        },
+        {
+          "sesion": 29,
+          "dominio_real": 0.938,
+          "dominio_estimado": 0.939,
+          "error_bkt": 0.038
+        },
+        {
+          "sesion": 30,
+          "dominio_real": 0.946,
+          "dominio_estimado": 0.945,
+          "error_bkt": 0.036
+        },
+        {
+          "sesion": 31,
+          "dominio_real": 0.952,
+          "dominio_estimado": 0.949,
+          "error_bkt": 0.034
+        },
+        {
+          "sesion": 32,
+          "dominio_real": 0.955,
+          "dominio_estimado": 0.954,
+          "error_bkt": 0.031
+        },
+        {
+          "sesion": 33,
+          "dominio_real": 0.958,
+          "dominio_estimado": 0.958,
+          "error_bkt": 0.026
+        },
+        {
+          "sesion": 34,
+          "dominio_real": 0.96,
+          "dominio_estimado": 0.962,
+          "error_bkt": 0.023
+        },
+        {
+          "sesion": 35,
+          "dominio_real": 0.964,
+          "dominio_estimado": 0.964,
+          "error_bkt": 0.023
+        },
+        {
+          "sesion": 36,
+          "dominio_real": 0.966,
+          "dominio_estimado": 0.966,
+          "error_bkt": 0.022
+        },
+        {
+          "sesion": 37,
+          "dominio_real": 0.968,
+          "dominio_estimado": 0.968,
+          "error_bkt": 0.019
+        },
+        {
+          "sesion": 38,
+          "dominio_real": 0.97,
+          "dominio_estimado": 0.97,
+          "error_bkt": 0.018
+        },
+        {
+          "sesion": 39,
+          "dominio_real": 0.972,
+          "dominio_estimado": 0.973,
+          "error_bkt": 0.017
+        },
+        {
+          "sesion": 40,
+          "dominio_real": 0.974,
+          "dominio_estimado": 0.974,
+          "error_bkt": 0.015
+        }
+      ]
+    }
+  },
+  "conclusion": "Con el motor adaptativo, la mitad de los aprendices domina las 10 habilidades en 15 sesiones o menos; con el orden fijo, en 26.",
+  "sintetico": true
+}

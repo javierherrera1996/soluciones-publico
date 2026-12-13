@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-085",
+  "titulo": "Un comparendo que llega a la vereda",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "confundido",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.3,
+  "enunciado": "Buenas, les escribo desde la vereda porque me llegó un papel que dice que me pusieron un comparendo por no sé qué del código de policía. Yo no entiendo nada de eso y no sé qué tengo que hacer. ¿Me pueden explicar?",
+  "respuesta_modelo": "Buenas tardes, entiendo su confusión: un papel así asusta si nadie se lo explica. Comparendo es el aviso de una posible multa. Envíeme por aquí una foto del papel y dígame su vereda y la vía más cercana. Hoy le escribo cuál es el primer paso. Le respondo por este chat antes de las 5 p. m. ¿Le sirve este medio?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 42",
+      "texto": "Cuando registre la información, no olvide preguntar el nombre de la vereda, la finca y/o la vía principal más cercana, número del kilómetro y algún lugar relevante para facilitar la ubicación del lugar de residencia",
+      "capitulo": "III",
+      "pagina": 42,
+      "pagina_pdf": 90,
+      "entrada": "III-1.13",
+      "cita": 5
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+      "texto": "No deje que transcurra mucho tiempo sin hablarle al ciudadano o ciudadana, para que no piense que ha perdido comunicación.",
+      "capitulo": "II",
+      "pagina": 22,
+      "pagina_pdf": 46,
+      "entrada": "II-virtual-pautas",
+      "cita": 5
+    }
+  ],
+  "orden": 9
+}

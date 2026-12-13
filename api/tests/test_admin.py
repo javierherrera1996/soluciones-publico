@@ -381,17 +381,26 @@ def test_admin_demo_ve_tapados_los_correos_reales(cliente):
     r = cliente.get("/v1/admin/usuarios")
     assert r.status_code == 200, r.text
     validar("lista_usuarios", r.json())
+    reales = [u["perfil"] for u in r.json()["usuarios"] if not u["perfil"]["es_demo"]]
+    assert reales and all(p["nombre"] == datos.NOMBRE_OCULTO for p in reales)
+    assert {"la***@ejemplo.test", "ma***@ejemplo.test"} <= {p["correo"] for p in reales}
     por_nombre = {u["perfil"]["nombre"]: u["perfil"]["correo"] for u in r.json()["usuarios"]}
-    assert por_nombre["Laura Gómez"] == "la***@ejemplo.test"
-    assert por_nombre["Marta Ruiz"] == "ma***@ejemplo.test"
     assert por_nombre["Admin demo"] == "admin.demo@ejemplo.test"  # las cuentas demo se ven completas
     assert not any(c in {"laura.gomez@ejemplo.test", "marta.ruiz@ejemplo.test"} for c in correos(r))
 
 
-def test_admin_demo_no_busca_por_correo(cliente):
+def test_admin_demo_no_ve_nombres_reales(cliente):
+    como(ADMIN_DEMO)
+    r = cliente.get("/v1/admin/usuarios")
+    assert "Laura" not in r.text and "Marta" not in r.text
+
+
+def test_admin_demo_no_averigua_personas_reales_buscando(cliente):
     como(ADMIN_DEMO)
     assert correos(cliente.get("/v1/admin/usuarios", params={"q": "laura.gomez"})) == []
-    assert correos(cliente.get("/v1/admin/usuarios", params={"q": "Laura"})) == ["la***@ejemplo.test"]
+    assert correos(cliente.get("/v1/admin/usuarios", params={"q": "Laura"})) == []
+    assert correos(cliente.get("/v1/admin/usuarios", params={"q": "persona real"})) == []
+    assert correos(cliente.get("/v1/admin/usuarios", params={"q": "admin demo"})) == ["admin.demo@ejemplo.test"]
 
 
 def test_admin_real_ve_los_correos_completos(cliente):

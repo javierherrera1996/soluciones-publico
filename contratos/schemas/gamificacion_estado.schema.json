@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/gamificacion_estado.schema.json",
+  "title": "GET /v1/gamificacion: XP, nivel, racha, meta diaria y liga de un usuario",
+  "description": "Lo calcula la API con los eventos juego_completado, respuesta_pregunta y fichas_confianza y los casos autoevaluados (SPEC §7.1). También lo devuelve POST /v1/pausa.",
+  "type": "object",
+  "properties": {
+    "xp_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Toda la XP, con las fichas de confianza (1 XP por ficha)."
+    },
+    "xp_semana": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "XP de lunes a hoy (hora de Bogotá), sin fichas: la que cuenta en la liga."
+    },
+    "xp_hoy": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "XP de hoy, sin fichas."
+    },
+    "nivel": {
+      "type": "object",
+      "properties": {
+        "numero": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "xp_desde": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "xp_hasta": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "numero",
+        "xp_desde",
+        "xp_hasta"
+      ],
+      "additionalProperties": false,
+      "description": "El nivel n empieza en 25 × n × (n − 1) XP; xp_hasta es donde empieza el siguiente."
+    },
+    "racha": {
+      "type": "object",
+      "properties": {
+        "dias": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "practico_hoy": {
+          "type": "boolean"
+        },
+        "record": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "dias",
+        "practico_hoy",
+        "record"
+      ],
+      "additionalProperties": false,
+      "description": "Días seguidos con al menos un reto (SPEC §7). 0 si la última práctica fue anteayer o antes."
+    },
+    "meta_diaria": {
+      "type": "object",
+      "properties": {
+        "momentos": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "momento": {
+                "enum": [
+                  "calentamiento",
+                  "reto",
+                  "bonus"
+                ]
+              },
+              "hecho": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "momento",
+              "hecho"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hechos": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "total": {
+          "const": 3
+        },
+        "cumplida": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "momentos",
+        "hechos",
+        "total",
+        "cumplida"
+      ],
+      "additionalProperties": false,
+      "description": "Completar los tres momentos de la sesión de hoy."
+    },
+    "liga": {
+      "type": "object",
+      "properties": {
+        "participa": {
+          "type": "boolean"
+        },
+        "division": {
+          "anyOf": [
+            {
+              "enum": [
+                "bronce",
+                "plata",
+                "oro",
+                "diamante"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "posicion": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "jugadores": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "participa",
+        "division",
+        "posicion",
+        "jugadores"
+      ],
+      "additionalProperties": false,
+      "description": "Resumen de GET /v1/liga. participa es false si la persona decidió no aparecer (D23)."
+    }
+  },
+  "required": [
+    "xp_total",
+    "xp_semana",
+    "xp_hoy",
+    "nivel",
+    "racha",
+    "meta_diaria",
+    "liga"
+  ],
+  "additionalProperties": false
+}

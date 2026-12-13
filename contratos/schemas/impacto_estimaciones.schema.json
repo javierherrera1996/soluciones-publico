@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_estimaciones.schema.json",
+  "title": "Efecto de la invitación y de practicar: ITT, 2SLS (LATE) y primera etapa (sección `estimaciones` de impacto_panel)",
+  "description": "Una entrada por resultado y ronda de seguimiento. El resultado principal es el ITT (efecto de recibir la invitación, Z); el 2SLS es secundario: el efecto en quienes practican más por la invitación (LATE), con D = prácticas completadas (eventos juego_completado y respuesta_pregunta) entre la base y la ronda, instrumentada con Z. Controles: Y_0 (la base) y la entidad. Errores robustos HC1 e IC al 95 %. Índices de 0 a 1.",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/$defs/listo"
+      },
+      {
+        "$ref": "#/$defs/insuficiente"
+      }
+    ]
+  },
+  "$defs": {
+    "coeficiente": {
+      "type": "object",
+      "properties": {
+        "valor": {
+          "type": "number"
+        },
+        "ee": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Error estándar robusto (HC1)."
+        },
+        "ic_bajo": {
+          "type": "number",
+          "description": "Intervalo de confianza al 95 %: valor − 1,96 × ee."
+        },
+        "ic_alto": {
+          "type": "number",
+          "description": "valor + 1,96 × ee."
+        }
+      },
+      "required": [
+        "valor",
+        "ee",
+        "ic_bajo",
+        "ic_alto"
+      ],
+      "additionalProperties": false
+    },
+    "listo": {
+      "type": "object",
+      "properties": {
+        "resultado": {
+          "enum": [
+            "prosocialidad",
+            "confianza_neta",
+            "confiabilidad",
+            "generosidad",
+            "dominio"
+          ]
+        },
+        "ronda": {
+          "enum": [
+            "semana4",
+            "semana8"
+          ]
+        },
+        "estado": {
+          "const": "listo"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 20
+        },
+        "n_z1": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "n_z0": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "promedio_base": {
+          "type": "number",
+          "description": "Promedio de Y_0 en la muestra."
+        },
+        "promedio_ronda": {
+          "type": "number",
+          "description": "Promedio de Y_t en la muestra."
+        },
+        "desviacion": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Desviación estándar de Y_t en la muestra (para pasar a desviaciones estándar)."
+        },
+        "diferencia_practica": {
+          "type": "number",
+          "description": "Promedio de D con Z = 1 menos el promedio con Z = 0 (sin controles)."
+        },
+        "itt": {
+          "$ref": "#/$defs/coeficiente",
+          "description": "El resultado principal. Forma reducida: efecto de haber recibido la invitación (Z) sobre Y_t."
+        },
+        "efecto": {
+          "$ref": "#/$defs/coeficiente",
+          "description": "Secundario. 2SLS (LATE): cambio en Y_t por cada práctica completada más, en quienes practican más por la invitación."
+        },
+        "primera_etapa": {
+          "$ref": "#/$defs/coeficiente",
+          "description": "Cuántas prácticas completadas más hizo quien recibió la invitación (con controles)."
+        },
+        "f_primera_etapa": {
+          "type": "number",
+          "minimum": 0,
+          "description": "F clásica de la primera etapa (Cragg-Donald con un instrumento). Instrumento débil si es menor que 10."
+        },
+        "f_robusta": {
+          "type": "number",
+          "minimum": 0,
+          "description": "La misma prueba con el error robusto HC1."
+        },
+        "mco": {
+          "$ref": "#/$defs/coeficiente",
+          "description": "MCO simple de Y_t sobre D, como referencia: sesgado si quien practica más ya venía mejorando."
+        },
+        "verdadero": {
+          "description": "Solo si todos los datos son sintéticos: el efecto del proceso generador (app/impacto/simulacion.py). Si no, null.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "efecto": {
+                  "type": "number",
+                  "description": "Efecto verdadero de una práctica completada (lo que debe recuperar el 2SLS)."
+                },
+                "itt": {
+                  "type": "number",
+                  "description": "Efecto verdadero de la invitación en esta muestra: efecto por práctica × diferencia_practica."
+                }
+              },
+              "required": [
+                "efecto",
+                "itt"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "resultado",
+        "ronda",
+        "estado",
+        "n",
+        "n_z1",
+        "n_z0",
+        "promedio_base",
+        "promedio_ronda",
+        "desviacion",
+        "diferencia_practica",
+        "itt",
+        "efecto",
+        "primera_etapa",
+        "f_primera_etapa",
+        "f_robusta",
+        "mco",
+        "verdadero"
+      ],
+      "additionalProperties": false
+    },
+    "insuficiente": {
+      "type": "object",
+      "properties": {
+        "resultado": {
+          "enum": [
+            "prosocialidad",
+            "confianza_neta",
+            "confiabilidad",
+            "generosidad",
+            "dominio"
+          ]
+        },
+        "ronda": {
+          "enum": [
+            "semana4",
+            "semana8"
+          ]
+        },
+        "estado": {
+          "const": "insuficiente"
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "n": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "description": "Personas con datos; null si son menos de 10."
+        }
+      },
+      "required": [
+        "resultado",
+        "ronda",
+        "estado",
+        "motivo",
+        "n"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,138 @@
+/* Pregunta del Manual (HAC-46): verdadero o falso que se desliza, escena, chat, caso corto y franja. */
+
+.pregunta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: anywhere; }
+.leccion-avance { display: flex; align-items: center; gap: 12px; }
+.leccion-avance .juego-barra { flex: 1; }
+.leccion-cifra { font-weight: 800; font-size: 15px; white-space: nowrap; color: var(--secundario); }
+
+/* Opciones después de responder: el color siempre va con ✓ / ✗ y texto. */
+.respuesta-boton { display: grid; gap: 6px; }
+.opcion-etiqueta { font-size: 14px; font-weight: 800; }
+.respuesta-boton.opcion-correcta { border-color: var(--verde); background: var(--verde-fondo); }
+.respuesta-boton.opcion-correcta .opcion-etiqueta { color: var(--verde-texto); }
+.respuesta-boton.opcion-mal { border-color: var(--rojo); background: var(--rojo-fondo); }
+.respuesta-boton.opcion-mal .opcion-etiqueta { color: var(--rojo-texto); }
+.respuesta-boton.opcion-apagada { opacity: 0.55; }
+.respuesta-boton:disabled { color: var(--texto); }
+
+/* Escena con imagen */
+.escena { margin: 0; display: grid; gap: 4px; }
+.escena-marco { position: relative; border: 1.5px solid var(--linea); border-radius: 14px; overflow: hidden; }
+.escena-marco img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; cursor: zoom-in; }
+.escena-ampliar { position: absolute; right: 10px; bottom: 10px; min-height: 44px; padding: 4px 14px; border: 1px solid #fff; border-radius: 999px; background: rgba(19, 31, 36, 0.85); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+.escena figcaption { color: var(--secundario); font-size: 13px; }
+.escena-fondo { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(19, 31, 36, 0.85); }
+.escena-dialogo { display: grid; gap: 12px; width: min(1000px, 100%); max-height: 100%; overflow: auto; padding: 14px; border-radius: 16px; background: var(--tarjeta); }
+.escena-dialogo img { width: 100%; height: auto; border-radius: 14px; }
+.escena-alt { color: var(--secundario); font-size: 15px; }
+
+/* Caso corto */
+.caso-corto { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.caso-personaje { font-size: 64px; line-height: 1; }
+.caso-globo { position: relative; padding: 14px 16px; border: 1.5px solid var(--linea); border-radius: 16px; border-top-left-radius: 4px; background: var(--tarjeta); }
+.caso-enunciado { font-size: 19px; }
+
+/* Chat */
+.chat-contexto { padding: 10px 14px; border-radius: 14px; background: var(--fondo); border: 1px dashed var(--linea); }
+.chat-enunciado { font-size: 18px; }
+.charla-emoji { font-size: 32px; line-height: 1; }
+.respuesta-chat { border-color: var(--azul); border-radius: 14px 18px 4px 18px; }
+
+/* Verdadero o falso */
+.vf-tarjeta {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  min-height: 220px;
+  align-content: center;
+  padding: 24px 20px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 24px;
+  background: var(--tarjeta);
+  text-align: center;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transition: transform 220ms ease;
+}
+.vf-arrastrando { transition: none; cursor: grabbing; }
+.vf-bien { border-color: var(--verde); }
+.vf-mal { border-color: var(--rojo); }
+.vf-etiqueta { color: var(--secundario); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.vf-enunciado { font-size: 21px; }
+.vf-ayuda { color: var(--apagado); font-size: 14px; }
+.vf-sello { position: absolute; top: -16px; padding: 2px 10px; border: 1.5px solid; border-radius: 10px; font-weight: 800; letter-spacing: 0.06em; transform: rotate(-8deg); }
+.vf-sello-verdadero { right: 12px; color: var(--verde-texto); border-color: var(--verde); background: var(--verde-fondo); }
+.vf-sello-falso { left: 12px; color: var(--rojo-texto); border-color: var(--rojo); background: var(--rojo-fondo); transform: rotate(8deg); }
+.vf-botones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vf-boton { min-height: 58px; text-align: center; justify-items: center; font-weight: 700; }
+.vf-boton-falso { border-color: var(--rojo); color: var(--rojo-texto); }
+.vf-boton-verdadero { border-color: var(--verde); color: var(--verde-texto); }
+
+/* Franja de retroalimentación */
+.franja { display: grid; gap: 8px; padding: 14px 16px; border: 1.5px solid; border-radius: 16px; }
+.franja-bien { border-color: var(--verde); background: var(--verde-fondo); }
+.franja-mal { border-color: var(--rojo); background: var(--rojo-fondo); }
+.franja-titulo { font-size: 22px; font-weight: 800; }
+.franja-bien .franja-titulo { color: var(--verde-texto); }
+.franja-mal .franja-titulo { color: var(--rojo-texto); }
+.franja-racha { display: inline-block; justify-self: start; padding: 2px 12px; border: 1px solid var(--naranja); border-radius: 999px; background: var(--naranja-fondo); color: var(--naranja-texto); font-weight: 800; animation: racha-salta 500ms ease-out; }
+@keyframes racha-salta {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-tarjeta { transition: none; }
+  .franja-racha { animation: none; }
+}
+
+.franja-comparacion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.franja-comparacion > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--tarjeta);
+}
+
+.franja-comparacion dt { font-weight: 800; }
+.franja-comparacion dd { margin: 4px 0 0; }
+
+.franja-ejemplo {
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+
+.franja-ejemplo summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.franja-ejemplo blockquote {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--azul);
+  background: var(--tarjeta);
+}
+
+@media (max-width: 479px) {
+  .caso-corto { gap: 8px; }
+  .caso-personaje { font-size: 36px; }
+  .caso-globo, .franja { padding-inline: 12px; }
+  .vf-tarjeta { min-height: 170px; padding: 18px 14px; }
+  .vf-boton { padding-inline: 6px; font-size: 0.875rem; }
+}
+
+/* Rediseño visual (13-dic): la franja salta con brillo verde al acertar y tiembla un poco al fallar. */
+.franja-bien { animation: efecto-acierto 620ms var(--ease-salto) backwards; }
+.franja-mal { animation: efecto-error 440ms ease-in-out backwards; }
+.respuesta-boton.opcion-correcta { animation: efecto-acierto 560ms var(--ease-salto) backwards; }
+.respuesta-boton.opcion-mal { animation: efecto-error 420ms ease-in-out backwards; }

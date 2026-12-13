@@ -1,0 +1,87 @@
+{
+  "juego": "que_le_falto",
+  "item_id": "qlf-004",
+  "momento": "calentamiento",
+  "aciertos": 3,
+  "total": 5,
+  "perfecto": false,
+  "opciones": [
+    {
+      "id": "emocion",
+      "texto": "Reconocer su preocupación",
+      "falta": false,
+      "marcada": false,
+      "acierto": true,
+      "habilidad": "empatia"
+    },
+    {
+      "id": "fecha",
+      "texto": "Cuándo le van a responder",
+      "falta": true,
+      "marcada": true,
+      "acierto": true,
+      "habilidad": "gestion_peticiones"
+    },
+    {
+      "id": "quien",
+      "texto": "Quién revisa la solicitud",
+      "falta": false,
+      "marcada": true,
+      "acierto": false,
+      "habilidad": "gestion_peticiones"
+    },
+    {
+      "id": "medio",
+      "texto": "Por dónde le llega la respuesta",
+      "falta": true,
+      "marcada": false,
+      "acierto": false,
+      "habilidad": "gestion_peticiones"
+    },
+    {
+      "id": "frases",
+      "texto": "Frases cortas y fáciles",
+      "falta": false,
+      "marcada": false,
+      "acierto": true,
+      "habilidad": "lenguaje_claro"
+    }
+  ],
+  "explicacion": "Le faltó el plazo: el Manual pide decir la fecha en que se atenderá la solicitud y el medio por el que se le responderá. Sin eso, la persona vuelve a escribir.",
+  "respuesta_mejorada": "Entiendo su preocupación: la novena es pronto y usted necesita saber. Su solicitud ya está registrada y la revisa el área de permisos para eventos en parques. Le respondemos a su correo a más tardar este miércoles, para que alcance a organizarse.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+      "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+      "capitulo": "II",
+      "pagina": 12,
+      "entrada": "II-no-resuelto-inmediato",
+      "cita": 0
+    }
+  ],
+  "habilidades": [
+    {
+      "id": "empatia",
+      "aciertos": 1,
+      "total": 1,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.6316
+    },
+    {
+      "id": "gestion_peticiones",
+      "aciertos": 1,
+      "total": 3,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.4472
+    },
+    {
+      "id": "lenguaje_claro",
+      "aciertos": 1,
+      "total": 1,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.6316
+    }
+  ],
+  "repetido": false
+}

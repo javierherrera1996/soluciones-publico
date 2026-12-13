@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_decision.schema.json",
+  "title": "POST /v1/confianza/decisiones: la decisión de un juego de confianza",
+  "description": "10 fichas por juego. La forma de decision depende del juego (SPEC §4). Una persona decide cada juego una vez por ronda; la cuenta demo puede repetir.",
+  "type": "object",
+  "properties": {
+    "ronda": {
+      "enum": [
+        "base",
+        "semana4",
+        "semana8"
+      ],
+      "description": "base: la primera vez; semana4 y semana8: 28 y 56 días después de la base."
+    },
+    "juego": {
+      "enum": [
+        "dictador",
+        "ultimatum",
+        "confianza",
+        "bienes_publicos"
+      ]
+    },
+    "decision": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "ronda",
+    "juego",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "dictador"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "$ref": "confianza_decision.schema.json#/$defs/dictador"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "ultimatum"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "$ref": "confianza_decision.schema.json#/$defs/ultimatum"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "confianza"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "$ref": "confianza_decision.schema.json#/$defs/confianza"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "bienes_publicos"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "$ref": "confianza_decision.schema.json#/$defs/bienes_publicos"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "dictador": {
+      "title": "Dictador",
+      "type": "object",
+      "properties": {
+        "da": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Fichas que le das a un colega anónimo; te quedas con el resto."
+        }
+      },
+      "required": [
+        "da"
+      ],
+      "additionalProperties": false
+    },
+    "ultimatum": {
+      "title": "Ultimátum",
+      "type": "object",
+      "properties": {
+        "oferta": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Fichas que le ofreces a tu colega; si no las acepta, nadie gana."
+        },
+        "minimo_aceptable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "La oferta más baja que aceptarías de tu colega."
+        }
+      },
+      "required": [
+        "oferta",
+        "minimo_aceptable"
+      ],
+      "additionalProperties": false
+    },
+    "confianza": {
+      "title": "Confianza",
+      "type": "object",
+      "properties": {
+        "envia": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Fichas que envías; llegan triplicadas."
+        },
+        "devuelve": {
+          "type": "object",
+          "properties": {
+            "3": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "6": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "9": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "12": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "15": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "18": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18
+            },
+            "21": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 21
+            },
+            "24": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "27": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 27
+            },
+            "30": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          "required": [
+            "3",
+            "6",
+            "9",
+            "12",
+            "15",
+            "18",
+            "21",
+            "24",
+            "27",
+            "30"
+          ],
+          "additionalProperties": false,
+          "description": "Método de estrategia: cuánto devolverías si te llegan 3, 6, …, 30 fichas (el triple de lo que te envían). Nunca más de lo que te llega."
+        }
+      },
+      "required": [
+        "envia",
+        "devuelve"
+      ],
+      "additionalProperties": false
+    },
+    "bienes_publicos": {
+      "title": "Bienes públicos",
+      "type": "object",
+      "properties": {
+        "aporta": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Fichas que pones en el fondo común del grupo de 4."
+        }
+      },
+      "required": [
+        "aporta"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

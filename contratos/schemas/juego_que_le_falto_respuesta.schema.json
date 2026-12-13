@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_que_le_falto_respuesta.schema.json",
+  "title": "Entrada de POST /v1/juegos/que_le_falto/{id}/respuesta",
+  "type": "object",
+  "properties": {
+    "marcadas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+      },
+      "maxItems": 6,
+      "uniqueItems": true,
+      "description": "Ids de las opciones que la persona tocó como «le faltó». Puede ir vacía."
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "En qué parte de la sesión diaria se jugó; null o ausente si se jugó suelto."
+    }
+  },
+  "required": [
+    "marcadas"
+  ],
+  "additionalProperties": false
+}

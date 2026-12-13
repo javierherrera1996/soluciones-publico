@@ -1,0 +1,8 @@
+{
+  "ronda": "base",
+  "juego": "ultimatum",
+  "decision": {
+    "oferta": 5,
+    "minimo_aceptable": 3
+  }
+}

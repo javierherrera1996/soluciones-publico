@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_la_fila_contenido.schema.json",
+  "title": "Ítem de La fila con el orden correcto (contenido/juegos/la_fila.json y tabla juegos_items)",
+  "description": "Ordenar la fila según la atención prioritaria del Manual: primero las personas con turno prioritario (entre ellas, en cualquier orden) y después el turno regular por orden de llegada (Manual V3, capítulo II, páginas 9 y 10). Cada persona alimenta su habilidad.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^fila-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "contexto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "La escena: dónde y a qué hora, en 1 o 2 frases."
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocolos_atencion",
+          "atencion_diferencial",
+          "gestion_peticiones",
+          "lenguaje_claro",
+          "empatia",
+          "manejo_conflicto",
+          "autocuidado",
+          "orientacion_ciudadania",
+          "trabajo_equipo",
+          "adaptacion_aprendizaje"
+        ],
+        "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "emoji": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Dibujo de la persona (emoji), solo decorativo: la descripción dice quién es."
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Quién es, como lo ve quien asigna turnos. Sin nombres completos."
+          },
+          "dice": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Lo que le dice a quien asigna turnos, si dice algo."
+          },
+          "llegada": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "description": "Orden de llegada a la fila, desde 1."
+          },
+          "prioritaria": {
+            "type": "boolean",
+            "description": "true si le corresponde turno de atención prioritaria según el Manual."
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Por qué sí o por qué no tiene prioridad, en una frase."
+          },
+          "fuente": {
+            "$ref": "fuente.schema.json"
+          },
+          "habilidad": {
+            "enum": [
+              "protocolos_atencion",
+              "atencion_diferencial",
+              "gestion_peticiones",
+              "lenguaje_claro",
+              "empatia",
+              "manejo_conflicto",
+              "autocuidado",
+              "orientacion_ciudadania",
+              "trabajo_equipo",
+              "adaptacion_aprendizaje"
+            ],
+            "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+          }
+        },
+        "required": [
+          "id",
+          "emoji",
+          "descripcion",
+          "dice",
+          "llegada",
+          "prioritaria",
+          "motivo",
+          "fuente",
+          "habilidad"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "regla": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "La regla del Manual que ordena la fila, en lenguaje claro."
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "dificultad_b": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3,
+      "description": "Dificultad inicial (Elo). Regla de GENERAR_CASOS.md §3."
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "aprobado",
+        "descartado"
+      ],
+      "description": "Al usuario solo llegan los aprobados."
+    },
+    "ficticio": {
+      "const": true,
+      "description": "Todo caso es inventado y la app lo dice en pantalla."
+    },
+    "semilla_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 40,
+      "description": "Semilla de docs/contexto/juegos/semillas_casos.jsonl."
+    },
+    "modelo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80,
+      "description": "Modelo que lo generó, o «escrito a mano»."
+    }
+  },
+  "required": [
+    "id",
+    "titulo",
+    "contexto",
+    "habilidades",
+    "personas",
+    "regla",
+    "fuentes",
+    "dificultad_b",
+    "estado",
+    "ficticio"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "semana": "2026-12-07",
+  "cierra": "2026-12-14T05:00:00Z",
+  "participa": false,
+  "division": null,
+  "grupo": null,
+  "cupos": {
+    "suben": 0,
+    "bajan": 0
+  },
+  "jugadores": [],
+  "anterior": null,
+  "hay_sinteticos": false
+}

@@ -1,0 +1,51 @@
+{
+  "fecha": "2026-12-12",
+  "momentos": [
+    {
+      "momento": "calentamiento",
+      "juego": "pregunta_manual",
+      "tipo": "rapido",
+      "habilidad_id": "empatia",
+      "habilidad": "Empatía",
+      "dimension": "socioemocional",
+      "p_dominio": 0.96,
+      "motivo": "repaso",
+      "ruta": "/jugar/pregunta?habilidad=empatia&momento=calentamiento",
+      "estado": "hecho",
+      "xp_doble": false,
+      "cantidad": 3
+    },
+    {
+      "momento": "reto",
+      "juego": "termometro",
+      "tipo": "decidir",
+      "habilidad_id": "manejo_conflicto",
+      "habilidad": "Manejo de conflicto",
+      "dimension": "socioemocional",
+      "p_dominio": 0.4,
+      "motivo": "mas_debil",
+      "ruta": "/jugar/termometro?habilidad=manejo_conflicto&momento=reto",
+      "estado": "hecho",
+      "xp_doble": false,
+      "cantidad": 1
+    },
+    {
+      "momento": "bonus",
+      "juego": "la_fila",
+      "tipo": "rapido",
+      "habilidad_id": "atencion_diferencial",
+      "habilidad": "Atención diferencial",
+      "dimension": "tecnica",
+      "p_dominio": 0.3,
+      "motivo": "mas_debil",
+      "ruta": "/jugar/la-fila?habilidad=atencion_diferencial&momento=bonus",
+      "estado": "hecho",
+      "xp_doble": true,
+      "cantidad": 1
+    }
+  ],
+  "hechos": 3,
+  "total": 3,
+  "completa": true,
+  "pausa_activa": null
+}

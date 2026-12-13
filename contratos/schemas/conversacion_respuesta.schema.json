@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_respuesta.schema.json",
+  "title": "Respuesta de POST /v1/conversaciones/{id}/turnos: el turno de la persona y el del ciudadano",
+  "type": "object",
+  "properties": {
+    "turno_servidor": {
+      "$ref": "conversacion_turno.schema.json"
+    },
+    "turno_ciudadano": {
+      "$ref": "conversacion_turno.schema.json"
+    },
+    "animo": {
+      "$ref": "conversacion_animo.schema.json"
+    },
+    "fin": {
+      "type": "boolean",
+      "description": "true si el ciudadano se despidió o era el último turno: la pantalla ofrece terminar."
+    },
+    "turnos_restantes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "turno_servidor",
+    "turno_ciudadano",
+    "animo",
+    "fin",
+    "turnos_restantes"
+  ],
+  "additionalProperties": false
+}

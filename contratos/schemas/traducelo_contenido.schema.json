@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/traducelo_contenido.schema.json",
+  "title": "contenido/juegos/traducelo_claro.json: las frases del juego Tradúcelo claro",
+  "description": "Formato propuesto en docs/contexto/juegos/formatos/traducelo_claro.schema.json, con fuentes y orden. Se carga con api/scripts/cargar_juegos_ia.py.",
+  "type": "object",
+  "properties": {
+    "frases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^tc-[a-z0-9-]+$"
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contexto": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Quién la dice, a quién y por qué canal, en una frase."
+          },
+          "frase_funcionario": {
+            "type": "string",
+            "minLength": 1,
+            "description": "La frase difícil, máximo 45 palabras."
+          },
+          "problemas": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "jerga",
+                "siglas",
+                "frase_larga",
+                "voz_pasiva",
+                "sin_paso_siguiente",
+                "lenguaje_no_incluyente",
+                "tono_distante"
+              ]
+            }
+          },
+          "datos_obligatorios": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Los datos de la frase original que la versión clara no puede perder."
+          },
+          "version_clara": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Una versión de referencia, frases cortas y trato de «usted»."
+          },
+          "tiempo_s": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 120
+          },
+          "habilidades": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "empatia",
+                "lenguaje_claro",
+                "manejo_conflicto",
+                "gestion_peticiones"
+              ]
+            }
+          },
+          "dificultad_b": {
+            "type": "number",
+            "minimum": -3,
+            "maximum": 3
+          },
+          "fuentes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "fuente.schema.json"
+            },
+            "description": "Citas del Manual, copiadas tal cual."
+          },
+          "orden": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "titulo",
+          "contexto",
+          "frase_funcionario",
+          "problemas",
+          "datos_obligatorios",
+          "version_clara",
+          "tiempo_s",
+          "habilidades",
+          "dificultad_b",
+          "fuentes",
+          "orden"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "frases"
+  ],
+  "additionalProperties": false
+}

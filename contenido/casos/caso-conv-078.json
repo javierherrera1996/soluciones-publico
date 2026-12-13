@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-078",
+  "titulo": "Certificado de propiedad horizontal por teléfono",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "telefono",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Buenas, llamo porque necesito con urgencia el certificado de la propiedad horizontal de mi conjunto y ya me han pasado de una línea a otra. Estoy muy molesta y tengo que entregarlo hoy. ¿Usted sí me va a ayudar?",
+  "respuesta_modelo": "Entiendo su molestia: que la pasen de una línea a otra cuando tiene afán es muy desgastante. Yo me encargo de su solicitud. Si prefiere, puede hablar con tranquilidad y sin que nadie más escuche. Hoy le envío el formulario del certificado a su correo, y la respuesta le llega allí antes del viernes. ¿Le parece bien?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 39",
+      "texto": "Evitar realizar juicios de valor que puedan generar malestar antes, durante o al finalizar la atención.",
+      "capitulo": "III",
+      "pagina": 39,
+      "pagina_pdf": 87,
+      "entrada": "III-1.12",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 38",
+      "texto": "Consultar a la persona si desea ser atendida en el módulo que ha dispuesto la administración distrital para tal fin, el cual cuenta con la infraestructura y condiciones de privacidad y seguridad requeridas",
+      "capitulo": "III",
+      "pagina": 38,
+      "pagina_pdf": 86,
+      "entrada": "III-1.12",
+      "cita": 0
+    }
+  ],
+  "orden": 19
+}

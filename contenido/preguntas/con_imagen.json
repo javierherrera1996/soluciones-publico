@@ -1,0 +1,380 @@
+{
+  "preguntas": [
+    {
+      "id": "i-fila-prioritaria",
+      "tipo": "opcion_multiple",
+      "enunciado": "Mira la escena: la servidora va a llamar al siguiente turno. ¿A quiénes de esta fila les corresponde atención prioritaria?",
+      "imagen": {
+        "url": "/preguntas/fila-prioritaria.webp",
+        "alt": "Una fila frente a una ventanilla de atención. En la fila esperan una mujer embarazada, un señor mayor con bastón, una persona en silla de ruedas y un joven con audífonos de diadema que mira su celular. Detrás de la ventanilla, la servidora levanta la mano para llamar al siguiente turno.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Solo a la persona en silla de ruedas.",
+        "A la mujer embarazada, al señor mayor y a la persona en silla de ruedas.",
+        "A todas las personas de la fila, en el orden en que llegaron.",
+        "Al señor mayor y a la persona en silla de ruedas, pero no a la mujer embarazada."
+      ],
+      "correcta": 1,
+      "explicacion": "Las personas gestantes, las personas mayores y las personas con discapacidad tienen derecho a atención especial y prioritaria. Por lo que muestra la escena, el joven de los audífonos no hace parte de esos grupos.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Mujeres en estado de embarazo, lactantes o personas con niños o niñas de primera infancia.",
+          "capitulo": "II",
+          "pagina": 9,
+          "pagina_pdf": 33,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 7",
+          "texto": "Recibir atención especial y prioritaria para niñas, niños, adolescentes, personas gestantes o personas con niños en brazos, personas con discapacidad, personas mayores",
+          "capitulo": "I",
+          "pagina": 7,
+          "pagina_pdf": 7,
+          "entrada": "I-derechos",
+          "cita": 1
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -1.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-discapacidad-visual",
+      "tipo": "opcion_multiple",
+      "enunciado": "Mira la escena: el servidor guía a la mujer hasta el módulo. ¿Cómo le indica por dónde ir y dónde están las cosas?",
+      "imagen": {
+        "url": "/preguntas/discapacidad-visual.webp",
+        "alt": "Una sala de atención con personas sentadas esperando. Una mujer con bastón blanco y gafas oscuras camina con la mano apoyada en el brazo de un servidor, que la guía sonriendo hacia los módulos.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Con indicaciones verbales claras, como «a su izquierda encuentra…» o «a su derecha está…».",
+        "Le señala con la mano hacia dónde ir.",
+        "Le dice «allá» o «por aquí».",
+        "Camina más rápido, para que ella no tenga que preguntar."
+      ],
+      "correcta": 0,
+      "explicacion": "Con una persona ciega se dan indicaciones verbales claras, como «a su izquierda encuentra» o «a su derecha está», y no «allá», «por aquí» ni señas con la mano. La guía es como en la escena: ella apoya la mano en el brazo de quien guía y caminan sin prisa, sin halarla.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 26",
+          "texto": "utilizando expresiones como: “a su izquierda encuentra”, “a su derecha está” y otras similares",
+          "capitulo": "III",
+          "pagina": 26,
+          "pagina_pdf": 74,
+          "entrada": "III-1.10-visual",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 26",
+          "texto": "evitando utilizar expresiones como “allá”, “por aquí” o señalar con la mano, la cabeza o cualquier otro modo que no sea mediante indicaciones verbales claras.",
+          "capitulo": "III",
+          "pagina": 26,
+          "pagina_pdf": 74,
+          "entrada": "III-1.10-visual",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 26",
+          "texto": "brindar la guía ubicándole la mano sobre su hombro o brazo para facilitar el desplazamiento por el lugar, evitar caminar muy rápido o realizar movimientos fuertes, y por ningún motivo halar a la persona del vestuario o del brazo.",
+          "capitulo": "III",
+          "pagina": 26,
+          "pagina_pdf": 74,
+          "entrada": "III-1.10-visual",
+          "cita": 2
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.4,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-discapacidad-auditiva",
+      "tipo": "opcion_multiple",
+      "enunciado": "Mira la escena: el ciudadano dice algo y la servidora no le entiende. ¿Qué debe hacer?",
+      "imagen": {
+        "url": "/preguntas/discapacidad-auditiva.webp",
+        "alt": "Un hombre sordo está frente a una ventanilla de atención y se señala la oreja. La servidora le habla de frente y lo mira a la cara. Sobre el mostrador, al alcance de su mano, hay una libreta y un lápiz.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Asentir con la cabeza como si hubiera entendido, para no incomodarlo.",
+        "Hablarle más duro y hacer gestos grandes para que le entienda.",
+        "Pedirle que lo repita o, si puede, que lo escriba en la libreta.",
+        "Llamar al siguiente turno y pedirle que vuelva con un intérprete."
+      ],
+      "correcta": 2,
+      "explicacion": "Si no entiende a una persona con discapacidad auditiva, hay que pedirle que lo repita o que lo escriba. No se debe aparentar que se comprendió, y se evitan los gestos exagerados.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 27",
+          "texto": "Si no entiende lo que la persona con discapacidad auditiva está tratando de decir, solicítele que lo repita o si le es posible que lo escriba, no se debe aparentar que ha comprendido lo transmitido",
+          "capitulo": "III",
+          "pagina": 27,
+          "pagina_pdf": 75,
+          "entrada": "III-1.10-auditiva",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 27",
+          "texto": "No realizar gestos exagerados acerca de lo que está explicando, debido a que la información visual cobra especial importancia, es necesario tener cuidado con el uso del lenguaje corporal.",
+          "capitulo": "III",
+          "pagina": 27,
+          "pagina_pdf": 75,
+          "entrada": "III-1.10-auditiva",
+          "cita": 3
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-persona-alterada",
+      "tipo": "opcion_multiple",
+      "enunciado": "Mira la escena: ¿qué debe seguir haciendo la servidora?",
+      "imagen": {
+        "url": "/preguntas/persona-alterada.webp",
+        "alt": "Un punto de atención. De pie frente al mostrador, un ciudadano molesto, con una carpeta en la mano, levanta la voz y gesticula. Al otro lado del mostrador, la servidora está sentada, tranquila, con las manos abiertas y a la vista, y lo escucha.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Ponerse de pie y hablarle igual de fuerte, para que la escuche.",
+        "Cruzar los brazos y mirar la pantalla hasta que él termine.",
+        "Decirle «cálmese» antes de dejarlo seguir hablando.",
+        "Quedarse tranquila, con una postura abierta, y escucharlo sin interrumpir."
+      ],
+      "correcta": 3,
+      "explicacion": "Con una persona alterada, el Manual pide escuchar sin interrumpir, no subir el tono de voz ni mostrar indiferencia, y mantener una postura corporal abierta y receptiva, como la de la servidora.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7-contencion",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+          "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+          "capitulo": "III",
+          "pagina": 59,
+          "pagina_pdf": 107,
+          "entrada": "III-2.7",
+          "cita": 0
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": -0.6,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-celular-en-ventanilla",
+      "tipo": "verdadero_falso",
+      "enunciado": "Mira la escena: si sigue escuchando a la ciudadana, el servidor puede revisar su celular mientras la atiende.",
+      "imagen": {
+        "url": "/preguntas/celular-en-ventanilla.webp",
+        "alt": "Una ventanilla de atención. Una ciudadana explica su caso con un papel en la mano, pero el servidor, sentado al otro lado, mira su celular personal y no levanta la vista para verla.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual pide no distraerse mientras se atiende: no contestar ni chatear en el celular y hacer contacto visual con la persona.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+          "texto": "No distraerse mientras presta servicio a la ciudadanía, especialmente no contestar o chatear en el celular, ni usar audífonos.",
+          "capitulo": "II",
+          "pagina": 11,
+          "pagina_pdf": 35,
+          "entrada": "II-presencial-trato",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 8",
+          "texto": "Hacer contacto visual, evitando mirar con desconfianza.",
+          "capitulo": "II",
+          "pagina": 8,
+          "pagina_pdf": 32,
+          "entrada": "II-presencial-trato",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -1.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-canal-telefonico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Mira la escena: aunque la persona que llama no la ve, la actitud amable de la servidora también se nota por teléfono.",
+      "imagen": {
+        "url": "/preguntas/canal-telefonico.webp",
+        "alt": "Una servidora con diadema telefónica atiende una llamada sentada frente a su computador. Sonríe mientras habla y toma nota en una libreta.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El Manual pide atender las llamadas de manera amable y respetuosa, porque la actitud también se percibe por teléfono.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 16",
+          "texto": "Atender la llamada de manera amable y respetuosa: la actitud también puede ser percibida por teléfono.",
+          "capitulo": "II",
+          "pagina": 16,
+          "pagina_pdf": 40,
+          "entrada": "II-telefonico-pautas",
+          "cita": 4
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -1.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-perro-de-asistencia",
+      "tipo": "opcion_multiple",
+      "enunciado": "Mira la escena: ya se verificaron los requisitos de ingreso del perro. ¿Qué sigue?",
+      "imagen": {
+        "url": "/preguntas/perro-de-asistencia.webp",
+        "alt": "La entrada de un punto de atención. Un hombre llega con un perro de asistencia que lleva puesto su arnés. En la puerta, la vigilante lo saluda y le indica con la mano que siga.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Darle un turno prioritario y dejarlo entrar con el perro por la puerta de acceso preferencial, no por los torniquetes.",
+        "Pedirle que deje el perro amarrado afuera mientras hace el trámite.",
+        "Dejarlo pasar por los torniquetes y darle un turno regular.",
+        "Acariciar al perro para que se sienta en confianza."
+      ],
+      "correcta": 0,
+      "explicacion": "A una persona con animal de asistencia se le da turno prioritario y se le deja entrar por la puerta preferencial. El servidor no toca, ni juega, ni se distrae con el animal.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 17",
+          "texto": "Dar turno de atención prioritaria.",
+          "capitulo": "III",
+          "pagina": 17,
+          "pagina_pdf": 65,
+          "entrada": "III-1.7",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 17",
+          "texto": "Dar ingreso al usuario (a) con su animal por la puerta de acceso preferencial, no por los torniquetes.",
+          "capitulo": "III",
+          "pagina": 17,
+          "pagina_pdf": 65,
+          "entrada": "III-1.7",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 17",
+          "texto": "Como servidor (a); no toque, manipule, juegue o se distraiga con los animales de compañía de asistencia o apoyo emocional",
+          "capitulo": "III",
+          "pagina": 17,
+          "pagina_pdf": 65,
+          "entrada": "III-1.7",
+          "cita": 6
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.4,
+      "estado": "aprobada"
+    },
+    {
+      "id": "i-sala-congestionada",
+      "tipo": "opcion_multiple",
+      "enunciado": "Mira la escena: según el protocolo de congestión, ¿qué puede ofrecerles la servidora a las personas de la fila?",
+      "imagen": {
+        "url": "/preguntas/sala-congestionada.webp",
+        "alt": "Una sala de espera llena de gente y una fila larga. Una servidora con una tableta en la mano camina a lo largo de la fila y habla con las personas para orientarlas.",
+        "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+      },
+      "opciones": [
+        "Que vuelvan otro día, sin darles otra opción.",
+        "Alternativas: otros puntos cercanos, citas para después o los canales virtuales.",
+        "Turno prioritario a quienes lleven más tiempo esperando.",
+        "Atenderlas ahí mismo en la fila, sin turno, para ir más rápido."
+      ],
+      "correcta": 1,
+      "explicacion": "Cuando hay congestión, el Manual pide anunciar con empatía lo que pasa y ofrecer alternativas: puntos cercanos, citas posteriores o canales virtuales. El turno prioritario es para ciertos grupos de población, no para quien lleva más tiempo.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+          "capitulo": "III",
+          "pagina": 56,
+          "pagina_pdf": 104,
+          "entrada": "III-2.4",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Anuncie de manera empática lo que está pasando:",
+          "capitulo": "III",
+          "pagina": 56,
+          "pagina_pdf": 104,
+          "entrada": "III-2.4",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+          "texto": "Atención prioritaria: es aquel turno de atención que se asigna a las personas que hacen parte de uno de los grupos poblacionales que por sus características requieren recibir atención con prioridad.",
+          "capitulo": "II",
+          "pagina": 10,
+          "pagina_pdf": 34,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 4
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -0.2,
+      "estado": "aprobada"
+    }
+  ]
+}

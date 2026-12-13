@@ -1,0 +1,1668 @@
+{
+  "juego": "que_le_falto",
+  "items": [
+    {
+      "id": "qlf-001",
+      "titulo": "Reclamo por maltrato, sin una palabra de comprensión",
+      "canal": "telefono",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Llamo para poner un reclamo. Ayer llegué al punto de atención antes de la hora de cierre y el funcionario no me quiso atender; además me habló de muy mala manera. Me sentí humillado.",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Voy a registrar su reclamo por la atención que recibió ayer. Le dicto su número de radicado para que haga seguimiento. El área encargada revisa lo que pasó y le respondo a su correo a más tardar el viernes. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce cómo se sintió",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer cómo se sintió la persona, que contó que la trataron mal y se sintió humillada. El Manual define la empatía como reconocer, comprender y valorar las emociones de la ciudadanía, con una atención cercana, respetuosa y humana.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Lamento mucho que lo hayan tratado así; entiendo que se sienta humillado. Voy a registrar su reclamo. Le dicto su número de radicado para que haga seguimiento. El área encargada revisa lo que pasó y le respondo a su correo a más tardar el viernes. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -1.0,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-001",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-002",
+      "titulo": "Casetas en el andén y una respuesta enredada",
+      "canal": "digital",
+      "habilidades": [
+        "lenguaje_claro",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Hace meses pusieron unas casetas en el andén de mi cuadra y la gente tiene que caminar por la calle. Ya lo había reportado y no ha pasado nada. ¿Qué van a hacer?",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. En atención a su requerimiento, y una vez surtida la verificación de competencia funcional, el mismo será objeto de traslado interno al área a cargo del espacio público, la cual determinará la procedencia de las actuaciones a que haya lugar. Le dejo aquí su número de radicado. Le escribimos por este chat antes del jueves.",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "claridad",
+          "texto": "Frases cortas y sin enredos",
+          "falta": true,
+          "criterio": "claridad",
+          "habilidad": "lenguaje_claro"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        }
+      ],
+      "explicacion": "Le faltó claridad: todo va en una sola frase larga, con palabras como «competencia funcional» y «procedencia de las actuaciones», que no se entienden a la primera lectura. El Manual pide un lenguaje simple, con palabras comunes y frases cortas en el chat, y evitar las oraciones subordinadas.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Ya leímos su reporte. Lo pasamos al área que cuida el espacio público, que es la encargada de estos casos. Esa área revisa lo de las casetas y decide qué hacer. Le dejo aquí su número de radicado. Le escribimos por este chat antes del jueves.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "evitar las oraciones subordinadas, es decir, aquellas que dependen de una principal y que pueden desconcentrar la información principal",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+          "texto": "Buscar la información, preparar la respuesta y comunicar la información en lenguaje claro mediante frases o Lengua de Señas Colombiana (LSC) cortos que faciliten la fluidez y la comprensión.",
+          "capitulo": "II",
+          "pagina": 22,
+          "entrada": "II-virtual",
+          "cita": 5
+        }
+      ],
+      "dificultad_b": -1.0,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-002",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-003",
+      "titulo": "Un cobro de parqueadero sin un paso para seguir",
+      "canal": "digital",
+      "habilidades": [
+        "orientacion_ciudadania",
+        "empatia",
+        "gestion_peticiones",
+        "protocolos_atencion"
+      ],
+      "enunciado": "Ayer dejé el carro en un parqueadero y me cobraron más de lo que dice el aviso de tarifas de la entrada. Me siento engañada. ¿Qué hago?",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su molestia por ese cobro. Ya registré su queja y le dejo aquí su número de radicado. Le escribimos por este mismo chat a más tardar el miércoles. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "empatia",
+          "texto": "Reconoce su molestia",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "solucion",
+          "texto": "Qué puede hacer ya",
+          "falta": true,
+          "criterio": "solucion",
+          "habilidad": "orientacion_ciudadania"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó decirle qué puede hacer ya para que revisen el cobro, como enviar fotos del recibo y del aviso. El Manual pide informar las actividades pendientes para culminar el requerimiento, y que la respuesta diga qué debe hacer la persona.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su molestia por ese cobro. Ya registré su queja y le dejo aquí su número de radicado. Para revisar el caso, envíe por este chat una foto del recibo y otra del aviso de tarifas. Le escribimos por este mismo chat a más tardar el miércoles. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 23",
+          "texto": "Confirmar con la persona si la información recibida está clara o el trámite fue atendido en su totalidad, e informar sobre actividades pendientes o adicionales a realizar para culminar con su requerimiento.",
+          "capitulo": "II",
+          "pagina": 23,
+          "entrada": "II-virtual",
+          "cita": 9
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Cuerpo: es el apartado en el que se responde de manera directa la solicitud o petición, incluye qué debe hacer o cuáles son los pasos, requisitos o acciones a tomar.",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 3
+        }
+      ],
+      "dificultad_b": -1.0,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-003",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-004",
+      "titulo": "Un permiso para un evento, sin fecha de respuesta",
+      "canal": "digital",
+      "habilidades": [
+        "gestion_peticiones",
+        "empatia",
+        "lenguaje_claro"
+      ],
+      "enunciado": "Pedí permiso para hacer la novena de diciembre en el parque del barrio y nadie me contesta. ¿Me lo dan o no?",
+      "respuesta_colega": "Entiendo su preocupación: la novena es pronto y usted necesita saber. Su solicitud ya está registrada. La revisa el área encargada de los permisos para eventos en parques. Si falta algún documento, el área se lo pedirá.",
+      "opciones": [
+        {
+          "id": "emocion",
+          "texto": "Reconocer su preocupación",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "fecha",
+          "texto": "Cuándo le van a responder",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "quien",
+          "texto": "Quién revisa la solicitud",
+          "falta": false,
+          "criterio": "solucion",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio",
+          "texto": "Por dónde le llega la respuesta",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "frases",
+          "texto": "Frases cortas y fáciles",
+          "falta": false,
+          "criterio": "claridad",
+          "habilidad": "lenguaje_claro"
+        }
+      ],
+      "explicacion": "Le faltó el plazo: el Manual pide decir la fecha en que se atenderá la solicitud y el medio por el que se le responderá. Sin eso, la persona vuelve a escribir.",
+      "respuesta_mejorada": "Entiendo su preocupación: la novena es pronto y usted necesita saber. Su solicitud ya está registrada y la revisa el área de permisos para eventos en parques. Le respondemos a su correo a más tardar este miércoles, para que alcance a organizarse.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -1.0,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-004",
+      "modelo": "escrito a mano"
+    },
+    {
+      "id": "qlf-005",
+      "titulo": "Ocupan su casa y nadie nota su angustia",
+      "canal": "digital",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Unas personas se metieron a una casa mía que estaba desocupada y no se quieren ir. Estoy muy angustiada y no sé a quién acudir.",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Ya registré su caso y lo pasé al equipo que atiende la ocupación de predios. Le dejo aquí su número de radicado. Le escribimos a su correo mañana antes del mediodía con los pasos a seguir. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le escriben",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su angustia",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le escriben",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer la angustia de la persona antes de darle los datos del trámite. El Manual define la empatía como reconocer, comprender y valorar las emociones de la ciudadanía, y recuerda que la actitud también se percibe por escrito.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su angustia: es muy duro que otras personas ocupen su casa. Vamos a ayudarle. Ya registré su caso y lo pasé al equipo que atiende la ocupación de predios. Le dejo aquí su número de radicado. Le escribimos a su correo mañana antes del mediodía con los pasos a seguir. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 21",
+          "texto": "Atienda de manera amable y respetuosa: la actitud también puede ser percibida por medio escrito y por la cámara web.",
+          "capitulo": "II",
+          "pagina": 21,
+          "entrada": "II-virtual-pautas",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.9,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-005",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-008",
+      "titulo": "El certificado que no está listo, y sin fecha",
+      "canal": "ventanilla",
+      "habilidades": [
+        "gestion_peticiones",
+        "empatia",
+        "protocolos_atencion"
+      ],
+      "enunciado": "Es la segunda vez que vengo por mi certificado y me dicen que todavía no está listo. Ya perdí media mañana. ¿Cuándo me lo van a dar?",
+      "respuesta_colega": "Buenos días, le damos la bienvenida al punto de atención de la secretaría. Entiendo que le moleste venir dos veces. Su certificado aún no está listo porque le falta la firma del área que lo expide. Aquí tiene el número de radicado para preguntar por el avance. Le avisamos por mensaje de texto cuando esté listo. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "empatia",
+          "texto": "Reconoce su molestia",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Cómo le van a avisar",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Qué día estará listo",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "saludo",
+          "texto": "El saludo de bienvenida",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó la fecha: explicó por qué el certificado no está listo y cómo le avisarán, pero no cuándo. El Manual pide explicar la razón por la que no se resuelve de inmediato e informar la fecha en que será atendido y el medio por el que se le responderá.",
+      "respuesta_mejorada": "Buenos días, le damos la bienvenida al punto de atención de la secretaría. Entiendo que le moleste venir dos veces. Su certificado aún no está listo porque le falta la firma del área que lo expide. Aquí tiene el número de radicado para preguntar por el avance. Estará listo a más tardar el martes y le avisamos por mensaje de texto. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.9,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-008",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-009",
+      "titulo": "Huecos en la calle del barrio, sin reconocer el cansancio",
+      "canal": "ventanilla",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "La calle de mi barrio está llena de huecos desde hace meses. La semana pasada se me dañó una llanta y los vecinos ya estamos cansados de que nadie haga nada.",
+      "respuesta_colega": "Buenas tardes, le damos la bienvenida al punto de atención de la alcaldía local. Voy a registrar su solicitud para el arreglo de la calle. Aquí tiene su número de radicado. El área de vías revisa el caso y le respondemos a su correo a más tardar el viernes. ¿Le puedo ayudar en algo más? Que tenga buena tarde.",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo de bienvenida",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "nombre-entidad",
+          "texto": "El nombre del punto",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su cansancio",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer el cansancio de la persona y el daño que tuvo: solo tramitó la solicitud. El Manual define la empatía como reconocer, comprender y valorar las emociones y necesidades de la ciudadanía, y pide hacerle saber que tiene toda su atención con frases como «sí, entiendo su situación».",
+      "respuesta_mejorada": "Buenas tardes, le damos la bienvenida al punto de atención de la alcaldía local. Lamento lo de su llanta; entiendo que usted y sus vecinos estén cansados de esperar. Voy a registrar su solicitud para el arreglo de la calle. Aquí tiene su número de radicado. El área de vías revisa el caso y le respondemos a su correo a más tardar el viernes. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+          "texto": "Debe concentrarse en la conversación con la persona y hacerle saber que tiene toda su atención con frases como “sí, entiendo su situación”, “de acuerdo”",
+          "capitulo": "II",
+          "pagina": 11,
+          "entrada": "II-presencial",
+          "cita": 7
+        }
+      ],
+      "dificultad_b": -0.8,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-009",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-010",
+      "titulo": "Una idea para el plan de desarrollo, explicada con jerga",
+      "canal": "telefono",
+      "habilidades": [
+        "lenguaje_claro",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Llamo porque quiero opinar sobre el plan de desarrollo de mi localidad. En mi barrio hace falta un parque y no sé cómo se pide eso.",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Qué bueno que quiera participar. Su iniciativa, una vez consolidada en el marco de los instrumentos de planeación vigentes, será objeto de priorización conforme a los lineamientos aplicables, previa evaluación de viabilidad. Le dicto su número de radicado. Le devuelvo la llamada a este número el jueves en la tarde. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "claridad",
+          "texto": "Palabras sencillas, sin jerga",
+          "falta": true,
+          "criterio": "claridad",
+          "habilidad": "lenguaje_claro"
+        },
+        {
+          "id": "nombre-entidad",
+          "texto": "El nombre de la entidad",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le devuelven la llamada",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó claridad: «instrumentos de planeación», «priorización» y «evaluación de viabilidad» son palabras especializadas que la persona no entiende por teléfono. El Manual pide entregar la información de forma sencilla, clara y precisa, con palabras comunes o explicando las especializadas.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Qué bueno que quiera participar. Voy a registrar su idea del parque. El área de planeación la estudia y mira si se puede incluir en los proyectos de la localidad. Le dicto su número de radicado. Le devuelvo la llamada a este número el jueves en la tarde. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+          "texto": "Responder las preguntas de la ciudadana o ciudadano y entregar toda la información que requiera de forma sencilla, clara y precisa, brindando las alternativas que tiene.",
+          "capitulo": "II",
+          "pagina": 18,
+          "entrada": "II-telefonico",
+          "cita": 9
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.8,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-010",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-012",
+      "titulo": "Un parque descuidado y una respuesta sin fecha",
+      "canal": "telefono",
+      "habilidades": [
+        "gestion_peticiones",
+        "empatia",
+        "protocolos_atencion"
+      ],
+      "enunciado": "Llamo porque el parquecito de mi cuadra está lleno de maleza y un columpio está roto. Me da miedo que un niño se lastime. ¿Ustedes lo pueden arreglar?",
+      "respuesta_colega": "Buenos días, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su preocupación por los niños. Ya registré su solicitud y le dicto el número de radicado para que haga seguimiento. El área de parques revisa el caso y le enviamos la respuesta por mensaje de texto a este celular. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "empatia",
+          "texto": "Reconoce su preocupación",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "plazo",
+          "texto": "Qué día le responden",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó decir cuándo le van a responder: la persona sabe por dónde, pero no qué día. El Manual pide informar la fecha en que su requerimiento será atendido y el medio por el cual se le responderá.",
+      "respuesta_mejorada": "Buenos días, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su preocupación por los niños. Ya registré su solicitud y le dicto el número de radicado para que haga seguimiento. El área de parques revisa el caso y le enviamos la respuesta por mensaje de texto a este celular a más tardar el viernes. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.8,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-012",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-013",
+      "titulo": "Dos llamadas sin respuesta y nadie reconoce el cansancio",
+      "canal": "telefono",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Necesito saber cuántas personas viven en mi localidad para un trabajo de la junta de acción comunal. Ya llamé dos veces y nadie me da razón. Estoy cansada de dar vueltas.",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Esa información la tiene el equipo de estadísticas de la localidad. Ya registré su solicitud y le dicto el número de radicado para que haga seguimiento. Le envío los datos a su correo a más tardar el jueves. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le llegan los datos",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su cansancio",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le llegan los datos",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer el cansancio de la persona, que ya había llamado dos veces sin respuesta. El Manual define la empatía como reconocer, comprender y valorar las emociones de la ciudadanía, y recuerda que la actitud también se percibe por teléfono.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo que esté cansada: ya llamó dos veces y no le dieron razón. Esa información la tiene el equipo de estadísticas. Ya registré su solicitud y le dicto el número de radicado para que haga seguimiento. Le envío los datos a su correo a más tardar el jueves. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 16",
+          "texto": "Atender la llamada de manera amable y respetuosa: la actitud también puede ser percibida por teléfono.",
+          "capitulo": "II",
+          "pagina": 16,
+          "entrada": "II-telefonico-pautas",
+          "cita": 4
+        }
+      ],
+      "dificultad_b": -0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-013",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-014",
+      "titulo": "Un vendedor pregunta por el permiso y recibe jerga",
+      "canal": "digital",
+      "habilidades": [
+        "lenguaje_claro",
+        "protocolos_atencion",
+        "empatia",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Vendo tinto y empanadas en un parque cerca de mi casa. Un funcionario me dijo que necesito un permiso y no sé cómo se pide. De eso vivo y estoy preocupado.",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su preocupación. Le informamos que, en atención a lo consultado y conforme a la normatividad aplicable, la procedencia de lo solicitado se encuentra supeditada a la verificación de las condiciones que para el efecto se establezcan. Le dejo aquí su número de radicado. Le escribimos por este chat antes del viernes.",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su preocupación",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "claridad",
+          "texto": "Frases claras y sin jerga",
+          "falta": true,
+          "criterio": "claridad",
+          "habilidad": "lenguaje_claro"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        }
+      ],
+      "explicacion": "Le faltó claridad: con «supeditada a la verificación de las condiciones», la persona no entiende qué pasa con su permiso. El Manual pide comunicar la información del chat con frases cortas y lenguaje claro, y usar palabras comunes que se entiendan a la primera lectura.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su preocupación. Ya registramos su pregunta. El área que maneja los permisos para vender en el espacio público revisa su caso y le explica qué necesita. Le dejo aquí su número de radicado. Le escribimos por este chat antes del viernes.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+          "texto": "Buscar la información, preparar la respuesta y comunicar la información en lenguaje claro mediante frases o Lengua de Señas Colombiana (LSC) cortos que faciliten la fluidez y la comprensión.",
+          "capitulo": "II",
+          "pagina": 22,
+          "entrada": "II-virtual",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-014",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-015",
+      "titulo": "Vecinos que vigilan una obra, sin un paso claro",
+      "canal": "digital",
+      "habilidades": [
+        "orientacion_ciudadania",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Con unos vecinos estamos pendientes de la obra del parque del barrio, que va muy lenta. ¿Cómo hacemos para que nos muestren el avance de la obra?",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Qué bueno que los vecinos estén pendientes de la obra. Ya registré su pregunta y le dejo aquí su número de radicado. El área de obras de la localidad le responde por este chat a más tardar el jueves. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "solucion",
+          "texto": "Qué debe hacer ahora",
+          "falta": true,
+          "criterio": "solucion",
+          "habilidad": "orientacion_ciudadania"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó decirle qué puede hacer ya para recibir una respuesta completa, como escribir el nombre del parque y lo que quieren saber. El Manual pide informar las actividades pendientes para culminar el requerimiento, y que la respuesta diga qué acciones debe tomar la persona.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Qué bueno que los vecinos estén pendientes de la obra. Ya registré su pregunta y le dejo aquí su número de radicado. Para una respuesta completa, escríbanos aquí el nombre del parque y qué quieren saber. El área de obras le responde por este chat a más tardar el jueves. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 23",
+          "texto": "Confirmar con la persona si la información recibida está clara o el trámite fue atendido en su totalidad, e informar sobre actividades pendientes o adicionales a realizar para culminar con su requerimiento.",
+          "capitulo": "II",
+          "pagina": 23,
+          "entrada": "II-virtual",
+          "cita": 9
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Cuerpo: es el apartado en el que se responde de manera directa la solicitud o petición, incluye qué debe hacer o cuáles son los pasos, requisitos o acciones a tomar.",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 3
+        }
+      ],
+      "dificultad_b": -0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-015",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-016",
+      "titulo": "Un contratista espera su pago y no sabe cuándo le responden",
+      "canal": "digital",
+      "habilidades": [
+        "gestion_peticiones",
+        "protocolos_atencion",
+        "empatia"
+      ],
+      "enunciado": "Soy contratista y entregué mi informe del mes hace dos semanas. Nadie me dice si ya lo aprobaron para el pago y tengo cuentas por pagar.",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su preocupación por el pago. Ya registré su consulta y le dejo aquí su número de radicado. La pasé al área que revisa los informes de los contratistas, que le responderá a su correo. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su preocupación",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Qué día le responden",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó la fecha: la persona sabe que le escribirán a su correo, pero no cuándo. El Manual pide informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su preocupación por el pago. Ya registré su consulta y le dejo aquí su número de radicado. La pasé al área que revisa los informes de los contratistas, que le responderá a su correo a más tardar el miércoles. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-016",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-017",
+      "titulo": "Un andén ocupado y una respuesta sin calidez",
+      "canal": "digital",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Mi vecino cerró el antejardín con una reja y se tomó parte del andén. Mi mamá usa caminador y ya no puede pasar por ahí. Estoy muy cansado de esta situación.",
+      "respuesta_colega": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Ya registré su queja por la ocupación del andén y le dejo aquí su número de radicado. El área de espacio público revisa el caso y le escribimos a su correo a más tardar el viernes. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce cómo se siente",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer el cansancio de la persona y la dificultad de su mamá para pasar. El Manual define la empatía como reconocer, comprender y valorar las emociones y necesidades de la ciudadanía, y recuerda que la actitud también se percibe por escrito.",
+      "respuesta_mejorada": "Buenas tardes, gracias por escribir al chat de atención a la ciudadanía. Entiendo su cansancio, y lamento que su mamá no pueda pasar tranquila por el andén. Ya registré su queja por la ocupación del andén y le dejo aquí su número de radicado. El área de espacio público revisa el caso y le escribimos a su correo a más tardar el viernes. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 21",
+          "texto": "Atienda de manera amable y respetuosa: la actitud también puede ser percibida por medio escrito y por la cámara web.",
+          "capitulo": "II",
+          "pagina": 21,
+          "entrada": "II-virtual-pautas",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.6,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-017",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-018",
+      "titulo": "Copia de un contrato, explicada con tecnicismos",
+      "canal": "ventanilla",
+      "habilidades": [
+        "lenguaje_claro",
+        "protocolos_atencion",
+        "empatia",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Necesito una copia del contrato de la obra del parque de mi barrio. Ya vine dos veces y nadie me explica bien qué tengo que hacer.",
+      "respuesta_colega": "Buenos días, le damos la bienvenida al punto de atención de la alcaldía local. Lamento que haya venido dos veces sin respuesta. La solicitud de reproducción documental se surte previa verificación de la eventual reserva legal que recaiga sobre el expediente contractual, conforme a lo dispuesto para tal efecto. Aquí tiene su número de radicado. Le respondemos a su correo antes del jueves. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo de bienvenida",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "claridad",
+          "texto": "Palabras sencillas, sin tecnicismos",
+          "falta": true,
+          "criterio": "claridad",
+          "habilidad": "lenguaje_claro"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce sus vueltas",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó claridad: «reproducción documental» y «reserva legal que recaiga sobre el expediente» son tecnicismos, y la persona sigue sin entender qué pasa con su copia. El Manual pide ser lo más claro posible al orientar, evitar los tecnicismos y explicar las palabras especializadas.",
+      "respuesta_mejorada": "Buenos días, le damos la bienvenida al punto de atención de la alcaldía local. Lamento que haya venido dos veces sin respuesta. Ya registré su pedido de copia del contrato. Antes de entregarla, el área revisa si tiene datos que la ley no deja compartir. Aquí tiene su número de radicado. Le respondemos a su correo antes del jueves. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Ser lo más claro posible al brindar orientación, evite usar tecnicismos.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-presencial-trato",
+          "cita": 9
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.6,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-018",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-020",
+      "titulo": "Una queja por conflicto de intereses, sin fecha ni medio",
+      "canal": "ventanilla",
+      "habilidades": [
+        "gestion_peticiones",
+        "empatia",
+        "protocolos_atencion"
+      ],
+      "enunciado": "Quiero dejar una queja. El funcionario que revisó mi solicitud es primo del dueño de la empresa que compitió conmigo, y siento que no fue justo.",
+      "respuesta_colega": "Buenos días, le damos la bienvenida al punto de atención de la secretaría. Entiendo su molestia; es válido que quiera que esto se revise. Voy a registrar su queja y la envío al área que revisa la actuación de los funcionarios. Aquí tiene su número de radicado. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "empatia",
+          "texto": "Reconoce su molestia",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "saludo",
+          "texto": "El saludo de bienvenida",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó decir cuándo y por dónde le van a responder la queja. El Manual pide informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+      "respuesta_mejorada": "Buenos días, le damos la bienvenida al punto de atención de la secretaría. Entiendo su molestia; es válido que quiera que esto se revise. Voy a registrar su queja y la envío al área que revisa la actuación de los funcionarios. Aquí tiene su número de radicado. Le respondemos a su correo a más tardar el viernes de la próxima semana. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.6,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-020",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-021",
+      "titulo": "Una semana sin dormir por el ruido, y nadie lo nota",
+      "canal": "ventanilla",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Mis vecinos de arriba ponen música a todo volumen casi todas las noches. Ya hablé con ellos y no hacen caso. Llevo una semana sin dormir y no sé qué más hacer.",
+      "respuesta_colega": "Buenas tardes, le damos la bienvenida al punto de atención de la alcaldía local. Voy a registrar su queja por el ruido. Aquí tiene su número de radicado. El equipo de convivencia revisa el caso y se comunica con usted a su celular a más tardar el jueves. ¿Le puedo ayudar en algo más? Que tenga buena tarde.",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo de bienvenida",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su cansancio",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer el cansancio de la persona, que lleva una semana sin dormir y ya intentó hablar con sus vecinos. El Manual pide reconocer, comprender y valorar sus emociones, y hacerle saber que tiene toda su atención con frases como «sí, entiendo su situación».",
+      "respuesta_mejorada": "Buenas tardes, le damos la bienvenida al punto de atención de la alcaldía local. Entiendo lo agotador que es no poder dormir, y que ya haya intentado hablar con ellos. Voy a registrar su queja por el ruido. Aquí tiene su número de radicado. El equipo de convivencia revisa el caso y se comunica con usted a su celular a más tardar el jueves. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+          "texto": "Debe concentrarse en la conversación con la persona y hacerle saber que tiene toda su atención con frases como “sí, entiendo su situación”, “de acuerdo”",
+          "capitulo": "II",
+          "pagina": 11,
+          "entrada": "II-presencial",
+          "cita": 7
+        }
+      ],
+      "dificultad_b": -0.5,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-021",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-022",
+      "titulo": "El ruido de un bar, explicado con palabras técnicas",
+      "canal": "telefono",
+      "habilidades": [
+        "lenguaje_claro",
+        "protocolos_atencion",
+        "empatia",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Un bar de mi cuadra pone música a todo volumen hasta las tres de la mañana. No puedo dormir y ya estoy cansada. ¿Qué puedo hacer?",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su cansancio. Su queja será trasladada a la dependencia competente para que, en ejercicio de sus funciones de inspección, vigilancia y control, adelante las actuaciones pertinentes respecto del establecimiento. Le dicto su número de radicado. Le devuelvo la llamada el jueves en la tarde. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su cansancio",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "claridad",
+          "texto": "Frases cortas y sin jerga",
+          "falta": true,
+          "criterio": "claridad",
+          "habilidad": "lenguaje_claro"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le devuelven la llamada",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó claridad: una frase larga con «en ejercicio de sus funciones de inspección, vigilancia y control» se pierde al oírla. El Manual pide entregar la información de forma sencilla, clara y precisa, y evitar las oraciones subordinadas que desconcentran la información principal.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su cansancio. Voy a pasar su queja al área que revisa que los negocios cumplan las reglas. Esa área estudia el caso del bar y decide qué hacer. Le dicto su número de radicado. Le devuelvo la llamada el jueves en la tarde. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+          "texto": "Responder las preguntas de la ciudadana o ciudadano y entregar toda la información que requiera de forma sencilla, clara y precisa, brindando las alternativas que tiene.",
+          "capitulo": "II",
+          "pagina": 18,
+          "entrada": "II-telefonico",
+          "cita": 9
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "evitar las oraciones subordinadas, es decir, aquellas que dependen de una principal y que pueden desconcentrar la información principal",
+          "capitulo": "I",
+          "pagina": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 1
+        }
+      ],
+      "dificultad_b": -0.5,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-022",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-023",
+      "titulo": "Un vecino que insulta, sin pasos para la queja",
+      "canal": "telefono",
+      "habilidades": [
+        "orientacion_ciudadania",
+        "protocolos_atencion",
+        "empatia"
+      ],
+      "enunciado": "Mi vecino deja su basura frente a mi puerta y, cuando le reclamo, me insulta. Me dijeron que eso va contra el código de convivencia. ¿Qué puedo hacer?",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo que sea muy incómodo que le respondan con insultos. Esos casos los atiende el equipo de convivencia de la localidad. ¿Le puedo ayudar en algo más? Que tenga buena tarde.",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce cómo se siente",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "nombre-entidad",
+          "texto": "El nombre de la entidad",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "solucion",
+          "texto": "Qué pasos debe seguir",
+          "falta": true,
+          "criterio": "solucion",
+          "habilidad": "orientacion_ciudadania"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó un paso concreto: dijo quién atiende estos casos, pero no cómo hacerle llegar la queja ni qué enviar. El Manual pide explicar los pasos que debe seguir para acceder al trámite y brindar información sobre los documentos y requisitos necesarios.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo que sea muy incómodo que le respondan con insultos. Esos casos los atiende el equipo de convivencia de la localidad. Para que lo revisen, escriba qué pasa y desde cuándo, y envíelo al correo que le dicto ahora. Si tiene fotos, adjúntelas. ¿Le puedo ayudar en algo más? Que tenga buena tarde.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+          "texto": "Explicar los pasos que debe seguir para acceder a su trámite, servicio u otro procedimiento administrativo y brinde información sobre los documentos y requisitos necesarios.",
+          "capitulo": "II",
+          "pagina": 18,
+          "entrada": "II-telefonico-pautas",
+          "cita": 10
+        }
+      ],
+      "dificultad_b": -0.5,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-023",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-024",
+      "titulo": "Un reporte por venta de droga, sin fecha de respuesta",
+      "canal": "telefono",
+      "habilidades": [
+        "gestion_peticiones",
+        "empatia",
+        "protocolos_atencion"
+      ],
+      "enunciado": "En la esquina de mi casa venden droga todos los días y tengo miedo por mis hijos. Quiero que alguien haga algo.",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su miedo por sus hijos. Si hay peligro en este momento, llame a la línea de emergencias. Ya registré su reporte y lo pasé al equipo de seguridad de la localidad. Le dicto su número de radicado. Le enviamos la respuesta por mensaje de texto. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "empatia",
+          "texto": "Reconoce su miedo",
+          "falta": false,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Qué día le responden",
+          "falta": true,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó decir cuándo le van a responder: la persona sabe que le llegará un mensaje de texto, pero no qué día. El Manual pide informar la fecha en que su requerimiento será atendido y el medio por el cual se le responderá.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su miedo por sus hijos. Si hay peligro en este momento, llame a la línea de emergencias. Ya registré su reporte y lo pasé al equipo de seguridad. Le dicto su número de radicado. Le enviamos la respuesta por mensaje de texto a más tardar el miércoles. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": -0.5,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-024",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "qlf-025",
+      "titulo": "Una veeduría desanimada por una obra parada",
+      "canal": "telefono",
+      "habilidades": [
+        "empatia",
+        "protocolos_atencion",
+        "gestion_peticiones"
+      ],
+      "enunciado": "Soy parte de la veeduría de mi barrio. Llevamos meses vigilando la obra del parque, ahora está parada y nadie nos explica por qué. Ya estamos desanimados.",
+      "respuesta_colega": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Voy a registrar su reporte de la obra parada. Le dicto su número de radicado para que hagan seguimiento. El área de obras revisa el caso y le devuelvo la llamada a este número el viernes en la mañana. ¿Le puedo ayudar en algo más?",
+      "opciones": [
+        {
+          "id": "saludo",
+          "texto": "El saludo al empezar",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "radicado",
+          "texto": "Número para hacer seguimiento",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "plazo",
+          "texto": "Cuándo le devuelven la llamada",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "empatia",
+          "texto": "Reconoce su desánimo",
+          "falta": true,
+          "criterio": "empatia",
+          "habilidad": "empatia"
+        },
+        {
+          "id": "medio-respuesta",
+          "texto": "Por dónde le responden",
+          "falta": false,
+          "criterio": "plazo",
+          "habilidad": "gestion_peticiones"
+        },
+        {
+          "id": "despedida",
+          "texto": "Pregunta si necesita algo más",
+          "falta": false,
+          "criterio": null,
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "explicacion": "Le faltó reconocer el desánimo de la veeduría, que lleva meses vigilando la obra. El Manual define la empatía como reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, y recuerda que la actitud también se percibe por teléfono.",
+      "respuesta_mejorada": "Buenas tardes, gracias por llamar a la línea de atención de la alcaldía local. Entiendo su desánimo, y valoro el trabajo de la veeduría. Voy a registrar su reporte de la obra parada. Le dicto su número de radicado para que hagan seguimiento. El área de obras revisa el caso y le devuelvo la llamada a este número el viernes en la mañana. ¿Le puedo ayudar en algo más?",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+          "capitulo": "I",
+          "pagina": 6,
+          "entrada": "I-competencia-empatia",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 16",
+          "texto": "Atender la llamada de manera amable y respetuosa: la actitud también puede ser percibida por teléfono.",
+          "capitulo": "II",
+          "pagina": 16,
+          "entrada": "II-telefonico-pautas",
+          "cita": 4
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-qlf-025",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    }
+  ]
+}

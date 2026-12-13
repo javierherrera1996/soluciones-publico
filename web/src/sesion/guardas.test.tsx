@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import yoAdmin from "../../../contratos/ejemplos/yo.admin.json";
@@ -32,12 +33,14 @@ function Ubicacion() {
 
 function abrir(ruta: string, valor: ValorSesion) {
   render(
-    <ContextoSesion.Provider value={valor}>
-      <MemoryRouter initialEntries={[ruta]}>
-        <Rutas />
-        <Ubicacion />
-      </MemoryRouter>
-    </ContextoSesion.Provider>,
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <ContextoSesion.Provider value={valor}>
+        <MemoryRouter initialEntries={[ruta]}>
+          <Rutas />
+          <Ubicacion />
+        </MemoryRouter>
+      </ContextoSesion.Provider>
+    </QueryClientProvider>,
   );
   return screen.getByTestId("ubicacion").textContent;
 }
@@ -46,9 +49,9 @@ const usuario = yoUsuario as Yo;
 const admin = yoAdmin as Yo;
 
 describe("guardas por rol", () => {
-  it("un usuario que abre /panel vuelve a /inicio", () => {
-    expect(abrir("/panel", sesion(usuario))).toBe("/inicio");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Hola, Laura");
+  it("un usuario que abre /panel vuelve a la sesión de hoy", () => {
+    expect(abrir("/panel", sesion(usuario))).toBe("/sesion");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sesión de hoy");
   });
 
   it("un admin que abre /inicio vuelve a /panel", () => {
@@ -70,7 +73,7 @@ describe("guardas por rol", () => {
   });
 
   it("la raíz manda a cada quien a su ruta inicial", () => {
-    expect(abrir("/", sesion(usuario))).toBe("/inicio");
+    expect(abrir("/", sesion(usuario))).toBe("/sesion");
     cleanup();
     expect(abrir("/", sesion(admin))).toBe("/panel");
     cleanup();
@@ -92,7 +95,7 @@ describe("guardas por rol", () => {
     cleanup();
     abrir("/ingresar", sesion(null, { entrarDemo: vi.fn(async () => {}) }));
     expect(screen.getByRole("button", { name: /probar como usuario/i })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /probar como admin/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /ver panel de administración/i })).toBeTruthy();
   });
 
   it("no muestra «Entrar con Microsoft» sin VITE_INGRESO_MICROSOFT", () => {

@@ -1,0 +1,23 @@
+{
+  "turno_servidor": {
+    "n": 1,
+    "autor": "servidor",
+    "texto": "Entiendo su molestia: la nevera dañada y la comida perdiéndose. Envíeme por este chat la factura y una foto del daño, y hoy antes de las 5 de la tarde le escribo qué sigue.",
+    "animo": null
+  },
+  "turno_ciudadano": {
+    "n": 2,
+    "autor": "ciudadano",
+    "texto": "Bueno, eso ya es algo. Ya le mando la foto de la factura. ¿Y si la tienda no me responde tampoco, ustedes qué hacen?",
+    "animo": {
+      "valor": 50,
+      "nivel": "inquieto"
+    }
+  },
+  "animo": {
+    "valor": 50,
+    "nivel": "inquieto"
+  },
+  "fin": false,
+  "turnos_restantes": 5
+}

@@ -1,0 +1,100 @@
+/* Reel del día. Solo variables del tema: hereda el tema claro u oscuro. */
+.reel-dia-abrir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  max-height: 76px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--morado);
+  border-radius: 14px;
+  background: var(--morado-fondo);
+  color: var(--morado-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.reel-dia-abrir:focus-visible { outline: 3px solid var(--morado-texto); outline-offset: 2px; }
+.reel-dia-mini {
+  flex: none;
+  width: 36px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--oscuro);
+}
+.reel-dia-texto { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.reel-dia-texto strong { font-size: 0.95rem; font-weight: 800; }
+.reel-dia-texto span {
+  font-size: 0.8rem;
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reel-dia-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--morado-texto);
+  color: var(--tarjeta);
+  font-size: 0.9rem;
+}
+
+.reel-dia {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+.reel-dia .reel-dia-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(70vh, 560px);
+  max-height: none;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  background: var(--oscuro);
+}
+.reel-dia figcaption { display: grid; gap: 2px; width: 100%; font-size: 0.85rem; text-align: center; }
+.reel-dia figcaption span { color: var(--secundario); }
+.reel-dia .reel-dia-credito { font-size: 0.75rem; }
+.reel-dia-cerrar {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reel-dia-aviso {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--fondo);
+  color: var(--secundario);
+  font-size: 0.85rem;
+}
+
+/* Subtítulos del .vtt con el mismo aire de la app (el video no los trae quemados). */
+.reel-dia .reel-dia-video::cue {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1b2b4b;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 800;
+}

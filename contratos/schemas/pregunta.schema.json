@@ -23,6 +23,17 @@
       "minLength": 1,
       "maxLength": 1000
     },
+    "imagen": {
+      "oneOf": [
+        {
+          "$ref": "imagen.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Opcional: escena que acompaña el enunciado."
+    },
     "opciones": {
       "type": "array",
       "items": {

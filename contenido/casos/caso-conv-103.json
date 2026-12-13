@@ -1,0 +1,60 @@
+{
+  "id": "caso-conv-103",
+  "titulo": "El chat se quedó en blanco",
+  "habilidades": [
+    "gestion_peticiones",
+    "lenguaje_claro"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "confundido",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.3,
+  "enunciado": "Hola, estaba subiendo en la plataforma mi idea para un proyecto del barrio, de esos de planeación local, y de pronto la página se quedó en blanco. No sé si mi propuesta quedó guardada o si tengo que empezar de nuevo.",
+  "respuesta_modelo": "Entiendo su confusión: no saber si su propuesta quedó guardada preocupa. En este momento estamos presentando una falla temporal en la plataforma. Le pido un momento mientras gestionamos una solución. Ya avisé a mi coordinador. Usted puede esperar aquí, agendar una nueva cita o recibir la respuesta por correo. Si prefiere el correo, le confirmo hoy antes de las 5 p. m. si su propuesta quedó guardada. ¿Cuál prefiere?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+      "texto": "Informe de inmediato a la ciudadanía que: “En este momento estamos presentando una falla temporal en el sistema. Le pido un momento mientras gestionamos una solución.”",
+      "capitulo": "III",
+      "pagina": 54,
+      "pagina_pdf": 102,
+      "entrada": "III-2.2",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+      "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+      "capitulo": "III",
+      "pagina": 54,
+      "pagina_pdf": 102,
+      "entrada": "III-2.2",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+      "texto": "Notificar al coordinador o líder del punto de atención para que se registre la incidencia o dificultad en la mesa de servicio.",
+      "capitulo": "III",
+      "pagina": 54,
+      "pagina_pdf": 102,
+      "entrada": "III-2.2",
+      "cita": 4
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+      "texto": "No deje que transcurra mucho tiempo sin hablarle al ciudadano o ciudadana, para que no piense que ha perdido comunicación.",
+      "capitulo": "II",
+      "pagina": 22,
+      "pagina_pdf": 46,
+      "entrada": "II-virtual-pautas",
+      "cita": 5
+    }
+  ],
+  "orden": 11
+}

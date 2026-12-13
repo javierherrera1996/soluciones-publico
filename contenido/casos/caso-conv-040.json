@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-040",
+  "titulo": "El permiso del puesto en la esquina",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Buenos días, llevo media hora esperando y tengo el puesto de dulces solo en la esquina, me están sacando de ahí y nadie me explica nada. Soy una persona ciega y vengo con mi perra guía, Luna, y necesito que me digan qué hago con mi permiso de venta.",
+  "respuesta_modelo": "Buenos días. Le habla Camila, de frente a usted. Entiendo su molestia: media hora es mucho, y más con su puesto solo. Su permiso se revisa en la ventanilla 4, a su derecha está el mostrador. Le acompaño si usted quiere. Le llega la respuesta a su correo antes del viernes. A Luna no la molestaremos.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 26",
+      "texto": "utilizando expresiones como: “a su izquierda encuentra”, “a su derecha está” y otras similares",
+      "capitulo": "III",
+      "pagina": 26,
+      "pagina_pdf": 74,
+      "entrada": "III-1.10-visual",
+      "cita": 3
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 26",
+      "texto": "Cuando la persona con discapacidad visual tenga perro guía, no lo separe de éste, no lo hale, distraiga, consienta, dé comida o sujete por el arnés",
+      "capitulo": "III",
+      "pagina": 26,
+      "pagina_pdf": 74,
+      "entrada": "III-1.10-visual",
+      "cita": 7
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 25",
+      "texto": "Hablar y prestar atención a la persona que está orientando, a pesar de que no puedan verle, las personas ciegas o con baja visión perciben de dónde procede la fuente de voz",
+      "capitulo": "III",
+      "pagina": 25,
+      "pagina_pdf": 73,
+      "entrada": "III-1.10-visual",
+      "cita": 0
+    }
+  ],
+  "orden": 16
+}

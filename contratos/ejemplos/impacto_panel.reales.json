@@ -1,0 +1,655 @@
+{
+  "generado": "2026-12-13T08:00:00+00:00",
+  "fuente": "reales",
+  "datos_sinteticos": false,
+  "simulacion": false,
+  "aviso": null,
+  "minimo_grupo": 10,
+  "personas": {
+    "total": 18,
+    "sinteticas": 0,
+    "reales": 18
+  },
+  "indices": [
+    {
+      "id": "todas",
+      "nombre": "Todas las entidades",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 18,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.395,
+            "confianza": 0.4611,
+            "confiabilidad": 0.3579,
+            "generosidad": 0.2889,
+            "confianza_neta": 0.1722,
+            "equidad": 0.3944,
+            "minimo_aceptable": 0.2944,
+            "cooperacion": 0.5389,
+            "dominio": 0.3,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 18,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.387,
+            "confianza": 0.4833,
+            "confiabilidad": 0.3648,
+            "generosidad": 0.3,
+            "confianza_neta": 0.1833,
+            "equidad": 0.4111,
+            "minimo_aceptable": 0.2389,
+            "cooperacion": 0.4722,
+            "dominio": null,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 18,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4273,
+            "confianza": 0.5222,
+            "confiabilidad": 0.3757,
+            "generosidad": 0.3222,
+            "confianza_neta": 0.2,
+            "equidad": 0.4611,
+            "minimo_aceptable": 0.2722,
+            "cooperacion": 0.55,
+            "dominio": 0.3,
+            "practica": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "entidad-1",
+      "nombre": "Secretaría de Hacienda",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": null,
+          "pequeno": true,
+          "valores": null
+        },
+        {
+          "ronda": "semana4",
+          "n": null,
+          "pequeno": true,
+          "valores": null
+        },
+        {
+          "ronda": "semana8",
+          "n": null,
+          "pequeno": true,
+          "valores": null
+        }
+      ]
+    },
+    {
+      "id": "entidad-2",
+      "nombre": "Secretaría de Salud",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 14,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.3986,
+            "confianza": 0.4429,
+            "confiabilidad": 0.3586,
+            "generosidad": 0.2929,
+            "confianza_neta": 0.15,
+            "equidad": 0.3857,
+            "minimo_aceptable": 0.2786,
+            "cooperacion": 0.5571,
+            "dominio": 0.3,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 14,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.3874,
+            "confianza": 0.4714,
+            "confiabilidad": 0.3637,
+            "generosidad": 0.3286,
+            "confianza_neta": 0.1429,
+            "equidad": 0.3857,
+            "minimo_aceptable": 0.2286,
+            "cooperacion": 0.4714,
+            "dominio": null,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 14,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4263,
+            "confianza": 0.5071,
+            "confiabilidad": 0.3767,
+            "generosidad": 0.3286,
+            "confianza_neta": 0.1786,
+            "equidad": 0.4571,
+            "minimo_aceptable": 0.2714,
+            "cooperacion": 0.5429,
+            "dominio": 0.3,
+            "practica": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "comparacion": [
+    {
+      "ronda": "base",
+      "z1": {
+        "n": null,
+        "pequeno": true,
+        "valores": null
+      },
+      "z0": {
+        "n": null,
+        "pequeno": true,
+        "valores": null
+      }
+    },
+    {
+      "ronda": "semana4",
+      "z1": {
+        "n": null,
+        "pequeno": true,
+        "valores": null
+      },
+      "z0": {
+        "n": null,
+        "pequeno": true,
+        "valores": null
+      }
+    },
+    {
+      "ronda": "semana8",
+      "z1": {
+        "n": null,
+        "pequeno": true,
+        "valores": null
+      },
+      "z0": {
+        "n": null,
+        "pequeno": true,
+        "valores": null
+      }
+    }
+  ],
+  "distribucion": [
+    {
+      "juego": "dictador",
+      "campo": "da",
+      "ronda": "base",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        5,
+        10,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "dictador",
+      "campo": "da",
+      "ronda": "semana4",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        2,
+        6,
+        5,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "dictador",
+      "campo": "da",
+      "ronda": "semana8",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        5,
+        1,
+        4,
+        4,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "oferta",
+      "ronda": "base",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        0,
+        7,
+        5,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "oferta",
+      "ronda": "semana4",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        0,
+        6,
+        6,
+        4,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "oferta",
+      "ronda": "semana8",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        0,
+        4,
+        3,
+        9,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "minimo_aceptable",
+      "ronda": "base",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        3,
+        2,
+        6,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "minimo_aceptable",
+      "ronda": "semana4",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        5,
+        5,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "minimo_aceptable",
+      "ronda": "semana8",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        3,
+        3,
+        8,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "confianza",
+      "campo": "envia",
+      "ronda": "base",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        2,
+        4,
+        1,
+        6,
+        2,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "confianza",
+      "campo": "envia",
+      "ronda": "semana4",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        2,
+        3,
+        5,
+        2,
+        1,
+        2,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "confianza",
+      "campo": "envia",
+      "ronda": "semana8",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        2,
+        3,
+        3,
+        2,
+        1,
+        5,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "juego": "bienes_publicos",
+      "campo": "aporta",
+      "ronda": "base",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        2,
+        4,
+        6,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "bienes_publicos",
+      "campo": "aporta",
+      "ronda": "semana4",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        0,
+        3,
+        7,
+        3,
+        2,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "bienes_publicos",
+      "campo": "aporta",
+      "ronda": "semana8",
+      "n": 18,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        0,
+        4,
+        1,
+        4,
+        3,
+        4,
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "estimaciones": [
+    {
+      "resultado": "prosocialidad",
+      "ronda": "semana4",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "prosocialidad",
+      "ronda": "semana8",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "confianza_neta",
+      "ronda": "semana4",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "confianza_neta",
+      "ronda": "semana8",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "confiabilidad",
+      "ronda": "semana4",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "confiabilidad",
+      "ronda": "semana8",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "generosidad",
+      "ronda": "semana4",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "generosidad",
+      "ronda": "semana8",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    },
+    {
+      "resultado": "dominio",
+      "ronda": "semana4",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": null
+    },
+    {
+      "resultado": "dominio",
+      "ronda": "semana8",
+      "estado": "insuficiente",
+      "motivo": "No hay personas suficientes en cada lado del sorteo.",
+      "n": 18
+    }
+  ],
+  "poder": {
+    "estado": "insuficiente",
+    "motivo": "Hacen falta 20 personas o más con base, semana 8 y sorteo (10 por lado)."
+  },
+  "atricion": [
+    {
+      "ronda": "semana4",
+      "z1": {
+        "base": null,
+        "con_ronda": null,
+        "atricion": null,
+        "pequeno": true
+      },
+      "z0": {
+        "base": null,
+        "con_ronda": null,
+        "atricion": null,
+        "pequeno": true
+      }
+    },
+    {
+      "ronda": "semana8",
+      "z1": {
+        "base": null,
+        "con_ronda": null,
+        "atricion": null,
+        "pequeno": true
+      },
+      "z0": {
+        "base": null,
+        "con_ronda": null,
+        "atricion": null,
+        "pequeno": true
+      }
+    }
+  ],
+  "gemelos": {
+    "por_entidad": [
+      {
+        "grupo": "Secretaría de Hacienda",
+        "n": null,
+        "pequeno": true,
+        "gemelo": null,
+        "similitud": null,
+        "parecidos": [],
+        "diferencias": []
+      },
+      {
+        "grupo": "Secretaría de Salud",
+        "n": 14,
+        "pequeno": false,
+        "gemelo": null,
+        "similitud": null,
+        "parecidos": [],
+        "diferencias": []
+      }
+    ],
+    "por_canal": [
+      {
+        "grupo": "Ventanilla",
+        "n": null,
+        "pequeno": true,
+        "gemelo": null,
+        "similitud": null,
+        "parecidos": [],
+        "diferencias": []
+      },
+      {
+        "grupo": "Teléfono",
+        "n": null,
+        "pequeno": true,
+        "gemelo": null,
+        "similitud": null,
+        "parecidos": [],
+        "diferencias": []
+      },
+      {
+        "grupo": "Digital",
+        "n": null,
+        "pequeno": true,
+        "gemelo": null,
+        "similitud": null,
+        "parecidos": [],
+        "diferencias": []
+      }
+    ]
+  }
+}

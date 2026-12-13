@@ -1,0 +1,48 @@
+{
+  "juego": "la_fila",
+  "id": "fila-001",
+  "titulo": "Lunes a las 8 en un punto de atención",
+  "habilidades": [
+    "atencion_diferencial",
+    "protocolos_atencion"
+  ],
+  "contexto": "Son las 8:05 de la mañana en un punto de atención. Usted asigna los turnos y ya llegaron cinco personas.",
+  "personas": [
+    {
+      "id": "joven",
+      "emoji": "🧑",
+      "descripcion": "Un joven con audífonos que viene a pedir un certificado.",
+      "dice": "Tengo afán, entro a trabajar a las 9.",
+      "llegada": 1
+    },
+    {
+      "id": "gestante",
+      "emoji": "🤰",
+      "descripcion": "Una mujer embarazada que viene a actualizar sus datos.",
+      "dice": null,
+      "llegada": 2
+    },
+    {
+      "id": "senora",
+      "emoji": "🧓",
+      "descripcion": "Una señora de unos 75 años, con bastón.",
+      "dice": "Vengo a preguntar por un pago.",
+      "llegada": 3
+    },
+    {
+      "id": "senor",
+      "emoji": "👨",
+      "descripcion": "Un señor que viene a radicar una queja por un andén dañado.",
+      "dice": null,
+      "llegada": 4
+    },
+    {
+      "id": "perro",
+      "emoji": "🦮",
+      "descripcion": "Un hombre ciego con su perro de asistencia.",
+      "dice": null,
+      "llegada": 5
+    }
+  ],
+  "ficticio": true
+}

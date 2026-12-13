@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-119",
+  "titulo": "Ruido y administración del conjunto",
+  "habilidades": [
+    "manejo_conflicto",
+    "empatia"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "muy alterado",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": 1.7,
+  "enunciado": "¡Ya no aguanto más! Llevo meses con el vecino de arriba haciendo fiestas hasta las tres de la mañana y la administración del conjunto no hace nada. ¡Nadie me responde y yo no sé ni a quién acudir!",
+  "respuesta_modelo": "Le estoy escuchando atentamente. Comprendo lo que está sintiendo: es normal sentirse así después de meses sin dormir. Hoy mismo registro su queja por el ruido en el formulario y la paso al área de convivencia. Le llega la respuesta a su correo antes del viernes, con el nombre de quien le atenderá.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+      "texto": "“Le estoy escuchando atentamente”",
+      "capitulo": "III",
+      "pagina": 59,
+      "pagina_pdf": 107,
+      "entrada": "III-2.7-contencion",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+      "texto": "“Comprendo lo que está sintiendo”",
+      "capitulo": "III",
+      "pagina": 60,
+      "pagina_pdf": 108,
+      "entrada": "III-2.7-contencion",
+      "cita": 3
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+      "texto": "“Es normal sentirse así en esta situación”",
+      "capitulo": "III",
+      "pagina": 60,
+      "pagina_pdf": 108,
+      "entrada": "III-2.7-contencion",
+      "cita": 2
+    }
+  ],
+  "orden": 23
+}

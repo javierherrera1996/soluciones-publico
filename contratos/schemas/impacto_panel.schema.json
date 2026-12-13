@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_panel.schema.json",
+  "title": "GET /v1/admin/impacto: confianza e impacto, todo agregado (HAC-33 a HAC-36)",
+  "description": "Solo para el admin (también la cuenta demo). Cada número es de un grupo de 10 personas o más; un grupo con menos sale con `pequeno: true` y sin números. Si hay jugadores sintéticos, `datos_sinteticos` es true y `aviso` lo dice; si todos lo son, `simulacion` es true. El resultado principal es el ITT; el 2SLS (LATE) es secundario.",
+  "type": "object",
+  "properties": {
+    "generado": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fuente": {
+      "enum": [
+        "todos",
+        "sinteticos",
+        "reales"
+      ],
+      "description": "Qué jugadores entran: todos, solo los sintéticos o solo los reales (?fuente=)."
+    },
+    "datos_sinteticos": {
+      "type": "boolean"
+    },
+    "simulacion": {
+      "type": "boolean",
+      "description": "true si todos los jugadores son sintéticos: las estimaciones traen el efecto verdadero (`verdadero`). Es una simulación del diseño, no evidencia de impacto."
+    },
+    "aviso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "«Datos sintéticos de demostración» si hay sintéticos; si no, null."
+    },
+    "minimo_grupo": {
+      "const": 10
+    },
+    "personas": {
+      "type": "object",
+      "description": "Personas que jugaron al menos un juego de confianza.",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sinteticas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reales": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total",
+        "sinteticas",
+        "reales"
+      ],
+      "additionalProperties": false
+    },
+    "indices": {
+      "$ref": "impacto_indices.schema.json"
+    },
+    "comparacion": {
+      "$ref": "impacto_comparacion.schema.json"
+    },
+    "distribucion": {
+      "$ref": "impacto_distribucion.schema.json"
+    },
+    "estimaciones": {
+      "$ref": "impacto_estimaciones.schema.json"
+    },
+    "poder": {
+      "$ref": "impacto_poder.schema.json"
+    },
+    "atricion": {
+      "$ref": "impacto_atricion.schema.json"
+    },
+    "gemelos": {
+      "$ref": "impacto_gemelos.schema.json"
+    }
+  },
+  "required": [
+    "generado",
+    "fuente",
+    "datos_sinteticos",
+    "simulacion",
+    "aviso",
+    "minimo_grupo",
+    "personas",
+    "indices",
+    "comparacion",
+    "distribucion",
+    "estimaciones",
+    "poder",
+    "atricion",
+    "gemelos"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "datos_sinteticos": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "aviso": {
+        "const": "Datos sintéticos de demostración"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "aviso": {
+        "type": "null"
+      }
+    }
+  }
+}

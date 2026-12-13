@@ -46,14 +46,14 @@ soluciones/
 | Capa | Tecnología |
 | --- | --- |
 | Back | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, psycopg |
-| Agentes | SDK de Anthropic y LangGraph |
+| Agentes | SDK de Anthropic (`anthropic`): `claude-haiku-5-5` para el ciudadano simulado y `claude-sonnet-5-5` para el evaluador y el chat; sin LangGraph |
 | Motor | numpy (BKT, Elo y LinUCB propios; pyBKT opcional para calibrar) |
 | Front | React, Vite, TypeScript, TanStack Query, MSW para el servidor falso |
 | Base de datos | PostgreSQL con la extensión `vector` (pgvector) |
 | Pruebas | pytest, Vitest, Playwright |
-| Despliegue gratis | Vercel (front y API, dos proyectos del mismo repositorio), Supabase (base, archivos e ingreso), GitHub Actions |
+| Despliegue (hoy) | Vercel, plan Pro (front y API, dos proyectos del mismo repositorio; solo `main` despliega), Supabase (Postgres, ingreso y tareas con `pg_cron` y `pg_net`), GitHub Actions. La API tiene además su imagen en `api/Dockerfile` |
 | Ingreso | Supabase Auth con Google y Microsoft (proveedor `azure`); `@supabase/supabase-js` en el front y `PyJWT` en la API para verificar el token (ver §14) |
-| Producción (propuesta) | Azure: ver PRD, "Arquitectura en Azure" |
+| Producción (propuesta, no desplegada) | Azure (East US 2): Static Web Apps, Container Apps y Jobs, PostgreSQL Flexible con pgvector, Entra ID, Blob con Front Door, Key Vault, Application Insights y Claude en Foundry. Ver PRD, "Arquitectura en Azure", y §12.1 |
 
 ---
 
@@ -77,14 +77,18 @@ Toda la configuración entra por variables de entorno. Nunca en el código.
 | `ANTHROPIC_API_KEY` | API | vacía por defecto; sin ella, `POST /v1/admin/documentos/{id}/generar` responde `NO_DISPONIBLE`. Nunca va al front | Sprint 3 |
 | `VAPID_CLAVE_PUBLICA`, `VAPID_CLAVE_PRIVADA` | API | vacías por defecto; llaves VAPID de las notificaciones push (se generan una vez, p. ej. con `npx web-push generate-vapid-keys`). La pública llega al navegador por `GET /v1/notificaciones/clave`; la privada nunca sale de la API. Sin ellas, la clave y el envío de push responden `NO_DISPONIBLE` y los avisos quedan solo en la app | Sprint 3 |
 | `VAPID_CORREO` | API | vacía por defecto; contacto que exige VAPID, p. ej. `mailto:soporte@ejemplo.test` | Sprint 3 |
+| `MOTOR_DIAS_REPASO` | API | `1,3,7,90` (por defecto): días después de dominar una habilidad en que toca repasarla (§8.3). El de 90 alimenta «Recordación a 3 meses» | Sprint 3 |
+| `MOTOR_HABILIDADES_NUEVAS_POR_DIA` | API | `1` (por defecto): cuántas habilidades nuevas puede empezar una persona en un día, en hora de Bogotá (§8.3). No se aplica a las cuentas demo | Sprint 3 |
 | `CRON_SECRETO` | API | vacía por defecto; el cron lo manda en `X-Cron-Secreto` a `POST /v1/interno/notificaciones/despachar`. Sin ella, esa ruta responde `NO_DISPONIBLE` | Sprint 3 |
+| `POPUP_PROBABILIDAD` | API | `0.5` (por defecto): probabilidad de que el sorteo único de cada persona le asigne la invitación aleatoria a practicar (Z del 2SLS, D17; §7.1) | Sprint 5 |
+| `CONFIANZA_ACTIVA` | API | `true` (por defecto). Con `false`, las rutas de los juegos de confianza responden `NO_DISPONIBLE` (D3); el pop-up y los inicios de práctica siguen | Sprint 5 |
 | `MODEL_RAPIDO` | API | `claude-haiku-5-5` | Sprint 4 |
 | `MODEL_PRECISO` | API | `claude-sonnet-5-5` | Sprint 4 |
 | `LLM_TIMEOUT_S` | API | `20` | Sprint 4 |
 | `ELEVENLABS_API_KEY` | API / reels | — | Sprint 6 |
 | `STORAGE_BUCKET` | API | `reels` (Supabase Storage) | Sprint 6 |
 
-Ambientes en la hackathon: `local` (Docker Compose con Postgres) y `demo` (Vercel + Supabase). Se despliega a `demo` desde `main`.
+Ambientes en la hackathon: `local` (Docker Compose con Postgres) y `demo` (Vercel + Supabase). Se despliega a `demo` desde `main`. **Solo `main` se despliega en Vercel:** `web/vercel.json` y `api/vercel.json` apagan las demás ramas con `git.deploymentEnabled` (`"**": false`, `"main": true`). El 12-dic las vistas previas de los PR de los agentes llenaron en pocas horas el tope de 100 despliegues al día del plan gratis, y producción dejó de actualizarse. Los PR se prueban en GitHub Actions y ya no tienen enlace de vista previa.
 
 Las credenciales de Google y de Microsoft no son variables de la app: se pegan una vez en Supabase → Authentication → Providers (ver §14).
 
@@ -133,7 +137,8 @@ create table admins_iniciales (
 create table habilidades (
   id text primary key,                             -- 'empatia', 'lenguaje_claro', ...
   nombre text not null,
-  criterios jsonb not null                         -- ["empatia","claridad","solucion","plazo"]
+  dimension text not null check (dimension in ('tecnica','socioemocional','estrategica')),  -- 0007
+  criterios jsonb not null                         -- criterios de la rúbrica que cuentan como evidencia
 );
 
 create table casos (
@@ -224,6 +229,7 @@ create table preguntas (                           -- banco de preguntas: format
   grupo text not null check (grupo in ('tecnica','socioemocional','estrategica')),
   habilidad_id text references habilidades(id),
   curso text,                                      -- 'curso-alterado': agrupa el examen de cada curso
+  imagen jsonb,                                    -- opcional (0006): {url, alt, credito}; url es /preguntas/… o https
   documento_id uuid references documentos(id) on delete set null,
   cita_verificada boolean not null default false,  -- la calcula la API (ver §7)
   dificultad_b real not null default 0,            -- Elo de la pregunta
@@ -254,7 +260,7 @@ create table dominio (                             -- motor (§8), por servidor 
   p_dominio real not null default 0.30 check (p_dominio between 0 and 1),   -- BKT P(L)
   theta real not null default 0,                   -- Elo de la persona
   intentos int not null default 0 check (intentos >= 0),
-  dominada_en timestamptz,                         -- para el repaso a 1, 3 y 7 días
+  dominada_en timestamptz,                         -- para el repaso a 1, 3, 7 y 90 días (§8.3)
   actualizado timestamptz not null default now(),
   primary key (servidor_id, habilidad_id)
 );
@@ -341,19 +347,42 @@ create table resultados_juego (
   creado timestamptz not null default now()
 );
 
+-- Migración 0008 (HAC-29). En servidores: sintetico (jugadores de la demo), pop_up_asignado (la Z del 2SLS,
+-- null = aún sin sortear) y pop_up_sorteado.
+create table consentimientos_confianza (
+  servidor_id uuid primary key references servidores(id) on delete cascade,
+  version text not null,
+  aceptado timestamptz not null default now()
+);
 create table decisiones_confianza (
-  id bigserial primary key,
-  servidor_id uuid not null references servidores(id),
+  id bigint generated always as identity primary key,
+  servidor_id uuid not null references servidores(id) on delete cascade,
   ronda text not null check (ronda in ('base','semana4','semana8')),
-  juego text not null check (juego in ('dictador','ultimatum','confianza')),
-  rol text not null,                               -- método de estrategia: decide en ambos roles
-  decision jsonb not null,                         -- {"envia":5} / {"oferta":4,"minimo_aceptable":3} / {"devuelve_por_recibido":{...}}
+  juego text not null check (juego in ('dictador','ultimatum','confianza','bienes_publicos')),
+  decision jsonb not null,                         -- los dos roles (método de estrategia), formas abajo
   sintetico boolean not null default false,
+  creado timestamptz not null default now(),
+  unique (servidor_id, ronda, juego)
+);
+create table resultados_confianza (                -- emparejamiento asíncrono y pago
+  id bigint generated always as identity primary key,
+  decision_id bigint not null unique references decisiones_confianza(id) on delete cascade,
+  contrapartes jsonb not null default '[]',        -- ids de las decisiones con que se emparejó
+  fichas integer not null check (fichas >= 0),
+  detalle jsonb not null default '{}',
   creado timestamptz not null default now()
 );
--- Pop-up aleatorio (D17, HAC-32): el sorteo se guarda una vez por persona (pop_up_asignado,
--- la Z del 2SLS) y cada inicio de práctica guarda su origen ('popup_random' o 'boton_normal').
--- Las columnas exactas llegan con los contratos de HAC-29.
+create table inicios_practica (                    -- D: práctica efectiva acumulada
+  id bigint generated always as identity primary key,
+  servidor_id uuid not null references servidores(id) on delete cascade,
+  origen text not null check (origen in ('popup_random','boton_normal')),
+  creado timestamptz not null default now()
+);
+-- Formas de decision (10 fichas por juego):
+--   dictador:        {"da": 0..10}
+--   ultimatum:       {"oferta": 0..10, "minimo_aceptable": 0..10}
+--   confianza:       {"envia": 0..10, "devuelve": {"3": 0..3, "6": 0..6, ..., "30": 0..30}}  -- lo enviado se triplica
+--   bienes_publicos: {"aporta": 0..10}   -- grupos de 4; si el total llega a 20, se duplica y se reparte igual
 
 -- Sprint 6 --------------------------------------------------------
 create table contenidos (
@@ -395,6 +424,17 @@ La dimensión del vector (`1024`) se fija cuando se elija el modelo de embedding
 
 ---
 
+**Dos ejes (12-dic).** Cada reto responde dos preguntas. *Qué entrena:* una dimensión (técnica, socioemocional o estratégica, las tres de la hoja del reto) y, dentro de ella, una habilidad; cada habilidad pertenece a una sola dimensión (`habilidades.dimension`). *Cómo se juega:* un tipo de juego del PRD (rápido, decidir, producir, medición) y un juego concreto. Las diez habilidades:
+
+| Dimensión | Habilidades |
+| --- | --- |
+| Técnicas | `protocolos_atencion`, `atencion_diferencial`, `gestion_peticiones`, `lenguaje_claro` |
+| Socioemocionales | `empatia`, `manejo_conflicto`, `autocuidado` |
+| Estratégicas | `orientacion_ciudadania`, `trabajo_equipo`, `adaptacion_aprendizaje` |
+
+Una pregunta cerrada entrena una habilidad; un caso o un juego puede entrenar varias, una por criterio de la rúbrica. Todo lo que no es pregunta cerrada entra al BKT por `registrar_aciertos` (`app/motor/servicio.py`). El avance de una dimensión es el promedio de P(L) de sus habilidades. Los juegos de medición (confianza) no entran al motor ni a la liga.
+
+
 ## 5. API
 
 Base: `/v1`. Todas las respuestas son JSON. Toda ruta, salvo `/salud`, `/v1/demo/sesion` y `/v1/interno/*`, exige `Authorization: Bearer <token de Supabase>`. Las de `/v1/interno/*` las llama el cron, no una persona: exigen `X-Cron-Secreto` igual a `CRON_SECRETO` (sin la variable, `NO_DISPONIBLE`; con otro valor, `NO_AUTENTICADO`). Las rutas `/v1/panel/*` y `/v1/admin/*` exigen rol admin; las de práctica, rol usuario (ver §14). Desde el sprint 7 el token sale del tenant de Entra ID de la Alcaldía.
@@ -421,7 +461,7 @@ Base: `/v1`. Todas las respuestas son JSON. Toda ruta, salvo `/salud`, `/v1/demo
 | POST | `/v1/sesiones/{id}/calificar` | 4 | — | `Calificacion` + `EstadoJuego` |
 | GET | `/v1/sesion-del-dia` | 5 | — | `{"calentamiento": Juego, "reto": Juego, "bonus": Juego}` |
 | POST | `/v1/juegos/{juego}/resultado` | 5 | `ResultadoJuego` | `EstadoJuego` |
-| POST | `/v1/confianza/decisiones` | 5 | `DecisionConfianza` | `{"ok": true}` |
+| POST | `/v1/confianza/decisiones` | 5 | `confianza_decision` | `confianza_decision_guardada` (todas las rutas de confianza en §7.1) |
 | GET | `/v1/panel/confianza` | 5 | `?entidad=` | índices agregados (mínimo 10 personas) |
 | GET | `/v1/reels/hoy` | 6 | — | `{"url", "gancho_texto", "fuentes"}` |
 
@@ -432,6 +472,9 @@ Base: `/v1`. Todas las respuestas son JSON. Toda ruta, salvo `/salud`, `/v1/demo
 | GET | `/v1/preguntas/siguiente` | usuario | — | `pregunta` (sin la correcta); `NO_ENCONTRADO` si no hay aprobadas |
 | POST | `/v1/preguntas/{id}/respuesta` | usuario | `respuesta_pregunta` | `resultado_pregunta` |
 | GET | `/v1/dominio` | usuario | — | `dominio` |
+| GET | `/v1/preguntas/siguiente?habilidad=` | usuario | id de una de las diez habilidades | `pregunta` de esa habilidad si las reglas de §8.3 lo permiten; si no, la que toque (§8.5) |
+| GET | `/v1/yo/dominio` | usuario | — | `dominio_dimensiones`: las tres dimensiones con su avance y sus habilidades (§8.5) |
+| GET | `/v1/sesion/hoy` | usuario | — | `sesion_hoy`: calentamiento, reto y bonus con juego, habilidad, ruta y estado (§8.6) |
 | GET | `/v1/admin/preguntas` | admin | `?estado=&origen=&q=` | `lista_preguntas_admin` |
 | POST | `/v1/admin/preguntas` | admin no demo | `nueva_pregunta` | `pregunta_admin` (201) |
 | PATCH | `/v1/admin/preguntas/{id}` | admin no demo | `cambio_pregunta` | `pregunta_admin`; aprobar sin la cita verificada da `VALIDACION` |
@@ -446,6 +489,8 @@ Base: `/v1`. Todas las respuestas son JSON. Toda ruta, salvo `/salud`, `/v1/demo
 | POST | `/v1/notificaciones/suscripcion` | los dos | `suscripcion_push` | 204 sin cuerpo |
 | DELETE | `/v1/notificaciones/suscripcion` | los dos | `suscripcion_push` | 204 sin cuerpo |
 | POST | `/v1/interno/notificaciones/despachar` | cron, con `X-Cron-Secreto` | — | conteo de avisos creados y push enviados (sin contrato: solo lo lee el cron) |
+| GET | `/v1/admin/impacto` | admin (también demo) | — | `impacto_panel` (`?fuente=todos\|sinteticos\|reales`) |
+| GET | `/v1/admin/impacto/csv` | admin (también demo) | — | CSV de los agregados (sin contrato) |
 
 FastAPI genera `openapi.json` en `/openapi.json`; se copia a `contratos/openapi.json` en cada cambio de rutas.
 
@@ -473,7 +518,7 @@ FastAPI genera `openapi.json` en `/openapi.json`; se copia a `contratos/openapi.
 
 Se muestran como ejemplos válidos; el schema formal va en `contratos/schemas/<nombre>.schema.json`. Los del sprint 1 ya están en `contratos/`, con la tabla de rutas en `contratos/README.md`. El `Caso` que entrega la API no trae `respuesta_modelo`; en `contenido/casos/` se escribe con `caso_contenido`, que agrega `respuesta_modelo` y `orden`. Todo caso lleva `canal` (`ventanilla`, `telefono` o `digital`).
 
-**Sprint 3.** Las preguntas usan `pregunta` (lo que ve el usuario, sin la correcta), `pregunta_admin` (todo, con `estado`, `origen`, `grupo`, `cita_verificada` y `dificultad_b`), `nueva_pregunta` y `cambio_pregunta`; cada cita es una `fuente`. Las 25 preguntas de `docs/contexto/datos/cursos_ejemplo.json` caben sin perder datos: `curso` es el id del curso, `grupo` sale de su habilidad («Habilidades Socioemocionales» → `socioemocional`), las fuentes `manual` pasan igual y las demás (`guia_oms`, `modelo_seguimiento`, `reporte_peticiones`) pasan como `otra`, con su tipo en `detalle.tipo_original` y sus campos sueltos (`criterio`, `motivo`, `respuestas`, `periodo`, `archivo`) en `detalle`. Los demás contratos del sprint son `documento`, `dominio`, `notificacion`, `preferencias_notificacion`, `suscripcion_push` y `clave_push`, con sus listas y entradas (ver §5.1).
+**Sprint 3.** Las preguntas usan `pregunta` (lo que ve el usuario, sin la correcta), `pregunta_admin` (todo, con `estado`, `origen`, `grupo`, `cita_verificada` y `dificultad_b`), `nueva_pregunta` y `cambio_pregunta`; cada cita es una `fuente`. Las 25 preguntas de `docs/contexto/datos/cursos_ejemplo.json` caben sin perder datos: `curso` es el id del curso, `grupo` sale de su habilidad («Habilidades Socioemocionales» → `socioemocional`), las fuentes `manual` pasan igual y las demás (`guia_oms`, `modelo_seguimiento`, `reporte_peticiones`) pasan como `otra`, con su tipo en `detalle.tipo_original` y sus campos sueltos (`criterio`, `motivo`, `respuestas`, `periodo`, `archivo`) en `detalle`. Una pregunta puede llevar `imagen` (migración 0006): `url` (ruta del front, `/preguntas/archivo.webp`, o https), `alt` obligatorio y `credito`; las generadas con IA lo dicen y nunca muestran personas reales ni logos de entidades. Los demás contratos del sprint son `documento`, `dominio`, `notificacion`, `preferencias_notificacion`, `suscripcion_push` y `clave_push`, con sus listas y entradas (ver §5.1).
 
 **Caso** (`caso.schema.json`)
 ```json
@@ -526,11 +571,12 @@ Se muestran como ejemplos válidos; el schema formal va en `contratos/schemas/<n
 { "juego": "que_le_falto", "criterio": "plazo", "acierto": true, "puntaje": 1, "datos": { "opcion": "plazo" } }
 ```
 
-**DecisionConfianza** (sprint 5, método de estrategia)
+**DecisionConfianza** (sprint 5, método de estrategia; `contratos/schemas/confianza_decision.schema.json`). La persona decide en los dos papeles a la vez. En confianza, `devuelve` trae los 10 montos que le pueden llegar (3, 6, …, 30), y ninguno pasa de lo recibido.
 ```json
-{ "ronda": "base", "juego": "confianza", "rol": "ambos",
-  "decision": { "envia": 5, "devuelve_por_recibido": { "3": 1, "6": 2, "9": 3, "15": 6, "30": 12 } } }
+{ "ronda": "base", "juego": "confianza",
+  "decision": { "envia": 5, "devuelve": { "3": 1, "6": 2, "9": 3, "12": 4, "15": 5, "18": 6, "21": 7, "24": 8, "27": 9, "30": 10 } } }
 ```
+Las otras formas: dictador `{"da": 0..10}`, ultimátum `{"oferta": 0..10, "minimo_aceptable": 0..10}`, bienes públicos `{"aporta": 0..10}`.
 
 ---
 
@@ -544,8 +590,86 @@ Se muestran como ejemplos válidos; el schema formal va en `contratos/schemas/<n
 
 **Banco de preguntas** (sprint 3): al usuario solo llegan las `aprobada`. Las que propone la IA nacen en `borrador` y las aprueba siempre una persona (D22); las semillas y las que escribe un admin pueden nacer aprobadas. `cita_verificada` la calcula la API y nunca la manda el front: es `true` si cada fuente de tipo `documento` trae un `texto` que aparece literal en su documento (`api/app/preguntas/citas.py`: se ignoran mayúsculas, espacios y saltos de línea, comillas y guiones tipográficos; una tilde, una palabra o un número distintos ya no cuentan, y una cita de menos de 12 caracteres no prueba nada); las semillas (su script ya copió el texto exacto) y las que escribe un admin sin citar un documento quedan en `true`. Una pregunta sin la cita verificada queda «sin cita» y no se puede aprobar: la base lo impide y la API responde `VALIDACION`.
 
+**Habilidad y grupo de una pregunta** (migración 0009): toda pregunta aprobada entrena una de las diez habilidades de la tabla `habilidades` y su `grupo` es la dimensión de esa habilidad (técnica, socioemocional o estratégica). La API y `api/scripts/cargar_preguntas.py` lo derivan, y la base lo garantiza con un disparador y con `preguntas_aprobada_con_habilidad_check`. Al crear, la habilidad es obligatoria; un borrador de la IA puede seguir sin ella, pero no se aprueba hasta tenerla.
+
 **Acierto para el motor:** puntaje ≥ 0,7 en un criterio cuenta como acierto. Calificaciones con `incierto = true` mueven el BKT a la mitad (ver 8.1).
 
+### 7.2 Hábito, liga, pausa activa e indicadores oficiales (HAC-39, 41, 43, 44)
+
+Todo se calcula al leer, con los eventos `juego_completado`, `respuesta_pregunta` y `fichas_confianza` y los casos autoevaluados (`api/app/gamificacion/reglas.py`). La racha y la XP se copian a la tabla `juego`, así que `GET /v1/juego` y `GET /v1/yo` siguen iguales y coinciden.
+
+- **XP:** 10 por juego completado (o caso autoevaluado), 5 por pregunta acertada, el doble en el momento `bonus`. Bonus de racha en la primera práctica del día: 5 por cada día seguido después del primero, hasta 20. La pausa activa da 5 XP una vez al día. Las fichas de confianza suman 1 XP cada una solo a `xp_total`, nunca a la liga. Los juegos de medición (dictador, ultimátum, confianza, bienes públicos) no dan XP.
+- **Nivel:** el nivel n empieza en 25 × n × (n − 1) XP.
+- **Meta diaria:** completar los tres momentos de la sesión de hoy (calentamiento, reto y bonus).
+- **Liga:** grupos de 20 por división (bronce, plata, oro, diamante), por semana de lunes a domingo (Bogotá). Al cerrar suben los primeros ⌈n/4⌉ con XP y bajan los últimos ⌈n/4⌉ (no en bronce, ni en grupos de menos de 8). Lo que falte para 20 se llena con jugadores sintéticos (`servidores.sintetico`), marcados «jugador de ejemplo»; su XP sale de su id. Tablas `liga_semanal` y `preferencias_juego` (migración 0013).
+- **Ranking opcional (D23):** cada persona decide si aparece (`PATCH /v1/liga/preferencia`). Por defecto aparece con su alias. Quien no aparece sale de la liga: nadie ve su alias ni su XP y no ve el grupo; su racha y su XP siguen.
+- **Pausa activa** (`/pausa`, tipo «pausa», no se califica): 1 minuto de respiración 4-4-4 y un estiramiento. `POST /v1/pausa` deja `juego_completado` con `juego: "pausa_activa"`, sin aciertos. Decisión: no mueve el BKT de `autocuidado` (una pausa no dice si la persona sabe cuidarse); solo cuenta como práctica en el panel. No cuenta para la racha; sí para la meta si llega con `?momento=`.
+- **Animaciones:** XP que vuela al contador, llama de la racha que crece, confeti al cumplir la meta y aviso de nivel nuevo. Sin movimiento si el sistema pide reducirlo.
+
+**Panel de aprendizaje** (`/admin/aprendizaje`, `GET /v1/panel/aprendizaje` y `.csv`): solo agregados de 10 personas o más; un grupo menor sale como «grupo pequeño». Ningún puntaje sirve para evaluar el desempeño. Los jugadores sintéticos entran por defecto con el aviso «Datos sintéticos de demostración» (`?sinteticos=excluir` los quita); su práctica se deriva de su id y no se escribe en la base.
+
+**Indicadores oficiales del reto** (arriba del panel; cada uno con valor, denominador, período y estado «dato real», «datos sintéticos de demostración» o «pendiente de medir»):
+
+1. **Uso activo mensual:** porcentaje de personas habilitadas (con perfil de usuario) que practicaron al menos una vez en los últimos 30 días.
+2. **Recordación a 3 meses:** porcentaje de aciertos en los repasos de 90 días (eventos con `repaso_dias = 90`).
+3. **Cuidadores recurrentes** (definición propuesta, por acordar con la Secretaría): de quienes alcanzaron un logro previo (alguna habilidad con P(L) ≥ 0,95, `dominio.dominada_en`) hace 4 semanas o más, el porcentaje que practicó al menos un día en cada una de las 4 semanas siguientes.
+4. **Satisfacción laboral, antes y después:** encuesta voluntaria de 3 ítems de 1 a 5 («Me siento preparado/a para atender casos difíciles», «Siento que mi trabajo de atención a la ciudadanía es valorado», «En general, estoy satisfecho/a con mi trabajo»). Sale al terminar la primera sesión y luego cada 4 semanas; cada ítem se puede saltar y toda la encuesta se puede dejar para después. El panel muestra la variación del promedio entre la primera respuesta y la última. Tabla `encuesta_satisfaccion` (migración 0013), rutas `GET` y `POST /v1/gamificacion/encuesta`. Para la demo, `api/scripts/sembrar_satisfaccion.py` siembra respuestas solo para servidores sintéticos.
+
+### 7.1 Juegos de confianza y pop-up aleatorio (sprint 5, `api/app/confianza/`)
+
+Miden; no enseñan ni se califican. No entran al motor ni a la liga. Solo juega el rol usuario (el admin recibe `SIN_PERMISO`; la cuenta demo de usuario sí juega). Cada persona ve y escribe solo lo suyo: su servidor sale de su perfil, nunca del front.
+
+| Método | Ruta | Entrada | Salida |
+| --- | --- | --- | --- |
+| GET | `/v1/confianza/estado` | — | `confianza_estado`: consentimiento (con el texto y su versión), ronda disponible, juegos hechos y pendientes, rondas |
+| POST | `/v1/confianza/consentimiento` | `confianza_consentimiento` | `confianza_estado`; otra versión da `VALIDACION` |
+| POST | `/v1/confianza/decisiones` | `confianza_decision` | `confianza_decision_guardada`; sin consentimiento, `SIN_PERMISO`; otra ronda, `VALIDACION` |
+| GET | `/v1/confianza/resultados` | — | `confianza_resultados` (antes paga lo que ya esté listo) |
+| GET | `/v1/confianza/popup` | — | `confianza_popup` (la primera vez sortea la Z) |
+| POST | `/v1/confianza/popup/visto` | — | 204; evento `popup_mostrado` |
+| POST | `/v1/confianza/popup/respuesta` | `confianza_popup_respuesta` | 204; evento `popup_respuesta` |
+| POST | `/v1/practica/inicio` | `confianza_inicio_practica` | 204; fila en `inicios_practica` |
+| POST | `/v1/interno/confianza/emparejar` | cron (`X-Cron-Secreto`) | `{"resultados": n}`, sin contrato |
+
+**Juegos** (10 fichas cada uno, método de estrategia):
+- **Dictador:** gana `10 − da + lo que le dio su colega`.
+- **Ultimátum:** como proponente gana `10 − oferta` si `oferta ≥ mínimo del colega`, si no 0. Como respondedor gana la oferta del colega si es ≥ su mínimo, si no 0.
+- **Confianza:** lo enviado llega triplicado. Como quien envía gana `10 − envía + lo que el colega devuelve por 3·envía`. Como quien recibe gana `3·lo recibido − lo que devuelve`.
+- **Bienes públicos:** grupos de 4. Si el total llega a 20, el fondo es el doble y a cada uno le toca `⌈fondo / 4⌉`; si no, se pierde. Gana `10 − aporta + su parte`.
+
+Cada resultado se guarda en `resultados_confianza` (`fichas`, `detalle` con los dos papeles y `contraparte`, y los ids de las decisiones contrapartes) con una explicación corta.
+
+**Rondas:** `base` la primera vez; `semana4` y `semana8` abren 28 y 56 días después de la primera decisión de la base, en fecha de Bogotá. Cada juego se decide una vez por ronda: repetirlo devuelve la decisión guardada. La cuenta demo juega cualquier ronda, puede repetir (se reemplaza la decisión y su resultado) y ve el resultado al instante.
+
+**Emparejamiento** (asíncrono, anónimo e idempotente; corre al pedir estado o resultados y en el cron diario):
+- Una decisión se paga desde el día siguiente en Bogotá; la de la demo, al instante.
+- Las contrapartes son colegas de otra entidad: primero decisiones reales pendientes de la misma ronda (se pagan en los dos sentidos), luego reales ya pagadas, luego jugadores sintéticos (`servidores.sintetico`) de la misma ronda y luego de otra.
+- Si no hay nadie, entra un sintético de respaldo generado.
+- La demo nunca es contraparte de nadie.
+- `contraparte` dice `colega`, `sintetico` o `mixto`, y la pantalla lo muestra.
+
+**Fichas:** cada ficha da 1 XP de bonus. Se registra con el evento `fichas_confianza` (`{decision_id, ronda, juego, fichas, xp, contraparte}`). No cuenta para la liga ni para el motor.
+
+**Consentimiento:** el texto lo sirve la API, con versión (`api/app/confianza/textos.py`), y se guarda en `consentimientos_confianza`. Si la versión cambia, hay que aceptar de nuevo.
+
+**Pop-up aleatorio (D17), el instrumento del 2SLS:**
+- **Asignación.** La primera vez que se consulta el pop-up, se sortea `servidores.pop_up_asignado` con `POPUP_PROBABILIDAD` y se guarda `pop_up_sorteado`. El sorteo se hace una sola vez. La cuenta demo queda con Z = 1 y debe excluirse del análisis.
+- **Cuándo sale.** A quien tiene Z = 1, al abrir la app, como mucho una vez al día en Bogotá.
+  - Nunca sale en `/confianza` ni sobre el consentimiento.
+  - Tampoco el día en que la persona jugó parte de una ronda de confianza sin terminarla.
+  - La demo no tiene el límite diario; el front la muestra una vez por pestaña.
+- **Texto neutro.** «¿Practicamos 5 minutos ahora?» con «Sí, vamos» y «Ahora no». No menciona el estudio, la medición ni la confianza: si el pop-up influyera por otra vía que no fuera la práctica, el 2SLS dejaría de valer.
+- **«Sí, vamos»** abre `/sesion?origen=popup_random`, y esa pantalla llama `POST /v1/practica/inicio`.
+
+**Eventos del análisis** (cada paso por separado):
+
+| Paso | Dónde queda |
+| --- | --- |
+| Asignación (Z) | `servidores.pop_up_asignado`, `pop_up_sorteado` |
+| Exposición | evento `popup_mostrado` (`{"pop_up_asignado": true}`) |
+| Aceptación | evento `popup_respuesta` (`{"acepto": true}` o `{"acepto": false}`) |
+| Práctica iniciada (D) | `inicios_practica` con `origen` `popup_random` o `boton_normal` |
+| Práctica completada | eventos de juego completado (los registra la práctica) |
 ---
 
 ## 8. Motor adaptativo (`api/app/motor/`)
@@ -570,6 +694,13 @@ def actualizar_bkt(p: float, acierto: bool, incierto: bool = False,
 
 `GET /v1/dominio` muestra cada habilidad con su `nivel`: `aprendiendo` si `p_dominio < 0.60`, `en_camino` desde 0,60 y `dominada` desde 0,95. Se guarda en `dominio.p_dominio` (con `intentos` y `dominada_en`); con preguntas, acierto es elegir la correcta.
 
+Cómo lo usa la API (sprint 3, `api/app/motor/servicio.py`):
+
+- **Pregunta respondida** (`POST /v1/preguntas/{id}/respuesta`): un intento en la habilidad de la pregunta. Mueve `p_dominio` (BKT), `theta` (Elo de la persona) y `preguntas.dificultad_b` (Elo de la pregunta), guarda la fila en `respuestas_preguntas` y deja un evento `respuesta_pregunta` en `eventos` con `pregunta_id`, `habilidad_id`, `curso`, `correcta`, `repaso_dias` (si fue un repaso vencido, §8.3), `p_dominio_antes` y `p_dominio_despues`. Una pregunta sin habilidad (`habilidad_id` null) solo guarda la respuesta y el evento. Si la persona ya respondió esa pregunta en los últimos 7 días (un reintento del front, o una pregunta que el selector no le dio), devuelve el resultado sin guardar ni mover nada.
+- **Autoevaluación de un caso** (sprint 1, `POST /v1/respuestas/{id}/autoevaluacion`): por cada habilidad del caso, cada criterio de esa habilidad (`habilidades.criterios`) es un intento, en el orden de esa lista, y un puntaje de 0,7 o más es acierto (§7). Solo mueve el BKT: sin dificultad de reto, el Elo no cambia. Con la semilla de hoy, las cuatro habilidades tienen los cuatro criterios, así que un caso con todo en 1 deja la habilidad dominada (de 0,30 a 0,997); acotar los criterios de cada habilidad (D1) lo hace más lento sin tocar el código.
+- `intentos` cuenta los intentos del BKT. `dominada_en` se escribe la primera vez que `p_dominio` llega a 0,95 y no se borra si después baja: los repasos cuentan desde ahí.
+- `p_dominio` se guarda con 4 decimales y como máximo 0,9999 (con 1 exacto, un fallo ya no lo bajaría), y se lee con 4 decimales: la columna es `real` y así el nivel sale igual al guardar y al leer.
+
 ### 8.2 Dificultad tipo Elo (`elo.py`)
 
 ```python
@@ -590,7 +721,13 @@ def actualizar_elo(theta: float, b: float, acierto: bool, K=0.3) -> tuple[float,
 ### 8.3 Selección del siguiente reto (`selector.py`)
 
 - **Sprint 1:** orden fijo por `casos.orden`.
-- **Sprint 3:** de los casos no vistos en 7 días, el de `p_acierto` más cercano a 0,7 en la habilidad con menor `p_dominio`.
+- **Sprint 3:** de los casos no vistos en 7 días, el de `p_acierto` más cercano a 0,7 en la habilidad con menor `p_dominio`. Para las preguntas (`GET /v1/preguntas/siguiente`), solo entre las `aprobada` y en este orden:
+  1. Nunca una pregunta que la persona respondió en los últimos 7 días.
+  2. **Repaso:** si una habilidad tiene un repaso vencido (`dominada_en` + 1, 3, 7 o 90 días, según `MOTOR_DIAS_REPASO`) y la persona no ha respondido preguntas de esa habilidad desde esa fecha, va primero; con varios, el más atrasado. Prefiere preguntas que la persona ya había respondido, porque el repaso mide si recuerda lo que aprendió. Si se saltó varios repasos, una respuesta los cubre todos. El evento de esa respuesta lleva `repaso_dias`; con el de 90 se calcula el indicador oficial «Recordación a 3 meses».
+  3. **Desafío:** la habilidad con menor `p_dominio` y en ella la pregunta con `p_acierto` (con el `theta` de la persona en esa habilidad) más cercano a 0,7, que queda en la zona de 0,6 a 0,8 siempre que haya una. Una habilidad nueva (sin intentos ni respuestas) entra solo si hoy, en hora de Bogotá, la persona no ha empezado `MOTOR_HABILIDADES_NUEVAS_POR_DIA` (1 por defecto).
+  4. **Sin habilidad:** si no queda ninguna de las anteriores, las preguntas con `habilidad_id` null, con `theta = 0`.
+  5. Si nada cumple las reglas, `NO_ENCONTRADO` («Por hoy no hay más preguntas para ti. Vuelve mañana.»). Sin preguntas aprobadas, «Todavía no hay preguntas para practicar.». Los empates se rompen por id.
+  6. **Cuenta demo** (`es_demo`): no tiene tope de habilidades nuevas y, cuando ya no le queda ninguna pregunta por los pasos 1 a 4, repite la que respondió hace más tiempo en vez de responder «Vuelve mañana»; en la demo el jurado no puede quedarse sin pregunta. Cada respuesta de la demo cuenta, también la de una pregunta repetida. Sin preguntas aprobadas, también es `NO_ENCONTRADO`.
 - **Sprint 4 en adelante:** LinUCB sobre los casos en zona de desafío (`0.6 ≤ p_acierto ≤ 0.8`):
 
 ```
@@ -599,11 +736,47 @@ puntaje(a) = θ_aᵀ x + α · sqrt(xᵀ A_a⁻¹ x)        α = 0.5
 recompensa = P(L)_después − P(L)_antes           # nunca XP
 ```
 
-Reglas que el selector no rompe: ningún caso repetido en 7 días, máximo una habilidad nueva por día, repaso a 1, 3 y 7 días de dominar.
+Reglas que el selector no rompe: ningún caso ni pregunta repetidos en 7 días, máximo una habilidad nueva por día, repaso a 1, 3, 7 y 90 días de dominar. Los días de repaso van en `MOTOR_DIAS_REPASO` (§3), separados por coma; el de 90 alimenta «Recordación a 3 meses». El tope de habilidades nuevas va en `MOTOR_HABILIDADES_NUEVAS_POR_DIA` (§3). La cuenta demo es la única excepción: sin tope de habilidades nuevas y repite preguntas antes que quedarse sin ninguna (paso 6).
 
 ### 8.4 Simulador (`simulador.py`, sprint 3)
 
+> Hecho en `api/app/gamificacion/simulador.py` y `api/scripts/simular_aprendices.py` (HAC-43): usa el selector y el BKT de `app/motor/` sin cambiarlos. Guarda `contenido/simulacion/resultado.json` (contrato `aprendizaje_simulacion`) y una copia en `web/src/panel/simulacion.json`, que el panel muestra como la gráfica «Motor adaptativo contra orden fijo».
+
 Genera N servidores sintéticos con dominio oculto por habilidad; cada uno responde según su dominio real (sin LLM en la hackathon). Compara sesiones hasta dominar con el selector adaptativo frente a orden fijo y guarda la gráfica en `docs/img/simulacion.png`.
+
+### 8.7 Confianza e impacto (`api/app/impacto/`)
+
+Panel del admin en `/admin/impacto` («Confianza e impacto»): `GET /v1/admin/impacto?fuente=todos|sinteticos|reales` (formato `impacto_panel`) y `GET /v1/admin/impacto/csv` (los mismos agregados en CSV, sin Power BI). Lo ve el admin, también la cuenta demo. Todavía no hay piloto real: lo que sigue es el diseño y lo que muestra la simulación.
+
+- **Índices por persona y ronda** (`indices.py`, de 0 a 1): confianza = enviado / 10; confiabilidad = promedio de devuelto / (3 × recibido) en la tabla de estrategia; generosidad = dado en el dictador / 10; confianza neta = confianza − generosidad (la lógica de Cox, 2004, para separar confianza y altruismo); equidad = oferta del ultimátum / 10, más el mínimo aceptable / 10; cooperación = aporte en bienes públicos / 10; prosocialidad = promedio de generosidad, equidad (oferta), confiabilidad y cooperación (si falta uno, no hay prosocialidad).
+- **Variables** (`datos.py`): Z = `servidores.pop_up_asignado`; D = prácticas completadas entre la primera decisión de la base y la primera de la ronda: los eventos `juego_completado` y `respuesta_pregunta` de `eventos`. Los de una persona real se leerán por su perfil (`perfiles.servidor_id`); los sintéticos no tienen perfil, así que sus eventos van con `perfil_id` nulo y `datos = {"servidor_id", "sintetico": true}`. **Quien cuente los indicadores oficiales en `eventos` debe dejar por fuera `perfil_id is null`.** `inicios_practica` queda como registro del origen y no entra en D. Y_t = el índice en `semana4` o `semana8`; Y_0 = el de la base. El dominio de cada ronda sale de `fotos_dominio` (migración 0014: P(L) por servidor, ronda y habilidad, porque `dominio` guarda solo el de hoy); sin foto, la base vale P(L0) = 0,30 y la última ronda jugada, el dominio de hoy.
+- **Estimación** (`estimacion.py`, numpy puro, sin `linearmodels`): controles Y_0 y entidad. El **resultado principal es el ITT** (Y_t sobre Z: efecto de recibir la invitación). El 2SLS es secundario y se rotula «efecto en quienes practican más por la invitación (LATE)». Errores HC1, IC al 95 % con la normal, F de la primera etapa clásica (Cragg-Donald con un instrumento) y robusta, y el MCO simple como referencia. Hacen falta 20 personas o más, 10 por lado del sorteo y variación en D.
+- **Simulación** (`simulacion.py` y `scripts/sembrar_sinteticos.py`): 200 servidores con `sintetico = true` en las 5 entidades y los 3 canales, Z al 50 %, inicios durante 8 semanas (más con Z = 1, cumplimiento del 75 %), el 75 % de los inicios completados (un juego o de 1 a 3 preguntas), 12 decisiones por persona con sus resultados, dominio y fotos. Efecto verdadero por práctica completada: +0,003 en prosocialidad (y sus componentes), +0,0035 en confianza neta y +0,006 en dominio; la motivación sesga el MCO. Si todos los datos son sintéticos (`simulacion: true`), cada estimación trae `verdadero`: el LATE verdadero y el ITT verdadero de la muestra (efecto × diferencia de práctica). Con la semilla por defecto, el ITT de la prosocialidad da +0,039 (IC +0,011 a +0,067; verdadero +0,041) y el LATE +0,0029 (verdadero +0,003), con F = 28.
+- **Poder** (`poder`): efecto mínimo detectable del ITT en desviaciones estándar, 80 % de poder y α = 0,05, para N = 200, 500 y 1.000: (z₀,₉₇₅ + z₀,₈) · √(1 / (p(1−p)N)) · √(1 − R²), con R² de Y_8 sobre Y_0 de estos datos. El del 2SLS divide entre la diferencia de práctica entre Z = 1 y Z = 0.
+- **Atrición** (`atricion`): por brazo, de quienes jugaron la base, cuántos jugaron cada ronda.
+- **Gemelos** (`gemelos.py`): por entidad y por canal, nunca por persona. Vector del grupo (dominio de hoy por dimensión, confianza, confiabilidad, generosidad, equidad, cooperación y práctica por semana), estandarizado entre grupos del mismo tipo, y similitud coseno. Solo grupos de 10 o más.
+- **Agregación:** todo número es de un grupo de 10 personas o más; si no, `pequeno: true` sin números (ni el tamaño). Si hay sintéticos, `aviso` = «Datos sintéticos de demostración» y el panel muestra fijo y en grande: «Simulación del diseño con 200 jugadores ficticios: muestra que el método recupera un efecto conocido. No es evidencia de impacto.» Las frases van en condicional o en referencia a la simulación. Ningún puntaje se usa para evaluar el desempeño.
+- **Producción:** aplicar la migración 0014 y correr, desde `api/`, `DATABASE_URL=... .venv/bin/python scripts/sembrar_sinteticos.py --produccion` (idempotente; `--borrar` quita solo los sintéticos).
+
+### 8.5 Motor por dimensión (`dimensiones.py`, agente T)
+
+Las diez habilidades se agrupan en tres dimensiones: **técnicas** (protocolos de atención, atención diferencial, gestión de peticiones, lenguaje claro), **socioemocionales** (empatía, manejo de conflicto, autocuidado) y **estratégicas** (orientación a la ciudadanía, trabajo en equipo, adaptación y aprendizaje).
+
+- **Avance de una dimensión** = promedio de `P(L)` de sus habilidades, con 4 decimales; una habilidad sin intentos cuenta con `P(L0) = 0.30`. El nivel sale con los mismos cortes de §8.1.
+- `GET /v1/yo/dominio` devuelve las tres dimensiones en ese orden, cada una con su avance, su nivel y sus habilidades de la más débil a la más fuerte, y `mas_debil`.
+- **Selector** (§8.3, paso de desafío): primero el repaso vencido; si no hay, la dimensión con menor avance y en ella la habilidad con menor `P(L)`. Los empates se rompen por el orden de arriba. Se conservan todas las reglas de §8.3: `p_acierto` de 0,6 a 0,8, nada repetido en 7 días, una habilidad nueva por día y la demo nunca recibe «Vuelve mañana».
+- `GET /v1/preguntas/siguiente?habilidad=<id>` pide una habilidad concreta (la usan los juegos de la sesión diaria): si esa habilidad está permitida hoy, va antes del desafío; el repaso vencido sigue primero.
+
+### 8.6 Sesión diaria y LinUCB (`api/app/sesion/`, agente T)
+
+`GET /v1/sesion/hoy` arma la sesión del día en hora de Bogotá: **calentamiento**, **reto** y **bonus** (XP doble). Cada momento trae `juego`, `tipo`, `habilidad_id`, `dimension`, `p_dominio`, `motivo` (`repaso` o `mas_debil`), `ruta` (`/jugar/<juego>?habilidad=<id>&momento=<momento>`) y `estado` (`pendiente` o `hecho`). El plan se guarda en `planes_sesion` la primera vez que se pide en el día y no cambia hasta mañana.
+
+- **Qué habilidad:** el reto va a la habilidad más débil de la dimensión más débil que tenga un juego del tipo que toca; el calentamiento, a un repaso vencido si hay (el más atrasado) y si no, a la siguiente más débil; el bonus, a otra dimensión cuando se puede.
+- **Qué juego:** el calentamiento es siempre un juego **rápido** (`pregunta_manual`, `que_le_falto`, `la_fila`); el reto alterna entre **decidir** (`termometro`) y **producir** (`conversacion`, `traducelo_claro`) respecto al reto anterior y nunca repite el juego del día anterior. Cada juego entrena solo ciertas habilidades (`api/app/sesion/juegos.py`). Los juegos de medición (`dictador`, `ultimatum`, `confianza`, `bienes_publicos`) nunca entran.
+- **LinUCB (HAC-49)** elige el juego entre los posibles, en Python puro (`linucb.py`): un brazo por momento y juego, guardado en `linucb_brazos` (`a_inv` y `b`). Contexto `x` (d = 7): `[1, P(L), días sin practicar/30, racha/30, canal one-hot ventanilla/teléfono/digital]`, con tope de 30 días. `puntaje = θᵀx + α·√(xᵀA⁻¹x)` con `α = 0,5`, y `A⁻¹` se actualiza con Sherman–Morrison. **Recompensa = `P(L)` de la habilidad al terminar − `P(L)` al planear** (nunca XP); se cobra una vez, cuando la API ve el momento hecho.
+- **Hecho:** un momento está hecho si hoy hay un evento `juego_completado` con ese `momento` (o, sin momento, con ese `juego`), o, para `pregunta_manual`, tantas `respuesta_pregunta` de hoy como preguntas pide el momento (3).
+- **Pausa activa:** si el autocuidado está en `aprendiendo`, la sesión sugiere `/pausa` (no se califica ni entra al motor).
+- **Front:** `/sesion` es la puerta de entrada del usuario (primera pestaña, «Hoy»): tres tarjetas, «Empezar» llama `POST /v1/practica/inicio` con `boton_normal` (o `popup_random` si la URL trae `?origen=popup_random`; un 404 no frena) y abre la ruta del momento. Cada juego, al terminar, vuelve a `/sesion?hecho=<momento>`, que marca el momento y pasa al siguiente. Con calentamiento y reto hechos, celebra. `/progreso` («Mi progreso») muestra un anillo por dimensión con sus habilidades.
 
 ---
 
@@ -635,6 +808,23 @@ Devuelve SOLO JSON con este esquema: <calificacion.schema.json>
 3. Si las tres lecturas difieren más de 0,3 en un criterio: `incierto = true`.
 4. Modo demo: si `LLM_NO_DISPONIBLE`, se usa una respuesta guardada en `contenido/respaldo/` y la calificación sale con `origen = 'respaldo'`.
 
+### 9.1 Juegos con IA: conversación y Tradúcelo claro (agente S)
+
+- **Rutas:** `/v1/conversaciones` y `/v1/traducelo` (ver `contratos/README.md`). Reemplazan a las `/v1/sesiones` de §5.1 para no chocar con la sesión del día.
+- **Ciudadano** (`agentes/ciudadano.py`): `MODEL_RAPIDO`, esfuerzo bajo, salida `{mensaje, animo, fin}`; hasta 6 turnos; el caso y los mensajes van como datos entre etiquetas. Abrir la conversación no llama a la IA: el primer mensaje es el enunciado.
+- **Evaluador** (`agentes/evaluador.py`): `MODEL_PRECISO` con respaldo del servidor; tres lecturas en paralelo, mediana por criterio; `incierto` si se separan más de 0,3, si hay menos de dos lecturas o si hay intento de manipulación (patrones o mayoría de lecturas). Cada criterio trae una cita del Manual (la del caso o una fija por criterio).
+- **Motor:** un criterio no incierto con 0,7 o más es un acierto; se mapea a habilidades con `habilidades.criterios`. Al terminar: `registrar_aciertos` y el evento `juego_completado`. En Tradúcelo, la respuesta fuera de tiempo (más de `tiempo_s` + 5 s) se califica pero no mueve el motor.
+- **Propuesta de ajuste a `habilidades.criterios`** (no migrada): empatia → [empatia]; lenguaje_claro → [claridad]; manejo_conflicto → [empatia, solucion]; gestion_peticiones → [solucion, plazo]. Hoy las cuatro reciben los cuatro criterios.
+- **Costo (migración 0012, tabla `uso_ia`):** cada llamada guarda tokens y costo. Variables: `IA_LIMITE_DIARIO_USD` (5), `IA_CONVERSACIONES_POR_DIA` (5) y `_DEMO` (40), `IA_TRADUCELO_POR_DIA` (20) y `_DEMO` (100), `MODEL_RAPIDO`, `MODEL_PRECISO`, `LLM_TIMEOUT_S`, `CIUDADANO_ESFUERZO`, `EVALUADOR_ESFUERZO`. El día se cuenta en hora de Bogotá. Calificar se permite aunque el cupo se haya acabado.
+- **Contenido:** `contenido/casos/caso-conv-*.json` y `contenido/juegos/traducelo_claro.json`, con citas verificadas letra por letra. Se cargan con `api/scripts/cargar_juegos_ia.py`.
+
+### 9.2 Chat de escenarios: «Pregúntale a la IA» (agente C)
+
+- **Ruta:** `POST /v1/chat` (rol usuario, también la cuenta demo). Entrada `chat_entrada` (hasta 10 mensajes de 1.000 caracteres; el último es de la persona) y salida `chat_respuesta` (`texto` y hasta 3 `citas` con `entrada`, `capitulo`, `pagina` y `texto`). Pantalla `/chat`, con enlace «Pregúntale» al final del menú del usuario.
+- **Manual:** antes de llamar a la IA se buscan por palabras clave (raíces sin tildes, IDF, título con peso triple y un diccionario corto de sinónimos de ventanilla) de 3 a 5 entradas de `api/app/chat/manual_indice.json`, copia de `docs/contexto/datos/manual_indice.json` (en Vercel la API no ve `docs/`; una prueba exige que sean iguales). Van como datos entre etiquetas, igual que el historial, que llega del navegador.
+- **Modelo:** `MODEL_PRECISO` (`claude-sonnet-5-5`) con respaldo del servidor, esfuerzo bajo, salida estructurada `{texto, citas:[{entrada, texto}]}` por `llamada_ia.llamar_json`. Cada cita se comprueba con `cita_en_texto` contra las citas de su entrada; las que no aparecen tal cual se descartan, y la página y el capítulo los pone la API.
+- **Privacidad y costo:** el filtro de `agentes/datos_personales.py` rechaza con VALIDACION un correo, un teléfono o una cédula en cualquier mensaje. No se guarda la conversación: solo una fila por llamada en `uso_ia` (`juego="chat"`; el reintento, con agente `chat_reintento`). Topes: el diario de `IA_LIMITE_DIARIO_USD` (NO_DISPONIBLE) y `IA_CHAT_POR_DIA` (30) o `IA_CHAT_POR_DIA_DEMO` (200) por persona (LIMITE). Sin `ANTHROPIC_API_KEY`, NO_DISPONIBLE. Sin migración.
+
 ---
 
 ## 10. Seguridad mínima en la hackathon
@@ -656,7 +846,7 @@ Devuelve SOLO JSON con este esquema: <calificacion.schema.json>
 | --- | --- |
 | 1 | `test_salud`, `test_racha` (sube, se reinicia, no duplica), `test_auth` (sin token 401, usuario en admin 403, admin 200, admin demo no cambia roles), validación de `contratos/ejemplos/` contra los schemas |
 | 2 | XP y liga |
-| 3 | `test_bkt` y `test_elo` con los valores de la sección 8; selector respeta las reglas |
+| 3 | BKT y Elo con los valores de la sección 8 (`test_motor.py`); el selector respeta las reglas, con el tope de habilidades nuevas en configuración y la excepción de la cuenta demo (`test_motor_selector.py`); rutas del usuario con preguntas, con `imagen` cuando la pregunta la tiene (`test_preguntas_usuario.py`) |
 | 4 | Evaluador contra 10 respuestas calificadas a mano (concordancia); 3 casos de inyección de instrucciones; salida siempre válida |
 | 5 | Lógica de juegos y agregado mínimo de 10 personas en confianza |
 | 6 | Prueba de extremo a extremo con Playwright del flujo diario |
@@ -671,7 +861,7 @@ El validador revisa que cada schema sea un JSON Schema válido y que cada ejempl
 
 1. **Supabase:** crear proyecto → SQL Editor → `create extension if not exists vector;` → copiar la cadena de conexión del *pooler* en modo transacción (puerto 6543) a `DATABASE_URL`; las migraciones van por el puerto 5432, y la URL y la llave pública a `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
 2. **Ingreso:** configurar Google y Microsoft como dice §14 y crear las dos cuentas demo con `api/scripts/crear_demo.py`.
-Hecho el 12-dic: Vercel está conectado a GitHub y existen los dos proyectos. **cuidadores-play** (raíz `web/`, Vite, Node 22) responde en https://cuidadores-play.vercel.app y ya tiene `VITE_API_URL`. **cuidadores-api** (raíz `api/`, FastAPI) responde en https://cuidadores-api.vercel.app y ya tiene `CORS_ORIGINS` y `CORS_ORIGIN_REGEX`. Vercel encuentra la app en `api/app/main.py` sin archivo de configuración.
+Hecho el 12-dic: Vercel está conectado a GitHub y existen los dos proyectos. **cuidadores-play** (raíz `web/`, Vite, Node 22) responde en https://cuidadores-play.vercel.app y ya tiene `VITE_API_URL`. **cuidadores-api** (raíz `api/`, FastAPI) responde en https://cuidadores-api.vercel.app y ya tiene `CORS_ORIGINS` y `CORS_ORIGIN_REGEX`. Vercel encuentra la app en `api/app/main.py` sin configurar nada más: `api/vercel.json` solo dice qué ramas se despliegan.
 
 Supabase, también el 12-dic: el proyecto **cuidadores-play** está en East US (North Virginia), cerca de la función de Vercel (`iad1`), con pgvector 0.8 activo. `/salud` ya responde `"db": true`. Detalles para quien siga:
 
@@ -690,6 +880,23 @@ Supabase, también el 12-dic: el proyecto **cuidadores-play** está en East US (
 6. **Prueba de humo:** `curl $API/salud` devuelve `{"estado":"ok","db":true}`; en el front se entra con Google, con Microsoft y con las dos cuentas demo.
 
 Recordatorios: Supabase pausa el proyecto gratuito tras una semana sin actividad. El secreto de cliente de Microsoft vence (máximo 24 meses): anotar la fecha.
+
+### 12.1 Producción en Azure (propuesta; todavía no se ha desplegado)
+
+El diagrama, la tabla de servicios, la residencia de datos y los costos están en el PRD, en «Arquitectura en Azure». Para quien implemente:
+
+- **Región:** East US 2. Claude en Foundry, con el despliegue Data Zone Standard (US), está en East US 2 y Sweden Central.
+- **Imagen:** la de `api/Dockerfile` (Python 3.12, uvicorn en el puerto 8000), publicada en Azure Container Registry y corriendo en Container Apps. El front (`web/`, `npm run build`) va a Static Web Apps.
+- **Base:** PostgreSQL Flexible Server con `vector` en `azure.extensions`. Se corre `alembic upgrade head` por el puerto 5432; las migraciones no dependen del esquema `auth` de Supabase.
+- **Cron:** los dos trabajos de `api/scripts/cron_*.sql` pasan a Container Apps Jobs:
+  - `despachar-notificaciones`, cada hora, a `POST /v1/interno/notificaciones/despachar`;
+  - `emparejar-confianza`, a las 05:00 UTC, a `POST /v1/interno/confianza/emparejar`.
+
+  Los dos van con `X-Cron-Secreto`, leído de Key Vault.
+- **Ingreso:** `api/app/auth.py` pasa del JWKS de Supabase (`/auth/v1/.well-known/jwks.json`, audiencia `authenticated`) al del tenant de Entra ID de la Alcaldía, con su emisor y su audiencia. El front cambia `supabase-js` por MSAL. El rol se sigue leyendo de `perfiles`.
+- **IA:** el cliente pasa de `anthropic.Anthropic` a `AnthropicFoundry`, con el recurso y la llave en Key Vault. Los modelos, los topes y `uso_ia` no cambian.
+- **Archivos:** lo de `web/public/reels`, `escucha` y `sonidos` pasa a Blob Storage, detrás de Front Door.
+- **Push:** se sigue enviando con VAPID desde la API, y las llaves quedan en Key Vault.
 
 ---
 
@@ -712,7 +919,7 @@ Recordatorios: Supabase pausa el proyecto gratuito tras una semana sin actividad
 4. La API verifica el token con las llaves públicas del proyecto (`SUPABASE_URL/auth/v1/.well-known/jwks.json`; `SUPABASE_JWT_SECRET` solo si el proyecto usa la llave antigua): firma, `aud = authenticated` y vencimiento. Del token saca el `sub`.
 5. Con el `sub` busca el perfil en `perfiles` y usa ese rol.
 6. Al primer ingreso, el disparador `crear_perfil` (§4) crea el perfil: admin si el correo está en `admins_iniciales`; si no, usuario, con su fila en `servidores` y en `juego`.
-7. Después de entrar, el front pide `GET /v1/yo`: un usuario va a `/inicio` y un admin a `/panel`.
+7. Después de entrar, el front pide `GET /v1/yo`: un usuario va a `/sesion` (sesión de hoy, §8.6) y un admin a `/panel`.
 
 ### Permisos
 
@@ -763,7 +970,7 @@ En las pruebas se reemplaza `usuario_actual` con `app.dependency_overrides` para
 - Dos cuentas con correo y clave en Supabase (`DEMO_USUARIO_CORREO` y `DEMO_ADMIN_CORREO`), creadas por `api/scripts/crear_demo.py` con `es_demo = true` y datos ficticios.
 - «Probar como usuario» y «Probar como admin» llaman `POST /v1/demo/sesion`. La API abre la sesión en Supabase con `DEMO_CLAVE` y devuelve los tokens; el front los carga con `supabase.auth.setSession`. La clave nunca llega al navegador.
 - En el proveedor Email de Supabase se desactiva el registro de cuentas nuevas: solo se usa para las dos cuentas demo.
-- La cuenta demo de admin es pública, así que en `GET /v1/admin/usuarios` ve tapados los correos de personas reales («an***@correo.co») y el buscador solo busca por nombre. Los correos de las cuentas demo se ven completos. Un admin real ve todo.
+- La cuenta demo de admin es pública, así que en `GET /v1/admin/usuarios` las personas reales salen como «Persona real (oculta)», con el correo tapado («an***@correo.co»). El buscador solo encuentra cuentas demo, para que no sirva para averiguar si alguien está registrado. Las cuentas demo se ven completas. Un admin real ve todo.
 - `api/scripts/reiniciar_demo.py` deja los datos de demo como al principio.
 
 ### Configurar los proveedores (una vez, en el panel de Supabase)
@@ -788,33 +995,40 @@ En las pruebas se reemplaza `usuario_actual` con `app.dependency_overrides` para
 
 El boceto está en [Figma](https://www.figma.com/design/a1O1v2WufF0j3bmauVz9VK). Tiene todas las pantallas del MVP en celular (390 px) y en computador (1280 px). Esta sección repite sus reglas para construir sin abrir Figma.
 
-### Letra y colores
+### Letra y colores («Azul vidrio», 13-dic)
 
-- **Letra:** Nunito. Black para títulos, botones y números; Bold para el texto. Interlineado 130 %. Tamaños: 88 (racha), 48 (indicador del panel), 32 (título en web), 24 (título en celular), 20 (título de tarjeta), 17 (texto), 15 (secundario), 13 (etiquetas). Botones en mayúscula con espaciado de 4 %.
+Basado en el Figma de Valentina: azul institucional de Bogotá con paneles de vidrio esmerilado. Los tokens están en `web/src/estilos.css`.
 
-| Uso | Borde o acento | Texto | Fondo |
-| --- | --- | --- | --- |
-| Bien y acción principal | `#58CC02` | `#2B7A00` | `#E7F8D8` |
-| Reto, selección y enlaces | `#1CB0F6` | `#0A6EA8` | `#DDF4FF` |
-| Racha y «por mejorar» | `#FF9600` | `#A65800` | `#FFF0DB` |
-| Lo que faltó | `#FF4B4B` | `#B81C1C` | `#FFE3E3` |
-| Liga y rol admin | `#CE82FF` | `#7B3BB0` | `#F5E8FF` |
-| Neutros | línea `#E5E5E5` | texto `#3C3C3C`, secundario `#6F6F6F`, apagado `#AFAFAF` | tarjeta `#FDFDFB`, fondo web `#F7F7F5`, oscuro `#131F24` |
+- **Letra:** Inter (Google Fonts). Títulos en ExtraBold o Bold, sin mayúsculas; texto en Medium; interlineado 140 %. Solo las etiquetas pequeñas van en mayúsculas, dentro de píldoras («RETO · 2 MIN»). Botones en sentence case.
 
-El color nunca va solo: siempre lo acompaña un texto. El botón principal usa texto `#132A00` sobre `#58CC02`.
+| Uso | Claro: acento · texto · fondo | Oscuro: acento · texto · fondo |
+| --- | --- | --- |
+| Acción principal, selección, enlaces y avance | `#1463A9` · `#1463A9` · `#E6F0FA` | `#5AA2EC` (botón `#1F6FC4`) · `#9CCBFA` · `#15305A` |
+| Botón sobre azul y XP ganada | `#F8C94A` con texto `#1B2B4B` | igual |
+| Bien, fortalezas y logros | `#2E9E6A` · `#1A744A` · `#E6F6EE` | `#3CC48A` · `#7BE0B0` · `#10372B` |
+| Racha y «por mejorar» | `#F39C12` · `#A65800` · `#FFF3E0` | · `#FFC073` · `#3A2A12` |
+| Lo que faltó | `#E5484D` · `#B42318` · `#FDECEC` | `#F06469` · `#FF9E9E` · `#3D1A22` |
+| Liga y rol admin | `#7C6CF2` · `#5B46C9` · `#EFECFE` | `#9D8CFF` · `#C9BFFF` · `#251F4D` |
+| Neutros | texto `#1B2B4B`, secundario `#4E5D7A`, línea `#DCE5F2`, tarjeta `#FFFFFF`, fondo `#F5F7FC` | texto `#EAF1FB`, secundario `#AFC0DA`, línea `#26375C`, tarjeta `#13213F`, fondo `#0B1530` |
+
+Contraste AA en los dos temas. El color nunca va solo: siempre lo acompaña un texto.
 
 ### Formas y componentes
 
-- **Tarjeta:** radio 20, borde de 3 px y de 7 px abajo (relieve); relleno de 14 × 16 px.
-- **Botón principal:** verde, radio 18, alto 62, borde inferior de 7 px en `#46A302`. **Secundario:** fondo de tarjeta, borde gris con relieve y texto azul.
-- **Pill:** radio completo, borde de 2 px; colores Naranja, Azul, Morado, Verde y Gris.
+- **Fondo:** malla azul muy suave; encima flotan paneles de vidrio (barra lateral, cabecera, navegación, tarjetas, barra de acción del juego y diálogos) con `backdrop-filter` y sombras difusas en vez de bordes gruesos.
+- **Tarjeta:** vidrio blanco casi opaco, radio 16, borde de 1 px y sombra suave; relleno de 16 × 18 px.
+- **Tarjeta héroe y banner de resultado:** degradado azul profundo con reflejo de vidrio, letra blanca, píldoras de vidrio oscuro y botón principal amarillo. La llevan el momento de ahora en «Hoy», el resumen de la IA y el cierre de los juegos rápidos (puntaje en un círculo blanco).
+- **Botón principal:** azul, radio 14, alto 56, sombra azul suave. **Secundario:** vidrio con borde azul y texto azul.
+- **Pill:** radio completo, borde de 1 px y relleno claro; colores Naranja, Azul, Morado, Verde y Gris.
+- **Juego:** XP, racha (llama en píldora), nivel, insignias, confeti y efectos de acierto y error; la XP que vuela es una píldora amarilla. Con `prefers-reduced-motion` casi no se mueve.
 - **Componentes en Figma:** Botón/Principal, Botón/Secundario, Botón/Google («ENTRAR CON GOOGLE»), Botón/Microsoft (logo de cuatro cuadros y «ENTRAR CON MICROSOFT»), Campo/Texto, Pill y Nav/Lateral.
 - **Correos de ejemplo:** siempre con el dominio reservado `ejemplo.test`.
 
 ### Web y móvil
 
 - **Menos de 768 px:** una columna y navegación abajo (usuario: Inicio, Liga, Perfil; admin: Panel, Usuarios, Casos).
-- **768 px o más:** barra lateral de 260 px con el nombre de la app, el rol en una pill (Usuario azul, Admin morado), la navegación y, abajo, la persona con «Cerrar sesión».
+- **768 px o más:** barra lateral de vidrio de 260 px con el nombre de la app, el rol en una pill (Usuario azul, Admin morado), la tarjeta «Tu progreso» (racha, XP, meta y nivel), «Tu espacio» con íconos (el activo en píldora azul clara), «Cada acción cuenta» si cabe a lo alto, la persona con «Cerrar sesión» y el pie «Bogotá · Servicio».
+- **Navegación de abajo con 6 enlaces o más:** dos filas de 4 con ícono y rótulo completo, sin partir palabras.
 - Ancho de referencia: 390 px en celular y 1280 px en computador.
 
 ### Pantallas
@@ -848,3 +1062,27 @@ El color nunca va solo: siempre lo acompaña un texto. El botón principal usa t
 | A3 · Casos | — | [25:500](https://www.figma.com/design/a1O1v2WufF0j3bmauVz9VK?node-id=25-500) |
 
 El marco «06 · Panel» es la primera versión del panel; lo reemplaza A1. Las pantallas sin marco de computador usan contenido centrado de máximo 720 px.
+
+### Tema oscuro, vidrio y efectos (13-dic)
+
+- **Tema:** sigue al dispositivo (`prefers-color-scheme`); en Perfil, «Apariencia» deja elegir «Como el dispositivo», «Claro» u «Oscuro», y se guarda en `localStorage` (`cuidadores-tema`). Lo aplica `web/src/componentes/tema.ts` en `<html data-tema>`; `index.html` lo pone antes de pintar. El oscuro solo cambia variables de `estilos.css` (acentos iguales; textos y fondos con contraste de 7:1 o más). Todo componente nuevo debe usar las variables, no colores fijos.
+- **Vidrio esmerilado** (`backdrop-filter`, con fondo sólido si no hay soporte): solo cabecera, navegación, barra de acción del juego (`.juego-pie`) y avance de «Hoy».
+- **Efectos** (`efecto-*` en `componentes.css`): entrada corta de cada juego, salto con brillo verde al acertar, temblor corto al fallar y salto con destello al ganar una insignia o subir de nivel. Siempre van con texto o ✓/✗. Con `prefers-reduced-motion` casi no duran.
+
+## Juegos sin IA: ¿Qué le faltó?, Termómetro, La fila y Pregunta del Manual (12-dic)
+
+Juegos que se califican con reglas fijas, sin IA. Ids: `que_le_falto`, `la_fila` y `pregunta_manual` (rápidos) y `termometro` (decidir). Código en `api/app/juegos/` y `api/app/routers/juegos.py`; pantallas en `web/src/juegos/`, `web/src/pregunta/` y `web/src/paginas/Jugar*` (`/jugar`, `/jugar/pregunta`, `/jugar/que-le-falto`, `/jugar/termometro`, `/jugar/la-fila`). Cada pantalla acepta `?habilidad=<id>&momento=<calentamiento|reto|bonus>`; si llega `momento`, al terminar vuelve a `/sesion?hecho=<momento>`.
+
+| Método | Ruta | Rol | Entrada | Salida |
+| --- | --- | --- | --- | --- |
+| GET | `/v1/juegos/{que_le_falto\|termometro\|la_fila}/siguiente` | usuario | `?habilidad=` (opcional) | `juego_<juego>` (sin la respuesta); `NO_ENCONTRADO` si no queda caso por hoy |
+| POST | `/v1/juegos/que_le_falto/{id}/respuesta` | usuario | `juego_que_le_falto_respuesta` | `juego_que_le_falto_resultado` |
+| POST | `/v1/juegos/termometro/{id}/respuesta` | usuario | `juego_termometro_respuesta` | `juego_termometro_resultado` |
+| POST | `/v1/juegos/la_fila/{id}/respuesta` | usuario | `juego_la_fila_respuesta` | `juego_la_fila_resultado` |
+| POST | `/v1/juegos/pregunta_manual/leccion` | usuario | `juego_leccion` | `juego_leccion_resultado` |
+
+- **Qué caso sigue:** solo aprobados; con `?habilidad=`, los que la entrenan (si no hay, todos); sin ella, la habilidad del juego con menor P(L). Entre los que no jugó en 7 días, el de `p_acierto(theta, dificultad_b)` más cercano a 0,7 (como §8.3). La cuenta demo repite el más antiguo cuando se le acaban.
+- **Cómo se califica (`app/juegos/calificar.py`):** ¿Qué le faltó?: cada opción acierta si la marca cuando falta o la deja cuando la respuesta la tenía. Termómetro: se recorre el árbol con las opciones elegidas; el ánimo queda entre 0 y 100; cada decisión acierta si eligió la que más sube (y sube); gana si llega a la meta (70). La fila: primero quienes tienen atención prioritaria, en cualquier orden entre ellas, y después el turno regular por orden de llegada (Manual V3, capítulo II, páginas 9 y 10); una prioritaria acierta si quedó en los primeros k puestos, una del turno regular si quedó justo en el suyo. Cada elemento alimenta su habilidad.
+- **Al terminar:** `registrar_aciertos` (solo P(L)), una fila en `juegos_respuestas` y el evento `juego_completado` con `{juego, momento, aciertos, total, habilidades, item_id}`. Si la persona repite un caso en la semana (no demo), se califica con `repetido: true` y no cuenta. No toca la tabla `juego` (XP, racha y liga). La lección de Pregunta del Manual usa las rutas de §5.1 para cada pregunta (cada una ya mueve el motor) y al final solo deja `juego_completado` con los aciertos a la primera; las falladas se repiten al final de la lección en el front, sin volver a la API.
+- **Tablas (migración 0011, va después de 0012; pendiente de aplicar en Supabase):** `juegos_items` (id, juego, titulo, habilidades, contenido jsonb con el ítem completo, dificultad_b, estado borrador/aprobado/descartado, actualizado) y `juegos_respuestas` (servidor, caso, juego, momento, respuesta, aciertos, total, creada). Con RLS y sin políticas.
+- **Contenido:** `contenido/juegos/<juego>.json` (`{"juego", "items"}`), cada ítem con el formato `juego_<juego>_contenido`. Se generó con Claude desde las semillas ficticias (`api/app/juegos/generar.py`); las citas se eligen por clave del índice del Manual y se verifican tal cual con `app/preguntas/citas.py`. Se carga con `api/scripts/cargar_juegos.py` (upsert idempotente; `--validar` no se conecta). Antes de usarlo con personas reales, un formador debe revisarlo (D22). Quedaron 21 ¿Qué le faltó?, 11 Termómetros y 11 La fila: 3 escritos a mano, 4 aprobados por la revisión de Claude y los demás corregidos a mano y revisados otra vez por Claude; los que esa revisión objetó se dejaron fuera.

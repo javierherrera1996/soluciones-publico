@@ -1,0 +1,1522 @@
+{
+  "generado": "2026-12-13T08:00:00+00:00",
+  "fuente": "todos",
+  "datos_sinteticos": true,
+  "simulacion": true,
+  "aviso": "Datos sintéticos de demostración",
+  "minimo_grupo": 10,
+  "personas": {
+    "total": 200,
+    "sinteticas": 200,
+    "reales": 0
+  },
+  "indices": [
+    {
+      "id": "todas",
+      "nombre": "Todas las entidades",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 200,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.3931,
+            "confianza": 0.32,
+            "confiabilidad": 0.3448,
+            "generosidad": 0.2685,
+            "confianza_neta": 0.0515,
+            "equidad": 0.4465,
+            "minimo_aceptable": 0.2575,
+            "cooperacion": 0.5125,
+            "dominio": 0.323,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 200,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4463,
+            "confianza": 0.436,
+            "confiabilidad": 0.3997,
+            "generosidad": 0.317,
+            "confianza_neta": 0.119,
+            "equidad": 0.4985,
+            "minimo_aceptable": 0.2825,
+            "cooperacion": 0.57,
+            "dominio": 0.4299,
+            "practica": 17.94
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 200,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4965,
+            "confianza": 0.533,
+            "confiabilidad": 0.4491,
+            "generosidad": 0.3735,
+            "confianza_neta": 0.1595,
+            "equidad": 0.549,
+            "minimo_aceptable": 0.288,
+            "cooperacion": 0.6145,
+            "dominio": 0.5361,
+            "practica": 35.755
+          }
+        }
+      ]
+    },
+    {
+      "id": "entidad-1",
+      "nombre": "Secretaría General",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4194,
+            "confianza": 0.3675,
+            "confiabilidad": 0.365,
+            "generosidad": 0.3,
+            "confianza_neta": 0.0675,
+            "equidad": 0.4675,
+            "minimo_aceptable": 0.295,
+            "cooperacion": 0.545,
+            "dominio": 0.3555,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4824,
+            "confianza": 0.4825,
+            "confiabilidad": 0.4444,
+            "generosidad": 0.33,
+            "confianza_neta": 0.1525,
+            "equidad": 0.5325,
+            "minimo_aceptable": 0.2875,
+            "cooperacion": 0.6225,
+            "dominio": 0.4822,
+            "practica": 21.325
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.544,
+            "confianza": 0.625,
+            "confiabilidad": 0.4911,
+            "generosidad": 0.425,
+            "confianza_neta": 0.2,
+            "equidad": 0.6,
+            "minimo_aceptable": 0.31,
+            "cooperacion": 0.66,
+            "dominio": 0.6118,
+            "practica": 42.975
+          }
+        }
+      ]
+    },
+    {
+      "id": "entidad-2",
+      "nombre": "Secretaría de Educación",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.412,
+            "confianza": 0.355,
+            "confiabilidad": 0.3655,
+            "generosidad": 0.285,
+            "confianza_neta": 0.07,
+            "equidad": 0.4725,
+            "minimo_aceptable": 0.28,
+            "cooperacion": 0.525,
+            "dominio": 0.3229,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.482,
+            "confianza": 0.485,
+            "confiabilidad": 0.4355,
+            "generosidad": 0.355,
+            "confianza_neta": 0.13,
+            "equidad": 0.5325,
+            "minimo_aceptable": 0.3,
+            "cooperacion": 0.605,
+            "dominio": 0.4343,
+            "practica": 18.925
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.5107,
+            "confianza": 0.5575,
+            "confiabilidad": 0.4678,
+            "generosidad": 0.4,
+            "confianza_neta": 0.1575,
+            "equidad": 0.56,
+            "minimo_aceptable": 0.29,
+            "cooperacion": 0.615,
+            "dominio": 0.5297,
+            "practica": 35.475
+          }
+        }
+      ]
+    },
+    {
+      "id": "entidad-3",
+      "nombre": "Secretaría de Hacienda",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.3631,
+            "confianza": 0.2875,
+            "confiabilidad": 0.3198,
+            "generosidad": 0.2425,
+            "confianza_neta": 0.045,
+            "equidad": 0.4,
+            "minimo_aceptable": 0.225,
+            "cooperacion": 0.49,
+            "dominio": 0.308,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4145,
+            "confianza": 0.39,
+            "confiabilidad": 0.3631,
+            "generosidad": 0.2875,
+            "confianza_neta": 0.1025,
+            "equidad": 0.475,
+            "minimo_aceptable": 0.2725,
+            "cooperacion": 0.5325,
+            "dominio": 0.4103,
+            "practica": 17.025
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4615,
+            "confianza": 0.495,
+            "confiabilidad": 0.4262,
+            "generosidad": 0.335,
+            "confianza_neta": 0.16,
+            "equidad": 0.5125,
+            "minimo_aceptable": 0.2725,
+            "cooperacion": 0.5725,
+            "dominio": 0.5044,
+            "practica": 33.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "entidad-4",
+      "nombre": "Secretaría de Movilidad",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.3497,
+            "confianza": 0.235,
+            "confiabilidad": 0.2987,
+            "generosidad": 0.23,
+            "confianza_neta": 0.005,
+            "equidad": 0.4,
+            "minimo_aceptable": 0.25,
+            "cooperacion": 0.47,
+            "dominio": 0.3101,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.3904,
+            "confianza": 0.3575,
+            "confiabilidad": 0.329,
+            "generosidad": 0.2775,
+            "confianza_neta": 0.08,
+            "equidad": 0.4375,
+            "minimo_aceptable": 0.25,
+            "cooperacion": 0.5175,
+            "dominio": 0.4009,
+            "practica": 14.95
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4398,
+            "confianza": 0.415,
+            "confiabilidad": 0.3842,
+            "generosidad": 0.3275,
+            "confianza_neta": 0.0875,
+            "equidad": 0.48,
+            "minimo_aceptable": 0.2675,
+            "cooperacion": 0.5675,
+            "dominio": 0.4971,
+            "practica": 30.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "entidad-5",
+      "nombre": "Secretaría de Salud",
+      "rondas": [
+        {
+          "ronda": "base",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4213,
+            "confianza": 0.355,
+            "confiabilidad": 0.3751,
+            "generosidad": 0.285,
+            "confianza_neta": 0.07,
+            "equidad": 0.4925,
+            "minimo_aceptable": 0.2375,
+            "cooperacion": 0.5325,
+            "dominio": 0.3185,
+            "practica": 0.0
+          }
+        },
+        {
+          "ronda": "semana4",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.4622,
+            "confianza": 0.465,
+            "confiabilidad": 0.4262,
+            "generosidad": 0.335,
+            "confianza_neta": 0.13,
+            "equidad": 0.515,
+            "minimo_aceptable": 0.3025,
+            "cooperacion": 0.5725,
+            "dominio": 0.4217,
+            "practica": 17.475
+          }
+        },
+        {
+          "ronda": "semana8",
+          "n": 40,
+          "pequeno": false,
+          "valores": {
+            "prosocialidad": 0.5266,
+            "confianza": 0.5725,
+            "confiabilidad": 0.4763,
+            "generosidad": 0.38,
+            "confianza_neta": 0.1925,
+            "equidad": 0.5925,
+            "minimo_aceptable": 0.3,
+            "cooperacion": 0.6575,
+            "dominio": 0.5372,
+            "practica": 36.575
+          }
+        }
+      ]
+    }
+  ],
+  "comparacion": [
+    {
+      "ronda": "base",
+      "z1": {
+        "n": 100,
+        "pequeno": false,
+        "valores": {
+          "prosocialidad": 0.3946,
+          "confianza": 0.321,
+          "confiabilidad": 0.3434,
+          "generosidad": 0.267,
+          "confianza_neta": 0.054,
+          "equidad": 0.454,
+          "minimo_aceptable": 0.259,
+          "cooperacion": 0.514,
+          "dominio": 0.3223,
+          "practica": 0.0
+        }
+      },
+      "z0": {
+        "n": 100,
+        "pequeno": false,
+        "valores": {
+          "prosocialidad": 0.3916,
+          "confianza": 0.319,
+          "confiabilidad": 0.3462,
+          "generosidad": 0.27,
+          "confianza_neta": 0.049,
+          "equidad": 0.439,
+          "minimo_aceptable": 0.256,
+          "cooperacion": 0.511,
+          "dominio": 0.3237,
+          "practica": 0.0
+        }
+      }
+    },
+    {
+      "ronda": "semana4",
+      "z1": {
+        "n": 100,
+        "pequeno": false,
+        "valores": {
+          "prosocialidad": 0.4589,
+          "confianza": 0.468,
+          "confiabilidad": 0.4144,
+          "generosidad": 0.327,
+          "confianza_neta": 0.141,
+          "equidad": 0.506,
+          "minimo_aceptable": 0.289,
+          "cooperacion": 0.588,
+          "dominio": 0.4502,
+          "practica": 21.44
+        }
+      },
+      "z0": {
+        "n": 100,
+        "pequeno": false,
+        "valores": {
+          "prosocialidad": 0.4337,
+          "confianza": 0.404,
+          "confiabilidad": 0.3849,
+          "generosidad": 0.307,
+          "confianza_neta": 0.097,
+          "equidad": 0.491,
+          "minimo_aceptable": 0.276,
+          "cooperacion": 0.552,
+          "dominio": 0.4095,
+          "practica": 14.44
+        }
+      }
+    },
+    {
+      "ronda": "semana8",
+      "z1": {
+        "n": 100,
+        "pequeno": false,
+        "valores": {
+          "prosocialidad": 0.518,
+          "confianza": 0.582,
+          "confiabilidad": 0.4701,
+          "generosidad": 0.396,
+          "confianza_neta": 0.186,
+          "equidad": 0.575,
+          "minimo_aceptable": 0.302,
+          "cooperacion": 0.631,
+          "dominio": 0.5772,
+          "practica": 42.59
+        }
+      },
+      "z0": {
+        "n": 100,
+        "pequeno": false,
+        "valores": {
+          "prosocialidad": 0.475,
+          "confianza": 0.484,
+          "confiabilidad": 0.4281,
+          "generosidad": 0.351,
+          "confianza_neta": 0.133,
+          "equidad": 0.523,
+          "minimo_aceptable": 0.274,
+          "cooperacion": 0.598,
+          "dominio": 0.495,
+          "practica": 28.92
+        }
+      }
+    }
+  ],
+  "distribucion": [
+    {
+      "juego": "dictador",
+      "campo": "da",
+      "ronda": "base",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        4,
+        25,
+        57,
+        67,
+        39,
+        7,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "dictador",
+      "campo": "da",
+      "ronda": "semana4",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        2,
+        16,
+        43,
+        63,
+        46,
+        22,
+        7,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "dictador",
+      "campo": "da",
+      "ronda": "semana8",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        3,
+        14,
+        25,
+        50,
+        47,
+        38,
+        8,
+        13,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "oferta",
+      "ronda": "base",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        1,
+        7,
+        26,
+        66,
+        70,
+        25,
+        4,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "oferta",
+      "ronda": "semana4",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        3,
+        17,
+        49,
+        64,
+        48,
+        16,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "oferta",
+      "ronda": "semana8",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        5,
+        15,
+        36,
+        47,
+        45,
+        29,
+        16,
+        7,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "minimo_aceptable",
+      "ronda": "base",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        25,
+        64,
+        84,
+        25,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "minimo_aceptable",
+      "ronda": "semana4",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        14,
+        61,
+        76,
+        44,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "ultimatum",
+      "campo": "minimo_aceptable",
+      "ronda": "semana8",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        10,
+        63,
+        79,
+        39,
+        7,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "confianza",
+      "campo": "envia",
+      "ronda": "base",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        10,
+        20,
+        32,
+        55,
+        43,
+        25,
+        11,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "juego": "confianza",
+      "campo": "envia",
+      "ronda": "semana4",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        4,
+        15,
+        18,
+        35,
+        35,
+        36,
+        27,
+        15,
+        8,
+        5,
+        2
+      ]
+    },
+    {
+      "juego": "confianza",
+      "campo": "envia",
+      "ronda": "semana8",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        6,
+        13,
+        15,
+        15,
+        27,
+        33,
+        20,
+        28,
+        14,
+        13,
+        16
+      ]
+    },
+    {
+      "juego": "bienes_publicos",
+      "campo": "aporta",
+      "ronda": "base",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        2,
+        17,
+        42,
+        65,
+        46,
+        24,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "juego": "bienes_publicos",
+      "campo": "aporta",
+      "ronda": "semana4",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        0,
+        1,
+        7,
+        36,
+        48,
+        51,
+        35,
+        16,
+        6,
+        0
+      ]
+    },
+    {
+      "juego": "bienes_publicos",
+      "campo": "aporta",
+      "ronda": "semana8",
+      "n": 200,
+      "pequeno": false,
+      "conteos": [
+        0,
+        1,
+        0,
+        5,
+        23,
+        41,
+        52,
+        39,
+        26,
+        7,
+        6
+      ]
+    }
+  ],
+  "estimaciones": [
+    {
+      "resultado": "prosocialidad",
+      "ronda": "semana4",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.3931,
+      "promedio_ronda": 0.4463,
+      "desviacion": 0.1167,
+      "diferencia_practica": 7.0,
+      "itt": {
+        "valor": 0.02214,
+        "ee": 0.010283,
+        "ic_bajo": 0.001985,
+        "ic_alto": 0.042294
+      },
+      "efecto": {
+        "valor": 0.003242,
+        "ee": 0.001269,
+        "ic_bajo": 0.000756,
+        "ic_alto": 0.005729
+      },
+      "primera_etapa": {
+        "valor": 6.828,
+        "ee": 1.3906,
+        "ic_bajo": 4.1025,
+        "ic_alto": 9.5535
+      },
+      "f_primera_etapa": 24.2,
+      "f_robusta": 24.11,
+      "mco": {
+        "valor": 0.003876,
+        "ee": 0.000433,
+        "ic_bajo": 0.003027,
+        "ic_alto": 0.004725
+      },
+      "verdadero": {
+        "efecto": 0.003,
+        "itt": 0.021
+      }
+    },
+    {
+      "resultado": "prosocialidad",
+      "ronda": "semana8",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.3931,
+      "promedio_ronda": 0.4965,
+      "desviacion": 0.1482,
+      "diferencia_practica": 13.67,
+      "itt": {
+        "valor": 0.038772,
+        "ee": 0.014193,
+        "ic_bajo": 0.010954,
+        "ic_alto": 0.06659
+      },
+      "efecto": {
+        "valor": 0.00293,
+        "ee": 0.000762,
+        "ic_bajo": 0.001437,
+        "ic_alto": 0.004423
+      },
+      "primera_etapa": {
+        "valor": 13.2318,
+        "ee": 2.4971,
+        "ic_bajo": 8.3376,
+        "ic_alto": 18.1261
+      },
+      "f_primera_etapa": 28.1,
+      "f_robusta": 28.08,
+      "mco": {
+        "valor": 0.003971,
+        "ee": 0.000279,
+        "ic_bajo": 0.003425,
+        "ic_alto": 0.004517
+      },
+      "verdadero": {
+        "efecto": 0.003,
+        "itt": 0.04101
+      }
+    },
+    {
+      "resultado": "confianza_neta",
+      "ronda": "semana4",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.0515,
+      "promedio_ronda": 0.119,
+      "desviacion": 0.1233,
+      "diferencia_practica": 7.0,
+      "itt": {
+        "valor": 0.038394,
+        "ee": 0.012353,
+        "ic_bajo": 0.014182,
+        "ic_alto": 0.062605
+      },
+      "efecto": {
+        "valor": 0.005593,
+        "ee": 0.00151,
+        "ic_bajo": 0.002633,
+        "ic_alto": 0.008553
+      },
+      "primera_etapa": {
+        "valor": 6.8646,
+        "ee": 1.4384,
+        "ic_bajo": 4.0453,
+        "ic_alto": 9.6839
+      },
+      "f_primera_etapa": 22.89,
+      "f_robusta": 22.77,
+      "mco": {
+        "valor": 0.004848,
+        "ee": 0.00048,
+        "ic_bajo": 0.003907,
+        "ic_alto": 0.005789
+      },
+      "verdadero": {
+        "efecto": 0.0035,
+        "itt": 0.0245
+      }
+    },
+    {
+      "resultado": "confianza_neta",
+      "ronda": "semana8",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.0515,
+      "promedio_ronda": 0.1595,
+      "desviacion": 0.1463,
+      "diferencia_practica": 13.67,
+      "itt": {
+        "valor": 0.048378,
+        "ee": 0.015574,
+        "ic_bajo": 0.017853,
+        "ic_alto": 0.078904
+      },
+      "efecto": {
+        "valor": 0.003642,
+        "ee": 0.000823,
+        "ic_bajo": 0.002029,
+        "ic_alto": 0.005256
+      },
+      "primera_etapa": {
+        "valor": 13.282,
+        "ee": 2.6314,
+        "ic_bajo": 8.1244,
+        "ic_alto": 18.4395
+      },
+      "f_primera_etapa": 25.65,
+      "f_robusta": 25.48,
+      "mco": {
+        "valor": 0.004191,
+        "ee": 0.000297,
+        "ic_bajo": 0.003608,
+        "ic_alto": 0.004774
+      },
+      "verdadero": {
+        "efecto": 0.0035,
+        "itt": 0.047845
+      }
+    },
+    {
+      "resultado": "confiabilidad",
+      "ronda": "semana4",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.3448,
+      "promedio_ronda": 0.3997,
+      "desviacion": 0.1261,
+      "diferencia_practica": 7.0,
+      "itt": {
+        "valor": 0.030602,
+        "ee": 0.012647,
+        "ic_bajo": 0.005814,
+        "ic_alto": 0.055391
+      },
+      "efecto": {
+        "valor": 0.004401,
+        "ee": 0.001633,
+        "ic_bajo": 0.0012,
+        "ic_alto": 0.007602
+      },
+      "primera_etapa": {
+        "valor": 6.9538,
+        "ee": 1.3923,
+        "ic_bajo": 4.2249,
+        "ic_alto": 9.6828
+      },
+      "f_primera_etapa": 24.76,
+      "f_robusta": 24.94,
+      "mco": {
+        "valor": 0.004022,
+        "ee": 0.000513,
+        "ic_bajo": 0.003016,
+        "ic_alto": 0.005027
+      },
+      "verdadero": {
+        "efecto": 0.003,
+        "itt": 0.021
+      }
+    },
+    {
+      "resultado": "confiabilidad",
+      "ronda": "semana8",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.3448,
+      "promedio_ronda": 0.4491,
+      "desviacion": 0.1579,
+      "diferencia_practica": 13.67,
+      "itt": {
+        "valor": 0.044006,
+        "ee": 0.016733,
+        "ic_bajo": 0.01121,
+        "ic_alto": 0.076802
+      },
+      "efecto": {
+        "valor": 0.003256,
+        "ee": 0.000917,
+        "ic_bajo": 0.00146,
+        "ic_alto": 0.005053
+      },
+      "primera_etapa": {
+        "valor": 13.5134,
+        "ee": 2.5193,
+        "ic_bajo": 8.5756,
+        "ic_alto": 18.4512
+      },
+      "f_primera_etapa": 28.56,
+      "f_robusta": 28.77,
+      "mco": {
+        "valor": 0.004516,
+        "ee": 0.000326,
+        "ic_bajo": 0.003877,
+        "ic_alto": 0.005155
+      },
+      "verdadero": {
+        "efecto": 0.003,
+        "itt": 0.04101
+      }
+    },
+    {
+      "resultado": "generosidad",
+      "ronda": "semana4",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.2685,
+      "promedio_ronda": 0.317,
+      "desviacion": 0.1292,
+      "diferencia_practica": 7.0,
+      "itt": {
+        "valor": 0.023028,
+        "ee": 0.014881,
+        "ic_bajo": -0.006137,
+        "ic_alto": 0.052194
+      },
+      "efecto": {
+        "valor": 0.0033,
+        "ee": 0.001889,
+        "ic_bajo": -0.000403,
+        "ic_alto": 0.007003
+      },
+      "primera_etapa": {
+        "valor": 6.9783,
+        "ee": 1.3966,
+        "ic_bajo": 4.2411,
+        "ic_alto": 9.7156
+      },
+      "f_primera_etapa": 24.86,
+      "f_robusta": 24.97,
+      "mco": {
+        "valor": 0.005206,
+        "ee": 0.000605,
+        "ic_bajo": 0.004021,
+        "ic_alto": 0.006391
+      },
+      "verdadero": {
+        "efecto": 0.003,
+        "itt": 0.021
+      }
+    },
+    {
+      "resultado": "generosidad",
+      "ronda": "semana8",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.2685,
+      "promedio_ronda": 0.3735,
+      "desviacion": 0.163,
+      "diferencia_practica": 13.67,
+      "itt": {
+        "valor": 0.045919,
+        "ee": 0.018727,
+        "ic_bajo": 0.009215,
+        "ic_alto": 0.082623
+      },
+      "efecto": {
+        "valor": 0.003383,
+        "ee": 0.001105,
+        "ic_bajo": 0.001217,
+        "ic_alto": 0.005549
+      },
+      "primera_etapa": {
+        "valor": 13.5736,
+        "ee": 2.5198,
+        "ic_bajo": 8.6349,
+        "ic_alto": 18.5123
+      },
+      "f_primera_etapa": 28.83,
+      "f_robusta": 29.02,
+      "mco": {
+        "valor": 0.004415,
+        "ee": 0.000389,
+        "ic_bajo": 0.003653,
+        "ic_alto": 0.005178
+      },
+      "verdadero": {
+        "efecto": 0.003,
+        "itt": 0.04101
+      }
+    },
+    {
+      "resultado": "dominio",
+      "ronda": "semana4",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.323,
+      "promedio_ronda": 0.4299,
+      "desviacion": 0.0959,
+      "diferencia_practica": 7.0,
+      "itt": {
+        "valor": 0.046475,
+        "ee": 0.009146,
+        "ic_bajo": 0.02855,
+        "ic_alto": 0.064401
+      },
+      "efecto": {
+        "valor": 0.006288,
+        "ee": 0.000312,
+        "ic_bajo": 0.005675,
+        "ic_alto": 0.0069
+      },
+      "primera_etapa": {
+        "valor": 7.3913,
+        "ee": 1.3224,
+        "ic_bajo": 4.7994,
+        "ic_alto": 9.9832
+      },
+      "f_primera_etapa": 30.21,
+      "f_robusta": 31.24,
+      "mco": {
+        "valor": 0.006633,
+        "ee": 0.000107,
+        "ic_bajo": 0.006422,
+        "ic_alto": 0.006844
+      },
+      "verdadero": {
+        "efecto": 0.006,
+        "itt": 0.042
+      }
+    },
+    {
+      "resultado": "dominio",
+      "ronda": "semana8",
+      "estado": "listo",
+      "n": 200,
+      "n_z1": 100,
+      "n_z0": 100,
+      "promedio_base": 0.323,
+      "promedio_ronda": 0.5361,
+      "desviacion": 0.1598,
+      "diferencia_practica": 13.67,
+      "itt": {
+        "valor": 0.091041,
+        "ee": 0.016579,
+        "ic_bajo": 0.058548,
+        "ic_alto": 0.123535
+      },
+      "efecto": {
+        "valor": 0.006353,
+        "ee": 0.000269,
+        "ic_bajo": 0.005826,
+        "ic_alto": 0.00688
+      },
+      "primera_etapa": {
+        "valor": 14.3304,
+        "ee": 2.404,
+        "ic_bajo": 9.6186,
+        "ic_alto": 19.0423
+      },
+      "f_primera_etapa": 34.28,
+      "f_robusta": 35.53,
+      "mco": {
+        "valor": 0.006651,
+        "ee": 0.000119,
+        "ic_bajo": 0.006417,
+        "ic_alto": 0.006885
+      },
+      "verdadero": {
+        "efecto": 0.006,
+        "itt": 0.08202
+      }
+    }
+  ],
+  "poder": {
+    "estado": "listo",
+    "ronda": "semana8",
+    "alfa": 0.05,
+    "potencia": 0.8,
+    "resultados": [
+      {
+        "resultado": "prosocialidad",
+        "r2_base": 0.546,
+        "proporcion_invitados": 0.5,
+        "diferencia_practica": 13.67,
+        "desviacion": 0.1482,
+        "filas": [
+          {
+            "n": 200,
+            "mde_itt": 0.267,
+            "mde_late": 0.0195
+          },
+          {
+            "n": 500,
+            "mde_itt": 0.169,
+            "mde_late": 0.0124
+          },
+          {
+            "n": 1000,
+            "mde_itt": 0.119,
+            "mde_late": 0.0087
+          }
+        ]
+      },
+      {
+        "resultado": "confianza_neta",
+        "r2_base": 0.403,
+        "proporcion_invitados": 0.5,
+        "diferencia_practica": 13.67,
+        "desviacion": 0.1463,
+        "filas": [
+          {
+            "n": 200,
+            "mde_itt": 0.306,
+            "mde_late": 0.0224
+          },
+          {
+            "n": 500,
+            "mde_itt": 0.194,
+            "mde_late": 0.0142
+          },
+          {
+            "n": 1000,
+            "mde_itt": 0.137,
+            "mde_late": 0.01
+          }
+        ]
+      },
+      {
+        "resultado": "confiabilidad",
+        "r2_base": 0.432,
+        "proporcion_invitados": 0.5,
+        "diferencia_practica": 13.67,
+        "desviacion": 0.1579,
+        "filas": [
+          {
+            "n": 200,
+            "mde_itt": 0.299,
+            "mde_late": 0.0218
+          },
+          {
+            "n": 500,
+            "mde_itt": 0.189,
+            "mde_late": 0.0138
+          },
+          {
+            "n": 1000,
+            "mde_itt": 0.134,
+            "mde_late": 0.0098
+          }
+        ]
+      },
+      {
+        "resultado": "generosidad",
+        "r2_base": 0.323,
+        "proporcion_invitados": 0.5,
+        "diferencia_practica": 13.67,
+        "desviacion": 0.163,
+        "filas": [
+          {
+            "n": 200,
+            "mde_itt": 0.326,
+            "mde_late": 0.0238
+          },
+          {
+            "n": 500,
+            "mde_itt": 0.206,
+            "mde_late": 0.0151
+          },
+          {
+            "n": 1000,
+            "mde_itt": 0.146,
+            "mde_late": 0.0107
+          }
+        ]
+      },
+      {
+        "resultado": "dominio",
+        "r2_base": 0.378,
+        "proporcion_invitados": 0.5,
+        "diferencia_practica": 13.67,
+        "desviacion": 0.1598,
+        "filas": [
+          {
+            "n": 200,
+            "mde_itt": 0.312,
+            "mde_late": 0.0229
+          },
+          {
+            "n": 500,
+            "mde_itt": 0.198,
+            "mde_late": 0.0145
+          },
+          {
+            "n": 1000,
+            "mde_itt": 0.14,
+            "mde_late": 0.0102
+          }
+        ]
+      }
+    ]
+  },
+  "atricion": [
+    {
+      "ronda": "semana4",
+      "z1": {
+        "base": 100,
+        "con_ronda": 100,
+        "atricion": 0.0,
+        "pequeno": false
+      },
+      "z0": {
+        "base": 100,
+        "con_ronda": 100,
+        "atricion": 0.0,
+        "pequeno": false
+      }
+    },
+    {
+      "ronda": "semana8",
+      "z1": {
+        "base": 100,
+        "con_ronda": 100,
+        "atricion": 0.0,
+        "pequeno": false
+      },
+      "z0": {
+        "base": 100,
+        "con_ronda": 100,
+        "atricion": 0.0,
+        "pequeno": false
+      }
+    }
+  ],
+  "gemelos": {
+    "por_entidad": [
+      {
+        "grupo": "Secretaría General",
+        "n": 40,
+        "pequeno": false,
+        "gemelo": "Secretaría de Salud",
+        "similitud": 0.4023,
+        "parecidos": [
+          "dominio_socioemocional",
+          "cooperacion"
+        ],
+        "diferencias": [
+          {
+            "variable": "dominio_tecnica",
+            "direccion": "mas"
+          },
+          {
+            "variable": "dominio_estrategica",
+            "direccion": "mas"
+          }
+        ]
+      },
+      {
+        "grupo": "Secretaría de Educación",
+        "n": 40,
+        "pequeno": false,
+        "gemelo": "Secretaría de Salud",
+        "similitud": 0.6948,
+        "parecidos": [
+          "dominio_estrategica",
+          "confianza"
+        ],
+        "diferencias": [
+          {
+            "variable": "cooperacion",
+            "direccion": "menos"
+          },
+          {
+            "variable": "equidad",
+            "direccion": "menos"
+          }
+        ]
+      },
+      {
+        "grupo": "Secretaría de Hacienda",
+        "n": 40,
+        "pequeno": false,
+        "gemelo": "Secretaría de Movilidad",
+        "similitud": 0.9123,
+        "parecidos": [
+          "dominio_estrategica",
+          "cooperacion"
+        ],
+        "diferencias": [
+          {
+            "variable": "confianza",
+            "direccion": "mas"
+          },
+          {
+            "variable": "confiabilidad",
+            "direccion": "mas"
+          }
+        ]
+      },
+      {
+        "grupo": "Secretaría de Movilidad",
+        "n": 40,
+        "pequeno": false,
+        "gemelo": "Secretaría de Hacienda",
+        "similitud": 0.9123,
+        "parecidos": [
+          "dominio_estrategica",
+          "cooperacion"
+        ],
+        "diferencias": [
+          {
+            "variable": "confianza",
+            "direccion": "menos"
+          },
+          {
+            "variable": "confiabilidad",
+            "direccion": "menos"
+          }
+        ]
+      },
+      {
+        "grupo": "Secretaría de Salud",
+        "n": 40,
+        "pequeno": false,
+        "gemelo": "Secretaría de Educación",
+        "similitud": 0.6948,
+        "parecidos": [
+          "dominio_estrategica",
+          "confianza"
+        ],
+        "diferencias": [
+          {
+            "variable": "cooperacion",
+            "direccion": "mas"
+          },
+          {
+            "variable": "equidad",
+            "direccion": "mas"
+          }
+        ]
+      }
+    ],
+    "por_canal": [
+      {
+        "grupo": "Ventanilla",
+        "n": 86,
+        "pequeno": false,
+        "gemelo": "Teléfono",
+        "similitud": 0.6844,
+        "parecidos": [
+          "dominio_tecnica",
+          "confiabilidad"
+        ],
+        "diferencias": [
+          {
+            "variable": "confianza",
+            "direccion": "mas"
+          },
+          {
+            "variable": "generosidad",
+            "direccion": "mas"
+          }
+        ]
+      },
+      {
+        "grupo": "Teléfono",
+        "n": 55,
+        "pequeno": false,
+        "gemelo": "Ventanilla",
+        "similitud": 0.6844,
+        "parecidos": [
+          "dominio_tecnica",
+          "confiabilidad"
+        ],
+        "diferencias": [
+          {
+            "variable": "confianza",
+            "direccion": "menos"
+          },
+          {
+            "variable": "generosidad",
+            "direccion": "menos"
+          }
+        ]
+      },
+      {
+        "grupo": "Digital",
+        "n": 59,
+        "pequeno": false,
+        "gemelo": "Ventanilla",
+        "similitud": -0.8801,
+        "parecidos": [
+          "confianza",
+          "generosidad"
+        ],
+        "diferencias": [
+          {
+            "variable": "dominio_estrategica",
+            "direccion": "mas"
+          },
+          {
+            "variable": "practica_semanal",
+            "direccion": "mas"
+          }
+        ]
+      }
+    ]
+  }
+}

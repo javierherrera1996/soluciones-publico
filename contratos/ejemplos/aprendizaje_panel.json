@@ -1,0 +1,379 @@
+{
+  "generado": "2026-12-12T15:00:00Z",
+  "minimo_grupo": 10,
+  "sinteticos": {
+    "incluidos": true,
+    "personas": 200,
+    "aviso": "Datos sintéticos de demostración"
+  },
+  "indicadores": [
+    {
+      "id": "uso_activo_mensual",
+      "nombre": "Uso activo mensual",
+      "valor": 89.2,
+      "unidad": "porcentaje",
+      "denominador": 204,
+      "denominador_texto": "182 de 204 personas habilitadas",
+      "periodo": "Últimos 30 días",
+      "estado": "sinteticos",
+      "pequeno": false,
+      "definicion": "Porcentaje de personas habilitadas (con perfil de usuario) que practicaron al menos una vez en los últimos 30 días.",
+      "nota": null,
+      "detalle": null
+    },
+    {
+      "id": "recordacion_3_meses",
+      "nombre": "Recordación a 3 meses",
+      "valor": 63.7,
+      "unidad": "porcentaje",
+      "denominador": 76,
+      "denominador_texto": "113 repasos de 76 personas",
+      "periodo": "Repasos de 90 días, desde el inicio",
+      "estado": "sinteticos",
+      "pequeno": false,
+      "definicion": "Porcentaje de aciertos en las preguntas de repaso que vuelven 90 días después de dominar la habilidad.",
+      "nota": null,
+      "detalle": null
+    },
+    {
+      "id": "cuidadores_recurrentes",
+      "nombre": "Cuidadores recurrentes",
+      "valor": 57.1,
+      "unidad": "porcentaje",
+      "denominador": 28,
+      "denominador_texto": "16 de 28 personas con un logro previo",
+      "periodo": "Logros alcanzados hasta hace 4 semanas",
+      "estado": "sinteticos",
+      "pequeno": false,
+      "definicion": "Porcentaje de quienes alcanzaron un logro previo (alguna habilidad con P(L) de 0,95 o más) y siguieron practicando: al menos un día en cada una de las 4 semanas siguientes.",
+      "nota": "Definición propuesta, por acordar con la Secretaría.",
+      "detalle": null
+    },
+    {
+      "id": "satisfaccion_laboral",
+      "nombre": "Satisfacción laboral, antes y después",
+      "valor": 0.15,
+      "unidad": "puntos",
+      "denominador": 102,
+      "denominador_texto": "102 personas que respondieron antes y después",
+      "periodo": "Primera respuesta contra la última",
+      "estado": "sinteticos",
+      "pequeno": false,
+      "definicion": "Variación del promedio de 3 ítems (escala de 1 a 5) entre la primera encuesta y la última. Encuesta voluntaria: al terminar la primera sesión y luego cada 4 semanas.",
+      "nota": null,
+      "detalle": "Antes 3,01 · después 3,16 · mejoró el 47,1 %"
+    }
+  ],
+  "uso": {
+    "semanas": [
+      {
+        "semana": "2026-10-19",
+        "personas_activas": 42,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-10-26",
+        "personas_activas": 70,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-11-02",
+        "personas_activas": 96,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-11-09",
+        "personas_activas": 113,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-11-16",
+        "personas_activas": 117,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-11-23",
+        "personas_activas": 138,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-11-30",
+        "personas_activas": 149,
+        "pequeno": false
+      },
+      {
+        "semana": "2026-12-07",
+        "personas_activas": 146,
+        "pequeno": false
+      }
+    ],
+    "activo_mensual": {
+      "personas": 204,
+      "personas_activas": 182,
+      "porcentaje": 89.2,
+      "habito_pct": 41.2,
+      "racha_media": 2.6,
+      "pequeno": false
+    }
+  },
+  "entidades": [
+    {
+      "entidad": "Secretaría General",
+      "personas": 38,
+      "activas_semana": 25,
+      "practicas_semana": 288,
+      "practicas_por_persona": 11.5,
+      "habilidad_mas_debil": "Lenguaje claro",
+      "pequeno": false
+    },
+    {
+      "entidad": "Secretaría de Educación",
+      "personas": 34,
+      "activas_semana": 28,
+      "practicas_semana": 295,
+      "practicas_por_persona": 10.5,
+      "habilidad_mas_debil": "Orientación a la ciudadanía",
+      "pequeno": false
+    },
+    {
+      "entidad": "Secretaría de Hacienda",
+      "personas": 49,
+      "activas_semana": 40,
+      "practicas_semana": 503,
+      "practicas_por_persona": 12.6,
+      "habilidad_mas_debil": "Orientación a la ciudadanía",
+      "pequeno": false
+    },
+    {
+      "entidad": "Secretaría de Movilidad",
+      "personas": 40,
+      "activas_semana": 26,
+      "practicas_semana": 244,
+      "practicas_por_persona": 9.4,
+      "habilidad_mas_debil": "Orientación a la ciudadanía",
+      "pequeno": false
+    },
+    {
+      "entidad": "Secretaría de Salud",
+      "personas": 43,
+      "activas_semana": 30,
+      "practicas_semana": 316,
+      "practicas_por_persona": 10.5,
+      "habilidad_mas_debil": "Orientación a la ciudadanía",
+      "pequeno": false
+    }
+  ],
+  "dimensiones": [
+    {
+      "id": "tecnica",
+      "nombre": "Técnicas",
+      "personas": 200,
+      "p_dominio": 0.632,
+      "dominadas_pct": 2.0,
+      "pequeno": false
+    },
+    {
+      "id": "socioemocional",
+      "nombre": "Socioemocionales",
+      "personas": 200,
+      "p_dominio": 0.658,
+      "dominadas_pct": 4.0,
+      "pequeno": false
+    },
+    {
+      "id": "estrategica",
+      "nombre": "Estratégicas",
+      "personas": 200,
+      "p_dominio": 0.612,
+      "dominadas_pct": 3.0,
+      "pequeno": false
+    }
+  ],
+  "habilidades": [
+    {
+      "id": "adaptacion_aprendizaje",
+      "nombre": "Adaptación y aprendizaje",
+      "personas": 200,
+      "p_dominio": 0.59,
+      "dominadas_pct": 6.0,
+      "pequeno": false,
+      "dimension": "estrategica"
+    },
+    {
+      "id": "atencion_diferencial",
+      "nombre": "Atención diferencial",
+      "personas": 200,
+      "p_dominio": 0.625,
+      "dominadas_pct": 5.5,
+      "pequeno": false,
+      "dimension": "tecnica"
+    },
+    {
+      "id": "autocuidado",
+      "nombre": "Autocuidado",
+      "personas": 200,
+      "p_dominio": 0.65,
+      "dominadas_pct": 6.5,
+      "pequeno": false,
+      "dimension": "socioemocional"
+    },
+    {
+      "id": "empatia",
+      "nombre": "Empatía",
+      "personas": 200,
+      "p_dominio": 0.709,
+      "dominadas_pct": 12.0,
+      "pequeno": false,
+      "dimension": "socioemocional"
+    },
+    {
+      "id": "gestion_peticiones",
+      "nombre": "Gestión de peticiones",
+      "personas": 200,
+      "p_dominio": 0.656,
+      "dominadas_pct": 10.0,
+      "pequeno": false,
+      "dimension": "tecnica"
+    },
+    {
+      "id": "lenguaje_claro",
+      "nombre": "Lenguaje claro",
+      "personas": 200,
+      "p_dominio": 0.579,
+      "dominadas_pct": 2.5,
+      "pequeno": false,
+      "dimension": "tecnica"
+    },
+    {
+      "id": "manejo_conflicto",
+      "nombre": "Manejo de conflicto",
+      "personas": 200,
+      "p_dominio": 0.615,
+      "dominadas_pct": 3.0,
+      "pequeno": false,
+      "dimension": "socioemocional"
+    },
+    {
+      "id": "orientacion_ciudadania",
+      "nombre": "Orientación a la ciudadanía",
+      "personas": 200,
+      "p_dominio": 0.563,
+      "dominadas_pct": 2.0,
+      "pequeno": false,
+      "dimension": "estrategica"
+    },
+    {
+      "id": "protocolos_atencion",
+      "nombre": "Protocolos de atención",
+      "personas": 200,
+      "p_dominio": 0.669,
+      "dominadas_pct": 10.0,
+      "pequeno": false,
+      "dimension": "tecnica"
+    },
+    {
+      "id": "trabajo_equipo",
+      "nombre": "Trabajo en equipo",
+      "personas": 200,
+      "p_dominio": 0.682,
+      "dominadas_pct": 10.0,
+      "pequeno": false,
+      "dimension": "estrategica"
+    }
+  ],
+  "recordacion": {
+    "dias": 90,
+    "respuestas": 113,
+    "personas": 76,
+    "aciertos_pct": 63.7,
+    "pequeno": false
+  },
+  "repasos": [
+    {
+      "dias": 1,
+      "respuestas": 183,
+      "personas": 107,
+      "aciertos_pct": 68.9,
+      "pequeno": false
+    },
+    {
+      "dias": 3,
+      "respuestas": 160,
+      "personas": 100,
+      "aciertos_pct": 60.6,
+      "pequeno": false
+    },
+    {
+      "dias": 7,
+      "respuestas": 155,
+      "personas": 99,
+      "aciertos_pct": 67.7,
+      "pequeno": false
+    },
+    {
+      "dias": 90,
+      "respuestas": 113,
+      "personas": 76,
+      "aciertos_pct": 63.7,
+      "pequeno": false
+    }
+  ],
+  "juegos": [
+    {
+      "juego": "que_le_falto",
+      "nombre": "¿Qué le faltó?",
+      "tipo": "rapido",
+      "partidas": 829,
+      "personas": 169,
+      "pequeno": false
+    },
+    {
+      "juego": "pregunta_manual",
+      "nombre": "Pregunta del Manual",
+      "tipo": "rapido",
+      "partidas": 791,
+      "personas": 171,
+      "pequeno": false
+    },
+    {
+      "juego": "termometro",
+      "nombre": "Termómetro",
+      "tipo": "decidir",
+      "partidas": 784,
+      "personas": 173,
+      "pequeno": false
+    },
+    {
+      "juego": "la_fila",
+      "nombre": "La fila",
+      "tipo": "rapido",
+      "partidas": 751,
+      "personas": 168,
+      "pequeno": false
+    },
+    {
+      "juego": "traducelo_claro",
+      "nombre": "Tradúcelo claro",
+      "tipo": "producir",
+      "partidas": 601,
+      "personas": 160,
+      "pequeno": false
+    },
+    {
+      "juego": "conversacion",
+      "nombre": "Conversación con el ciudadano",
+      "tipo": "producir",
+      "partidas": 575,
+      "personas": 164,
+      "pequeno": false
+    },
+    {
+      "juego": "pausa_activa",
+      "nombre": "Pausa activa",
+      "tipo": "pausa",
+      "partidas": 250,
+      "personas": 126,
+      "pequeno": false
+    }
+  ]
+}

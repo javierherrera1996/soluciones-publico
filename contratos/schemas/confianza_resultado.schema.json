@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_resultado.schema.json",
+  "title": "Resultado de un juego de confianza: fichas ganadas y qué pasó",
+  "description": "Se paga cada papel (método de estrategia) con la decisión anónima de la contraparte. El detalle depende del juego.",
+  "type": "object",
+  "properties": {
+    "ronda": {
+      "enum": [
+        "base",
+        "semana4",
+        "semana8"
+      ],
+      "description": "base: la primera vez; semana4 y semana8: 28 y 56 días después de la base."
+    },
+    "juego": {
+      "enum": [
+        "dictador",
+        "ultimatum",
+        "confianza",
+        "bienes_publicos"
+      ]
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nombre del juego en pantalla."
+    },
+    "fichas": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60,
+      "description": "Fichas ganadas en el juego: la suma de los dos papeles. Cada ficha da 1 XP de bonus que no cuenta en la liga."
+    },
+    "contraparte": {
+      "enum": [
+        "colega",
+        "sintetico",
+        "mixto"
+      ],
+      "description": "colega: personas de otra entidad. sintetico: jugadores sintéticos de la demo (se dice, sin engaño). mixto: un grupo de bienes públicos con los dos."
+    },
+    "explicacion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Lo que pasó, en una o dos frases. Se muestra como texto."
+    },
+    "detalle": {
+      "type": "object"
+    },
+    "decidido": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pagado": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "ronda",
+    "juego",
+    "nombre",
+    "fichas",
+    "contraparte",
+    "explicacion",
+    "detalle",
+    "decidido",
+    "pagado"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "dictador"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "detalle": {
+            "$ref": "#/$defs/dictador"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "ultimatum"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "detalle": {
+            "$ref": "#/$defs/ultimatum"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "confianza"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "detalle": {
+            "$ref": "#/$defs/confianza"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "juego": {
+            "const": "bienes_publicos"
+          }
+        },
+        "required": [
+          "juego"
+        ]
+      },
+      "then": {
+        "properties": {
+          "detalle": {
+            "$ref": "#/$defs/bienes_publicos"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "dictador": {
+      "title": "Dictador",
+      "type": "object",
+      "properties": {
+        "como_quien_da": {
+          "type": "object",
+          "properties": {
+            "diste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "te_quedaste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "diste",
+            "te_quedaste"
+          ],
+          "additionalProperties": false
+        },
+        "como_quien_recibe": {
+          "type": "object",
+          "properties": {
+            "recibiste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "recibiste"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "como_quien_da",
+        "como_quien_recibe"
+      ],
+      "additionalProperties": false
+    },
+    "ultimatum": {
+      "title": "Ultimátum",
+      "type": "object",
+      "properties": {
+        "como_quien_propone": {
+          "type": "object",
+          "properties": {
+            "ofreciste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "aceptada": {
+              "type": "boolean"
+            },
+            "ganaste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "ofreciste",
+            "aceptada",
+            "ganaste"
+          ],
+          "additionalProperties": false
+        },
+        "como_quien_responde": {
+          "type": "object",
+          "properties": {
+            "te_ofrecieron": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "tu_minimo": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "aceptaste": {
+              "type": "boolean"
+            },
+            "ganaste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "te_ofrecieron",
+            "tu_minimo",
+            "aceptaste",
+            "ganaste"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "como_quien_propone",
+        "como_quien_responde"
+      ],
+      "additionalProperties": false
+    },
+    "confianza": {
+      "title": "Confianza",
+      "type": "object",
+      "properties": {
+        "como_quien_envia": {
+          "type": "object",
+          "properties": {
+            "enviaste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "llego_triplicado": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "te_devolvieron": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "ganaste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          "required": [
+            "enviaste",
+            "llego_triplicado",
+            "te_devolvieron",
+            "ganaste"
+          ],
+          "additionalProperties": false
+        },
+        "como_quien_recibe": {
+          "type": "object",
+          "properties": {
+            "te_enviaron": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "recibiste_triplicado": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "devolviste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "ganaste": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          "required": [
+            "te_enviaron",
+            "recibiste_triplicado",
+            "devolviste",
+            "ganaste"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "como_quien_envia",
+        "como_quien_recibe"
+      ],
+      "additionalProperties": false
+    },
+    "bienes_publicos": {
+      "title": "Bienes públicos",
+      "type": "object",
+      "properties": {
+        "aportaste": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "aportes_otros": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Lo que aportaron los otros 3, de mayor a menor (sin orden de llegada: anónimo)."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "umbral": {
+          "const": 20
+        },
+        "se_logro": {
+          "type": "boolean"
+        },
+        "fondo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80,
+          "description": "El doble del total si llegó a 20; si no, 0."
+        },
+        "a_cada_uno": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "El fondo entre 4; media ficha se redondea a favor de cada uno."
+        },
+        "te_quedaste": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "ganaste": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "aportaste",
+        "aportes_otros",
+        "total",
+        "umbral",
+        "se_logro",
+        "fondo",
+        "a_cada_uno",
+        "te_quedaste",
+        "ganaste"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

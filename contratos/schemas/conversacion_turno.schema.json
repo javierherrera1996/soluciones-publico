@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_turno.schema.json",
+  "title": "Un mensaje de la conversación",
+  "type": "object",
+  "properties": {
+    "n": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Posición desde 0. El 0 es el primer mensaje del ciudadano (el enunciado del caso)."
+    },
+    "autor": {
+      "enum": [
+        "ciudadano",
+        "servidor"
+      ]
+    },
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "animo": {
+      "anyOf": [
+        {
+          "$ref": "conversacion_animo.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Cómo quedó el ciudadano después de este mensaje. Solo en los del ciudadano."
+    }
+  },
+  "required": [
+    "n",
+    "autor",
+    "texto"
+  ],
+  "additionalProperties": false
+}

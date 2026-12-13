@@ -1,0 +1,240 @@
+/* A3 · Confianza e impacto. Celular primero (SPEC §15); todo va dentro de .impacto para no chocar con otras páginas. */
+
+.impacto { max-width: 1120px; min-width: 0; }
+.impacto-encabezado { display: grid; gap: 4px; }
+.impacto-contenido { display: grid; gap: 24px; min-width: 0; transition: opacity 0.2s; }
+.impacto-contenido.recargando { opacity: 0.55; }
+.impacto-seccion { display: grid; gap: 12px; min-width: 0; }
+.impacto-pie { font-size: 13px; }
+
+/* Aviso grande de datos sintéticos. */
+.impacto .aviso-sinteticos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1.5px solid var(--naranja);
+
+  border-radius: 16px;
+  background: var(--naranja-fondo);
+  color: var(--texto);
+}
+.impacto .aviso-sinteticos-icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--naranja);
+  color: #fff;
+  font-weight: 800;
+  font-size: 30px;
+}
+.impacto .aviso-sinteticos-titulo { font-weight: 800; font-size: 21px; line-height: 1.2; color: var(--naranja-texto); }
+@media (min-width: 768px) {
+  .impacto .aviso-sinteticos { position: sticky; top: 8px; z-index: 6; }
+  .impacto .aviso-sinteticos-titulo { font-size: 26px; }
+}
+
+/* Filtros: una fila arriba de todo. */
+.impacto-filtros { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.impacto-filtro { display: grid; gap: 6px; min-width: 0; }
+.impacto-select { min-width: 220px; cursor: pointer; }
+.impacto-csv { margin-left: auto; }
+@media (max-width: 767.98px) {
+  .impacto-filtro, .impacto-csv { width: 100%; margin-left: 0; }
+  .impacto-select { min-width: 0; }
+  .impacto-csv .boton { width: 100%; }
+}
+
+/* Tarjetas de conclusiones. */
+.impacto-tarjetas { display: grid; gap: 16px; }
+@media (min-width: 768px) {
+  .impacto-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px) {
+  .impacto-tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.impacto .efecto { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.impacto .efecto h3 { font-weight: 800; font-size: 19px; }
+.impacto .efecto-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.impacto .efecto-cifra { font-weight: 800; font-size: 40px; line-height: 1; color: var(--texto); }
+.impacto .efecto-cifra-vacia { font-size: 26px; color: var(--secundario); }
+.impacto .efecto-frase { font-size: 17px; }
+
+/* Intervalo de confianza. */
+.impacto .intervalo { position: relative; height: 44px; margin: 4px 0; }
+.impacto .intervalo-cero {
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  border-left: 1.5px dashed var(--secundario);
+}
+.impacto .intervalo-cero-texto {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--secundario);
+  white-space: nowrap;
+}
+.impacto .intervalo-rango {
+  position: absolute;
+  top: 26px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--azul) 45%, var(--tarjeta));
+}
+.impacto .intervalo-punto {
+  position: absolute;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border: 1px solid var(--tarjeta);
+  border-radius: 50%;
+  background: var(--azul-texto);
+}
+
+/* Práctica con y sin invitación. */
+.impacto .practica-barras { display: grid; gap: 8px; }
+.impacto .practica-barras li { display: grid; gap: 4px; }
+.impacto .practica-nombre { font-size: 15px; }
+.impacto .practica-pista { position: relative; display: block; height: 16px; margin-right: 88px; }
+.impacto .practica-barra { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+.impacto .practica-valor { position: absolute; left: calc(100% + 8px); top: -2px; font-size: 15px; white-space: nowrap; }
+
+/* Leyenda y claves. */
+.impacto .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; color: var(--secundario); }
+.impacto .leyenda li { display: inline-flex; align-items: center; gap: 6px; }
+.impacto .clave { display: inline-block; flex: none; }
+.impacto .clave-cuadro { width: 12px; height: 12px; border-radius: 3px; }
+.impacto .clave-linea { width: 16px; height: 3px; border-radius: 2px; }
+
+/* Gráficas y ayuda emergente. */
+.impacto .grafica { position: relative; display: grid; gap: 10px; min-width: 0; border-radius: 12px; }
+.impacto .grafica:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
+.impacto .punta {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 4px;
+  min-width: 170px;
+  max-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  box-shadow: 0 4px 14px rgba(19, 31, 36, 0.12);
+  font-size: 14px;
+  transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
+}
+.impacto .punta[hidden] { display: none; }
+.impacto .punta-titulo { color: var(--secundario); font-size: 13px; }
+.impacto .punta-fila { display: flex; align-items: center; gap: 6px; }
+.impacto .punta-nombre { color: var(--secundario); }
+.impacto .pequeno { color: var(--secundario); font-size: 15px; font-style: italic; }
+
+/* Barras por entidad. */
+.impacto .barras-eje { position: relative; height: 18px; margin-right: 56px; font-size: 12px; color: var(--secundario); }
+.impacto .barras-eje span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.impacto .barras-fila { display: grid; gap: 6px; padding: 6px 0; border-radius: 10px; cursor: default; }
+.impacto .barras-fila.activa { background: var(--fondo); }
+.impacto .barras-nombre { font-size: 15px; }
+.impacto .barras-pista { position: relative; display: grid; gap: 2px; margin-right: 56px; }
+.impacto .barras-carril, .impacto .barras-vacia { position: relative; display: block; height: 10px; }
+.impacto .barras-barra { position: absolute; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+.impacto .barras-barra.negativa { border-radius: 4px 0 0 4px; }
+.impacto .barras-valor {
+  position: absolute;
+  top: -4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--texto);
+  white-space: nowrap;
+}
+.impacto .rejilla { position: absolute; top: -2px; bottom: -2px; border-left: 1px solid var(--linea); }
+.impacto .rejilla-cero { border-left-color: var(--apagado); }
+@media (min-width: 768px) {
+  .impacto .barras-fila { grid-template-columns: 220px minmax(0, 1fr); align-items: center; }
+  .impacto .barras-eje { margin-left: 220px; }
+}
+
+/* Líneas con y sin invitación. */
+.impacto .lineas { width: 100%; min-width: 0; overflow: hidden; }
+.impacto .lineas svg { display: block; }
+.impacto .rejilla-svg { stroke: var(--linea); stroke-width: 1; }
+.impacto .cruz { stroke: var(--apagado); stroke-width: 1; }
+.impacto .eje-texto { fill: var(--secundario); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.impacto .valor-texto { fill: var(--texto); font-size: 14px; font-weight: 800; }
+
+/* Columnas de decisiones. */
+.impacto-histogramas { display: grid; gap: 16px; }
+@media (min-width: 768px) {
+  .impacto-histogramas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .impacto-histogramas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.impacto .histograma { display: grid; gap: 10px; margin: 0; min-width: 0; }
+.impacto .histograma figcaption { font-size: 15px; }
+.impacto .histograma-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  align-items: end;
+  height: 140px;
+  margin-top: 18px;
+  border-bottom: 1px solid var(--apagado);
+}
+.impacto .histograma-tope { position: absolute; bottom: calc(100% + 2px); left: 0; font-size: 12px; color: var(--secundario); }
+.impacto .rejilla-h { position: absolute; left: 0; right: 0; border-top: 1px solid var(--linea); }
+.impacto .histograma-par {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 2px;
+  border-radius: 6px 6px 0 0;
+}
+.impacto .histograma-par.activa { background: var(--fondo); }
+.impacto .histograma-columna { display: block; flex: 1 1 0; max-width: 12px; border-radius: 4px 4px 0 0; }
+.impacto .histograma-x { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); font-size: 12px; color: var(--secundario); text-align: center; }
+
+/* Gemelos. */
+.impacto-gemelos { display: grid; gap: 20px; }
+@media (min-width: 1024px) {
+  .impacto-gemelos { grid-template-columns: 3fr 2fr; }
+}
+.impacto .gemelos { display: grid; gap: 10px; align-content: start; }
+.impacto .gemelos h3 { font-weight: 800; font-size: 18px; }
+.impacto .gemelos-lista { display: grid; gap: 12px; }
+.impacto .gemelo { display: grid; gap: 6px; }
+.impacto .gemelo-medidor { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.impacto .gemelo-pista { display: inline-block; width: 120px; height: 8px; border-radius: 999px; background: var(--azul-fondo); overflow: hidden; }
+.impacto .gemelo-pista span { display: block; height: 100%; border-radius: inherit; background: var(--azul-texto); }
+
+/* Tablas y detalles. */
+.impacto-detalles { display: grid; gap: 12px; }
+.impacto-detalles summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--azul-texto);
+  font-weight: 800;
+  cursor: pointer;
+}
+.impacto-tecnica { padding: 4px 16px 16px; border: 1px solid var(--linea); border-radius: 16px; background: var(--tarjeta); }
+.impacto .tabla-envoltura { overflow-x: auto; min-width: 0; }
+.impacto .tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+.impacto .tabla caption { padding-bottom: 8px; text-align: left; color: var(--secundario); font-size: 14px; }
+.impacto .tabla th, .impacto .tabla td { padding: 8px 10px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.impacto .tabla thead th { color: var(--secundario); font-size: 13px; }
+.impacto .tabla td { font-variant-numeric: tabular-nums; }
+.impacto .tabla-compacta { font-size: 13px; }
+.impacto .tabla-compacta th, .impacto .tabla-compacta td { padding: 6px 8px; white-space: nowrap; }
+.impacto .notas { display: grid; gap: 6px; margin-top: 8px; padding-left: 18px; list-style: disc; color: var(--secundario); font-size: 14px; }

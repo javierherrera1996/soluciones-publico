@@ -1,0 +1,153 @@
+/* Sesión de hoy y Mi progreso (agente T). Colores del SPEC §15; el color siempre va con texto. */
+
+.sesion-enlace {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px;
+  border: 1.5px solid color-mix(in srgb, var(--azul) 50%, transparent); border-radius: 14px;
+  background: var(--vidrio-fuerte); color: var(--azul-texto); font-weight: 700; text-decoration: none;
+  box-shadow: 0 2px 10px rgb(27 43 75 / 0.06);
+}
+.sesion-enlace:hover { background: var(--azul-fondo); }
+
+.sesion-avance { display: grid; gap: 6px; }
+.sesion-barra { transition: width 600ms ease-out; }
+.sesion-aviso {
+  padding: 12px 16px; border-radius: var(--radio); border: 1px solid color-mix(in srgb, var(--verde) 30%, transparent); background: var(--verde-fondo); color: var(--verde-texto);
+  animation: sesion-aparece 300ms ease-out;
+}
+
+.sesion-momentos { display: grid; gap: 16px; }
+.momento { display: grid; gap: 10px; align-content: start; }
+.momento-arriba { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.momento-numero {
+  width: fit-content; padding: 4px 10px; border-radius: 999px; background: var(--azul-fondo); color: var(--azul-texto);
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.momento-ahora .momento-numero { background: rgb(4 22 54 / 0.32); color: #fff; }
+.momento h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.momento h2:focus { outline: none; }
+.momento h2:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.momento-juego { font-size: 18px; }
+.momento-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.momento-habilidad { font-size: 17px; }
+.momento-boton { width: 100%; min-height: 56px; font-size: 19px; margin-top: 4px; }
+.momento-hecho { opacity: 0.92; }
+.momento-ahora { animation: sesion-aparece 300ms ease-out; }
+
+.sesion-pausa { display: grid; gap: 12px; align-items: center; }
+
+.sesion-celebra { position: relative; overflow: hidden; display: grid; gap: 6px; text-align: center; padding-top: 28px; }
+.sesion-celebra h2 { font-size: 28px; color: var(--verde-texto); animation: sesion-salta 700ms ease-out; }
+.sesion-confeti { position: absolute; inset: 0; pointer-events: none; }
+.sesion-confeti span {
+  position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 3px;
+  animation: sesion-cae 1.6s ease-in forwards;
+}
+.sesion-confeti span:nth-child(1) { left: 10%; background: var(--verde); }
+.sesion-confeti span:nth-child(2) { left: 30%; background: var(--azul); animation-delay: 120ms; }
+.sesion-confeti span:nth-child(3) { left: 50%; background: var(--naranja); animation-delay: 240ms; }
+.sesion-confeti span:nth-child(4) { left: 70%; background: var(--morado); animation-delay: 80ms; }
+.sesion-confeti span:nth-child(5) { left: 88%; background: var(--rojo); animation-delay: 200ms; }
+
+@keyframes sesion-aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sesion-salta { 0% { transform: scale(0.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes sesion-cae { to { transform: translateY(180px) rotate(320deg); opacity: 0; } }
+
+/* Mi progreso: tres anillos y las habilidades de cada dimensión. */
+.progreso-anillos { display: grid; gap: 16px; }
+.progreso-dimension { display: grid; gap: 14px; justify-items: center; }
+.progreso-dimension h2 { font-size: 22px; }
+.anillo { position: relative; width: 168px; height: 168px; }
+.anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anillo-fondo { fill: none; stroke: var(--linea); stroke-width: 14; }
+.anillo-valor { fill: none; stroke-width: 14; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease-out; }
+.anillo-azul .anillo-valor { stroke: var(--azul); }
+.anillo-naranja .anillo-valor { stroke: var(--naranja); }
+.anillo-morado .anillo-valor { stroke: var(--morado); }
+.anillo-centro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.anillo-cifra { font-size: 34px; font-weight: 800; line-height: 1; }
+.anillo-azul .anillo-cifra { color: var(--azul-texto); }
+.anillo-naranja .anillo-cifra { color: var(--naranja-texto); }
+.anillo-morado .anillo-cifra { color: var(--morado-texto); }
+.progreso-habilidades { display: grid; gap: 12px; width: 100%; }
+.progreso-habilidad { display: grid; gap: 4px; }
+.progreso-habilidad-fila { display: flex; justify-content: space-between; gap: 8px; }
+.progreso-habilidad .barra { height: 12px; }
+.progreso-azul .barra > span { background: var(--azul); }
+.progreso-naranja .barra > span { background: var(--naranja); }
+.progreso-morado .barra > span { background: var(--morado); }
+.progreso-habilidad .barra > span { transition: width 1.2s ease-out; }
+
+@media (min-width: 768px) {
+  .sesion-momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sesion-pausa { grid-template-columns: 1fr auto; }
+  .progreso-anillos { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sesion-aviso, .momento-ahora, .sesion-celebra h2, .sesion-confeti span { animation: none; }
+  .sesion-confeti { display: none; }
+  .sesion-barra, .anillo-valor, .progreso-habilidad .barra > span { transition: none; }
+}
+
+.practica-hoy {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto 16px;
+}
+
+.practica-hoy-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.practica-hoy ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practica-hoy li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--tarjeta);
+  color: var(--secundario);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.practica-hoy li[aria-current="step"] {
+  background: var(--azul-fondo);
+  color: var(--azul-texto);
+  box-shadow: inset 0 0 0 2px var(--azul);
+}
+
+.practica-hoy-resumen {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul-texto);
+  font-weight: 800;
+}
+
+.practica-reel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--morado-fondo);
+  color: var(--morado-texto);
+}
+
+.practica-reel p { margin: 0; font-size: 0.875rem; }
+.practica-reel video { display: block; width: 100%; max-height: 320px; }
+
+.sesion-audio { justify-self: center; margin-top: 6px; }
+.progreso-acciones { display: flex; flex-wrap: wrap; gap: 8px; }

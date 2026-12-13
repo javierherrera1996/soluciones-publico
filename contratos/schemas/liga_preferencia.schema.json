@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/liga_preferencia.schema.json",
+  "title": "PATCH /v1/liga/preferencia: aparecer o no en la liga (D23)",
+  "description": "Entrada y salida. Por defecto cada persona aparece con su alias.",
+  "type": "object",
+  "properties": {
+    "en_liga": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "en_liga"
+  ],
+  "additionalProperties": false
+}

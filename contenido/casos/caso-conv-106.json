@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-106",
+  "titulo": "Una fila larga y un permiso por resolver",
+  "habilidades": [
+    "manejo_conflicto",
+    "empatia"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Llevo más de una hora en esta fila y tengo que volver a mi puesto de venta antes de que se me pierda el día. Solo vengo a preguntar por el formulario del permiso y ya me dijeron que hay que esperar más. ¿Esto cómo es?",
+  "respuesta_modelo": "Entiendo su molestia: más de una hora de espera es mucho, y usted tiene que volver a su trabajo. Hoy hay muchísima gente y la espera es mayor de lo normal. Si prefiere, puede pedir una cita en la ventanilla 2 para mañana o enviar el formulario por el canal virtual. Si decide enviarlo hoy, le llega la respuesta a su correo antes del viernes.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+      "texto": "“Entendemos su molestia y estamos haciendo lo posible para agilizar la atención”.",
+      "capitulo": "III",
+      "pagina": 56,
+      "pagina_pdf": 104,
+      "entrada": "III-2.4",
+      "cita": 5
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+      "texto": "Anuncie de manera empática lo que está pasando:",
+      "capitulo": "III",
+      "pagina": 56,
+      "pagina_pdf": 104,
+      "entrada": "III-2.4",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+      "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+      "capitulo": "III",
+      "pagina": 56,
+      "pagina_pdf": 104,
+      "entrada": "III-2.4",
+      "cita": 3
+    }
+  ],
+  "orden": 20
+}

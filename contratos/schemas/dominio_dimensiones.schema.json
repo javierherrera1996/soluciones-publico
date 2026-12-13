@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/dominio_dimensiones.schema.json",
+  "title": "GET /v1/yo/dominio: el progreso del usuario en las tres dimensiones",
+  "description": "Las tres dimensiones siempre, en este orden: técnicas, socioemocionales y estratégicas (SPEC §4, «Dos ejes»). El avance de una dimensión es el promedio de P(L) de sus habilidades; una habilidad sin intentos cuenta con P(L0) = 0,30 (SPEC §8.5). Dentro de cada dimensión, las habilidades van de la más débil a la más fuerte. GET /v1/dominio sigue igual.",
+  "type": "object",
+  "properties": {
+    "dimensiones": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "tecnica",
+              "socioemocional",
+              "estrategica"
+            ]
+          },
+          "nombre": {
+            "enum": [
+              "Técnicas",
+              "Socioemocionales",
+              "Estratégicas"
+            ]
+          },
+          "avance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Promedio de P(L) de sus habilidades."
+          },
+          "nivel": {
+            "enum": [
+              "aprendiendo",
+              "en_camino",
+              "dominada"
+            ],
+            "description": "aprendiendo: menos de 0,60. en_camino: de 0,60 a menos de 0,95. dominada: 0,95 o más (SPEC §8.1)."
+          },
+          "habilidades": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "nombre": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "p_dominio": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "P(L) del BKT (SPEC §8.1)."
+                },
+                "nivel": {
+                  "enum": [
+                    "aprendiendo",
+                    "en_camino",
+                    "dominada"
+                  ],
+                  "description": "aprendiendo: menos de 0,60. en_camino: de 0,60 a menos de 0,95. dominada: 0,95 o más (SPEC §8.1)."
+                },
+                "intentos": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "nombre",
+                "p_dominio",
+                "nivel",
+                "intentos"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "avance",
+          "nivel",
+          "habilidades"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mas_debil": {
+      "enum": [
+        "tecnica",
+        "socioemocional",
+        "estrategica"
+      ],
+      "description": "La dimensión de menor avance; en un empate, la primera del orden."
+    }
+  },
+  "required": [
+    "dimensiones",
+    "mas_debil"
+  ],
+  "additionalProperties": false
+}

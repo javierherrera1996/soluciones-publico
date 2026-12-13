@@ -1,0 +1,15 @@
+.escucha-tarjeta { display: grid; gap: 12px; }
+.escucha-etiquetas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.escucha-audio { min-width: 0; display: grid; gap: 8px; }
+.escucha-audio audio { width: 100%; max-width: 460px; }
+.escucha-audio summary { min-height: 44px; align-content: center; font-weight: 800; cursor: pointer; }
+.escucha-audio details p { margin: 4px 0 8px; }
+.juego-escucha .respuesta-boton { display: grid; gap: 6px; }
+
+.escucha-respuesta-previa { padding-inline-start: 12px; border-inline-start: 3px solid var(--morado); }
+.escucha-revision { display: grid; gap: 8px; margin: 0; }
+.escucha-revision > div { padding: 10px 12px; border-radius: 12px; background: var(--tarjeta); }
+.escucha-revision dt { font-weight: 800; }
+.escucha-revision dd { margin: 4px 0 0; }
+
+.escucha-reproducir { justify-self: start; width: auto; min-height: 44px; }

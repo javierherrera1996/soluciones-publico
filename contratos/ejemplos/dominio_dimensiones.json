@@ -1,0 +1,99 @@
+{
+  "dimensiones": [
+    {
+      "id": "tecnica",
+      "nombre": "Técnicas",
+      "avance": 0.5375,
+      "nivel": "aprendiendo",
+      "habilidades": [
+        {
+          "id": "atencion_diferencial",
+          "nombre": "Atención diferencial",
+          "p_dominio": 0.3,
+          "nivel": "aprendiendo",
+          "intentos": 0
+        },
+        {
+          "id": "protocolos_atencion",
+          "nombre": "Protocolos de atención",
+          "p_dominio": 0.45,
+          "nivel": "aprendiendo",
+          "intentos": 4
+        },
+        {
+          "id": "gestion_peticiones",
+          "nombre": "Gestión de peticiones",
+          "p_dominio": 0.69,
+          "nivel": "en_camino",
+          "intentos": 7
+        },
+        {
+          "id": "lenguaje_claro",
+          "nombre": "Lenguaje claro",
+          "p_dominio": 0.71,
+          "nivel": "en_camino",
+          "intentos": 9
+        }
+      ]
+    },
+    {
+      "id": "socioemocional",
+      "nombre": "Socioemocionales",
+      "avance": 0.5533,
+      "nivel": "aprendiendo",
+      "habilidades": [
+        {
+          "id": "autocuidado",
+          "nombre": "Autocuidado",
+          "p_dominio": 0.3,
+          "nivel": "aprendiendo",
+          "intentos": 0
+        },
+        {
+          "id": "manejo_conflicto",
+          "nombre": "Manejo de conflicto",
+          "p_dominio": 0.4,
+          "nivel": "aprendiendo",
+          "intentos": 5
+        },
+        {
+          "id": "empatia",
+          "nombre": "Empatía",
+          "p_dominio": 0.96,
+          "nivel": "dominada",
+          "intentos": 12
+        }
+      ]
+    },
+    {
+      "id": "estrategica",
+      "nombre": "Estratégicas",
+      "avance": 0.3,
+      "nivel": "aprendiendo",
+      "habilidades": [
+        {
+          "id": "adaptacion_aprendizaje",
+          "nombre": "Adaptación al cambio y aprendizaje continuo",
+          "p_dominio": 0.3,
+          "nivel": "aprendiendo",
+          "intentos": 0
+        },
+        {
+          "id": "orientacion_ciudadania",
+          "nombre": "Orientación a la ciudadanía",
+          "p_dominio": 0.3,
+          "nivel": "aprendiendo",
+          "intentos": 0
+        },
+        {
+          "id": "trabajo_equipo",
+          "nombre": "Trabajo en equipo",
+          "p_dominio": 0.3,
+          "nivel": "aprendiendo",
+          "intentos": 0
+        }
+      ]
+    }
+  ],
+  "mas_debil": "estrategica"
+}

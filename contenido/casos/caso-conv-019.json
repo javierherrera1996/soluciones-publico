@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-019",
+  "titulo": "Un papel del código de policía y un perro de apoyo",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "confundido",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.3,
+  "enunciado": "Buenas tardes... mire, me llegó un papel por una cosa del código de policía y no entiendo nada. Vengo con mi perro de apoyo porque me pongo muy nerviosa con estas cosas, y no sé si puedo pasar con él.",
+  "respuesta_modelo": "Entiendo que ese papel la confunda y la ponga nerviosa; es normal. Sí puede pasar con su perro: reviso sus requisitos de ingreso y la dejo entrar por la puerta preferencial, con turno prioritario. Luego, en la ventanilla 4, le explican el papel con palabras sencillas. Hoy mismo le dicen qué sigue y le dan la respuesta por escrito antes del viernes.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 16",
+      "texto": "El personal de recepción deberá efectuar el control de acceso, verificando el cumplimiento de los requisitos establecidos para el ingreso.",
+      "capitulo": "III",
+      "pagina": 16,
+      "pagina_pdf": 64,
+      "entrada": "III-1.7",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 17",
+      "texto": "Dar turno de atención prioritaria.",
+      "capitulo": "III",
+      "pagina": 17,
+      "pagina_pdf": 65,
+      "entrada": "III-1.7",
+      "cita": 3
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 17",
+      "texto": "Dar ingreso al usuario (a) con su animal por la puerta de acceso preferencial, no por los torniquetes.",
+      "capitulo": "III",
+      "pagina": 17,
+      "pagina_pdf": 65,
+      "entrada": "III-1.7",
+      "cita": 4
+    }
+  ],
+  "orden": 6
+}

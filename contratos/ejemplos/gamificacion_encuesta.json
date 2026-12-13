@@ -1,0 +1,22 @@
+{
+  "pendiente": true,
+  "motivo": "primera",
+  "items": [
+    {
+      "id": "preparado",
+      "texto": "Me siento preparado/a para atender casos difíciles"
+    },
+    {
+      "id": "valorado",
+      "texto": "Siento que mi trabajo de atención a la ciudadanía es valorado"
+    },
+    {
+      "id": "satisfecho",
+      "texto": "En general, estoy satisfecho/a con mi trabajo"
+    }
+  ],
+  "minimo": 1,
+  "maximo": 5,
+  "ultima": null,
+  "proxima": "2026-12-12"
+}

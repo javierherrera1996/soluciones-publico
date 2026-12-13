@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_resultados.schema.json",
+  "title": "GET /v1/confianza/resultados: mis resultados en los juegos de confianza",
+  "description": "Antes de responder, la API empareja y paga lo que ya esté listo.",
+  "type": "object",
+  "properties": {
+    "resultados": {
+      "type": "array",
+      "items": {
+        "$ref": "confianza_resultado.schema.json"
+      }
+    },
+    "pendientes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ronda": {
+            "enum": [
+              "base",
+              "semana4",
+              "semana8"
+            ],
+            "description": "base: la primera vez; semana4 y semana8: 28 y 56 días después de la base."
+          },
+          "juego": {
+            "enum": [
+              "dictador",
+              "ultimatum",
+              "confianza",
+              "bienes_publicos"
+            ]
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "listo_desde": {
+            "type": "string",
+            "format": "date",
+            "description": "Desde qué día (Bogotá) se ve el resultado: el día siguiente a decidir; la demo, el mismo día."
+          }
+        },
+        "required": [
+          "ronda",
+          "juego",
+          "nombre",
+          "listo_desde"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Decisiones que esperan su emparejamiento."
+    },
+    "fichas_totales": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "xp_bonus": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "1 XP por ficha (evento fichas_confianza). No entra a la liga ni al motor."
+    }
+  },
+  "required": [
+    "resultados",
+    "pendientes",
+    "fichas_totales",
+    "xp_bonus"
+  ],
+  "additionalProperties": false
+}

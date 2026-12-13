@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_comparacion.schema.json",
+  "title": "Con invitación (Z=1) contra sin invitación (Z=0), por ronda (sección `comparacion` de impacto_panel)",
+  "description": "Z es el sorteo de la invitación extra a practicar (servidores.pop_up_asignado). Las personas sin sortear no entran.",
+  "type": "array",
+  "minItems": 3,
+  "maxItems": 3,
+  "items": {
+    "type": "object",
+    "properties": {
+      "ronda": {
+        "enum": [
+          "base",
+          "semana4",
+          "semana8"
+        ]
+      },
+      "z1": {
+        "$ref": "impacto_indices.schema.json#/$defs/bloque"
+      },
+      "z0": {
+        "$ref": "impacto_indices.schema.json#/$defs/bloque"
+      }
+    },
+    "required": [
+      "ronda",
+      "z1",
+      "z0"
+    ],
+    "additionalProperties": false
+  }
+}

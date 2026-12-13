@@ -1,0 +1,3815 @@
+{
+  "juego": "termometro",
+  "items": [
+    {
+      "id": "term-001",
+      "titulo": "Tercera vez que viene por unos datos",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "muy alterado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 15,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "fin": false,
+          "habilidad": "empatia",
+          "ciudadano": "¡Es la tercera vez que vengo! Necesito unos datos de la localidad para la junta de acción comunal y aquí todos me mandan para otro lado. ¡Ya me cansé!",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Tranquilo, señor, cálmese, que así no le puedo ayudar.",
+              "efecto": -25,
+              "va_a": "t2-peor",
+              "retro": "«Cálmese» y «tranquilo» suelen subir el enojo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Entiendo su molestia: tres veces es mucho. Estoy aquí para ayudarle y no lo voy a mandar a otro lado sin revisar antes.",
+              "efecto": 25,
+              "va_a": "t2-mejor",
+              "retro": "Reconoce lo que siente y se compromete con algo que sí puede hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Entiendo su molestia”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 1
+              }
+            },
+            {
+              "id": "c",
+              "texto": "¿Qué datos necesita?",
+              "efecto": 0,
+              "va_a": "t2-peor",
+              "retro": "Va al grano, pero pasa por encima de lo que la persona siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "ciudadano": "Es que en la otra oficina me dijeron que eso lo tienen ustedes, y ustedes dicen que no.",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Gracias por contarme. Vamos a revisar juntos qué datos necesita y quién los tiene; si son de aquí, se los busco ya.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Agradece y propone resolver juntos.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Ajá. Déjeme ver.",
+              "efecto": 3,
+              "va_a": "t3-peor",
+              "retro": "Tibio: no dice qué va a hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Pues la otra oficina se equivocó; eso no es culpa de nosotros.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Discutir quién tiene la razón no resuelve nada.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No entre en debates sobre quién tiene la razón.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "ciudadano": "¿Cómo así que me calme? ¡Yo estoy hablando normal! Usted ni me está escuchando.",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Si sigue gritando, llamo a seguridad.",
+              "efecto": -25,
+              "va_a": "t3-peor",
+              "retro": "Amenazar escala el conflicto; «no grite» es de lo que el Manual pide evitar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Bueno, ¿qué necesita?",
+              "efecto": 0,
+              "va_a": "t3-peor",
+              "retro": "No arregla lo que pasó en el turno anterior.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Tiene razón, disculpe. Entiendo su molestia. Cuénteme qué datos necesita y lo reviso con usted.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Reconoce el error y vuelve a escuchar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Entiendo su molestia”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "ciudadano": "Necesito saber cuántos parques hay en el barrio y en qué estado están. ¿Me lo pueden dar hoy?",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Sí, claro, hoy mismo le consigo todo.",
+              "efecto": -15,
+              "va_a": "fin-mal",
+              "retro": "Promete algo que quizá no puede cumplir.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Hoy le muestro los datos que ya están publicados y le ayudo a pedir por escrito los que faltan. Le explico cuándo y por dónde le responden.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Ofrece lo que sí está en sus manos, sin prometer de más.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Eso toca pedirlo por escrito.",
+              "efecto": -5,
+              "va_a": "fin-mal",
+              "retro": "Es cierto, pero sin decir cómo ni cuándo, la persona sigue perdida.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "ciudadano": "Mire, yo lo único que quiero es que alguien me dé una respuesta clara.",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Se la doy: le muestro ya lo que está publicado y le ayudo a pedir por escrito lo que falta. Le explico cuándo y por dónde le responden.",
+              "efecto": 25,
+              "va_a": "fin-bien",
+              "retro": "Por fin un paso concreto, y sin prometer de más.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Estoy aquí para ayudarle”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Eso no depende de mí.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Cierra la puerta sin ofrecer nada que sí pueda hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Ya le dije que eso toca por escrito.",
+              "efecto": -5,
+              "va_a": "fin-mal",
+              "retro": "Repite sin orientar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "fin": true,
+          "habilidad": null,
+          "ciudadano": "Listo, así sí. Gracias por la paciencia.",
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "fin": true,
+          "habilidad": null,
+          "ciudadano": "Ya no sé ni para qué vine. Voy a poner una queja.",
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "“Entiendo su molestia”",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 1
+        }
+      ],
+      "dificultad_b": 1.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-001",
+      "modelo": "escrito a mano"
+    },
+    {
+      "id": "term-002",
+      "titulo": "Me quitaron el carrito",
+      "canal": "telefono",
+      "perfil": {
+        "animo": "muy alterado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 15,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "¡Llevo tres días llamando y nadie me da razón! Me quitaron el carrito con toda la mercancía y yo vivo de eso. ¡Estoy harto de que me den vueltas!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Con gusto le ayudo, señor. Para empezar, ¿me dice en qué localidad tenía el puesto y qué día pasó lo del carrito?",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: es cortés, pero pasa a pedir datos sin dejar que se desahogue.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 5
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Señor, cálmese y no grite, que así no le puedo ayudar. Si sigue en ese tono, me va a tocar colgarle la llamada.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque «cálmese» y «no grite» son frases que escalan el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Entiendo su molestia, señor: tres días sin trabajar es muy duro. Estoy aquí para ayudarle. Cuénteme qué pasó con el carrito, que lo escucho sin interrumpirlo.",
+              "efecto": 20,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque lo escucha sin interrumpir y valida su emoción, como pide el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Llegaron varios funcionarios y no me dejaron explicar nada. Llevo años en esa esquina. Me sentí tratado como un delincuente delante de todo el mundo.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Pues ese andén es espacio público y ahí no se puede vender. Los funcionarios hicieron su trabajo; usted sabía el riesgo.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque entra a debatir quién tiene la razón y lo hace sentir acusado.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No entre en debates sobre quién tiene la razón.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 6
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Bueno, señor, esos operativos pasan mucho en la ciudad y a muchos les toca igual. ¿Qué es lo que necesita saber?",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: generaliza y no reconoce lo humillado que se sintió él.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+                "texto": "Empatía: reconocer, comprender y valorar las emociones, necesidades y perspectivas de la ciudadanía, brindando una atención cercana, respetuosa y humana.",
+                "capitulo": "I",
+                "pagina": 6,
+                "entrada": "I-competencia-empatia",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Gracias por compartirlo; vamos a revisar juntos cómo podemos solucionarlo. Primero cuénteme: ¿qué le dijeron cuando se llevaron el carrito?",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque agradece lo que contó y propone revisar juntos la solución, como sugiere el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "¡Usted no me está entendiendo! Me quitaron mi sustento y nadie me da una respuesta. Yo solo quiero saber qué pasa con mi carrito.",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Sí, señor. Deme un momento, por favor, que estoy buscando en el sistema si aparece algo sobre su caso.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: se pone a buscar, pero no lo escucha ni valida lo que siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Señor, yo no tengo la culpa de lo que le pasó. Yo solo contesto el teléfono, así que no se desquite conmigo.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque se toma el reclamo como algo personal en vez de buscar una solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le estoy escuchando atentamente. Es normal sentirse así en esta situación. Cuénteme todo lo que pasó con el carrito; no lo voy a interrumpir.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le da espacio para desahogarse con paciencia, sin interrumpirlo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Gracias por oírme. No me explicaron nada, solo se lo llevaron. Lo que necesito es saber dónde está mi mercancía y cuándo me la devuelven.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Voy a mirar qué se puede hacer con su caso. Esas cosas toman su tiempo; más adelante alguien le dará razón.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no le dice cuándo ni por qué medio le van a responder.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "No se preocupe, señor, que esta semana le devuelven el carrito con toda la mercancía. Yo me encargo de que así sea.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque promete una devolución que no depende de él y que quizá no se cumpla.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Hoy no le puedo dar esa respuesta, porque eso lo decide otra área. Sí registro su caso ahora y mañana antes del mediodía lo llamo a este número.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque explica por qué no se resuelve de inmediato y le dice cuándo y por qué medio le responde.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Ya no sé ni para qué llamé. Todos me dicen lo mismo y nadie hace nada. ¿Usted, concretamente, qué va a hacer por mí?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Le digo lo que sí está en mis manos: registro su caso ahora y mañana antes del mediodía lo llamo a este número con lo que averigüe.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque se compromete solo con lo que él puede cumplir, sin prometer lo que no le corresponde.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Es que el sistema está lento y hay muchos casos como el suyo. Por eso no le puedo decir nada; llame la otra semana.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque se escuda en excusas en vez de explicar con claridad qué sigue.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Entiendo, señor. Voy a anotar todo lo que me contó del carrito y después miramos cómo seguimos con su caso.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: anota el caso, pero no le dice cuándo ni por dónde le responde.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Bueno, quedo pendiente de su llamada mañana. Por lo menos alguien me escuchó y me habló claro.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Ya veo que llamar aquí no sirve de nada. Voy a colgar; sigo sin saber qué pasa con mi carrito.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+          "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+          "capitulo": "III",
+          "pagina": 59,
+          "entrada": "III-2.7",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": 1.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-002",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-003",
+      "titulo": "Las observaciones de la veeduría",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "muy alterado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 15,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "¡Llevo dos semanas tratando de entregar las observaciones de nuestra veeduría y en cada ventanilla me dicen otra cosa! ¡Ya estoy cansado de que me manden de un lado a otro!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Buenos días. ¿Me muestra las observaciones que trae? Las reviso de una vez para ver si se reciben en esta ventanilla.",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: va directo al papel sin validar el cansancio que le expresa.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Señor, cálmese y no grite, por favor. Así no le entiendo nada y no vamos a poder avanzar con lo suyo.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque «cálmese» y «no grite» son frases que escalan el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Comprendo lo que está sintiendo: dos semanas de vueltas cansan a cualquiera. Cuénteme qué le han dicho en cada ventanilla, que lo escucho.",
+              "efecto": 20,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque usa una frase de contención del Manual que reconoce lo que siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Comprendo lo que está sintiendo”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "En una me dijeron que era en el piso de arriba; arriba, que era aquí. Ya ni sé si alguien recibió la copia que dejé la semana pasada.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Gracias por compartirlo; vamos a revisar juntos cómo podemos solucionarlo. Empiezo por mirar si su copia de la semana pasada quedó registrada.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque agradece lo que contó y propone revisar juntos la solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Sí, a veces hay confusión entre ventanillas. Déjeme una copia nueva y yo la paso para que la miren.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: recibe el papel, pero no le explica con claridad qué pasó con la copia anterior.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Eso pasa porque la gente no pregunta bien en la entrada. Si hubiera venido aquí desde el principio, no estaría así.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque lo culpa y entra a debatir quién tiene la razón.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No entre en debates sobre quién tiene la razón.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "¡Es que nadie me escucha! Vengo por lo de la veeduría y siempre es lo mismo: me hacen dar vueltas. ¿Alguien me va a atender o no?",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Sí, señor, lo atiendo. Déjeme las observaciones y yo reviso qué se puede hacer mientras usted espera a un lado.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: lo atiende, pero no lo escucha ni valida lo que siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le estoy escuchando atentamente. Es normal sentirse así en esta situación. Cuénteme qué le dijeron en cada ventanilla y lo resolvemos desde aquí.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque usa frases de contención del Manual que le muestran que sí lo escuchan.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "“Le estoy escuchando atentamente”",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7-contencion",
+                "cita": 1
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Aquí sí lo estoy atendiendo, señor, y yo no tengo la culpa de lo que le dijeron antes. No se desquite conmigo.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque se toma el reclamo como algo personal en vez de facilitar una solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Bueno, así sí. Lo que necesito es que nuestras observaciones queden recibidas y saber cuándo nos responden. ¿Qué puede hacer usted?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "No se preocupe, señor: yo le garantizo que esta misma semana les responden y que le van a dar la razón a la veeduría en todo.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque promete un resultado que depende de otra área y no de él.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Bueno, las recibo y se las paso al área encargada. Ellos las revisan y, cuando tengan algo, alguien se comunicará con ustedes.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: las recibe, pero no dice cuándo ni por qué medio les responderán.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Las radico ya y le doy el número. La respuesta la da el área encargada, así que no es inmediata; el viernes le escribo al correo contándole en qué va.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque explica por qué no es inmediato y le dice cuándo y por qué medio sabrá algo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Ya ni sé qué pensar. Siento que nadie se hace cargo y que esto se va a perder otra vez. ¿Quién va a responder por la veeduría?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Me hago cargo: las radico ahora, las paso al área encargada con su número y el viernes le escribo al correo contándole en qué va.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque lleva el caso al área que corresponde dejando trazabilidad para seguirlo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Si es necesario, lleve el caso al área correspondiente con la trazabilidad adecuada.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Entiendo que es difícil. Puedo pasarlas al área que corresponda; seguro les contestan cuando puedan, así que esté pendiente de cualquier aviso.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no le dice cuándo ni por qué medio les van a responder.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Eso ya no depende de mí. Yo solo recibo papeles; pregunte en otra ventanilla o vuelva otro día a ver quién le ayuda.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque muestra indiferencia y lo devuelve a dar vueltas.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Ahora sí me quedo más tranquilo. Ya sé que quedó radicado y que el viernes me escribe. Gracias por escucharme.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Me voy igual que como llegué, sin saber nada. Voy a dejar constancia de que aquí no nos atendieron como se debe.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "“Comprendo lo que está sintiendo”",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-contencion",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-contencion",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Si es necesario, lleve el caso al área correspondiente con la trazabilidad adecuada.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-contencion",
+          "cita": 7
+        }
+      ],
+      "dificultad_b": 1.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-003",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-004",
+      "titulo": "La cuenta de cobro sin pagar",
+      "canal": "telefono",
+      "perfil": {
+        "animo": "muy alterado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 15,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "¡Es el colmo! Llevo tres semanas esperando el pago de mi cuenta de cobro y me pasan de área en área. ¡Nadie me da razón y yo tengo que pagar arriendo!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Comprendo lo que está sintiendo, señora: tres semanas esperando un pago angustian a cualquiera. Le estoy escuchando; cuénteme qué le han dicho.",
+              "efecto": 20,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque usa una frase de contención del Manual que reconoce lo que siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Comprendo lo que está sintiendo”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Señora, cálmese, por favor. Si sigue gritando por teléfono, no vamos a poder resolver nada de lo que usted necesita.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque «cálmese» y reprocharle que grita escalan el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Buenos días. Para buscar en el sistema, ¿me dice el número del contrato y la fecha en que radicó la cuenta?",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: pide datos útiles, pero no valida lo que ella siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Me dicen que está en revisión, pero nadie me dice cuándo sale. Ya me cansé de llamar a una extensión y a otra sin que nadie se haga cargo.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Bueno, déjeme mirar el estado de su cuenta en el sistema. Puede tardar un poco mientras me carga la información.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: se pone a buscar, pero no valida el cansancio que ella le expresa.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Es que esos pagos siempre se demoran; el área está muy cargada y hay muchas cuentas antes que la suya. No es cosa mía.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque justifica la demora con excusas en lugar de explicar con claridad.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo. Voy a mirar en qué paso está su cuenta y le digo con claridad lo que encuentre.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque agradece lo que contó y propone revisar juntos la solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "¡Siento que no me están escuchando! Me dan vueltas y vueltas. Yo solo quiero saber qué pasó con mi pago. ¿Alguien me va a decir algo concreto?",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Señora, yo no fui quien demoró su pago, así que no me reclame a mí. Yo solo contesto esta línea.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque se toma el reclamo como algo personal en lugar de facilitar una solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Sí, señora, entiendo. Ese trámite lleva su tiempo; cuando haya alguna novedad, seguramente le avisan desde el área encargada de pagos.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: no explica la razón de la demora ni dice cuándo y por dónde le responden.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le estoy escuchando atentamente. Es normal sentirse así en esta situación, con un pago pendiente. Cuénteme qué le han dicho y no la interrumpo.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque valida su emoción con una frase de contención del Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Es normal sentirse así en esta situación”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Bueno, gracias por oírme. Pero dígame la verdad: ¿me van a pagar esta semana o no? Necesito saberlo para organizarme.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "No puedo asegurarle la fecha del pago, porque la define otra área. Sí dejo su caso registrado hoy y mañana a las diez la llamo con lo que averigüe.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque explica por qué no puede responder ya y le dice cuándo y por qué medio sabrá algo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Voy a pasar su caso al área de pagos para que lo revisen y miren qué se puede hacer con su cuenta.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: pasa el caso a otra área, pero sin trazabilidad ni forma de hacerle seguimiento.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Si es necesario, lleve el caso al área correspondiente con la trazabilidad adecuada.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 7
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Sí, claro, su pago sale esta semana. Yo me encargo de que se lo aprueben, así que no tiene de qué preocuparse.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque promete un pago que depende de otra área y que quizá no se cumpla.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Ya me han dicho eso antes y nada. Necesito algo concreto, no más vueltas: ¿qué va a pasar con mi cuenta de cobro?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Entiendo. Voy a enviar su caso al área de pagos para que lo revisen; ellos verán qué se puede hacer.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no le dice cuándo ni por qué medio le van a responder.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Usted tampoco entregó todo a tiempo; seguro por eso se demora. La culpa no es solo nuestra, hay que ser justos.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque entra a debatir quién tiene la culpa en vez de buscar una salida.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No entre en debates sobre quién tiene la razón.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 6
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le digo lo concreto: hoy registro su caso y lo paso al área de pagos con seguimiento. Mañana a las diez la llamo y le cuento en qué va.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque lleva el caso al área que corresponde con trazabilidad y se compromete a contarle.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Si es necesario, lleve el caso al área correspondiente con la trazabilidad adecuada.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Listo, quedo pendiente de su llamada mañana a las diez. Gracias por escucharme y por hablarme claro.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Ya veo que aquí no me van a resolver nada. Voy a colgar y a poner mi queja por escrito.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "“Comprendo lo que está sintiendo”",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-contencion",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-contencion",
+          "cita": 6
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": 1.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-004",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-005",
+      "titulo": "El vendedor frente al local",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "muy alterado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 15,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "¡Es la tercera vez que vengo! Un vendedor se instaló frente a mi local, me tapa la entrada y los clientes ya no entran. ¡Y ustedes no hacen nada!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Entiendo su molestia: tres veces es mucho. Estoy aquí para ayudarle. Cuénteme qué ha pasado desde la primera vez, que lo escucho sin interrumpirlo.",
+              "efecto": 20,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque lo escucha sin interrumpir y valida su emoción, como pide el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Cálmese, señor, y no grite. Así no lo puedo atender; si no baja la voz, le toca esperar a que se le pase.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque «cálmese» y «no grite» son frases que escalan el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Buenos días. ¿En qué barrio queda el local y desde cuándo está el vendedor ahí? Así le hago el registro de una vez.",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: va directo al registro sin dejar que se desahogue.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Ya puse la queja dos veces y siempre me dicen que eso es de otra oficina. Mientras tanto, yo pierdo ventas todos los días.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Pues el vendedor también tiene derecho a trabajar, señor. Usted no es el único con problemas en esa cuadra.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque entra a debatir quién tiene la razón y desconoce su queja.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No entre en debates sobre quién tiene la razón.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 6
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Gracias por compartirlo; vamos a revisar juntos cómo podemos solucionarlo. Primero miro qué pasó con sus dos quejas anteriores y le explico lo que encuentre.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque agradece lo que contó y propone revisar juntos la solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Sí, eso lo maneja otra oficina. Yo le recibo la queja otra vez y se la mando a ellos para que la miren.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: recibe la queja otra vez, pero no le explica con claridad qué pasó con las anteriores.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "¡Ya me cansé de ustedes! ¡Si nadie hace nada, yo mismo saco a ese vendedor a la fuerza, y me da igual lo que pase!",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Entiendo su molestia, señor. Le pido a un compañero que nos acompañe y entre los dos revisamos qué se puede hacer con su queja.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque pide acompañamiento sin alertarlo ni alterarlo más, como indica el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Solicite el acompañamiento de un compañero o personal de seguridad, sin alertar o alterar más a la persona.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-riesgo",
+                "cita": 0
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Por favor, no haga eso, señor. Mejor espere a que la entidad responda; esas cosas se demoran, pero llegan.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: intenta frenarlo, pero no valida lo que siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Usted no puede tomar justicia por su cuenta, señor. Eso es ilegal, y el que termina mal es usted.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque lo confronta con un regaño en vez de bajar la tensión.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Mantenga una distancia segura, sin confrontar.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-riesgo",
+                "cita": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Bueno, gracias. Pero necesito saber qué va a pasar con mi queja y cuándo me van a decir algo, porque así no puedo seguir.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Le prometo que esta misma semana sacan al vendedor de ahí. Eso se resuelve rápido, señor; yo me encargo de que así sea.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque promete algo que depende de otras áreas y que quizá no se cumpla.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Sobre el vendedor decide otra área, por eso no es inmediato. Radico su queja hoy y el jueves le mando un mensaje contándole a qué área pasó.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque explica por qué no es inmediato y le dice cuándo y por qué medio le avisa.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Su queja queda registrada y más adelante le responden. Cualquier cosa, vuelva otro día y pregunte aquí en la ventanilla cómo va.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: registra la queja, pero no le dice cuándo ni por qué medio le responden.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "¡Ya no me aguanto más! ¡Esto es una burla y ustedes son unos inútiles! ¡De aquí no me voy hasta que alguien me responda!",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Señor, entiendo. Quédese por aquí un rato, a ver si más tarde alguien le puede dar razón de su queja.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: lo deja esperando sin informar a la persona líder del punto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Informe a la persona líder del punto de atención.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-riesgo",
+                "cita": 4
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Usted merece una respuesta. Le pido un momento: voy por la persona líder del punto para que revisemos juntos su queja. Ya regreso.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque se ausenta un momento y busca apoyo, como pide el Manual cuando la situación escala.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Si la situación escala, indique que necesita ausentarse un momento y solicite apoyo.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-riesgo",
+                "cita": 2
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Aquí nadie es inútil, señor. Si me sigue insultando, llamo a seguridad para que lo saquen. Usted decide.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque amenaza con seguridad y lo altera más, cuando el Manual pide pedir apoyo sin alertarlo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Solicite el acompañamiento de un compañero o personal de seguridad, sin alertar o alterar más a la persona.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-riesgo",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Bueno, así sí. Gracias por tomarse en serio lo mío. Quedo pendiente de lo que me dijo.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Esto fue perder el tiempo otra vez. Me voy igual de furioso que cuando llegué.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+          "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+          "capitulo": "III",
+          "pagina": 59,
+          "entrada": "III-2.7",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Solicite el acompañamiento de un compañero o personal de seguridad, sin alertar o alterar más a la persona.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-riesgo",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Si la situación escala, indique que necesita ausentarse un momento y solicite apoyo.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7-riesgo",
+          "cita": 2
+        }
+      ],
+      "dificultad_b": 1.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-005",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-010",
+      "titulo": "Un aviso en la tienda",
+      "canal": "telefono",
+      "perfil": {
+        "animo": "angustiado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 25,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "Ay, señor, me llegó un aviso en la tienda y no entiendo nada. ¿Me van a cerrar? Estoy temblando y no sé qué hacer.",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Está segura aquí. Respiremos juntos lentamente un momento; yo la escucho y después revisamos el aviso paso a paso.",
+              "efecto": 20,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque usa voz pausada y una frase de confianza que ayuda a bajar la angustia.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.5",
+                "cita": 2
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Cálmese, señora, así no se entiende nada. Lea rápido el aviso y dígame si es cierre o no, que hay más llamadas.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque «cálmese» y el afán escalan la angustia en lugar de contenerla.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Dígame el nombre de su establecimiento y la fecha del aviso, por favor, para buscar su caso en el sistema.",
+              "efecto": 3,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: pide datos útiles, pero no escucha ni valida lo que ella siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Gracias... es que la tienda es lo único que tengo. El aviso habla de una visita, pero no sé si hice algo malo.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Entiendo. Muchas tiendas reciben ese aviso. Léame lo que dice y yo le explico qué significa cada parte.",
+              "efecto": 3,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: orienta, pero no reconoce que la tienda es todo para ella.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo. Primero léame solo el título del aviso, sin afán.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque contiene, la incluye en la solución y le pide un paso pequeño.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Seguro no hizo nada malo y la visita no pasa a mayores. Eso se arregla, no se preocupe.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque promete un resultado que no depende del servidor y puede resultar falso.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "Es que no me está escuchando. Llevo días sin dormir por esto y solo me hacen preguntas. ¿Alguien me puede ayudar de verdad?",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Señora, yo también tengo mucho trabajo y sigo el procedimiento. Si no me da los datos, no puedo ayudarle.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque muestra indiferencia y toma el reclamo como algo personal.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 4
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Hable todo lo que necesite, yo la escucho sin afán y voy anotando lo que más le preocupa de la situación.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le da espacio para desahogarse sin interrumpirla.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 5
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Le pido paciencia, estamos revisando. Necesito que me confirme el nombre del establecimiento y el barrio para continuar.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: sigue pidiendo datos sin escuchar ni validar su angustia.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Ya respiro mejor. Entonces, ¿qué hago con el aviso? ¿Y si me cierran mañana?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Con ese aviso no hay cierre, se lo aseguro. No se preocupe y siga atendiendo su tienda normal, que nada va a pasar.",
+              "efecto": -25,
+              "va_a": "fin-mal",
+              "retro": "Baja porque promete algo que no depende del servidor y puede fallar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Hoy no puedo decirle si habrá cierre; eso lo define otra área. Registro su caso y la llamo mañana a las diez con lo que averigüe.",
+              "efecto": 25,
+              "va_a": "fin-bien",
+              "retro": "Sube porque explica por qué no hay respuesta inmediata y da fecha y medio.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Revise bien el aviso, ahí deben decir los pasos. Si le queda alguna duda, vuelva a llamar a la línea más tarde.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no da fecha ni medio de respuesta, y la deja con la carga.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Me van a dejar sin mi tienda y nadie me dice nada claro. ¿Qué va a pasar con mi caso? Dígame algo concreto.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Le digo lo que sí puedo hacer: hoy registro su caso y mañana a las diez la llamo a este número con lo que averigüe.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Sube porque da un compromiso concreto, con fecha y medio, dentro de lo que el servidor puede hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Es que la norma es la norma y usted debió informarse antes. Eso no depende de mí, así que no insista.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque entra en un debate sobre quién tiene la razón y la culpa.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No entre en debates sobre quién tiene la razón.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 6
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Entiendo que es difícil. Ese tema lo ve otra área y yo no tengo más información por ahora, lo siento.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: es honesto, pero no da fecha ni medio para una respuesta.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Gracias por escucharme. Me siento más tranquila y ya sé qué esperar. Quedo atenta a su llamada mañana a las diez.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Ya me cansé, nadie me ayuda. Voy a colgar y a averiguar por mi cuenta. Qué angustia tan horrible.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+          "capitulo": "III",
+          "pagina": 56,
+          "entrada": "III-2.5",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": 1.2,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-010",
+      "modelo": "claude-sonnet-5-5"
+    },
+    {
+      "id": "term-011",
+      "titulo": "Una hora en la fila",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "molesto",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 30,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "Llevo más de una hora en esta fila por una pregunta sobre un comparendo, y tengo que volver al trabajo. ¡Esto es una falta de respeto!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Entendemos su molestia y estamos haciendo lo posible para agilizar la atención. Hoy hay mucha demanda; si quiere, le cuento otras opciones para no seguir esperando.",
+              "efecto": 15,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque valida su incomodidad con la frase que recomienda el Manual para estos casos.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "“Entendemos su molestia y estamos haciendo lo posible para agilizar la atención”.",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 5
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Sí, hoy hay mucha gente y la espera es larga. Le agradezco la paciencia; apenas le llegue el turno, lo atendemos con gusto.",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: le informa la demora, pero no le ofrece alternativas para no seguir esperando.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Señor, todos aquí estamos esperando lo mismo y yo no decido cuánta gente llega. Le toca aguantarse su turno como los demás.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque, en vez de validar su incomodidad con serenidad, lo regaña y le pide aguantarse.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Mantenga una actitud serena, use un tono de voz claro y pausado, y valide la incomodidad de los usuarios con frases como:",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Bueno, al menos me explica. Pero no puedo quedarme toda la mañana. ¿Qué otra manera hay de resolver esto sin perder más tiempo?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Hay otras maneras, sí. Puede mirar en la página o preguntar en información, que allá le dicen cuál le conviene.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: lo orienta de forma tan vaga que no le queda claro qué hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Ser lo más claro posible al brindar orientación, evite usar tecnicismos.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-presencial-trato",
+                "cita": 9
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Tiene varias opciones: pedir una cita para otro día, ir a un punto de atención cercano o hacer la consulta por el canal virtual. ¿Cuál le sirve más?",
+              "efecto": 15,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le ofrece alternativas concretas y lo deja decidir.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Pues esto se hace es aquí, en la ventanilla. Si no puede esperar, no sé qué decirle; todo el mundo tiene afán.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque muestra indiferencia y lo deja sin ninguna salida.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "Nadie me da razón de nada. Llevo una hora parado aquí y siento que no les importa. Necesito saber qué puedo hacer, porque no me puedo quedar.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Tiene razón en querer una salida. Puede pedir una cita para otro día o hacer la consulta por el canal virtual. Le explico la que prefiera.",
+              "efecto": 15,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le ofrece alternativas concretas para no seguir esperando.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Si le parece mal, ponga la queja. Pero la fila no es culpa mía y gritando no va a pasar más rápido.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque se toma el reclamo como algo personal en vez de buscar una solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Le pido un poco más de paciencia, señor. Aquí estamos atendiendo lo más rápido que podemos, se lo digo de verdad.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: le pide paciencia, pero no valida la incomodidad que él siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Mantenga una actitud serena, use un tono de voz claro y pausado, y valide la incomodidad de los usuarios con frases como:",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Creo que me sirve la cita para otro día. Pero me preocupa que después nadie me avise. ¿Cómo sé que esto sí queda en firme?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "No se preocupe, que con la cita le resuelven el comparendo seguro. Yo le garantizo que ese mismo día queda todo arreglado.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque garantiza un resultado que no depende de él.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Sí, todo queda en el sistema. Ya le llegará la información de la cita en estos días, no se preocupe.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: lo tranquiliza, pero no le dice cuándo ni por qué medio le avisan.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le agendo la cita ahora y le anoto en un papel la fecha y la hora. Hoy en la tarde le confirmo también por mensaje de texto.",
+              "efecto": 15,
+              "va_a": "fin-bien",
+              "retro": "Sube porque le dice cuándo lo atienden y por qué medio le confirman.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Ya no sé qué pensar. Todo me lo dicen a medias y yo solo quiero saber qué hago para no perder otra mañana.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Vamos a ver qué se puede hacer. Déjeme revisar un momento y le cuento, aunque no le prometo que sea rápido.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no le dice cuándo ni cómo va a saber algo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Ya le dije lo que le tenía que decir. No le voy a repetir lo mismo; tengo más personas esperando atrás.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque se excusa con la fila en vez de explicarle con claridad qué hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le propongo esto: le agendo una cita para otro día, le anoto la fecha y la hora, y hoy en la tarde se la confirmo por mensaje de texto.",
+              "efecto": 15,
+              "va_a": "fin-bien",
+              "retro": "Sube porque le ofrece una alternativa concreta, una cita posterior, para no perder otra mañana.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Listo, así sí. Me voy con la cita anotada y sabiendo que hoy me confirman. Gracias por la claridad.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Me voy sin saber nada claro y con la misma rabia con que llegué. Voy a poner la queja.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "“Entendemos su molestia y estamos haciendo lo posible para agilizar la atención”.",
+          "capitulo": "III",
+          "pagina": 56,
+          "entrada": "III-2.4",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+          "capitulo": "III",
+          "pagina": 56,
+          "entrada": "III-2.4",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+          "capitulo": "II",
+          "pagina": 12,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 0
+        }
+      ],
+      "dificultad_b": 0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-011",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-012",
+      "titulo": "Un reporte con el tiempo justo",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "preocupado",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 40,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "Buenas. Llevo rato en esta fila y me preocupa la hora, porque entro a trabajar a las dos. Vine a reportar algo de seguridad en mi cuadra. ¿Esto va a demorar mucho?",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Señora, hoy todos tienen afán. Tiene que esperar su turno como los demás; yo no puedo hacer que la fila avance más rápido.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque responde con indiferencia en vez de anunciar con empatía lo que está pasando.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Anuncie de manera empática lo que está pasando:",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 1
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Hay bastante gente hoy, así que la espera va a ser larga. Apenas sea su turno, la atienden en la ventanilla.",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: le informa la demora, pero no le ofrece alternativas para llegar a tiempo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le cuento con franqueza: por alta demanda, hoy la espera puede ser mayor a la habitual. Si desea, le explico otras alternativas de atención para que llegue a tiempo.",
+              "efecto": 15,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque le anuncia la demora con la frase que recomienda el Manual y le ofrece alternativas.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "“Les informamos que por alta demanda el tiempo de espera puede ser mayor al habitual. Agradecemos su comprensión. Si desea, puede consultar otras alternativas de atención”.",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Gracias por decirme. ¿Y qué opciones hay? Esto es serio y no quiero irme sin dejar el reporte, pero tampoco puedo llegar tarde.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Pues si es tan serio, espere; y si no puede, vuelva otro día. Usted verá, yo no le puedo ayudar en más.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque le responde con indiferencia y la deja sola con el problema.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 4
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Entiendo que es algo serio. Puede hacer el reporte por el canal virtual, pedir cita para otro día o ir a un punto cercano. ¿Le explico alguna?",
+              "efecto": 15,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le ofrece alternativas concretas y la deja decidir.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Hay canal virtual y también puede pedir cita para otro día. Mire usted cuál le sirve y lo hace por su cuenta.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: le nombra opciones, pero sin validar la preocupación que ella le expresa.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Mantenga una actitud serena, use un tono de voz claro y pausado, y valide la incomodidad de los usuarios con frases como:",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "No me siento escuchada. Es un problema de seguridad en mi barrio, tengo que irme a trabajar y aquí solo me dicen que espere.",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Entendemos su molestia y estamos haciendo lo posible para agilizar la atención. Para que llegue a tiempo, le explico cómo dejar hoy el reporte por el canal virtual.",
+              "efecto": 15,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque valida su incomodidad con una frase que recomienda el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "“Entendemos su molestia y estamos haciendo lo posible para agilizar la atención”.",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 5
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Su caso es importante, claro. Cuando llegue su turno, lo revisamos con calma; mientras tanto, le pido que tenga un poco más de paciencia.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: reconoce que es importante, pero no le ofrece alternativas para no esperar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+                "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+                "capitulo": "III",
+                "pagina": 56,
+                "entrada": "III-2.4",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Cálmese, señora, que así no la voy a atender más rápido. Todos aquí tenemos problemas y a usted le toca esperar como a los demás.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque «cálmese» es una frase que escala el malestar en vez de contenerlo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Listo, lo hago por el canal virtual. Pero me da miedo por mis hijos. ¿Usted me puede asegurar que van a hacer algo en mi cuadra?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Claro que sí, señora. Le garantizo que esta semana la policía limpia su cuadra y no vuelve a pasar nada.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque garantiza un resultado que no depende de él y que quizá no se cumpla.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Yo no sé qué harán con el reporte; eso ya es de otra área. Usted lo deja y ellos verán.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: es honesto, pero no le explica cuándo ni por qué medio sabrá qué pasó.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "No puedo asegurárselo, porque eso lo decide otra área. Lo que sí hago es anotarle los pasos para el reporte y explicarle cómo hacerle seguimiento.",
+              "efecto": 15,
+              "va_a": "fin-bien",
+              "retro": "Sube porque es honesto sobre lo que no depende de él y se compromete con lo que sí puede hacer.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Siento que a nadie le importa lo que pasa en mi cuadra, y me da miedo por mis hijos. ¿Qué va a pasar con lo que yo reporte?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Lamento que se sienta así. Deje el reporte y, cuando haya alguna novedad, le informarán por los canales de la entidad.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no le dice cuándo ni por cuál medio le van a responder.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le explico con claridad: la decisión es de otra área, así que no le prometo resultados. Sí le anoto los pasos para el reporte y cómo hacerle seguimiento.",
+              "efecto": 15,
+              "va_a": "fin-bien",
+              "retro": "Sube porque le explica con claridad y transparencia qué puede esperar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Eso no es cuestión mía, señora. Yo solo organizo la fila; lo de su cuadra vaya y pregúntelo en otra parte.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque se desentiende del reclamo en vez de facilitar una solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Listo, con los pasos anotados ya sé cómo dejar el reporte. Gracias por hablarme claro; me voy más tranquila a trabajar.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "No me sirvió de nada venir. Me voy con la misma preocupación y sin saber qué hacer.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "“Les informamos que por alta demanda el tiempo de espera puede ser mayor al habitual. Agradecemos su comprensión. Si desea, puede consultar otras alternativas de atención”.",
+          "capitulo": "III",
+          "pagina": 56,
+          "entrada": "III-2.4",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Ofrezca alternativas (puntos cercanos, citas posteriores, canales virtuales).",
+          "capitulo": "III",
+          "pagina": 56,
+          "entrada": "III-2.4",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No prometa soluciones que no están dentro de sus competencias.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 7
+        }
+      ],
+      "dificultad_b": 0.2,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-012",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-017",
+      "titulo": "Se cayó el sistema",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "molesto",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 30,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "Llevo una hora esperando para preguntar por la visita que le hicieron a mi local, ¿y ahora me dicen que no hay sistema? ¡Esto es el colmo!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Sí, señor, hay un problema con el sistema. Ya veremos qué se puede hacer en un rato; mientras tanto, espere.",
+              "efecto": 2,
+              "va_a": "t2-peor",
+              "retro": "Casi no cambia: le avisa del problema, pero no le pregunta si prefiere esperar, otra cita o respuesta por escrito.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 2
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Entiendo su molestia, señor. En este momento estamos presentando una falla temporal en el sistema. Le pido un momento mientras gestionamos una solución.",
+              "efecto": 15,
+              "va_a": "t2-mejor",
+              "retro": "Sube porque le informa la falla de inmediato y con claridad, con la frase que propone el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Informe de inmediato a la ciudadanía que: “En este momento estamos presentando una falla temporal en el sistema. Le pido un momento mientras gestionamos una solución.”",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 1
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Cálmese, señor, que el sistema se cae para todos y yo no tengo la culpa. Siéntese y espere como los demás.",
+              "efecto": -20,
+              "va_a": "t2-peor",
+              "retro": "Baja porque «cálmese» es una frase que escala el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Bueno, por lo menos me dice qué pasa. Pero necesito saber si me van a sancionar, porque me da miedo que me cierren el local.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Sin sistema no le puedo decir nada de su caso. Espere un rato a ver si vuelve y ahí miramos.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: se queda quieto sin sistema, en vez de atenderlo con las herramientas que hay.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Realizar la atención a la ciudadanía con las herramientas establecidas.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 3
+              }
+            },
+            {
+              "id": "b",
+              "texto": "No se preocupe, señor, que seguro no le cierran nada. Yo le garantizo que eso no pasa a mayores.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque le asegura un resultado que no depende de él.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Eso no lo puedo consultar sin sistema. ¿Prefiere esperar a que vuelva, que le agende una nueva cita o que le enviemos la respuesta por los medios oficiales?",
+              "efecto": 15,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le deja escoger cómo seguir: esperar, otra cita o respuesta por escrito.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "¡Nadie me explica nada! Vengo por la visita a mi local y lo único que me dicen es que espere. ¿Entonces qué hago, me devuelvo así no más?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Le pido paciencia, señor. Espere un poco más a ver si el sistema se restablece, y apenas vuelva, lo atiendo.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Casi no cambia: le da una sola salida, sin preguntarle si prefiere otra cita o respuesta por escrito.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 2
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Pues sí, señor, sin sistema no hay nada que hacer. Vuelva otro día, que hoy no lo puedo atender y la fila sigue larga.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Baja porque lo despacha sin atenderlo con las herramientas que sí tiene.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Realizar la atención a la ciudadanía con las herramientas establecidas.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 3
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Tiene razón. Hay una falla temporal en el sistema. ¿Prefiere esperar a que vuelva, que le agende otra cita o recibir la respuesta por los medios oficiales?",
+              "efecto": 15,
+              "va_a": "t3-mejor",
+              "retro": "Sube porque le explica qué pasa y le deja escoger cómo seguir.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Prefiero que me respondan por escrito; no quiero volver a hacer fila. Pero ¿cómo sé que mi pregunta no se va a quedar en el aire?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Bueno, queda anotada su pregunta y le van a responder por escrito. Más adelante le llega la información, no se preocupe.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: no le dice cuándo ni por qué medio le llega la respuesta.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Le prometo que mañana mismo le responden por escrito y que lo del local queda archivado a su favor. Yo me encargo.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque promete un resultado que no depende de él.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Dejo su pregunta por escrito ahora, con su correo. Por la falla no sale hoy; mañana antes de las cinco le escribo confirmando que quedó radicada.",
+              "efecto": 15,
+              "va_a": "fin-bien",
+              "retro": "Sube porque le explica por qué no sale hoy y le dice cuándo y por qué medio le confirma.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Ya perdí media mañana aquí y sigo sin respuesta. Si no me dicen algo concreto, mejor me voy y que pase lo que tenga que pasar.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Le entiendo, de verdad, señor. Si quiere, puede esperar otro rato aquí o volver otro día con más calma, como usted prefiera.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Casi no cambia: le ofrece esperar o volver, pero no la opción de recibir la respuesta por los medios oficiales.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 2
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Haga lo que quiera. Yo ya le expliqué que el sistema está caído; si se va, después no diga que no lo atendieron.",
+              "efecto": -20,
+              "va_a": "fin-mal",
+              "retro": "Baja porque le muestra indiferencia justo cuando pide algo concreto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 4
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le propongo algo concreto: tomo su pregunta por escrito con su correo, aviso a mi coordinadora de la falla y mañana antes de las cinco le confirmo el radicado.",
+              "efecto": 15,
+              "va_a": "fin-bien",
+              "retro": "Sube porque lo atiende con las herramientas que hay, aunque falle el sistema, como pide el Manual.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+                "texto": "Realizar la atención a la ciudadanía con las herramientas establecidas.",
+                "capitulo": "III",
+                "pagina": 54,
+                "entrada": "III-2.2",
+                "cita": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Gracias por explicarme con claridad. Me voy más tranquilo: mi pregunta quedó por escrito y mañana me confirman.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Me voy igual de molesto que cuando llegué. Perdí la mañana y nadie me aclaró nada. Voy a poner la queja.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+          "texto": "Informe de inmediato a la ciudadanía que: “En este momento estamos presentando una falla temporal en el sistema. Le pido un momento mientras gestionamos una solución.”",
+          "capitulo": "III",
+          "pagina": 54,
+          "entrada": "III-2.2",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+          "texto": "Consulte si la persona desea: -Esperar hasta el restablecimiento del sistema. -Ofrecerle agendar nueva cita. -Ofrecerle respuesta a su solicitud por los medios oficiales.",
+          "capitulo": "III",
+          "pagina": 54,
+          "entrada": "III-2.2",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 54",
+          "texto": "Realizar la atención a la ciudadanía con las herramientas establecidas.",
+          "capitulo": "III",
+          "pagina": 54,
+          "entrada": "III-2.2",
+          "cita": 3
+        }
+      ],
+      "dificultad_b": 0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-017",
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "term-021",
+      "titulo": "Una garantía en la ventanilla 4",
+      "canal": "ventanilla",
+      "perfil": {
+        "animo": "molesto",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "atencion_diferencial",
+        "empatia",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 30,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "Llevo una hora esperando. Compré una estufa y se dañó a la semana. Vengo a preguntar por la garantía y ya me da pena que me miren raro. ¿Me van a atender o no?",
+          "fin": false,
+          "habilidad": "atencion_diferencial",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Buenas tardes, señor. ¿Me regala su nombre? Le estoy escuchando. Cuénteme qué pasó con la estufa y vemos juntos qué se puede hacer.",
+              "efecto": 20,
+              "va_a": "t2-mejor",
+              "retro": "Lo saluda, usa su nombre y lo escucha sin juzgar su apariencia.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 8",
+                "texto": "Diríjase a la persona usando su nombre o, en su defecto, “señor” o “señora”, según corresponda.",
+                "capitulo": "III",
+                "pagina": 8,
+                "entrada": "III-1.3",
+                "cita": 2
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Buenas tardes. Dígame qué necesita y miramos el asunto de la estufa. Tenga en cuenta que hay más personas esperando turno en la ventanilla.",
+              "efecto": 3,
+              "va_a": "t2-peor",
+              "retro": "Atiende, pero no usa su nombre ni muestra que lo escucha.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 8",
+                "texto": "Diríjase a la persona usando su nombre o, en su defecto, “señor” o “señora”, según corresponda.",
+                "capitulo": "III",
+                "pagina": 8,
+                "entrada": "III-1.3",
+                "cita": 2
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Señor, primero voy a pedirle que se organice un poco, porque así como viene es difícil atenderlo. Después me cuenta con calma lo de la estufa.",
+              "efecto": -25,
+              "va_a": "t2-peor",
+              "retro": "Comentar su vestuario o su aspecto lo humilla y confirma que lo juzgan.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 8",
+                "texto": "Sea empático y respetuoso en el contacto: no critique ni haga comentarios sobre su vestuario, forma de hablar o higiene.",
+                "capitulo": "III",
+                "pagina": 8,
+                "entrada": "III-1.3",
+                "cita": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Me llamo Julián. Me dijeron en la tienda que eso no era con ellos. Ya fui dos veces y nadie me explica. Estoy cansado de que me den vueltas.",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Julián, entiendo su molestia, dos viajes sin respuesta cansan. Gracias por contármelo. Voy a revisar con usted qué datos tiene de la compra para orientarlo bien.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Valida su emoción y propone revisar juntos la solución.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Entiendo su molestia”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 1
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Julián, eso le pasa a mucha gente y no es culpa mía. Yo no puedo hacer nada por lo que le dijeron en la tienda, así que no se moleste conmigo.",
+              "efecto": -20,
+              "va_a": "t3-peor",
+              "retro": "Se justifica con excusas y toma el reclamo como algo personal.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Julián, lo siento por las vueltas. Cuénteme qué papeles tiene de la compra y miramos qué sigue en este caso.",
+              "efecto": 4,
+              "va_a": "t3-peor",
+              "retro": "Es amable, pero no valida con claridad lo que siente.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "Es que nadie me escucha. Ya fui a la tienda dos veces y ahora aquí lo mismo. Estoy cansado de que me den vueltas y me traten como si estorbara.",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Señor, cálmese y no me grite, que así no vamos a resolver nada. Si sigue en ese tono, mejor llame al siguiente turno de la fila.",
+              "efecto": -25,
+              "va_a": "t3-peor",
+              "retro": "Decir «cálmese» y «no grite» escala el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Le estoy escuchando atentamente. Entiendo su molestia por las vueltas. Estoy aquí para ayudarle: cuénteme qué le dijeron en la tienda y qué papeles tiene.",
+              "efecto": 20,
+              "va_a": "t3-mejor",
+              "retro": "Lo deja desahogarse, valida su molestia y ofrece ayuda concreta.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Estoy aquí para ayudarle”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 3
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Veamos qué se puede hacer. Necesito que me diga qué le ofrecieron en la tienda y qué documentos de la compra tiene a la mano.",
+              "efecto": -3,
+              "va_a": "t3-peor",
+              "retro": "Va al trámite sin reconocer su molestia ni dejarlo desahogarse.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "sea paciente y permita que se desahogue, incluso si eleva la voz.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Tengo la factura, pero no sé si sirve para reclamar la garantía. ¿Usted me puede decir si me van a devolver la plata o cambiar la estufa?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Con esa factura, Julián, quédese tranquilo que le cambian la estufa seguro. Eso se aprueba rápido y en unos días ya la tiene en su casa.",
+              "efecto": -25,
+              "va_a": "fin-mal",
+              "retro": "Promete un resultado que no depende de usted y que no puede garantizar.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Julián, tendría que revisar bien su caso. No sé qué decirle todavía sobre la devolución o el cambio, pero déjeme mirar la factura.",
+              "efecto": 2,
+              "va_a": "fin-mal",
+              "retro": "Es honesto, pero no ofrece un compromiso claro ni un siguiente paso.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Julián, la decisión no depende de mí y no quiero prometerle algo que no puedo cumplir. Sí registro su caso hoy y le explico qué sigue, paso a paso.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "No promete lo que no le corresponde y se compromete con lo que sí hace.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "No me siento escuchado. Tengo la factura, pero ya no sé si sirve. Solo quiero que alguien me diga claro qué hago con esa estufa dañada.",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Es que usted debió leer las condiciones antes de comprar. Ahora hay que aguantarse el trámite, porque seguro la estufa se dañó por mal uso.",
+              "efecto": -25,
+              "va_a": "fin-mal",
+              "retro": "Saca conclusiones precipitadas y entra a discutir quién tiene la razón.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+                "texto": "Evitar sacar conclusiones precipitadas de lo que se cree va a decir el ciudadano o la ciudadana.",
+                "capitulo": "II",
+                "pagina": 11,
+                "entrada": "II-presencial-trato",
+                "cita": 5
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Comprendo lo que está sintiendo, y quiero ayudarle. Voy a registrar su caso hoy y a explicarle con palabras sencillas qué sigue y cuándo le avisamos.",
+              "efecto": 20,
+              "va_a": "fin-bien",
+              "retro": "Muestra comprensión y ofrece un paso claro con lenguaje sencillo.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Ser lo más claro posible al brindar orientación, evite usar tecnicismos.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-presencial-trato",
+                "cita": 9
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Deje la factura y yo miro el caso. Más adelante le cuentan qué pasó, porque ahora mismo hay otras personas esperando en la fila.",
+              "efecto": -2,
+              "va_a": "fin-mal",
+              "retro": "Recibe el papel, pero no explica plazos ni medio de respuesta.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Gracias, de verdad. Por fin alguien me explicó con claridad. Me quedo con el aviso por mensaje en dos días y vuelvo con la factura si hace falta.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Me voy igual que como llegué, sin saber nada. Me trataron como si no valiera. No vuelvo a esta ventanilla; busco otra manera de reclamar.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 8",
+          "texto": "Diríjase a la persona usando su nombre o, en su defecto, “señor” o “señora”, según corresponda.",
+          "capitulo": "III",
+          "pagina": 8,
+          "entrada": "III-1.3",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No prometa soluciones que no están dentro de sus competencias.",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 7
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 8",
+          "texto": "Sea empático y respetuoso en el contacto: no critique ni haga comentarios sobre su vestuario, forma de hablar o higiene.",
+          "capitulo": "III",
+          "pagina": 8,
+          "entrada": "III-1.3",
+          "cita": 3
+        }
+      ],
+      "dificultad_b": 0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-021",
+      "modelo": "claude-sonnet-5-5"
+    },
+    {
+      "id": "term-025",
+      "titulo": "Permiso para un evento en el parque de bolsillo",
+      "canal": "telefono",
+      "perfil": {
+        "animo": "molesto",
+        "prisa": "media",
+        "conocimiento_tramite": "medio"
+      },
+      "habilidades": [
+        "empatia",
+        "atencion_diferencial",
+        "manejo_conflicto"
+      ],
+      "animo_inicial": 30,
+      "meta": 70,
+      "inicio": "t1",
+      "nodos": [
+        {
+          "id": "t1",
+          "ciudadano": "Llevo dos días tratando de saber cómo se hace el permiso para un evento en el parque de mi cuadra. Acabo de llegar a este país y nadie me explica nada. ¡Estoy cansado de esto!",
+          "fin": false,
+          "habilidad": "empatia",
+          "opciones": [
+            {
+              "id": "c",
+              "texto": "Bueno, lamento que no le hayan explicado. Dígame cuál es su pregunta y miramos qué se puede hacer con el permiso del parque.",
+              "efecto": 3,
+              "va_a": "t2-peor",
+              "retro": "Es amable, pero no valida la emoción ni invita a contar su situación con calma.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 19",
+                "texto": "Facilite la comunicación: reciba a la persona con agrado y actitud de servicio e invite amablemente a que exponga su situación con claridad.",
+                "capitulo": "III",
+                "pagina": 19,
+                "entrada": "III-1.8",
+                "cita": 1
+              }
+            },
+            {
+              "id": "a",
+              "texto": "Entiendo su molestia y le estoy escuchando. Estoy aquí para ayudarle. Cuénteme con calma qué evento quiere hacer en el parque y qué ha intentado hasta ahora.",
+              "efecto": 25,
+              "va_a": "t2-mejor",
+              "retro": "Valida la emoción e invita a exponer la situación con claridad, así que el ánimo sube.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Entiendo su molestia”",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 1
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Cálmese, por favor. Los extranjeros siempre llegan con prisa, pero los permisos son complicados para todos. Dígame rápido qué necesita porque hay más llamadas esperando.",
+              "efecto": -25,
+              "va_a": "t2-peor",
+              "retro": "Usa el «cálmese», estereotipa por nacionalidad y muestra indiferencia, lo que escala la molestia.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-mejor",
+          "ciudadano": "Gracias. Quiero hacer una reunión de vecinos con música suave en el parque, un sábado. Me dijeron que necesito un aval, pero no sé qué es ni a quién se lo pido.",
+          "fin": false,
+          "habilidad": "atencion_diferencial",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Gracias por contármelo. «Aval» es una autorización o visto bueno. Para no suponer nada, ¿cuántas personas calcula y a qué hora sería? Así busco la ruta que le corresponde.",
+              "efecto": 25,
+              "va_a": "t3-mejor",
+              "retro": "Aclara un término poco común e indaga sin suponer, y eso tranquiliza.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 19",
+                "texto": "Tenga en cuenta que no todos los términos son obvios ni comunes, así que indague amablemente hasta que esté sintonizado con las necesidades de la ciudadanía.",
+                "capitulo": "III",
+                "pagina": 19,
+                "entrada": "III-1.8",
+                "cita": 2
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Un aval es una autorización. Para su evento tendría que pedirla en la entidad encargada de los parques. Allá le explican los pasos con más detalle.",
+              "efecto": 2,
+              "va_a": "t3-peor",
+              "retro": "Explica el término, pero no indaga ni busca una ruta concreta para su caso.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+                "texto": "Busque soluciones posibles y realistas: analice las opciones disponibles para resolver las inquietudes, por ejemplo, Rutas de servicios o de atención existentes.",
+                "capitulo": "III",
+                "pagina": 20,
+                "entrada": "III-1.8",
+                "cita": 5
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Ya sé qué necesita, es lo de siempre. Todos piden lo mismo y nadie lee los requisitos. Vaya al formulario, llénelo y seguro le aprueban el evento.",
+              "efecto": -25,
+              "va_a": "t3-peor",
+              "retro": "Saca conclusiones precipitadas y promete una aprobación que no depende del servidor.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "t2-peor",
+          "ciudadano": "Es que nadie me escucha. Solo quiero saber qué papel me piden para usar el parque con mis vecinos y no me lo dicen claro. ¿Usted sí me va a ayudar?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Le estoy escuchando atentamente. Es normal sentirse así cuando no hay una respuesta clara. Vamos a revisar juntos cómo solucionarlo. ¿Qué evento quiere hacer en el parque?",
+              "efecto": 25,
+              "va_a": "t3-mejor",
+              "retro": "Contiene con frases de escucha y propone revisar juntos, lo que baja la tensión.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 4
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Sí, claro, le ayudo. Dígame qué necesita saber del parque y le doy los datos que tenga. Hable con calma para que lo entienda bien.",
+              "efecto": -3,
+              "va_a": "t3-peor",
+              "retro": "Ofrece ayuda, pero no valida lo que siente y le pide calma.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+                "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+                "capitulo": "III",
+                "pagina": 59,
+                "entrada": "III-2.7",
+                "cita": 0
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Yo no tengo la culpa de lo que le dijeron en otro lado. No se ponga así conmigo, que yo solo contesto el teléfono. Si quiere, llame a otra parte.",
+              "efecto": -25,
+              "va_a": "t3-peor",
+              "retro": "Se toma el reclamo como algo personal y se justifica con excusas, así que el ánimo cae.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No tome de manera personal los reclamos o quejas. Recuerde que su rol es facilitar soluciones.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-mejor",
+          "ciudadano": "Está bien. Serían unas veinte personas, el sábado en la tarde. Pero no quiero que me manden de oficina en oficina otra vez. ¿Me puede asegurar que sí me dan el permiso?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "b",
+              "texto": "Tranquilo, con veinte personas eso se aprueba seguro. Yo me encargo de que le den el permiso para el sábado, no se preocupe por nada más.",
+              "efecto": -25,
+              "va_a": "fin-mal",
+              "retro": "Promete una aprobación que depende de otra área y usa «tranquilo», que escala el conflicto.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No prometa soluciones que no están dentro de sus competencias.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7",
+                "cita": 7
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Entiendo que no quiera ir de oficina en oficina. No le puedo asegurar nada del permiso. Lo mejor es que averigüe usted en la entidad de parques.",
+              "efecto": -2,
+              "va_a": "fin-mal",
+              "retro": "Es honesta, pero no ofrece ninguna solución ni compromiso propio.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "a",
+              "texto": "El permiso no lo decido yo, y no quiero prometerle algo que no puedo cumplir. Sí registro su caso hoy y le confirmo por mensaje, mañana a las 10, cuál es la ruta.",
+              "efecto": 25,
+              "va_a": "fin-bien",
+              "retro": "No promete lo que no le compete y se compromete con algo concreto que sí puede cumplir.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+                "texto": "No prometa soluciones que no están dentro de sus competencias, es decir, comprométase únicamente con lo que efectivamente puede cumplir.",
+                "capitulo": "III",
+                "pagina": 20,
+                "entrada": "III-1.8",
+                "cita": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "t3-peor",
+          "ciudadano": "Ya llevo mucho tiempo en esta llamada y sigo sin entender qué hago. Necesito una respuesta clara, no más vueltas. ¿Qué es lo que sí puede hacer usted por mí?",
+          "fin": false,
+          "habilidad": "manejo_conflicto",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Le explico qué sí puedo hacer: registrar su solicitud ahora y averiguar la ruta del permiso. Le aviso por mensaje de texto mañana a las 10. No puedo asegurar la aprobación.",
+              "efecto": 25,
+              "va_a": "fin-bien",
+              "retro": "Se compromete solo con lo que puede cumplir, e informa cuándo y por qué medio le avisa.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+                "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+                "capitulo": "II",
+                "pagina": 12,
+                "entrada": "II-no-resuelto-inmediato",
+                "cita": 0
+              }
+            },
+            {
+              "id": "c",
+              "texto": "Puedo darle los datos generales de la entidad de parques para que usted averigüe el trámite. Allá le dirán el paso a paso del permiso para su evento.",
+              "efecto": 1,
+              "va_a": "fin-mal",
+              "retro": "Orienta, pero deja todo el esfuerzo en el ciudadano y no ofrece seguimiento.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+                "texto": "Busque soluciones posibles y realistas: analice las opciones disponibles para resolver las inquietudes, por ejemplo, Rutas de servicios o de atención existentes.",
+                "capitulo": "III",
+                "pagina": 20,
+                "entrada": "III-1.8",
+                "cita": 5
+              }
+            },
+            {
+              "id": "b",
+              "texto": "Yo hago lo que puedo, pero esto depende de otros y eso no es mi problema. Si no le gusta, el permiso no se lo puedo garantizar ni se lo voy a explicar otra vez.",
+              "efecto": -25,
+              "va_a": "fin-mal",
+              "retro": "Muestra indiferencia y justifica con excusas en vez de explicar con claridad.",
+              "fuente": {
+                "tipo": "manual",
+                "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+                "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+                "capitulo": "III",
+                "pagina": 60,
+                "entrada": "III-2.7-contencion",
+                "cita": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "fin-bien",
+          "ciudadano": "Gracias, ahora sí entendí qué sigue. Quedo pendiente del mensaje de mañana a las 10. Se agradece que me escuchara y no me prometiera cosas que no son.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        },
+        {
+          "id": "fin-mal",
+          "ciudadano": "Sigo igual que cuando llamé: sin saber nada y con la sensación de que no me escucharon. Voy a buscar ayuda por otro lado. Hasta luego.",
+          "fin": true,
+          "habilidad": null,
+          "opciones": []
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "“Entiendo su molestia”",
+          "capitulo": "III",
+          "pagina": 60,
+          "entrada": "III-2.7",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 19",
+          "texto": "Tenga en cuenta que no todos los términos son obvios ni comunes, así que indague amablemente hasta que esté sintonizado con las necesidades de la ciudadanía.",
+          "capitulo": "III",
+          "pagina": 19,
+          "entrada": "III-1.8",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+          "texto": "No prometa soluciones que no están dentro de sus competencias, es decir, comprométase únicamente con lo que efectivamente puede cumplir.",
+          "capitulo": "III",
+          "pagina": 20,
+          "entrada": "III-1.8",
+          "cita": 6
+        }
+      ],
+      "dificultad_b": 0.7,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": "s-term-025",
+      "modelo": "claude-sonnet-5-5"
+    }
+  ]
+}

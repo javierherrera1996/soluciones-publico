@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-141",
+  "titulo": "¿Quién responde mi petición del contrato?",
+  "habilidades": [
+    "gestion_peticiones",
+    "lenguaje_claro"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Hola, ayer me contestaron mi petición sobre cómo va la ejecución del contrato de la obra de mi barrio y solo dice que la «trasladaron a otra área». ¿Eso qué significa? Necesito saber ya quién me va a responder de verdad, tengo afán.",
+  "respuesta_modelo": "Entiendo su molestia: usted esperaba una respuesta y recibió solo un aviso de traslado. Su pregunta sobre el contrato necesita revisión del área de contratos, así que no puedo resolverla en este chat. Esa área le responde por su correo antes del viernes, dentro del plazo de ley de 15 días hábiles. Si se corta el chat, le envío la respuesta a ese correo.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+      "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+      "capitulo": "II",
+      "pagina": 12,
+      "pagina_pdf": 36,
+      "entrada": "II-no-resuelto-inmediato",
+      "cita": 0
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+      "texto": "Brindar información de cuál será la dependencia, entidad o área que le dará respuesta a su solicitud y los términos de ley para dar la respuesta.",
+      "capitulo": "II",
+      "pagina": 18,
+      "pagina_pdf": 42,
+      "entrada": "II-no-resuelto-inmediato",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 23",
+      "texto": "Si se corta la comunicación se debe elaborar la respuesta y enviarla a la dirección de correo electrónico indicada por la persona.",
+      "capitulo": "II",
+      "pagina": 23,
+      "pagina_pdf": 47,
+      "entrada": "II-no-resuelto-inmediato",
+      "cita": 3
+    }
+  ],
+  "orden": 21
+}

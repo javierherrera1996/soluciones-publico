@@ -1,0 +1,121 @@
+/* Juegos con IA: conversación con el ciudadano y Tradúcelo claro. Celular primero (390 px); 768 px o más,
+   computador (SPEC §15). Usa las piezas de practica.css (.campo, .aviso, .paso-etiqueta, .practica-foco). */
+
+.ia-juego { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; margin-inline: auto; overflow-wrap: anywhere; }
+.ia-encabezado { display: grid; gap: 10px; }
+.ia-encabezado-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ia-turnos { font-weight: 800; font-size: 15px; color: var(--azul-texto); }
+.ia-acciones { display: grid; gap: 10px; max-width: 420px; }
+
+/* Barras: ánimo, puntaje por criterio y reloj. El color siempre va con texto al lado. */
+.ia-barra { height: 16px; border-radius: 999px; background: var(--linea); overflow: hidden; }
+.ia-barra > span { display: block; height: 100%; border-radius: inherit; transition: width 400ms ease; }
+.ia-barra-verde > span { background: var(--verde); }
+.ia-barra-azul > span { background: var(--azul); }
+.ia-barra-naranja > span { background: var(--naranja); }
+.ia-barra-rojo > span { background: var(--rojo); }
+.ia-barra-gris > span { background: var(--apagado); }
+
+.ia-animo { display: grid; gap: 6px; }
+.ia-animo-etiqueta { font-weight: 800; font-size: 15px; }
+
+/* Chat al estilo de WhatsApp: el ciudadano a la izquierda y tú a la derecha. */
+.ia-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 12px;
+  list-style: none;
+  background: var(--fondo);
+  border: 1.5px solid var(--linea);
+  border-radius: 16px;
+  max-height: min(55vh, 420px);
+  max-height: min(55dvh, 420px);
+  overflow-y: auto;
+}
+.ia-burbuja { display: grid; gap: 2px; max-width: 85%; padding: 10px 14px; border: 1px solid var(--linea); font-size: 17px; }
+.ia-burbuja p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ia-burbuja-autor { font-size: 13px; font-weight: 800; color: var(--secundario); }
+.ia-burbuja-ciudadano { align-self: flex-start; background: var(--tarjeta); border-radius: 6px 20px 20px 20px; }
+.ia-burbuja-servidor {
+  align-self: flex-end;
+  background: var(--azul-fondo);
+  border-color: var(--azul);
+  border-radius: 16px 6px 20px 20px;
+}
+.ia-burbuja-servidor .ia-burbuja-autor { color: var(--azul-texto); }
+.ia-burbuja-pendiente { opacity: 0.7; }
+.ia-escribiendo p { color: var(--secundario); font-style: italic; }
+.ia-puntos { display: inline-block; animation: ia-parpadeo 1.2s ease-in-out infinite; }
+.ia-chat-fin { height: 0; }
+.ia-campo textarea { min-height: 96px; }
+.ia-aviso-fin { margin: 0; font-weight: 800; color: var(--verde-texto); }
+
+@keyframes ia-parpadeo {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Resultado */
+.ia-resumen { gap: 8px; }
+.ia-resumen-cifra { margin: 0; font-weight: 800; font-size: 20px; }
+.ia-habilidades { display: grid; gap: 4px; margin: 0; padding-left: 18px; }
+.ia-criterios { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ia-criterio { gap: 8px; }
+.ia-criterio h3 { margin: 0; font-size: 17px; }
+.ia-criterio p { margin: 0; }
+.ia-criterio-fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ia-criterio-cifra { justify-self: end; font-weight: 800; font-size: 15px; }
+.ia-incierto { padding: 8px 12px; border-radius: 14px; background: var(--fondo); border: 1px dashed var(--apagado); font-size: 15px; }
+.ia-evidencia { font-size: 15px; }
+.ia-cita { display: grid; gap: 4px; margin: 0; padding: 10px 14px; border-left: 4px solid var(--azul); background: var(--azul-fondo); border-radius: 0 14px 14px 0; }
+.ia-cita blockquote { margin: 0; }
+.ia-cita blockquote p { margin: 0; font-size: 15px; }
+.ia-cita figcaption { color: var(--azul-texto); font-size: 13px; font-weight: 800; }
+
+/* Tradúcelo claro */
+.tc-frase blockquote { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3; }
+.tc-reloj { display: grid; gap: 6px; }
+.tc-reloj-cifra { font-weight: 800; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.tc-reloj-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tc-reloj .ia-barra > span { transition: width 1s linear; }
+.tc-reloj--poco .tc-reloj-cifra { color: var(--rojo-texto); animation: tc-latido 1s ease-in-out infinite; }
+.tc-lista { display: grid; gap: 4px; margin: 0; padding-left: 18px; }
+
+@keyframes tc-latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-puntos, .tc-reloj--poco .tc-reloj-cifra { animation: none; }
+  .ia-barra > span, .tc-reloj .ia-barra > span { transition: none; }
+}
+
+@media (min-width: 768px) {
+  .ia-chat { padding: 18px 20px; }
+  .ia-burbuja { max-width: 70%; }
+  .ia-acciones { grid-auto-flow: column; grid-auto-columns: max-content; align-items: center; max-width: none; }
+}
+
+/* Rediseño visual (13-dic): el resultado entra por partes y la versión clara sale con efecto de acierto. */
+.ia-resultado .ia-criterio { animation: efecto-entra 360ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.ia-resultado .ia-criterio:nth-child(2) { animation-delay: 60ms; }
+.ia-resultado .ia-criterio:nth-child(3) { animation-delay: 120ms; }
+.ia-resultado .ia-criterio:nth-child(4) { animation-delay: 180ms; }
+.ia-juego .tarjeta-verde { animation: efecto-acierto 620ms var(--ease-salto) backwards; }
+
+/* «Azul vidrio» (13-dic): el resumen es el banner azul «Reto completado» (componentes.css); el chat, un panel de vidrio. */
+.ia-resumen { padding: 22px 20px; }
+.ia-resumen .ia-resumen-cifra {
+  width: fit-content; padding: 6px 14px; border-radius: 999px; background: var(--acento); color: var(--acento-sobre);
+  font-size: 16px; font-weight: 800; box-shadow: 0 6px 16px rgb(4 22 54 / 0.25);
+}
+.ia-resumen.tarjeta-naranja .ia-resumen-cifra { background: var(--tarjeta); color: var(--naranja-texto); }
+.ia-chat { border: 1px solid var(--borde-suave); background: var(--vidrio); box-shadow: inset 0 1px 0 var(--vidrio-borde); }
+.ia-burbuja { border: 1px solid var(--borde-suave); box-shadow: 0 2px 8px rgb(27 43 75 / 0.05); }
+.ia-burbuja-servidor { border-color: color-mix(in srgb, var(--azul) 35%, transparent); }
+.ia-barra { height: 10px; }
+.ia-criterio h3 { font-weight: 700; }
+.ia-juego .pill { max-width: 100%; white-space: normal; }

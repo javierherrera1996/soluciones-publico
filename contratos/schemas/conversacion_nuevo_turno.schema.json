@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_nuevo_turno.schema.json",
+  "title": "Entrada de POST /v1/conversaciones/{id}/turnos: lo que escribe la persona",
+  "type": "object",
+  "properties": {
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Sin datos personales: la API rechaza con VALIDACION lo que parezca un correo, un teléfono o una cédula."
+    }
+  },
+  "required": [
+    "texto"
+  ],
+  "additionalProperties": false
+}

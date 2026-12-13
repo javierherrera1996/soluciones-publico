@@ -1,0 +1,11 @@
+{
+  "id": "tc-034",
+  "titulo": "Respuesta a una queja por negligencia",
+  "contexto": "Una servidora de la oficina de quejas responde por correo a un ciudadano que denunció que un funcionario no atendió su solicitud.",
+  "frase_funcionario": "Se informa al peticionario que, una vez surtido el trámite de la queja por presunta negligencia, deberá allegar el formulario diligenciado en la ventanilla 4 antes del 15 de marzo, de lo contrario se procederá al archivo.",
+  "tiempo_s": 40,
+  "habilidades": [
+    "lenguaje_claro"
+  ],
+  "momento": "calentamiento"
+}

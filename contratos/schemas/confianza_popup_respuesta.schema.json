@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_popup_respuesta.schema.json",
+  "title": "POST /v1/confianza/popup/respuesta: qué respondió la persona a la invitación",
+  "description": "Responde 204. Guarda el evento popup_respuesta con datos {\"acepto\": true|false} (aceptación; la exposición es popup_mostrado y la práctica, inicios_practica).",
+  "type": "object",
+  "properties": {
+    "acepto": {
+      "type": "boolean",
+      "description": "true si tocó «Sí, vamos»; false si tocó «Ahora no» o cerró la invitación."
+    }
+  },
+  "required": [
+    "acepto"
+  ],
+  "additionalProperties": false
+}

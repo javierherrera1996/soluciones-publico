@@ -29,7 +29,14 @@ Sprint 6 ── Videos ─────────── el reel del día, y la 
 
 Se entra con **Google o Microsoft** (Supabase Auth) y hay dos roles: **usuario**, el servidor que practica, y **admin**, la Secretaría General, que ve el panel y gestiona personas y casos. Todo se ve en el celular y en el computador.
 
-En la hackathon **todo corre gratis** (Vercel para el front y la API, Supabase para la base de datos y el ingreso). La arquitectura en **Azure** queda documentada como la propuesta para la Alcaldía, y migrar es el primer sprint después de la hackathon: el código es el mismo, en Docker y con configuración por variables de entorno.
+**Stack de hoy:**
+
+- **App:** front en React + Vite y API en FastAPI (Python 3.12), desplegados como dos proyectos de Vercel (plan Pro); solo `main` despliega.
+- **Datos e ingreso:** Supabase, con Postgres (migraciones de Alembic hasta la 0014), ingreso con Google y Microsoft y tareas programadas con `pg_cron` y `pg_net`.
+- **IA:** Claude por la API de Anthropic, `claude-haiku-5-5` y `claude-sonnet-5-5`, con tope de gasto diario en `uso_ia`.
+- **Archivos y avisos:** los reels, la voz y los efectos son archivos estáticos pregenerados. Los avisos son web push con VAPID.
+
+**Azure:** es la arquitectura que proponemos para la Alcaldía, documentada pero no desplegada. Usa Static Web Apps, Container Apps, PostgreSQL Flexible, Entra ID, Blob con Front Door y Claude en Foundry, y costaría entre USD 0,54 y 0,73 por servidor al mes. El diagrama, la migración y los costos están en el [PRD, «Arquitectura en Azure»](docs/PRD.md#arquitectura-en-azure). La API ya está en Docker (`api/Dockerfile`) y toda la configuración entra por variables de entorno.
 
 ### El equipo
 
@@ -102,6 +109,7 @@ Horarios de Bogotá; suponemos que la entrega cierra el domingo a las 9:50 a. m.
 
 - **Datos:** motor adaptativo (BKT para el dominio, Elo para la dificultad y selección del caso con probabilidad de acierto cercana a 0,7), alimentado por la autoevaluación; simulador de servidores sintéticos y gráfica *adaptativo contra orden fijo*.
 - **Front:** panel básico con práctica semanal y dominio por habilidad.
+- **Sesión diaria y tres dimensiones** (migración 0009, [SPEC §8.5 y §8.6](docs/SPEC.md)): las preguntas se ordenan en diez habilidades y tres dimensiones (técnicas, socioemocionales y estratégicas); el usuario entra a `/sesion` (calentamiento, reto y bonus elegidos por la dimensión más débil y LinUCB) y ve su avance en `/progreso`.
 - **Javier:** carga del contenido a `pgvector`.
 - **Contenido:** jugadores sintéticos, textos de consentimiento y 10 respuestas calificadas a mano para probar al evaluador.
 - **Banco de preguntas y avisos** (contratos y migración 0005 ya en `contratos/` y [SPEC §4 y §5.1](docs/SPEC.md)): preguntas con su fuente (las de los cursos de ejemplo, las que escribe el admin y las que la IA propone desde un documento, que siempre aprueba una persona), el motor alimentado también por esas respuestas, y notificaciones en la app y push.
@@ -137,7 +145,7 @@ Horarios de Bogotá; suponemos que la entrega cierra el domingo a las 9:50 a. m.
 
 **Objetivo:** el reel del día antes del reto, y la demo congelada.
 
-- **Contenido:** reels hechos a mano con la plantilla de Remotion y voz de ElevenLabs, guardados en Supabase Storage.
+- **Contenido:** reels hechos a mano con voz de ElevenLabs, servidos como archivos estáticos del front (`web/public/reels`).
 - **Javier:** guionista y verificador para generar reels desde el contenido oficial, con cada frase citada.
 - **Front:** reproductor del reel en la pantalla de inicio.
 - **Datos:** prueba del flujo completo, respuestas de respaldo y etiqueta `sprint6` en la rama `demo`.
@@ -168,7 +176,7 @@ Video de 2 minutos, pitch y entrega en la plataforma. Media hora antes de presen
 | Datos | Tablas mínimas y 5 casos | 10 casos | Dominio y jugadores sintéticos | Calificaciones con evidencia | Resultados de juego y confianza | Contenido en pgvector y reels |
 | IA | — | — | — (solo algoritmos) | Ciudadano y evaluador | *Tradúcelo claro* | Guionista y verificador |
 | Calificación | Autoevaluación | Igual | Igual, alimenta al motor | Evaluador de IA | Igual | Igual |
-| Despliegue | Vercel y Supabase (con ingreso) | Igual | Igual | + clave de Claude | Igual | + Supabase Storage |
+| Despliegue | Vercel y Supabase (con ingreso) | Igual | Igual | + clave de Claude | Igual | + reels estáticos en el front |
 
 ---
 

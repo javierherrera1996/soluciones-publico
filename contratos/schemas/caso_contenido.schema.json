@@ -75,6 +75,13 @@
     "orden": {
       "type": "integer",
       "minimum": 1
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "description": "Opcional. Las citas del Manual que respaldan el caso, copiadas tal cual (las usa la conversación con el ciudadano simulado para la retroalimentación)."
     }
   },
   "required": [

@@ -6,8 +6,8 @@ describe("rutaInicial", () => {
     expect(rutaInicial(null)).toBe("/ingresar");
   });
 
-  it("manda al usuario a /inicio", () => {
-    expect(rutaInicial({ rol: "usuario" })).toBe("/inicio");
+  it("manda al usuario a la sesión de hoy", () => {
+    expect(rutaInicial({ rol: "usuario" })).toBe("/sesion");
   });
 
   it("manda al admin a /panel", () => {
@@ -21,8 +21,8 @@ describe("destinoGuarda", () => {
     expect(destinoGuarda({ rol: "admin" }, "admin")).toBeNull();
   });
 
-  it("devuelve al usuario a /inicio si abre una ruta de admin", () => {
-    expect(destinoGuarda({ rol: "usuario" }, "admin")).toBe("/inicio");
+  it("devuelve al usuario a /sesion si abre una ruta de admin", () => {
+    expect(destinoGuarda({ rol: "usuario" }, "admin")).toBe("/sesion");
   });
 
   it("devuelve al admin a /panel si abre una ruta de usuario", () => {
@@ -36,8 +36,9 @@ describe("destinoGuarda", () => {
 });
 
 describe("NAVEGACION", () => {
-  it("tiene las tres pestañas de cada rol (SPEC §15)", () => {
-    expect(NAVEGACION.usuario.map((e) => e.etiqueta)).toEqual(["Inicio", "Liga", "Perfil"]);
+  it("tiene las pestañas de cada rol (SPEC §15); la del usuario empieza por la sesión de hoy", () => {
+    expect(NAVEGACION.usuario.map((e) => e.etiqueta)).toEqual(["Hoy", "Inicio", "Progreso", "Liga", "Perfil"]);
+    expect(NAVEGACION.usuario.map((e) => e.ruta)).toEqual(["/sesion", "/inicio", "/progreso", "/liga", "/perfil"]);
     expect(NAVEGACION.admin.map((e) => e.etiqueta)).toEqual(["Panel", "Usuarios", "Casos"]);
   });
 });

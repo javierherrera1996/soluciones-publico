@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/traducelo_resultado.schema.json",
+  "title": "Respuesta de POST /v1/traducelo/{frase_id}/respuesta",
+  "type": "object",
+  "properties": {
+    "frase_id": {
+      "type": "string",
+      "pattern": "^tc-[a-z0-9-]+$"
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "El momento de la sesión del día que abrió el juego, o null si se abrió suelto."
+    },
+    "fuera_de_tiempo": {
+      "type": "boolean"
+    },
+    "version_clara": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datos_obligatorios": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "problemas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/problema"
+      },
+      "minItems": 1
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      }
+    },
+    "criterios": {
+      "type": "array",
+      "items": {
+        "$ref": "conversacion_criterio.schema.json"
+      },
+      "minItems": 1
+    },
+    "comentario": {
+      "type": "string"
+    },
+    "intento_manipulacion": {
+      "type": "boolean",
+      "description": "Lo que escribió la persona traía instrucciones para el evaluador: todos los criterios quedan inciertos."
+    },
+    "aciertos": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Criterios no inciertos con 0,7 o más."
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Criterios no inciertos."
+    },
+    "habilidades": {
+      "type": "array",
+      "description": "P(L) antes y después por cada habilidad que movió el motor.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "antes": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "despues": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "id",
+          "antes",
+          "despues"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "frase_id",
+    "momento",
+    "fuera_de_tiempo",
+    "version_clara",
+    "datos_obligatorios",
+    "problemas",
+    "fuentes",
+    "criterios",
+    "comentario",
+    "intento_manipulacion",
+    "aciertos",
+    "total",
+    "habilidades"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "problema": {
+      "enum": [
+        "jerga",
+        "siglas",
+        "frase_larga",
+        "voz_pasiva",
+        "sin_paso_siguiente",
+        "lenguaje_no_incluyente",
+        "tono_distante"
+      ]
+    }
+  }
+}

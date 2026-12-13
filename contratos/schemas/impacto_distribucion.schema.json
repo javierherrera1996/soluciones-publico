@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_distribucion.schema.json",
+  "title": "Cuántas personas eligieron cada cantidad de fichas (sección `distribucion` de impacto_panel)",
+  "description": "Una entrada por juego, campo y ronda. `conteos[k]` = personas que eligieron k fichas (de 0 a 10). Con menos de 10 personas, «grupo pequeño» sin conteos.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "juego": {
+        "enum": [
+          "dictador",
+          "ultimatum",
+          "confianza",
+          "bienes_publicos"
+        ]
+      },
+      "campo": {
+        "enum": [
+          "da",
+          "oferta",
+          "minimo_aceptable",
+          "envia",
+          "aporta"
+        ]
+      },
+      "ronda": {
+        "enum": [
+          "base",
+          "semana4",
+          "semana8"
+        ]
+      },
+      "n": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 10
+      },
+      "pequeno": {
+        "type": "boolean"
+      },
+      "conteos": {
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 11,
+            "maxItems": 11
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "juego",
+      "campo",
+      "ronda",
+      "n",
+      "pequeno",
+      "conteos"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "pequeno": {
+          "const": true
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "n": {
+          "type": "null"
+        },
+        "conteos": {
+          "type": "null"
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "n": {
+          "type": "integer"
+        },
+        "conteos": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

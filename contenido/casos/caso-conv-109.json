@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-109",
+  "titulo": "Se me va a acabar el sustento",
+  "habilidades": [
+    "empatia",
+    "manejo_conflicto"
+  ],
+  "canal": "telefono",
+  "perfil": {
+    "animo": "angustiado",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": 1.2,
+  "enunciado": "Buenas, es que me llegó una carta diciendo que mi puesto de venta en la esquina invade el espacio público y yo no entiendo nada. Es lo único con que mantengo a mis hijos y me da mucho miedo que me lo quiten.",
+  "respuesta_modelo": "Entiendo su angustia: es su sustento y la carta le dio miedo. Aquí está seguro, respiremos juntos lentamente. Sin prisa, cuénteme qué dice la carta. Luego le explico en palabras sencillas qué sigue. Hoy le envío a su correo los pasos, y mañana antes de las 5 p. m. le devuelvo la llamada para resolver sus dudas.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+      "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+      "capitulo": "III",
+      "pagina": 56,
+      "pagina_pdf": 104,
+      "entrada": "III-2.5",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+      "texto": "Brinde un espacio privado, si es posible, donde pueda realizar un ejercicio de escucha activa.",
+      "capitulo": "III",
+      "pagina": 56,
+      "pagina_pdf": 104,
+      "entrada": "III-2.5",
+      "cita": 1
+    }
+  ],
+  "orden": 22
+}

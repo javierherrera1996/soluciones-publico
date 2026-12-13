@@ -1,0 +1,60 @@
+{
+  "id": "caso-conv-118",
+  "titulo": "Multa que no entiende, por el chat",
+  "habilidades": [
+    "manejo_conflicto",
+    "empatia"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "muy alterado",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 1.9,
+  "enunciado": "¡Esto es una burla! Me llegó un comparendo por tomarme una cerveza en el parque con mi familia y nadie me explica nada. Llevo tres días escribiendo y necesito una respuesta YA, porque mañana me vence el plazo.",
+  "respuesta_modelo": "Entiendo su molestia: tres días sin respuesta y con el plazo encima es muy desgastante. Estoy aquí para ayudarle. Revisemos juntos cómo solucionarlo. Hoy mismo le registro su caso y le envío por este chat, antes de las 5 p. m., los pasos para presentar su reclamo. Si lo desea, cuénteme qué pasó. Aquí sigo atento.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+      "texto": "“Entiendo su molestia”",
+      "capitulo": "III",
+      "pagina": 60,
+      "pagina_pdf": 108,
+      "entrada": "III-2.7",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+      "texto": "“Estoy aquí para ayudarle”",
+      "capitulo": "III",
+      "pagina": 60,
+      "pagina_pdf": 108,
+      "entrada": "III-2.7",
+      "cita": 3
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+      "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+      "capitulo": "III",
+      "pagina": 60,
+      "pagina_pdf": 108,
+      "entrada": "III-2.7",
+      "cita": 4
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+      "texto": "No deje que transcurra mucho tiempo sin hablarle al ciudadano o ciudadana, para que no piense que ha perdido comunicación.",
+      "capitulo": "II",
+      "pagina": 22,
+      "pagina_pdf": 46,
+      "entrada": "II-virtual-pautas",
+      "cita": 5
+    }
+  ],
+  "orden": 24
+}

@@ -13,6 +13,17 @@ import yoAdmin from "../../contratos/ejemplos/yo.admin.json";
 import yoUsuario from "../../contratos/ejemplos/yo.json";
 import type { Rol } from "../src/lib/tipos";
 import { rolDeTokenSimulado } from "../src/sesion/fuentes";
+import { manejadoresConfianza } from "./confianza";
+import { manejadoresDocumentos } from "./documentos";
+import { manejadoresJuegosIA } from "./juegos_ia";
+import { manejadoresJuegos } from "./juegos";
+import { manejadoresPreguntas } from "./preguntas";
+import { manejadoresNotificaciones } from "./notificaciones";
+import { manejadoresImpacto } from "./impacto";
+import { manejadoresGamificacion } from "../src/gamificacion/mocks";
+import { manejadoresPanel } from "../src/panel/mocks";
+import { manejadoresSesion } from "./sesion";
+import { manejadoresChat } from "./chat";
 
 function rolDe(request: Request): Rol | null {
   const cabecera = request.headers.get("Authorization") ?? "";
@@ -71,4 +82,15 @@ export const manejadores = [
     const persona = listaUsuarios.usuarios.find((u) => u.perfil.id === params.id)?.perfil ?? yoUsuario.perfil;
     return HttpResponse.json({ ...persona, rol });
   }),
+  ...manejadoresDocumentos,
+  ...manejadoresPreguntas,
+  ...manejadoresNotificaciones,
+  ...manejadoresSesion,
+  ...manejadoresConfianza,
+  ...manejadoresJuegosIA,
+  ...manejadoresImpacto,
+  ...manejadoresJuegos,
+  ...manejadoresGamificacion,
+  ...manejadoresPanel,
+  ...manejadoresChat,
 ];

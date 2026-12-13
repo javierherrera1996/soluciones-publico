@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "reels": [
+    {
+      "id": "r-socio-alterado",
+      "titulo": "La palabra que lo empeora todo",
+      "video": "/reels/r-socio-alterado.mp4",
+      "subtitulos": "/reels/r-socio-alterado.vtt",
+      "poster": "/reels/r-socio-alterado.webp",
+      "duracion_s": 30,
+      "dimension": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "tema": "III-2.7",
+      "tema_nombre": "Persona alterada",
+      "juego_relacionado": "termometro",
+      "citas": [
+        {
+          "entrada": "III-2.7",
+          "pagina": 60,
+          "texto": "Evite frases que pueden escalar el conflicto como: “no grite” “tranquila, tranquilo” o “cálmese”, en su lugar, use expresiones de contención como:",
+          "verificada": true
+        },
+        {
+          "entrada": "III-2.7",
+          "pagina": 59,
+          "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+          "verificada": true
+        },
+        {
+          "entrada": "III-2.7",
+          "pagina": 60,
+          "texto": "“Entiendo su molestia”",
+          "verificada": true
+        },
+        {
+          "entrada": "III-2.7",
+          "pagina": 60,
+          "texto": "“Estoy aquí para ayudarle”",
+          "verificada": true
+        }
+      ],
+      "voz": "ElevenLabs (voz sintética)",
+      "credito": "Animación y voz generadas con IA. Sin personas reales ni logos."
+    },
+    {
+      "id": "r-tecnica-fila",
+      "titulo": "¿Quién va primero?",
+      "video": "/reels/r-tecnica-fila.mp4",
+      "subtitulos": "/reels/r-tecnica-fila.vtt",
+      "poster": "/reels/r-tecnica-fila.webp",
+      "duracion_s": 30,
+      "dimension": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "tema": "II-turnos-prioritarios",
+      "tema_nombre": "Turnos prioritarios",
+      "juego_relacionado": "la_fila",
+      "citas": [
+        {
+          "entrada": "II-turnos-prioritarios",
+          "pagina": 9,
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "verificada": true
+        },
+        {
+          "entrada": "II-turnos-prioritarios",
+          "pagina": 9,
+          "texto": "Mujeres en estado de embarazo, lactantes o personas con niños o niñas de primera infancia.",
+          "verificada": true
+        },
+        {
+          "entrada": "II-turnos-prioritarios",
+          "pagina": 10,
+          "texto": "Cuando las sillas prioritarias se ocupen, se deben ceder las otras sillas a los grupos poblacionales definidos.",
+          "verificada": true
+        }
+      ],
+      "voz": "ElevenLabs (voz sintética)",
+      "credito": "Animación y voz generadas con IA. Sin personas reales ni logos."
+    },
+    {
+      "id": "r-estrategica-orientacion",
+      "titulo": "La razón de ser",
+      "video": "/reels/r-estrategica-orientacion.mp4",
+      "subtitulos": "/reels/r-estrategica-orientacion.vtt",
+      "poster": "/reels/r-estrategica-orientacion.webp",
+      "duracion_s": 30,
+      "dimension": "estrategica",
+      "habilidad": "orientacion_ciudadania",
+      "tema": "I-competencia-orientacion-ciudadania",
+      "tema_nombre": "Orientación a la ciudadanía",
+      "juego_relacionado": "pregunta_manual",
+      "citas": [
+        {
+          "entrada": "I-competencia-orientacion-ciudadania",
+          "pagina": 4,
+          "texto": "Ciudadanía como razón de ser: Reconoce a los ciudadanos como el eje central y propósito de la gestión pública, orientando todas las acciones y decisiones hacia la satisfacción ágil, eficiente y efectiva de sus necesidades y expectativas.",
+          "verificada": true
+        },
+        {
+          "entrada": "I-competencia-orientacion-ciudadania",
+          "pagina": 6,
+          "texto": "Orientación a la ciudadanía: dirigir las decisiones y acciones a la ciudadanía de manera empática, con respeto y dignidad, procurando dar solución a sus inquietudes de manera eficiente",
+          "verificada": true
+        }
+      ],
+      "voz": "ElevenLabs (voz sintética)",
+      "credito": "Animación y voz generadas con IA. Sin personas reales ni logos."
+    }
+  ]
+}

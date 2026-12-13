@@ -1,0 +1,40 @@
+{
+  "xp_total": 107,
+  "xp_semana": 100,
+  "xp_hoy": 35,
+  "nivel": {
+    "numero": 2,
+    "xp_desde": 50,
+    "xp_hasta": 150
+  },
+  "racha": {
+    "dias": 3,
+    "practico_hoy": true,
+    "record": 3
+  },
+  "meta_diaria": {
+    "momentos": [
+      {
+        "momento": "calentamiento",
+        "hecho": true
+      },
+      {
+        "momento": "reto",
+        "hecho": true
+      },
+      {
+        "momento": "bonus",
+        "hecho": false
+      }
+    ],
+    "hechos": 2,
+    "total": 3,
+    "cumplida": false
+  },
+  "liga": {
+    "participa": true,
+    "division": "bronce",
+    "posicion": 1,
+    "jugadores": 20
+  }
+}

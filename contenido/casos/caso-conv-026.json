@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-026",
+  "titulo": "Garantía que no responden",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Compré una nevera hace tres semanas y ya no enfría. Le escribí a la tienda y no me contestan, y necesito que alguien me ayude hoy porque tengo la comida dañándose. ¿Con quién hablo para que me cumplan la garantía?",
+  "respuesta_modelo": "Entiendo su molestia: con la nevera dañada y sin respuesta de la tienda, la comida se le pierde. Gracias por contarme. Ahora le explico qué sigue. Envíeme por este chat la factura y una foto del daño. Con eso yo preparo su solicitud. Le escribo por este mismo chat antes de las 5 de la tarde de hoy, con lo que se pueda hacer.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 19",
+      "texto": "Facilite la comunicación: reciba a la persona con agrado y actitud de servicio e invite amablemente a que exponga su situación con claridad.",
+      "capitulo": "III",
+      "pagina": 19,
+      "pagina_pdf": 67,
+      "entrada": "III-1.8",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+      "texto": "No prometa soluciones que no están dentro de sus competencias, es decir, comprométase únicamente con lo que efectivamente puede cumplir.",
+      "capitulo": "III",
+      "pagina": 20,
+      "pagina_pdf": 68,
+      "entrada": "III-1.8",
+      "cita": 6
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+      "texto": "No deje que transcurra mucho tiempo sin hablarle al ciudadano o ciudadana, para que no piense que ha perdido comunicación.",
+      "capitulo": "II",
+      "pagina": 22,
+      "pagina_pdf": 46,
+      "entrada": "II-virtual-pautas",
+      "cita": 5
+    }
+  ],
+  "orden": 15
+}

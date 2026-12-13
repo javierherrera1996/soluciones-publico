@@ -15,7 +15,7 @@
   width: 100%;
   min-height: 48px;
   padding: 10px 16px;
-  border: 2px solid var(--linea);
+  border: 1px solid var(--linea);
   border-radius: 14px;
   background: var(--tarjeta);
   color: var(--texto);
@@ -36,11 +36,11 @@
 .usuarios-pestana {
   min-height: 44px;
   padding: 6px 16px;
-  border: 2px solid var(--linea);
+  border: 1px solid var(--linea);
   border-radius: 999px;
   background: var(--fondo);
   color: var(--secundario);
-  font-weight: 900;
+  font-weight: 800;
   font-size: 15px;
   cursor: pointer;
 }
@@ -69,9 +69,9 @@
   gap: 8px 12px;
   padding: 14px 16px;
   background: var(--tarjeta);
-  border: 3px solid var(--linea);
-  border-bottom-width: 7px;
-  border-radius: 20px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 16px;
 }
 .usuarios-fila > td { display: block; padding: 0; min-width: 0; }
 .usuarios-celda-persona { grid-area: persona; }
@@ -87,10 +87,10 @@
 .usuarios-persona { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .usuarios-persona-texto { display: grid; gap: 2px; min-width: 0; }
 .usuarios-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.usuarios-nombre strong { font-weight: 900; }
+.usuarios-nombre strong { font-weight: 800; }
 .usuarios-correo { font-size: 13px; color: var(--secundario); overflow-wrap: anywhere; }
 .usuarios-apagado { color: var(--secundario); font-size: 15px; }
-.usuarios-cambiar { min-height: 44px; font-weight: 900; white-space: nowrap; }
+.usuarios-cambiar { min-height: 44px; font-weight: 800; white-space: nowrap; }
 
 @media (min-width: 768px) {
   .usuarios { gap: 24px; }
@@ -108,9 +108,9 @@
   .usuarios-pestanas { grid-area: pestanas; }
   .usuarios-tabla-marco {
     background: var(--tarjeta);
-    border: 3px solid var(--linea);
-    border-bottom-width: 7px;
-    border-radius: 20px;
+    border: 1.5px solid var(--linea);
+
+    border-radius: 16px;
     overflow-x: auto;
   }
   .usuarios-tabla { display: table; }
@@ -127,7 +127,7 @@
     padding: 16px 14px 12px;
     text-align: left;
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--secundario);
@@ -162,7 +162,7 @@
 
 .usuarios-nota {
   padding: 12px 16px;
-  border: 3px solid var(--azul);
+  border: 1.5px solid var(--azul);
   border-radius: 16px;
   background: var(--azul-fondo);
   color: var(--azul-texto);
@@ -171,7 +171,7 @@
 
 .usuarios-error {
   padding: 10px 14px;
-  border: 2px solid var(--rojo);
+  border: 1px solid var(--rojo);
   border-radius: 14px;
   background: var(--rojo-fondo);
   color: var(--rojo-texto);
@@ -197,12 +197,12 @@
   gap: 16px;
   width: min(480px, 100%);
   padding: 12px 16px;
-  border: 3px solid var(--verde);
-  border-bottom-width: 6px;
+  border: 1.5px solid var(--verde);
+
   border-radius: 16px;
   background: var(--verde-fondo);
   color: var(--verde-texto);
-  font-weight: 900;
+  font-weight: 800;
 }
 .usuarios-aviso .enlace { color: var(--verde-texto); }
 @media (min-width: 768px) {
@@ -213,9 +213,9 @@
 .dialogo-rol {
   width: min(460px, calc(100vw - 32px));
   padding: 20px;
-  border: 3px solid var(--linea);
-  border-bottom-width: 7px;
-  border-radius: 20px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 16px;
   background: var(--tarjeta);
   color: var(--texto);
 }
@@ -228,7 +228,7 @@
 .acceso-personas { gap: 10px; }
 .acceso-personas-cifras { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
 .acceso-personas-cifras div { display: flex; flex-direction: column-reverse; }
-.acceso-personas-cifras dd { margin: 0; font-weight: 900; font-size: 48px; line-height: 1; color: var(--morado-texto); }
+.acceso-personas-cifras dd { margin: 0; font-weight: 800; font-size: 48px; line-height: 1; color: var(--morado-texto); }
 .acceso-personas-cifras dt { font-size: 15px; color: var(--texto); }
 .acceso-personas-enlace { margin-top: 6px; text-decoration: none; }
 @media (min-width: 768px) {

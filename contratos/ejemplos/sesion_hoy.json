@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-12-12",
+  "momentos": [
+    {
+      "momento": "calentamiento",
+      "juego": "pregunta_manual",
+      "tipo": "rapido",
+      "habilidad_id": "trabajo_equipo",
+      "habilidad": "Trabajo en equipo",
+      "dimension": "estrategica",
+      "p_dominio": 0.3,
+      "motivo": "mas_debil",
+      "ruta": "/jugar/pregunta?habilidad=trabajo_equipo&momento=calentamiento",
+      "estado": "hecho",
+      "xp_doble": false,
+      "cantidad": 3
+    },
+    {
+      "momento": "reto",
+      "juego": "termometro",
+      "tipo": "decidir",
+      "habilidad_id": "manejo_conflicto",
+      "habilidad": "Manejo de conflicto",
+      "dimension": "socioemocional",
+      "p_dominio": 0.4,
+      "motivo": "mas_debil",
+      "ruta": "/jugar/termometro?habilidad=manejo_conflicto&momento=reto",
+      "estado": "pendiente",
+      "xp_doble": false,
+      "cantidad": 1
+    },
+    {
+      "momento": "bonus",
+      "juego": "la_fila",
+      "tipo": "rapido",
+      "habilidad_id": "atencion_diferencial",
+      "habilidad": "Atención diferencial",
+      "dimension": "tecnica",
+      "p_dominio": 0.3,
+      "motivo": "mas_debil",
+      "ruta": "/jugar/la-fila?habilidad=atencion_diferencial&momento=bonus",
+      "estado": "pendiente",
+      "xp_doble": true,
+      "cantidad": 1
+    }
+  ],
+  "hechos": 1,
+  "total": 3,
+  "completa": false,
+  "pausa_activa": {
+    "ruta": "/pausa",
+    "motivo": "Tu autocuidado todavía está aprendiendo. Una pausa activa de 2 minutos también es parte del servicio."
+  }
+}

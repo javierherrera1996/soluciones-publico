@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-054",
+  "titulo": "Mi queja no ha avanzado",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "telefono",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Aló, es la tercera vez que llamo. Hace un mes puse una queja porque un funcionario no me atendió bien y nadie me ha dicho nada. Estoy muy molesto y no tengo mucho tiempo.",
+  "respuesta_modelo": "Entiendo su molestia: es la tercera vez que llama y sigue sin respuesta. Voy a ser breve. Su queja está en revisión. Le envío un mensaje de texto hoy con lo que sigue, escrito sencillo. Le llega la respuesta a su correo antes del viernes. Si algo no queda claro, se lo repito con calma.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+      "texto": "Ser paciente tanto al hablar como al escuchar pues puede que la persona se demore más en entender los conceptos, y suministrar la información requerida.",
+      "capitulo": "III",
+      "pagina": 29,
+      "pagina_pdf": 77,
+      "entrada": "III-1.10-intelectual",
+      "cita": 0
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+      "texto": "Evitar el lenguaje técnico y complejo, adoptar una manera de hablar natural y sencilla.",
+      "capitulo": "III",
+      "pagina": 29,
+      "pagina_pdf": 77,
+      "entrada": "III-1.10-intelectual",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+      "texto": "Consignar por escrito si la persona debe presentar algún documento adicional o anotar la dirección en caso de que la persona deba dirigirse a otra sede.",
+      "capitulo": "III",
+      "pagina": 29,
+      "pagina_pdf": 77,
+      "entrada": "III-1.10-intelectual",
+      "cita": 2
+    }
+  ],
+  "orden": 18
+}

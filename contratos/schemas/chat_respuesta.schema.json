@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/chat_respuesta.schema.json",
+  "title": "Respuesta de POST /v1/chat",
+  "description": "Pasos cortos de la IA y las citas del Manual que los respaldan. Cada cita se comprobó: aparece tal cual en una cita de la entrada del índice del Manual que nombra. Sin citas, la IA no usó el Manual (por ejemplo, porque no cubre la situación).",
+  "type": "object",
+  "properties": {
+    "texto": {
+      "type": "string",
+      "minLength": 1
+    },
+    "citas": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "entrada": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Id de la entrada en docs/contexto/datos/manual_indice.json, p. ej. III-1.10-auditiva."
+          },
+          "capitulo": {
+            "enum": ["I", "II", "III"],
+            "description": "La página impresa vuelve a empezar en cada capítulo: se cita «capítulo X, página N»."
+          },
+          "pagina": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Página impresa del Manual V3 (noviembre de 2025)."
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["entrada", "capitulo", "pagina", "texto"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["texto", "citas"],
+  "additionalProperties": false
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_indices.schema.json",
+  "title": "Índices de conducta prosocial por entidad y ronda (sección `indices` de impacto_panel)",
+  "description": "El primer grupo es «Todas las entidades» (id `todas`); luego una por entidad. Cada grupo trae las tres rondas en orden: base, semana4 y semana8.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(todas|entidad-[0-9]+)$"
+      },
+      "nombre": {
+        "type": "string",
+        "minLength": 1
+      },
+      "rondas": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/bloque_ronda"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "required": [
+      "id",
+      "nombre",
+      "rondas"
+    ],
+    "additionalProperties": false
+  },
+  "$defs": {
+    "valores": {
+      "type": "object",
+      "description": "Promedios del grupo. Índices de 0 a 1 (la confianza neta, de -1 a 1); dominio = P(L) promedio de las 10 habilidades; practica = inicios de práctica desde la base. null si nadie del grupo tiene ese dato.",
+      "properties": {
+        "prosocialidad": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Promedio de generosidad, equidad (la oferta), confiabilidad y cooperación."
+        },
+        "confianza": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Enviado en el juego de confianza / 10."
+        },
+        "confiabilidad": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Promedio de devuelto / (3 × recibido) sobre la tabla de estrategia."
+        },
+        "generosidad": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Dado en el dictador / 10."
+        },
+        "confianza_neta": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Confianza − generosidad."
+        },
+        "equidad": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Oferta del ultimátum / 10."
+        },
+        "minimo_aceptable": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Oferta mínima que acepta en el ultimátum / 10."
+        },
+        "cooperacion": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Aporte en bienes públicos / 10."
+        },
+        "dominio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "P(L) promedio de las 10 habilidades en esa ronda."
+        },
+        "practica": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Promedio de inicios de práctica entre la base y esta ronda (D)."
+        }
+      },
+      "required": [
+        "prosocialidad",
+        "confianza",
+        "confiabilidad",
+        "generosidad",
+        "confianza_neta",
+        "equidad",
+        "minimo_aceptable",
+        "cooperacion",
+        "dominio",
+        "practica"
+      ],
+      "additionalProperties": false
+    },
+    "bloque": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "description": "Personas del grupo; null si son menos de 10."
+        },
+        "pequeno": {
+          "type": "boolean",
+          "description": "true: el grupo tiene menos de 10 personas y no se muestra ningún número."
+        },
+        "valores": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/valores"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "n",
+        "pequeno",
+        "valores"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "pequeno": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "n": {
+            "type": "null"
+          },
+          "valores": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "valores": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "bloque_ronda": {
+      "type": "object",
+      "properties": {
+        "ronda": {
+          "enum": [
+            "base",
+            "semana4",
+            "semana8"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "description": "Personas del grupo; null si son menos de 10."
+        },
+        "pequeno": {
+          "type": "boolean",
+          "description": "true: el grupo tiene menos de 10 personas y no se muestra ningún número."
+        },
+        "valores": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/valores"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ronda",
+        "n",
+        "pequeno",
+        "valores"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "pequeno": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "n": {
+            "type": "null"
+          },
+          "valores": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "valores": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

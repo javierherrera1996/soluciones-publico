@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_gemelos.schema.json",
+  "title": "Gemelo de resultados por entidad y por canal (sección `gemelos` de impacto_panel)",
+  "description": "Nunca por persona. Cada grupo de 10 personas o más se resume en un vector (dominio por dimensión, índices de su última ronda y práctica por semana), estandarizado entre los grupos del mismo tipo; el gemelo es el de mayor similitud coseno.",
+  "type": "object",
+  "properties": {
+    "por_entidad": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grupo"
+      }
+    },
+    "por_canal": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grupo"
+      }
+    }
+  },
+  "required": [
+    "por_entidad",
+    "por_canal"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "grupo": {
+      "type": "object",
+      "properties": {
+        "grupo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "n": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10
+        },
+        "pequeno": {
+          "type": "boolean"
+        },
+        "gemelo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "El otro grupo más parecido; null si es pequeño o no hay con quién comparar."
+        },
+        "similitud": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Similitud coseno entre los perfiles estandarizados."
+        },
+        "parecidos": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "dominio_tecnica",
+              "dominio_socioemocional",
+              "dominio_estrategica",
+              "confianza",
+              "confiabilidad",
+              "generosidad",
+              "equidad",
+              "cooperacion",
+              "practica_semanal"
+            ]
+          },
+          "maxItems": 2
+        },
+        "diferencias": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "variable": {
+                "enum": [
+                  "dominio_tecnica",
+                  "dominio_socioemocional",
+                  "dominio_estrategica",
+                  "confianza",
+                  "confiabilidad",
+                  "generosidad",
+                  "equidad",
+                  "cooperacion",
+                  "practica_semanal"
+                ]
+              },
+              "direccion": {
+                "enum": [
+                  "mas",
+                  "menos"
+                ]
+              }
+            },
+            "required": [
+              "variable",
+              "direccion"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "grupo",
+        "n",
+        "pequeno",
+        "gemelo",
+        "similitud",
+        "parecidos",
+        "diferencias"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "pequeno": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "n": {
+            "type": "null"
+          },
+          "gemelo": {
+            "type": "null"
+          },
+          "similitud": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}

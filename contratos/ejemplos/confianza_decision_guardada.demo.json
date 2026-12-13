@@ -1,0 +1,28 @@
+{
+  "ronda": "semana4",
+  "juego": "dictador",
+  "decision": {
+    "da": 4
+  },
+  "decidido": "2026-12-13T15:20:00Z",
+  "resultado_desde": "2026-12-13",
+  "resultado": {
+    "ronda": "semana4",
+    "juego": "dictador",
+    "nombre": "Reparte",
+    "fichas": 9,
+    "contraparte": "sintetico",
+    "explicacion": "Diste 4 fichas y te quedaste con 6. Tu colega te dio 3 fichas.",
+    "detalle": {
+      "como_quien_da": {
+        "diste": 4,
+        "te_quedaste": 6
+      },
+      "como_quien_recibe": {
+        "recibiste": 3
+      }
+    },
+    "decidido": "2026-12-13T15:20:00Z",
+    "pagado": "2026-12-13T15:20:00Z"
+  }
+}

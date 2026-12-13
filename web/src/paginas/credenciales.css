@@ -1,0 +1,67 @@
+.credenciales-insignias, .credenciales-insignia, .credenciales-pendiente {
+  display: grid;
+  gap: 10px;
+}
+
+.credenciales-lista {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credenciales-insignia { align-content: start; }
+.credenciales-insignia h3, .credenciales-insignia p { margin: 0; }
+
+.credenciales-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  color: var(--morado-texto);
+  background: var(--morado-fondo);
+  font-size: 24px;
+}
+
+.credenciales-constancia {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: clamp(20px, 5vw, 48px);
+  border-color: var(--morado);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.credenciales-persona { font-size: clamp(22px, 4vw, 36px); font-weight: 800; }
+
+@media print {
+  body:has(.credenciales-constancia) .marco,
+  body:has(.credenciales-constancia) .marco-contenido { display: block; padding: 0; }
+  body:has(.credenciales-constancia) .marco > :not(.marco-contenido),
+  body:has(.credenciales-constancia) .marco-contenido > :not(.credenciales),
+  .credenciales:has(.credenciales-constancia) > :not(.credenciales-constancia) { display: none; }
+  .credenciales-constancia { break-inside: avoid; }
+}
+
+/* Rediseño visual (13-dic): las insignias entran en escalera y las ganadas saltan con un destello. */
+.credenciales-lista > li { animation: efecto-entra 360ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.credenciales-lista > li:nth-child(2) { animation-delay: 60ms; }
+.credenciales-lista > li:nth-child(3) { animation-delay: 120ms; }
+.credenciales-lista > li:nth-child(n + 4) { animation-delay: 180ms; }
+.credenciales-insignia.tarjeta-verde .credenciales-icono {
+  position: relative; overflow: hidden;
+  color: var(--verde-texto); background: var(--verde-fondo); box-shadow: inset 0 0 0 2px var(--verde);
+  animation: efecto-premio 0.8s 0.2s var(--ease-salto) backwards;
+}
+.credenciales-insignia.tarjeta-verde .credenciales-icono::after {
+  content: ""; position: absolute; inset: -20%; width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: efecto-destello 0.9s 0.7s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .credenciales-insignia.tarjeta-verde .credenciales-icono::after { display: none; }
+}

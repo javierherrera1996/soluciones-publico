@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_atricion.schema.json",
+  "title": "Atrición por brazo del sorteo (sección `atricion` de impacto_panel)",
+  "description": "De quienes jugaron la base en cada brazo (Z = 1 y Z = 0), cuántos jugaron cada ronda de seguimiento. Un brazo con menos de 10 personas en la base sale como grupo pequeño.",
+  "type": "array",
+  "minItems": 2,
+  "maxItems": 2,
+  "items": {
+    "type": "object",
+    "properties": {
+      "ronda": {
+        "enum": [
+          "semana4",
+          "semana8"
+        ]
+      },
+      "z1": {
+        "$ref": "#/$defs/brazo"
+      },
+      "z0": {
+        "$ref": "#/$defs/brazo"
+      }
+    },
+    "required": [
+      "ronda",
+      "z1",
+      "z0"
+    ],
+    "additionalProperties": false
+  },
+  "$defs": {
+    "brazo": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "integer",
+              "minimum": 10
+            },
+            "con_ronda": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "atricion": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "1 − con_ronda / base."
+            },
+            "pequeno": {
+              "const": false
+            }
+          },
+          "required": [
+            "base",
+            "con_ronda",
+            "atricion",
+            "pequeno"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "null"
+            },
+            "con_ronda": {
+              "type": "null"
+            },
+            "atricion": {
+              "type": "null"
+            },
+            "pequeno": {
+              "const": true
+            }
+          },
+          "required": [
+            "base",
+            "con_ronda",
+            "atricion",
+            "pequeno"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

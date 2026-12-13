@@ -1,0 +1,103 @@
+{
+  "juego": "termometro",
+  "item_id": "term-001",
+  "momento": "reto",
+  "aciertos": 2,
+  "total": 3,
+  "animo_inicial": 15,
+  "animo_final": 68,
+  "meta": 70,
+  "gano": false,
+  "final": "Listo, así sí. Gracias por la paciencia.",
+  "recorrido": [
+    {
+      "nodo": "t1",
+      "ciudadano": "¡Es la tercera vez que vengo! Necesito unos datos de la localidad para la junta de acción comunal y aquí todos me mandan para otro lado. ¡Ya me cansé!",
+      "elegida": {
+        "id": "a",
+        "texto": "Entiendo su molestia: tres veces es mucho. Estoy aquí para ayudarle y no lo voy a mandar a otro lado sin revisar antes.",
+        "efecto": 25
+      },
+      "animo": 40,
+      "acierto": true,
+      "habilidad": "empatia",
+      "retro": "Reconoce lo que siente y se compromete con algo que sí puede hacer.",
+      "fuente": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+        "texto": "“Entiendo su molestia”",
+        "capitulo": "III",
+        "pagina": 60,
+        "entrada": "III-2.7",
+        "cita": 1
+      },
+      "mejor": null
+    },
+    {
+      "nodo": "t2-mejor",
+      "ciudadano": "Es que en la otra oficina me dijeron que eso lo tienen ustedes, y ustedes dicen que no.",
+      "elegida": {
+        "id": "c",
+        "texto": "Ajá. Déjeme ver.",
+        "efecto": 3
+      },
+      "animo": 43,
+      "acierto": false,
+      "habilidad": "manejo_conflicto",
+      "retro": "Tibio: no dice qué va a hacer.",
+      "fuente": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+        "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, incluso si la persona está alterada y valide sus emociones con frases como:",
+        "capitulo": "III",
+        "pagina": 59,
+        "entrada": "III-2.7",
+        "cita": 0
+      },
+      "mejor": {
+        "texto": "Gracias por contarme. Vamos a revisar juntos qué datos necesita y quién los tiene; si son de aquí, se los busco ya.",
+        "retro": "Agradece y propone resolver juntos."
+      }
+    },
+    {
+      "nodo": "t3-peor",
+      "ciudadano": "Mire, yo lo único que quiero es que alguien me dé una respuesta clara.",
+      "elegida": {
+        "id": "a",
+        "texto": "Se la doy: le muestro ya lo que está publicado y le ayudo a pedir por escrito lo que falta. Le explico cuándo y por dónde le responden.",
+        "efecto": 25
+      },
+      "animo": 68,
+      "acierto": true,
+      "habilidad": "manejo_conflicto",
+      "retro": "Por fin un paso concreto, y sin prometer de más.",
+      "fuente": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+        "texto": "“Estoy aquí para ayudarle”",
+        "capitulo": "III",
+        "pagina": 60,
+        "entrada": "III-2.7",
+        "cita": 3
+      },
+      "mejor": null
+    }
+  ],
+  "habilidades": [
+    {
+      "id": "empatia",
+      "aciertos": 1,
+      "total": 1,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.6316
+    },
+    {
+      "id": "manejo_conflicto",
+      "aciertos": 1,
+      "total": 2,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.3528
+    }
+  ],
+  "repetido": false
+}

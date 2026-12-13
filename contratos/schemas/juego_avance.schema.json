@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_avance.schema.json",
+  "title": "Cómo cambió una habilidad al terminar un juego",
+  "description": "Cada elemento calificado alimenta su habilidad (registrar_aciertos). P(L) antes y después; null si el juego no movió el motor (repetido).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "enum": [
+        "protocolos_atencion",
+        "atencion_diferencial",
+        "gestion_peticiones",
+        "lenguaje_claro",
+        "empatia",
+        "manejo_conflicto",
+        "autocuidado",
+        "orientacion_ciudadania",
+        "trabajo_equipo",
+        "adaptacion_aprendizaje"
+      ],
+      "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+    },
+    "aciertos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "p_dominio_antes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "p_dominio_despues": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "id",
+    "aciertos",
+    "total"
+  ],
+  "additionalProperties": false
+}

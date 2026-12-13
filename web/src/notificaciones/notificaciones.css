@@ -1,0 +1,168 @@
+/* Campana, lista de avisos y preferencias (HAC-26). Colores y formas del SPEC §15. */
+
+/* Campana: botón redondo con el globo de los avisos sin leer. */
+.campana {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: var(--tarjeta);
+  color: var(--secundario);
+  cursor: pointer;
+}
+.campana:hover { background: var(--fondo); color: var(--texto); }
+.campana[aria-expanded="true"] { border-color: var(--azul); background: var(--azul-fondo); color: var(--azul-texto); }
+.campana-globo {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tarjeta);
+  border-radius: 999px;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Panel: en celular, debajo de la cabecera y sin tapar la navegación de abajo. */
+.avisos-panel {
+  position: fixed;
+  z-index: 30;
+  top: 72px;
+  left: 12px;
+  right: 12px;
+  max-height: calc(100vh - 72px - var(--alto-nav) - 24px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 14px 16px;
+  background: var(--tarjeta);
+  border: 1.5px solid var(--linea);
+
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(19 31 36 / 0.18);
+}
+/* 768 px o más: al lado de la barra lateral, arriba. */
+@media (min-width: 768px) {
+  .avisos-panel {
+    top: 24px;
+    left: calc(var(--ancho-lateral) + 16px);
+    right: auto;
+    width: min(420px, calc(100vw - var(--ancho-lateral) - 32px));
+    max-height: calc(100vh - 48px);
+  }
+}
+.avisos-encabezado { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.avisos-encabezado h2:focus { outline: none; }
+.avisos-encabezado h2:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.avisos-cerrar {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--secundario);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.avisos-cerrar:hover { background: var(--fondo); }
+.avisos-todas { justify-self: start; }
+.avisos-vacio { display: grid; gap: 6px; padding: 8px 0; }
+.avisos-lista { display: grid; gap: 8px; }
+
+.avisos-item {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+}
+.avisos-item-nuevo { border-color: var(--azul); background: var(--azul-fondo); }
+.avisos-item-abrir {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.avisos-item-marca { flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; }
+.avisos-item-marca-azul { background: var(--azul); }
+.avisos-item-marca-naranja { background: var(--naranja); }
+.avisos-item-marca-morado { background: var(--morado); }
+.avisos-item-marca-verde { background: var(--verde); }
+.avisos-item-texto { display: grid; gap: 2px; min-width: 0; font-size: 15px; }
+.avisos-item-texto strong { font-weight: 800; font-size: 17px; overflow-wrap: anywhere; }
+.avisos-item-pie { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.avisos-item-marcar { justify-self: end; font-size: 13px; }
+
+/* Preferencias en 07 · Perfil. */
+.avisos-preferencias { gap: 12px; }
+.avisos-interruptor { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.avisos-interruptor > span { display: grid; gap: 2px; }
+.avisos-interruptor input {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  margin: 2px 0 0;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--fondo);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.avisos-interruptor input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--apagado);
+  transition: transform 120ms ease;
+}
+.avisos-interruptor input:checked { background: var(--verde); border-color: var(--verde-borde); }
+.avisos-interruptor input:checked::after { background: #fff; transform: translateX(22px); }
+.avisos-interruptor input:disabled { opacity: 0.6; cursor: not-allowed; }
+.avisos-hora { display: grid; gap: 6px; font-size: 15px; }
+.avisos-hora select {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: var(--tarjeta);
+  font: inherit;
+  color: var(--texto);
+}
+.avisos-hora select:disabled { color: var(--apagado); }
+.avisos-dispositivo { display: grid; gap: 8px; }
+.avisos-ok { color: var(--verde-texto); }
+.avisos-error { color: var(--rojo-texto); }
+@media (min-width: 768px) {
+  .avisos-dispositivo .boton { width: auto; }
+  .avisos-hora select { max-width: 320px; }
+}
+
+/* En la barra lateral (768 px o más), la campana va a la derecha de la pill del rol, debajo del nombre de la app. */
+.marco-lateral-arriba:has(> .campana) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.marco-lateral-arriba:has(> .campana) > .marca { grid-column: 1 / -1; }

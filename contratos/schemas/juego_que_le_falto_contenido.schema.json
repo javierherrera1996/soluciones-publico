@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_que_le_falto_contenido.schema.json",
+  "title": "Ítem de ¿Qué le faltó? con la respuesta (contenido/juegos/que_le_falto.json y tabla juegos_items)",
+  "description": "El servidor lee la respuesta de un colega ficticio y toca lo que le faltó. Cada opción alimenta su habilidad: acierta si la marca cuando falta o la deja sin marcar cuando no falta.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^qlf-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "canal": {
+      "enum": [
+        "ventanilla",
+        "telefono",
+        "digital"
+      ]
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocolos_atencion",
+          "atencion_diferencial",
+          "gestion_peticiones",
+          "lenguaje_claro",
+          "empatia",
+          "manejo_conflicto",
+          "autocuidado",
+          "orientacion_ciudadania",
+          "trabajo_equipo",
+          "adaptacion_aprendizaje"
+        ],
+        "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "Lo que dijo el ciudadano, en primera persona, 1 a 3 frases."
+    },
+    "respuesta_colega": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "La respuesta del colega ficticio, con lo que le falta. Máximo 70 palabras."
+    },
+    "opciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Lo que se puede tocar: «el plazo», «el saludo», «el nombre de la entidad»…"
+          },
+          "falta": {
+            "type": "boolean"
+          },
+          "criterio": {
+            "enum": [
+              "empatia",
+              "claridad",
+              "solucion",
+              "plazo",
+              null
+            ],
+            "description": "Criterio de contenido/rubrica.json; null si es de protocolo (saludo, nombre de la entidad)."
+          },
+          "habilidad": {
+            "enum": [
+              "protocolos_atencion",
+              "atencion_diferencial",
+              "gestion_peticiones",
+              "lenguaje_claro",
+              "empatia",
+              "manejo_conflicto",
+              "autocuidado",
+              "orientacion_ciudadania",
+              "trabajo_equipo",
+              "adaptacion_aprendizaje"
+            ],
+            "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+          }
+        },
+        "required": [
+          "id",
+          "texto",
+          "falta",
+          "habilidad"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 6,
+      "contains": {
+        "type": "object",
+        "properties": {
+          "falta": {
+            "const": true
+          }
+        },
+        "required": [
+          "falta"
+        ]
+      }
+    },
+    "explicacion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "Por qué falta, en una o dos frases, con la regla del Manual."
+    },
+    "respuesta_mejorada": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "La misma respuesta con lo que faltaba. Máximo 70 palabras."
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "dificultad_b": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3,
+      "description": "Dificultad inicial (Elo). Regla de GENERAR_CASOS.md §3."
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "aprobado",
+        "descartado"
+      ],
+      "description": "Al usuario solo llegan los aprobados."
+    },
+    "ficticio": {
+      "const": true,
+      "description": "Todo caso es inventado y la app lo dice en pantalla."
+    },
+    "semilla_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 40,
+      "description": "Semilla de docs/contexto/juegos/semillas_casos.jsonl."
+    },
+    "modelo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80,
+      "description": "Modelo que lo generó, o «escrito a mano»."
+    }
+  },
+  "required": [
+    "id",
+    "titulo",
+    "canal",
+    "habilidades",
+    "enunciado",
+    "respuesta_colega",
+    "opciones",
+    "explicacion",
+    "respuesta_mejorada",
+    "fuentes",
+    "dificultad_b",
+    "estado",
+    "ficticio"
+  ],
+  "additionalProperties": false
+}

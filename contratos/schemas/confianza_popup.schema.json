@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_popup.schema.json",
+  "title": "GET /v1/confianza/popup: ¿toca la invitación a practicar?",
+  "description": "La primera vez sortea la Z con POPUP_PROBABILIDAD y la guarda en servidores.pop_up_asignado. Al mostrarla, el front llama POST /v1/confianza/popup/visto (evento popup_mostrado) y, con la respuesta, POST /v1/confianza/popup/respuesta.",
+  "type": "object",
+  "properties": {
+    "mostrar": {
+      "type": "boolean",
+      "description": "true si a la persona le tocó la invitación (Z = 1, D17), hoy no la ha visto y hoy no dejó a medias una ronda de confianza. La cuenta demo tiene Z = 1 y no tiene el límite diario."
+    }
+  },
+  "required": [
+    "mostrar"
+  ],
+  "additionalProperties": false
+}

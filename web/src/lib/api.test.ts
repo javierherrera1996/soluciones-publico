@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import noAutenticado from "../../../contratos/ejemplos/error.no_autenticado.json";
+import noDisponible from "../../../contratos/ejemplos/error.no_disponible.json";
 import sinPermiso from "../../../contratos/ejemplos/error.sin_permiso.json";
 import { convertirError, crearClienteApi, ErrorApi, esCuerpoError, MENSAJE_INESPERADO } from "./api";
 
@@ -19,6 +20,15 @@ describe("convertirError", () => {
     const e = convertirError(503, cuerpo);
     expect(e.codigo).toBe("LLM_NO_DISPONIBLE");
     expect(e.reintentable).toBe(true);
+  });
+
+  it("reconoce NO_DISPONIBLE como error reintentable", () => {
+    expect(esCuerpoError(noDisponible)).toBe(true);
+    const e = convertirError(503, noDisponible);
+    expect(e.codigo).toBe("NO_DISPONIBLE");
+    expect(e.message).toBe(noDisponible.error.mensaje);
+    expect(e.reintentable).toBe(true);
+    expect(e.estado).toBe(503);
   });
 
   it("traduce por estado HTTP cuando el cuerpo no sigue el contrato", () => {

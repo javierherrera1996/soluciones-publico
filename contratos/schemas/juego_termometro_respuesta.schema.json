@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_termometro_respuesta.schema.json",
+  "title": "Entrada de POST /v1/juegos/termometro/{id}/respuesta",
+  "type": "object",
+  "properties": {
+    "elegidas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "El id de la opción elegida en cada turno, desde el nodo de inicio hasta un final."
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "En qué parte de la sesión diaria se jugó; null o ausente si se jugó suelto."
+    }
+  },
+  "required": [
+    "elegidas"
+  ],
+  "additionalProperties": false
+}

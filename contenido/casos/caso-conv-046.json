@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-046",
+  "titulo": "Chat con intérprete y una queja delicada",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Escribo por el chat con ayuda de un intérprete porque soy una persona sorda. Quiero poner una queja porque el funcionario que me atendió es amigo del dueño del negocio que denuncié, y nadie me dice qué pasa. Estoy muy molesto y tengo afán.",
+  "respuesta_modelo": "Entiendo su molestia: usted denunció algo y teme que lo atienda un amigo del denunciado. Voy a escribirle con frases cortas. Hoy mismo paso su queja a otra persona de la oficina, sin relación con el caso. Le respondo por este chat antes del viernes. Las decisiones son suyas; el intérprete solo traduce. ¿Tiene alguna otra pregunta?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 27",
+      "texto": "Tener en cuenta que la persona interprete no es acompañante, por tanto, no debería opinar, dar sus puntos de vista o decidir sobre los motivos de consulta de la persona con discapacidad auditiva.",
+      "capitulo": "III",
+      "pagina": 27,
+      "pagina_pdf": 75,
+      "entrada": "III-1.10-auditiva",
+      "cita": 0
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+      "texto": "No deje que transcurra mucho tiempo sin hablarle al ciudadano o ciudadana, para que no piense que ha perdido comunicación.",
+      "capitulo": "II",
+      "pagina": 22,
+      "pagina_pdf": 46,
+      "entrada": "II-virtual-pautas",
+      "cita": 5
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 31",
+      "texto": "“¿Tienes alguna otra pregunta o necesitas ayuda con otro trámite?”",
+      "capitulo": "III",
+      "pagina": 31,
+      "pagina_pdf": 79,
+      "entrada": "III-1.10-auditiva",
+      "cita": 7
+    }
+  ],
+  "orden": 17
+}

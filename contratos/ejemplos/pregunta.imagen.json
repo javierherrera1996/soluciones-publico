@@ -1,0 +1,18 @@
+{
+  "id": "alterado-p1",
+  "tipo": "opcion_multiple",
+  "enunciado": "Un ciudadano le grita porque su trámite se demoró. ¿Qué le dice primero?",
+  "opciones": [
+    "\"Cálmese, por favor, así no lo puedo atender.\"",
+    "\"Entiendo su molestia. Estoy aquí para ayudarle.\"",
+    "\"No me grite, yo no tengo la culpa.\"",
+    "\"Tranquilo, eso pasa siempre.\""
+  ],
+  "habilidad": "manejo_conflicto",
+  "curso": "curso-alterado",
+  "imagen": {
+    "url": "/preguntas/ventanilla-fila-preferencial.webp",
+    "alt": "Una fila en una ventanilla de atención: una mujer embarazada, un señor mayor con bastón y un joven con audífonos esperan su turno.",
+    "credito": "Imagen generada con IA (Gemini 3.1 Flash Image)"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/impacto_poder.schema.json",
+  "title": "Poder estadístico del piloto (sección `poder` de impacto_panel)",
+  "description": "Efecto mínimo detectable (EMD) con 80 % de poder y α = 0,05 para N personas reales: EMD del ITT = (z₀,₉₇₅ + z₀,₈) · √(1 / (p(1−p)N)) · √(1 − R²), en desviaciones estándar de Y, con p la fracción invitada y R² el de Y en la semana 8 sobre su base, tomados de estos datos (la simulación, si son sintéticos). EMD del 2SLS = EMD del ITT / diferencia de práctica entre Z = 1 y Z = 0 (desviaciones estándar por práctica).",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "estado": {
+          "const": "listo"
+        },
+        "ronda": {
+          "const": "semana8"
+        },
+        "alfa": {
+          "const": 0.05
+        },
+        "potencia": {
+          "const": 0.8
+        },
+        "resultados": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resultado"
+          }
+        }
+      },
+      "required": [
+        "estado",
+        "ronda",
+        "alfa",
+        "potencia",
+        "resultados"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "estado": {
+          "const": "insuficiente"
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "estado",
+        "motivo"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "resultado": {
+      "type": "object",
+      "properties": {
+        "resultado": {
+          "enum": [
+            "prosocialidad",
+            "confianza_neta",
+            "confiabilidad",
+            "generosidad",
+            "dominio"
+          ]
+        },
+        "r2_base": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "proporcion_invitados": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "diferencia_practica": {
+          "type": "number"
+        },
+        "desviacion": {
+          "type": "number",
+          "minimum": 0
+        },
+        "filas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 20
+              },
+              "mde_itt": {
+                "type": "number",
+                "minimum": 0,
+                "description": "En desviaciones estándar de Y."
+              },
+              "mde_late": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "En desviaciones estándar de Y por práctica completada; null si la invitación no subió la práctica."
+              }
+            },
+            "required": [
+              "n",
+              "mde_itt",
+              "mde_late"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "resultado",
+        "r2_base",
+        "proporcion_invitados",
+        "diferencia_practica",
+        "desviacion",
+        "filas"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

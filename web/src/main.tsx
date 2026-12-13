@@ -1,7 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { iniciarTema } from "./componentes/tema";
+import { registrarServiceWorker } from "./notificaciones/push";
+import { iniciarSonidos } from "./sonidos/sonidos";
 import "./estilos.css";
+
+iniciarTema();
+iniciarSonidos();
 
 /**
  * En modo mocks, MSW debe estar listo antes de la primera llamada a la API.
@@ -24,3 +30,6 @@ void prepararMocks().then(() => {
     </StrictMode>,
   );
 });
+
+// Avisos push y app instalable (HAC-26, HAC-40). Con mocks no: MSW usa su propio service worker en el mismo alcance.
+if (import.meta.env.VITE_USE_MOCKS !== "true") registrarServiceWorker();

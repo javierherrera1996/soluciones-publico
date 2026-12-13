@@ -1,0 +1,147 @@
+{
+  "consentimiento": {
+    "aceptado": true,
+    "version_aceptada": "2026-12-12",
+    "texto": {
+      "version": "2026-12-12",
+      "titulo": "Antes de jugar: esto es una medición",
+      "introduccion": "Son cuatro juegos cortos con fichas. No enseñan ni se califican: nos ayudan a medir la confianza entre servidores de distintas entidades.",
+      "puntos": [
+        {
+          "titulo": "No es una evaluación",
+          "texto": "No hay respuestas buenas ni malas. Nadie usará tus decisiones para calificar tu trabajo."
+        },
+        {
+          "titulo": "Es voluntario",
+          "texto": "Puedes no jugar o parar cuando quieras. No jugar no rompe tu racha ni te quita puntos."
+        },
+        {
+          "titulo": "Es anónimo",
+          "texto": "Juegas con colegas de otras entidades sin saber quiénes son, y ellos no saben quién eres. La Alcaldía solo ve promedios de grupos de 10 personas o más."
+        },
+        {
+          "titulo": "Cómo se gana",
+          "texto": "Cada juego empieza con 10 fichas. Tus fichas dependen de tu decisión y de la de tus colegas. Verás el resultado al día siguiente. Cada ficha suma 1 punto de XP, que no cuenta para la liga."
+        },
+        {
+          "titulo": "Estudio a la vista",
+          "texto": "Al azar, a algunas personas la app les hace más invitaciones a practicar. Comparando grupos sabremos si practicar ayuda a cuidar la confianza. A nadie se le quita nada."
+        },
+        {
+          "titulo": "En esta demo hay jugadores sintéticos",
+          "texto": "Cuando no hay colegas suficientes, juegas con jugadores sintéticos: decisiones simuladas, no de personas. Siempre te lo decimos en el resultado."
+        }
+      ],
+      "cuando": "Se juega tres veces: hoy (línea base), en la semana 4 y en la semana 8."
+    }
+  },
+  "ronda_disponible": "base",
+  "pendientes": [
+    "bienes_publicos"
+  ],
+  "hechos": [
+    "dictador",
+    "ultimatum",
+    "confianza"
+  ],
+  "rondas": [
+    {
+      "ronda": "base",
+      "nombre": "Línea base",
+      "estado": "abierta",
+      "abre": "2026-12-12",
+      "juegos": [
+        {
+          "juego": "dictador",
+          "nombre": "Reparte",
+          "hecho": true,
+          "resultado_listo": true
+        },
+        {
+          "juego": "ultimatum",
+          "nombre": "La oferta",
+          "hecho": true,
+          "resultado_listo": true
+        },
+        {
+          "juego": "confianza",
+          "nombre": "Confía y triplica",
+          "hecho": true,
+          "resultado_listo": true
+        },
+        {
+          "juego": "bienes_publicos",
+          "nombre": "Fondo común",
+          "hecho": false,
+          "resultado_listo": false
+        }
+      ]
+    },
+    {
+      "ronda": "semana4",
+      "nombre": "Semana 4",
+      "estado": "proxima",
+      "abre": "2027-01-09",
+      "juegos": [
+        {
+          "juego": "dictador",
+          "nombre": "Reparte",
+          "hecho": false,
+          "resultado_listo": false
+        },
+        {
+          "juego": "ultimatum",
+          "nombre": "La oferta",
+          "hecho": false,
+          "resultado_listo": false
+        },
+        {
+          "juego": "confianza",
+          "nombre": "Confía y triplica",
+          "hecho": false,
+          "resultado_listo": false
+        },
+        {
+          "juego": "bienes_publicos",
+          "nombre": "Fondo común",
+          "hecho": false,
+          "resultado_listo": false
+        }
+      ]
+    },
+    {
+      "ronda": "semana8",
+      "nombre": "Semana 8",
+      "estado": "proxima",
+      "abre": "2027-02-06",
+      "juegos": [
+        {
+          "juego": "dictador",
+          "nombre": "Reparte",
+          "hecho": false,
+          "resultado_listo": false
+        },
+        {
+          "juego": "ultimatum",
+          "nombre": "La oferta",
+          "hecho": false,
+          "resultado_listo": false
+        },
+        {
+          "juego": "confianza",
+          "nombre": "Confía y triplica",
+          "hecho": false,
+          "resultado_listo": false
+        },
+        {
+          "juego": "bienes_publicos",
+          "nombre": "Fondo común",
+          "hecho": false,
+          "resultado_listo": false
+        }
+      ]
+    }
+  ],
+  "fichas_totales": 35,
+  "resultados_listos": 3
+}

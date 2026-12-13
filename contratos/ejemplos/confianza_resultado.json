@@ -1,0 +1,24 @@
+{
+  "ronda": "base",
+  "juego": "confianza",
+  "nombre": "Confía y triplica",
+  "fichas": 21,
+  "contraparte": "sintetico",
+  "explicacion": "Enviaste 6, llegaron 18 y te devolvieron 7. Te enviaron 5, recibiste 15 y devolviste 5.",
+  "detalle": {
+    "como_quien_envia": {
+      "enviaste": 6,
+      "llego_triplicado": 18,
+      "te_devolvieron": 7,
+      "ganaste": 11
+    },
+    "como_quien_recibe": {
+      "te_enviaron": 5,
+      "recibiste_triplicado": 15,
+      "devolviste": 5,
+      "ganaste": 10
+    }
+  },
+  "decidido": "2026-12-12T14:05:00Z",
+  "pagado": "2026-12-13T12:00:00Z"
+}

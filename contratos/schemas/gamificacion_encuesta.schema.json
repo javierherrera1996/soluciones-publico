@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/gamificacion_encuesta.schema.json",
+  "title": "GET /v1/gamificacion/encuesta: encuesta de satisfacción laboral del servidor",
+  "description": "Voluntaria. También la devuelve POST /v1/gamificacion/encuesta. El panel solo muestra agregados de 10 o más; nunca sirve para evaluar a nadie.",
+  "type": "object",
+  "properties": {
+    "pendiente": {
+      "type": "boolean",
+      "description": "true tras la primera sesión y luego cada 4 semanas."
+    },
+    "motivo": {
+      "enum": [
+        "primera",
+        "seguimiento",
+        null
+      ]
+    },
+    "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "preparado",
+              "valorado",
+              "satisfecho"
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "texto"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "minimo": {
+      "const": 1
+    },
+    "maximo": {
+      "const": 5
+    },
+    "ultima": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proxima": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "pendiente",
+    "motivo",
+    "items",
+    "minimo",
+    "maximo",
+    "ultima",
+    "proxima"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_inicio_practica.schema.json",
+  "title": "POST /v1/practica/inicio: empieza una práctica",
+  "description": "Responde 204. Guarda una fila en inicios_practica (D: práctica efectiva acumulada).",
+  "type": "object",
+  "properties": {
+    "origen": {
+      "enum": [
+        "popup_random",
+        "boton_normal"
+      ],
+      "description": "popup_random: vino de la invitación aleatoria; boton_normal: del botón de siempre."
+    }
+  },
+  "required": [
+    "origen"
+  ],
+  "additionalProperties": false
+}

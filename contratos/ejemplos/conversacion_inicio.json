@@ -1,0 +1,31 @@
+{
+  "id": "5d1f8a2e-3b4c-4d5e-8f60-718293a4b5c6",
+  "caso": {
+    "id": "caso-conv-026",
+    "titulo": "Garantía que no responden",
+    "canal": "digital",
+    "habilidades": [
+      "empatia",
+      "lenguaje_claro"
+    ]
+  },
+  "momento": "reto",
+  "turnos": [
+    {
+      "n": 0,
+      "autor": "ciudadano",
+      "texto": "Compré una nevera hace tres semanas y ya no enfría. Le escribí a la tienda y no me contestan, y necesito que alguien me ayude hoy porque tengo la comida dañándose. ¿Con quién hablo para que me cumplan la garantía?",
+      "animo": {
+        "valor": 30,
+        "nivel": "molesto"
+      }
+    }
+  ],
+  "animo": {
+    "valor": 30,
+    "nivel": "molesto"
+  },
+  "max_turnos": 6,
+  "turnos_restantes": 6,
+  "estado": "abierta"
+}

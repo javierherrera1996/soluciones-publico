@@ -1,0 +1,7 @@
+{
+  "ronda": "base",
+  "juego": "dictador",
+  "decision": {
+    "da": 4
+  }
+}

@@ -223,6 +223,7 @@ El motor ya elige el caso, y ahora también elige el formato: el formato del jue
 - **¿Qué le faltó?:** el servidor lee la respuesta de un colega ficticio y toca lo que faltó (el plazo, el documento, el saludo, el nombre de la entidad). Es barato porque no necesita IA para calificar.
 - **Tradúcelo claro:** aparece una frase de funcionario, por ejemplo «Se le informa que su solicitud se encuentra en trámite de radicación», y hay que reescribirla en lenguaje claro en 40 segundos. El evaluador revisa claridad, brevedad y que no se pierda ningún dato.
 - **Termómetro del ciudadano:** es una conversación con opciones en la que el ánimo del ciudadano sube o baja en vivo con cada respuesta. Enseña empatía por consecuencia, no por regla.
+- **Hecho el 12 de diciembre (sin IA para calificar):** ¿Qué le faltó?, el Termómetro, **La fila** (ordenar a quienes llegan según la atención prioritaria del Manual) y la **Pregunta del Manual** en lecciones de 3 a 5 preguntas con cuatro estilos (verdadero o falso deslizando, elegir la mejor frase en un chat, caso corto y con imagen). Cada caso es ficticio, cita el Manual tal cual y lo revisó Claude antes de publicarse; falta la revisión de un formador (D22).
 
 ### La visión: Diario de ventanilla
 
@@ -236,20 +237,22 @@ Al final del día, el servidor cuenta en dos líneas, sin datos personales, una 
 
 ## Tipos de juego
 
+**Dos ejes** (cierra D1 y D24): cada juego se describe por **qué entrena** (una de las diez habilidades, agrupadas en tres dimensiones: técnicas, socioemocionales y estratégicas) y por **cómo se juega** (su tipo). La sesión diaria elige primero la habilidad (la dimensión más débil) y después el juego que la entrena (SPEC §8.5 y §8.6). Las preguntas del banco solo llevan el primer eje: su grupo sale de su habilidad.
+
 Los juegos se agrupan en seis tipos según lo que entrenan. Cada tipo tiene un lugar en la sesión y una forma de calificar, y todos menos el de medición dejan un acierto o un fallo por criterio para el motor adaptativo.
 
 | Tipo | Para qué sirve | Cómo se califica | Costo de IA | Lugar en la sesión | Juegos |
 | --- | --- | --- | --- | --- | --- |
 | Rápido | Reconocer los criterios de una buena atención | Respuesta fija, sin IA | Casi nulo | Calentamiento | ¿Qué le faltó?, Pausa en el error, Detective de PQRS, Ordena el trámite |
 | Producir | Aplicar lo aprendido con palabras propias | Evaluador de IA por criterio | El más alto | Reto principal | Conversación con el ciudadano simulado, Tradúcelo claro, Explícaselo a…, Arma con cartas, Ruleta del caso difícil |
-| Decidir | Elegir bien bajo presión y ver la consecuencia | Árbol de decisiones o reglas | Bajo | Reto principal o bonus | Termómetro del ciudadano, La fila |
+| Decidir | Elegir bien bajo presión y ver la consecuencia | Árbol de decisiones o reglas | Bajo | Reto principal o bonus | Termómetro del ciudadano (La fila pasó a Rápido: se juega en segundos y sin escribir) |
 | Social | Comparar con colegas y aprender la rúbrica evaluando | Voto a ciegas o concordancia con la referencia | Bajo | Bonus y eventos semanales | Rol invertido, Duelo de ventanilla, Jefe de la semana |
 | Transferencia | Llevar lo aprendido al puesto | Aprobación de un formador | Medio | Fuera de la sesión, al final del día | Diario de ventanilla |
 | Medición | Medir la confianza, no enseñar | No se califica | Ninguno | Al entrar y en las semanas 4 y 8 | Dictador, Ultimátum, Confianza |
 
 **Reglas de combinación:**
 
-- El calentamiento siempre es un juego rápido, para empezar sin escribir.
+- El calentamiento siempre es un juego rápido, para empezar sin escribir. En el MVP: Pregunta del Manual, ¿Qué le faltó? y La fila.
 - El reto principal alterna entre producir y decidir; el motor elige según lo que le funciona a cada persona.
 - Los juegos de medición nunca entran al motor ni a la liga, para no contaminar la medida.
 - Un mismo juego no se repite dos días seguidos en el reto principal.
@@ -275,6 +278,27 @@ Para medir confianza en sentido estricto, el juego central es el de confianza. E
 - **Juego asíncrono con método de estrategia:** cada persona decide en los dos roles. En el ultimátum, como respondedor, declara la oferta mínima que aceptaría. Al día siguiente se emparejan las decisiones y se muestra el resultado.
 - **No es diario:** se juega al entrar (línea base), a las 4 semanas y a las 8 semanas. Repetirlo todos los días cambiaría la conducta y la medida dejaría de ser comparable.
 
+### Parámetros decididos (12 de diciembre)
+
+- **Cuatro juegos de 10 fichas:**
+  - **Dictador:** reparto entre la persona y un colega anónimo.
+  - **Ultimátum:** oferta y mínimo aceptable, con el método de estrategia.
+  - **Confianza:** lo enviado se triplica, y la persona declara cuánto devolvería por cada monto que le llegue (3, 6, …, 30).
+  - **Bienes públicos:** grupos de 4. Si el aporte total llega a 20, se duplica y se reparte por igual; si no, se pierde.
+- **Rondas:** `base` la primera vez, y `semana4` y `semana8` a los 28 y 56 días. La cuenta demo juega cualquier ronda cuando quiera y ve su resultado al instante.
+- **Emparejamiento:** asíncrono y anónimo, con colegas de otra entidad. Si no hay suficientes, se juega con jugadores sintéticos y la pantalla lo dice, sin engaños. El resultado se ve al día siguiente.
+- **Fichas:** cada ficha da 1 XP de bonus, aparte de la liga y del motor.
+- **Consentimiento antes del primer juego**, en lenguaje claro y con versión:
+  - es una medición, no una evaluación;
+  - es voluntario y anónimo, y no jugar no rompe la racha;
+  - «estudio a la vista»: al azar, a algunas personas les llegan más invitaciones a practicar, y se explica por qué;
+  - en la demo hay jugadores sintéticos.
+- **Invitación aleatoria a practicar (D17, la Z del 2SLS):**
+  - **Sorteo:** uno solo por persona, con probabilidad configurable (0,5 por defecto).
+  - **Cuándo sale:** a quien le tocó, como mucho una vez al día. Nunca en los juegos de confianza ni el día en que la persona deja una ronda a medias.
+  - **Texto:** es neutro («¿Practicamos 5 minutos ahora?», con «Sí, vamos» y «Ahora no») y no recuerda el estudio.
+  - **Registro:** asignación, exposición, aceptación e inicio de la práctica quedan registrados por separado (SPEC §7.1).
+
 ### Los índices
 
 ```latex
@@ -293,13 +317,16 @@ El panel muestra estos índices por entidad y su cambio entre la línea base y l
 
 ### Cómo se evaluará el efecto de practicar
 
-Para saber si practicar *causa* el cambio en la confianza, y no solo coincide con él, la app hará un experimento sencillo (decisión D17):
+Para saber si practicar *causa* el cambio en la confianza, y no solo coincide con él, la app hará un experimento sencillo (decisión D17). Todavía no hay piloto real: todo esto describe lo que se hará.
 
-- **Sorteo:** la primera vez que alguien entra, se sortea si recibe una invitación extra a practicar: un pop-up al abrir la app y en su recordatorio. La probabilidad queda en configuración; por ahora es la mitad.
-- **Qué se guarda:** si le tocó la invitación (Z), cuánto practica (D, los retos completados) y por dónde empezó cada práctica (`popup_random` o `boton_normal`).
-- **Cálculo:** mínimos cuadrados en dos etapas (2SLS). Primero se mide cuánto más practican quienes recibieron la invitación. Luego se mide cuánto cambian, por esa práctica extra, la confianza neta, la confiabilidad, la generosidad y el dominio, teniendo en cuenta la línea base y la entidad. También se reportan el efecto de haber sido sorteado (ITT) y la prueba F del instrumento.
-- **En la demo:** el cálculo corre sobre los 200 jugadores sintéticos, y el panel lo dice. Con datos reales solo podrá correr en el piloto ampliado, cuando haya semanas 4 y 8 y suficientes personas.
-- **Lo que no hace:** no se conecta al Power BI de la Alcaldía (se pueden exportar los agregados), no muestra resultados por persona y no presenta como resultado lo que todavía es un diseño.
+- **Sorteo:** la primera vez que alguien entre, se sorteará si recibe una invitación extra a practicar: un pop-up al abrir la app y en su recordatorio, con un texto neutro. La probabilidad quedará en configuración; por ahora es la mitad. En el piloto real se sorteará por punto de atención y no por persona, porque los compañeros comparten oficina y liga.
+- **Qué se guardará:** si le tocó la invitación (Z), cuánta práctica completa (D: los eventos `juego_completado` y `respuesta_pregunta` entre la línea base y cada ronda) y por dónde empezó cada práctica (`popup_random` o `boton_normal`, en `inicios_practica`). No todo inicio termina en una práctica completa.
+- **Resultado principal:** el efecto de recibir la invitación (ITT, la forma reducida) sobre la prosocialidad, la confianza neta, la confiabilidad, la generosidad y el dominio, teniendo en cuenta la línea base y la entidad.
+- **Resultado secundario:** mínimos cuadrados en dos etapas (2SLS), que se leerá como el efecto en quienes practican más por la invitación (LATE). Se reportarán también la primera etapa, su prueba F y el MCO simple como referencia.
+- **Poder estadístico:** el panel dirá el efecto mínimo detectable del ITT, en desviaciones estándar, con 80 % de poder y α = 0,05, para 200, 500 y 1.000 personas reales: (z₀,₉₇₅ + z₀,₈) · √(1 / (p(1−p)N)) · √(1 − R²), con el R² de la línea base tomado de la simulación. El del 2SLS será ese dividido entre la diferencia de práctica entre quienes recibieron la invitación y quienes no.
+- **Supuestos y límites:** la invitación solo debe influir porque hace practicar más (por eso su texto es neutro); una persona no debe contagiar a otra (por eso el sorteo será por punto de atención); la atrición se reportará por brazo del sorteo; para evitar que la gente juegue para quedar bien, las decisiones serán anónimas, con método de estrategia y con el aviso de que no afectan la evaluación. La confianza neta (enviado menos lo dado en el dictador) sigue la lógica de Cox (2004) de separar confianza y altruismo.
+- **En la demo:** el cálculo correrá sobre 200 jugadores sintéticos. El panel lo dirá en grande: «Simulación del diseño con 200 jugadores ficticios: muestra que el método recupera un efecto conocido. No es evidencia de impacto.» Al lado de cada estimación mostrará el efecto verdadero con el que se generaron los datos. Con datos reales solo podrá correr en el piloto ampliado, cuando haya semanas 4 y 8 y suficientes personas.
+- **Lo que no hará:** no se conectará al Power BI de la Alcaldía (se pueden exportar los agregados a CSV), no mostrará resultados por persona, no presentará como resultado lo que todavía es un diseño y no repetirá los 4 indicadores oficiales del reto, que están en `/admin/aprendizaje`.
 
 ### Cuidados éticos
 
@@ -319,80 +346,171 @@ En la demo se muestran los tres juegos y un panel con 200 jugadores sintéticos.
 
 ## Arquitectura
 
-Todo pasa por una sola API en FastAPI: la app y el panel nunca hablan directo con los modelos de IA. El motor adaptativo es un módulo de Python dentro de la misma API, para que el MVP sea un solo servicio desplegable.
+Así funciona la app hoy, 13 de diciembre de 2026. Todo pasa por una sola API en FastAPI: la app y el panel nunca hablan directo con el modelo de IA, y la base de datos solo la toca la API.
 
-![Arquitectura general: cada respuesta pasa por la API, los agentes y el motor adaptativo](img/arquitectura.png)
+```mermaid
+flowchart LR
+  U["Servidor o admin<br/>celular o computador"] --> W["App y panel<br/>React + Vite, PWA<br/>Vercel: cuidadores-play"]
+  W -- "entrar con Google o Microsoft" --> SA["Supabase Auth"]
+  W -- "token en cada llamada" --> A["API FastAPI, Python 3.12<br/>motor, juegos, chat, paneles<br/>Vercel: cuidadores-api"]
+  W -. "archivos estáticos" .-> E["Reels, voz y efectos<br/>pregenerados"]
+  A --> DB[("Supabase Postgres<br/>migraciones Alembic 0001 a 0014")]
+  A -- "texto sin datos personales" --> C["API de Anthropic<br/>Haiku 5.5 y Sonnet 5.5"]
+  A -- "web push con VAPID" --> P["Navegador del servidor"]
+  CR["pg_cron + pg_net<br/>en Supabase"] -- "X-Cron-Secreto" --> A
+```
 
-El motor adaptativo (resaltado) es la pieza que diferencia la propuesta; el resto usa servicios conocidos.
+| Pieza | Cómo está hoy | Dónde está en el repositorio |
+| --- | --- | --- |
+| Despliegue | Dos proyectos de Vercel (plan Pro) del mismo repositorio: el front en React + Vite (`cuidadores-play`) y la API en FastAPI (`cuidadores-api`). Solo `main` despliega; las demás ramas se prueban en GitHub Actions. | `web/vercel.json`, `api/vercel.json` |
+| Contenedor | La API también tiene su imagen Docker (Python 3.12 y uvicorn), lista para correr fuera de Vercel. | `api/Dockerfile` |
+| Base de datos | Postgres de Supabase (East US, Virginia del Norte), con 35 tablas creadas por migraciones de Alembic, de la 0001 a la 0014, todas con RLS y sin políticas. | `api/app/db/` |
+| Ingreso y roles | Supabase Auth con Google y Microsoft. La API verifica el token con el JWKS del proyecto y lee el rol (`usuario` o `admin`) de la tabla `perfiles`; el front nunca manda el rol. | `api/app/auth.py`, SPEC §14 |
+| Archivos | Los reels, la voz y los efectos de ElevenLabs se generaron antes y se sirven como archivos estáticos del front. Supabase Storage está disponible, pero hoy no se usa. | `web/public/` |
+| IA | Claude por la API de Anthropic. `claude-haiku-5-5` hace de ciudadano simulado en la conversación. `claude-sonnet-5-5` califica la conversación y Tradúcelo claro (tres lecturas y la mediana) y responde el chat «Pregúntale a la IA». | `api/app/agentes/`, `api/app/chat/` |
+| Control de gasto | Cada llamada deja una fila en `uso_ia` con sus tokens y su costo. Si el gasto del día llega a `IA_LIMITE_DIARIO_USD` (USD 5 por defecto), los juegos con IA responden «no disponible» hasta el día siguiente. También hay un tope de conversaciones y de frases por persona al día. | `api/app/agentes/costo.py` |
+| Datos personales | Antes de llamar al modelo, la API rechaza los textos que parezcan traer un correo, un teléfono o una cédula. | `api/app/agentes/datos_personales.py` |
+| Tareas programadas | `pg_cron` y `pg_net`, en Supabase, llaman a la API con el encabezado `X-Cron-Secreto`: cada hora despachan los avisos y a medianoche emparejan los juegos de confianza. | `api/scripts/cron_*.sql` |
+| Notificaciones | Web push con llaves VAPID, enviado desde la API con `pywebpush`. | `api/app/notificaciones/` |
 
-**Ingreso y roles:** el front usa Supabase Auth solo para entrar con Google o Microsoft y manda el token en cada llamada; la API lo verifica, busca el rol en `perfiles` y decide qué se puede ver. Front y API se despliegan en Vercel como dos proyectos del mismo repositorio. El detalle está en el [SPEC §14](SPEC.md).
+**Funciones que ya corren:**
+
+- **Motor adaptativo:** BKT y Elo por habilidad, repasos espaciados y la sesión diaria de unos 5 minutos, que arma LinUCB (calentamiento, reto principal y bonus).
+- **Chat «Pregúntale a la IA»:** cada respuesta trae citas del Manual, y la API las verifica contra el texto antes de mostrarlas.
+- **Panel de impacto (`/admin/impacto`):** índices de los juegos de confianza, ITT (el resultado principal) y LATE por 2SLS. Hoy muestra datos sintéticos, rotulados como tales: todavía no hay resultados reales de impacto, porque no hay piloto.
+- **Panel de aprendizaje (`/admin/aprendizaje`):** los 4 indicadores oficiales del reto.
+- **Exportar:** los agregados del panel se descargan en CSV. No hay conexión a Power BI.
 
 ### Flujo de una sesión
 
-1. La app pide el reto del día; el motor lo elige con LinUCB entre los retos en zona de desafío.
-2. El ciudadano simulado abre la conversación según el caso del skill.
-3. El servidor responde hasta 6 turnos; cada turno pasa por la API.
-4. El evaluador califica cada criterio tres veces y devuelve JSON con la mediana y la incertidumbre.
-5. El motor actualiza BKT y Elo, guarda la respuesta y programa repasos.
-6. La API suma XP y racha, actualiza la liga y encola el reel de mañana.
+1. La app pide la sesión de hoy (`GET /v1/sesion/hoy`). La API elige, para cada momento, la habilidad más débil y el juego con LinUCB.
+2. **Calentamiento:** un juego rápido sin IA, como la Pregunta del Manual, ¿Qué le faltó? o La fila.
+3. **Reto principal:** se alternan dos tipos. En «decidir» se juega el Termómetro, sin IA. En «producir» se juega la conversación con el ciudadano simulado (hasta 6 turnos, con Haiku) o Tradúcelo claro, y Sonnet califica cada criterio de la rúbrica con tres lecturas.
+4. **Bonus opcional,** con XP doble.
+5. Al terminar cada juego, la API actualiza BKT y Elo (`registrar_aciertos`), guarda un evento `juego_completado` y, con esos eventos, suma XP, racha y liga.
 
 ### Modelo de datos
 
-| Tabla | Campos principales | Para qué |
-| --- | --- | --- |
-| perfiles | id (de Supabase Auth), correo, nombre, rol, proveedor, es\_demo, servidor | Quién entra y con qué rol |
-| servidores | id, entidad, canal, hora\_aviso, autorizacion\_fecha | Perfil mínimo y autorización de datos |
-| habilidades | id, nombre, criterios | Empatía, lenguaje claro, manejo de conflicto, gestión de peticiones |
-| retos | id, habilidades, caso\_skill, dificultad\_b | Casos del ciudadano simulado y su dificultad Elo |
-| sesiones | id, servidor, reto, turnos, fecha | Cada práctica completa |
-| calificaciones | sesion, criterio, puntaje, evidencia, incierto | Salida del evaluador |
-| dominio | servidor, habilidad, p\_dominio, theta, actualizado | Estado del motor por persona |
-| juego | servidor, racha, xp\_semana, liga | Racha, XP y liga |
-| reels | id, servidor, cuerpo, gancho\_texto, fuentes, url, generado | Reels generados |
-| contenidos | id, fuente, version, habilidad, criterio, texto, embedding, aprobado | Fragmentos del material oficial para los guiones |
-| cuerpos\_reel | id, habilidad, criterio, nivel, version\_contenido, guion, audio\_url, video\_url | Cuerpos reutilizables en caché |
+Son 35 tablas, descritas en el [SPEC §4](SPEC.md). Por grupo:
+
+| Grupo | Tablas |
+| --- | --- |
+| Personas e ingreso | `perfiles`, `servidores`, `entidades`, `admins_iniciales` |
+| Contenido | `habilidades`, `casos`, `rubricas`, `documentos`, `preguntas`, `juegos_items`, `frases_traducelo` |
+| Práctica y motor | `respuestas`, `respuestas_preguntas`, `juegos_respuestas`, `dominio`, `planes_sesion`, `linucb_brazos`, `fotos_dominio` |
+| Juegos con IA | `conversaciones`, `turnos_conversacion`, `intentos_traducelo`, `uso_ia` |
+| Hábito y avisos | `eventos`, `juego`, `liga_semanal`, `preferencias_juego`, `encuesta_satisfaccion`, `notificaciones`, `suscripciones_push`, `preferencias_notificacion` |
+| Confianza e impacto | `consentimientos_confianza`, `decisiones_confianza`, `resultados_confianza`, `inicios_practica` |
 
 ## Arquitectura en Azure
 
-Esta es la arquitectura que proponemos para la Alcaldía en Azure. En la hackathon no se paga infraestructura: la demo corre en servicios gratuitos (Vercel y Supabase) con el mismo código en contenedores Docker y la configuración en variables de entorno, así que pasar a Azure es cambiar el destino del despliegue, no reescribir. La migración queda como el primer sprint después de la hackathon.
+Esta es la arquitectura que proponemos para la Alcaldía. **No se ha desplegado en Azure:** la demo corre en Vercel y Supabase. Como la API ya está en un contenedor Docker y toda la configuración entra por variables de entorno, pasar a Azure consiste en cambiar dónde se despliega, sin reescribir la app. Hay que adaptar el ingreso y las tareas programadas (ver «Camino de migración»).
 
-![Arquitectura propuesta en Azure: cinco capas alrededor de una API en Container Apps](img/arquitectura-azure.png)
+```mermaid
+flowchart LR
+  U["Servidores y admins<br/>de la Alcaldía"] --> EID["Microsoft Entra ID<br/>tenant de la Alcaldía (SSO)"]
+  U --> SWA["Static Web Apps<br/>app y panel"]
+  U --> FD["Front Door + CDN"]
+  FD --> BLOB[("Blob Storage<br/>reels, voz y efectos")]
+  SWA -- "token de Entra ID" --> ACA["Container Apps<br/>API FastAPI"]
+  JOBS["Container Apps Jobs<br/>avisos y emparejamiento"] -- "X-Cron-Secreto" --> ACA
+  ACA --> PG[("PostgreSQL Flexible Server<br/>con pgvector")]
+  ACA -- "texto sin datos personales" --> FOU["Claude en Microsoft Foundry<br/>Data Zone US"]
+  ACA -- "web push VAPID" --> U
+  ACA -.-> KV["Key Vault"]
+  ACA -.-> AI["Application Insights<br/>y Log Analytics"]
+  ACR["Container Registry"] -.-> ACA
+```
 
-La API corre en Azure Container Apps; los usuarios entran por Front Door y Entra ID, los datos viven en servicios administrados y los modelos de Claude se llaman desde Microsoft Foundry.
-
-### Qué servicio hace qué
-
-| Pieza | En la hackathon (gratis) | En producción (Azure) |
+| Pieza hoy | Servicio en Azure | Por qué |
 | --- | --- | --- |
-| App y panel | Vercel, plan Hobby | Azure Static Web Apps |
-| Entrada y videos | No se usa | Azure Front Door con firewall web (WAF) |
-| Inicio de sesión | Supabase Auth con Google y Microsoft | Microsoft Entra ID con el tenant de la Alcaldía |
-| API, motor y agentes | Vercel Functions con Python | Azure Container Apps |
-| Trabajos nocturnos | Se corren a mano | Container Apps Jobs programados |
-| Base de datos y búsqueda | Supabase, plan gratuito, con pgvector | Azure Database for PostgreSQL, servidor flexible, con pgvector |
-| Cola y caché | Una tabla en la base de datos | Azure Managed Redis |
-| Archivos | Supabase Storage | Azure Blob Storage |
-| Modelos de lenguaje | API de Claude con un presupuesto pequeño (Haiku para casi todo) | Claude en Microsoft Foundry, facturado en Azure |
-| Voz | ElevenLabs con créditos de prueba | ElevenLabs o Azure Speech |
-| Secretos | Variables de entorno de Vercel | Azure Key Vault con identidades administradas |
-| Monitoreo | Registros de Vercel | Azure Monitor y Application Insights |
-| Despliegue | GitHub Actions | Bicep con Azure Developer CLI (azd) y GitHub Actions |
+| Front en Vercel | **Azure Static Web Apps** (Standard) | Sirve la app React compilada con dominio propio y HTTPS, y se despliega desde GitHub Actions. |
+| API en Vercel Functions | **Azure Container Apps** (plan de consumo) y **Container Registry** | Corre la misma imagen de `api/Dockerfile`, escala por demanda y no tiene el límite de tiempo por llamada de las funciones. |
+| `pg_cron` y `pg_net` en Supabase | **Container Apps Jobs** programados | Llaman a las mismas rutas `/v1/interno/*` con el mismo secreto, sin depender de extensiones de la base. |
+| Postgres de Supabase | **Azure Database for PostgreSQL, servidor flexible**, con pgvector | Es el mismo motor: las migraciones de Alembic corren igual, y pgvector se activa en `azure.extensions` ([Microsoft Learn](https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-use-pgvector)). |
+| Supabase Auth (Google y Microsoft) | **Microsoft Entra ID**, con el tenant de la Alcaldía | Los servidores entran con la cuenta institucional que ya tienen (SSO). Para contratistas sin cuenta, **Entra External ID**, gratis hasta 50.000 usuarios activos al mes ([Microsoft](https://azure.microsoft.com/pricing/details/microsoft-entra-external-id/)). |
+| Archivos estáticos (reels, voz y efectos) | **Blob Storage**, con **Front Door** como CDN | Los videos pesan; Front Door los cachea cerca de Bogotá y descarga a la API. |
+| Variables de entorno de Vercel | **Key Vault**, con identidad administrada | Las llaves (Claude, VAPID, secreto del cron) no quedan en variables a la vista. |
+| Registros de Vercel | **Application Insights** y **Log Analytics** | Trazas, errores y tiempos de la API en un solo lugar. |
+| API de Anthropic | **Claude en Microsoft Foundry** | Facturado en la cuenta de Azure de la Alcaldía, al mismo precio de la API de Anthropic. Está en East US 2 y Sweden Central ([Microsoft Learn](https://learn.microsoft.com/azure/ai-foundry/foundry-models/how-to/use-foundry-models-claude)). Hay que confirmar que `claude-sonnet-5-5` y `claude-haiku-5-5` estén en el catálogo; si no están, se sigue con la API de Anthropic. |
+| Web push con VAPID | **VAPID desde la API**, igual que hoy | No cuesta nada. **Notification Hubs** (Basic, USD 10 al mes) solo haría falta si después hay una app nativa. |
 
-### Lo que hay que saber de los planes gratuitos
+### Residencia de datos y Ley 1581
 
-- **Vercel Functions:** la API corre como funciones de Python. No hay un servidor que se apague como en otros planes gratuitos, pero cada llamada tiene un tiempo máximo; el más largo es el del evaluador, que debe quedar por debajo de 10 segundos.
-- **Supabase Auth:** el plan gratuito incluye el ingreso con Google y Microsoft y alcanza de sobra para la demo y un piloto pequeño.
-- **Supabase:** 500 MB de base de datos por proyecto y el proyecto se pausa si pasa una semana casi sin actividad ([Supabase](https://supabase.com/docs/guides/platform/free-project-pausing)). Para la hackathon sobra.
-- **Vercel:** el plan Hobby es para uso personal y no comercial ([Vercel](https://vercel.com/docs/plans/hobby)); sirve para la demo, pero no para operar el piloto.
-- **Lo único que cuesta:** las llamadas a Claude y a ElevenLabs. Con Haiku en la mayoría de las tareas, la demo cuesta centavos de dólar.
+- **Región:** proponemos **East US 2**. Azure no tiene región en Colombia, y East US 2 reúne cuatro condiciones:
+  - tiene todos los servicios de la tabla;
+  - tiene Claude en Foundry;
+  - tiene precios de lista bajos;
+  - queda en Estados Unidos, el mismo país donde ya está la base de Supabase.
 
-### Decisiones y por qué
+  **Mexico Central** queda más cerca, pero no tiene Claude en Foundry, así que el texto para la IA saldría de todos modos hacia Estados Unidos.
+- **Transferencia internacional:** guardar los datos en Azure fuera de Colombia es una **transmisión** a un encargado: Microsoft trata los datos por cuenta de la Alcaldía. Esto exige un contrato de transmisión (la adenda de protección de datos de Microsoft sirve como base) y que la autorización informe que los datos se guardan fuera del país. El artículo 26 de la Ley 1581 solo permite transferir a países con nivel adecuado de protección. Estados Unidos y México están en la lista de la SIC ([Circular Externa 005 de 2017](https://operaciones.colombiacompra.gov.co/sites/cce_public/files/cce_informe_seguimiento/superindustria-circularexterna-2017-n0000005_20170810_1.pdf)). La oficina jurídica debe confirmar que la lista vigente no cambió.
+- **IA:** el despliegue de Claude en Foundry debe ser **Data Zone Standard (US)**, para que la inferencia no salga de Estados Unidos. Al modelo solo llega texto de práctica sin datos personales: la API rechaza correos, teléfonos y cédulas antes de llamarlo.
+- **Red:** en producción, la base, Blob y Key Vault van con puntos de conexión privados. Eso suma unos USD 73 al mes por el medidor de gestión del entorno de Container Apps, que se cobra cuando el entorno usa un punto de conexión privado.
 
-- **Claude dentro de Azure:** Claude ya está disponible de forma general en Microsoft Foundry, alojado en Azure y con facturación, autenticación y gobierno de Azure ([Anthropic](https://claude.com/changelog/claude-in-microsoft-foundry-generally-available)). Así la Alcaldía paga todo en una sola factura.
-- **Redis administrado nuevo:** Azure Cache for Redis no admite clientes nuevos desde el 1 de abril de 2026; el reemplazo recomendado es Azure Managed Redis ([Microsoft](https://techcommunity.microsoft.com/blog/azure-managed-redis/azure-cache-for-redis-retirement-what-to-know-and-how-to-prepare/4458721)).
-- **pgvector en el mismo PostgreSQL:** el servidor flexible lo trae como extensión; se habilita en la lista `azure.extensions` ([Microsoft Learn](https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-use-pgvector)). No hace falta otra base vectorial.
-- **Red privada en producción:** base de datos, Redis, Blob y Key Vault con puntos de conexión privados; en la hackathon se usa acceso público con firewall para ganar tiempo.
-- **Región:** se define con la Alcaldía según sus reglas de transferencia de datos personales. Los modelos de Claude en Foundry ofrecen procesamiento global o una zona de datos de Estados Unidos.
+### Camino de migración
+
+1. **Infraestructura como código.** Con Bicep y Azure Developer CLI (`azd`) se crean, en East US 2, el registro de contenedores, el entorno de Container Apps, PostgreSQL con pgvector, Blob con Front Door, Key Vault y Application Insights. GitHub Actions construye la imagen de `api/Dockerfile`, la sube al registro y publica `web/` en Static Web Apps.
+2. **Datos.** Se copia la base de Supabase con `pg_dump` y `pg_restore`, y se corre `alembic upgrade head`; las migraciones ya funcionan sin el esquema `auth` de Supabase. Los archivos de `web/public/` (reels, voz y efectos) pasan a Blob.
+3. **Ingreso.** La API valida tokens de Entra ID en vez de los de Supabase: cambian el JWKS, el emisor y la audiencia en `api/app/auth.py`. El front usa MSAL en lugar de `supabase-js`. La tabla `perfiles` sigue guardando el rol.
+4. **Tareas, IA y corte.** Los dos cron pasan a Container Apps Jobs, y el cliente de Claude pasa a `AnthropicFoundry` con una variable de entorno. Durante dos semanas Vercel y Azure corren en paralelo; después se cambia el DNS y se apagan Vercel y Supabase.
+
+### Costos mensuales en Azure
+
+Precios de lista en USD, región **East US 2**, consultados el **13-dic-2026** en la [API pública de precios de Azure](https://prices.azure.com/api/retail/prices). Los precios de Claude son los de la API de Anthropic, que son los mismos en Foundry. Las cantidades de uso son **estimadas** con los supuestos de abajo.
+
+| Servicio | Piloto: 500 servidores, 6 entidades | Bogotá: 5.000 servidores | Escala: 20.000 servidores |
+| --- | --- | --- | --- |
+| Static Web Apps, Standard (USD 9 por app) | 9 | 9 | 9 |
+| Container Apps, API (consumo) | 13: 1 réplica de 0,5 vCPU | 87: 2 réplicas de 1 vCPU | 256: 5 réplicas de 1 vCPU, en promedio |
+| Container Apps Jobs (2 cron) | menos de 1 | menos de 1 | menos de 1 |
+| Container Registry, Basic | 5 | 5 | 5 |
+| PostgreSQL Flexible Server | 53: B2s y 32 GB | 275: D2ds_v5 con alta disponibilidad y 64 GB | 549: D4ds_v5 con alta disponibilidad y 128 GB |
+| Entra ID y External ID | 0 | 0 | 0 |
+| Blob Storage y Front Door Standard | 38: 25 GB servidos | 65: 250 GB servidos | 156: 1 TB servidos |
+| Key Vault | 1 | 1 | 1 |
+| Application Insights y Log Analytics | 0: menos de 5 GB, gratis | 28: 15 GB | 124: 50 GB |
+| Notificaciones (VAPID desde la API) | 0 | 0 | 0 |
+| **Infraestructura** | **~120** | **~470** | **~1.100** |
+| Claude: conversación, Tradúcelo y chat | 244 | 2.438 | 9.752 |
+| **Total al mes** | **~USD 364** | **~USD 2.910** | **~USD 10.850** |
+| **Por servidor al mes** | **USD 0,73** | **USD 0,58** | **USD 0,54** |
+
+Precios unitarios usados (API de precios de Azure, East US 2):
+
+| Servicio | Precio |
+| --- | --- |
+| Container Apps | USD 0,000024 por vCPU-segundo activo, USD 0,000003 en reposo y USD 0,000003 por GiB-segundo. Cada mes son gratis 180.000 vCPU-segundos, 360.000 GiB-segundos y 2 millones de solicitudes. |
+| PostgreSQL | B2s, USD 0,068 la hora; D2ds_v5, USD 0,178; D4ds_v5, USD 0,356. Disco, USD 0,115 por GB al mes; la alta disponibilidad duplica cómputo y disco. |
+| Front Door Standard | USD 35 al mes de base y USD 0,11 por GB servido en Sudamérica (zona 3). |
+| Blob Hot LRS | USD 0,0184 por GB al mes. |
+| Container Registry Basic | USD 0,167 al día. |
+| Log Analytics | 5 GB gratis al mes y luego USD 2,76 por GB. |
+| Key Vault | USD 0,03 por cada 10.000 operaciones. |
+
+**Supuestos:**
+
+- **Uso:** cada servidor practica unos 5 minutos al día, unos 20 días al mes, es decir, 20 sesiones.
+- **Sesiones con IA:** la mitad, porque el reto principal alterna entre «producir» (conversación o Tradúcelo, con IA) y «decidir» (Termómetro, sin IA). Los juegos rápidos, la pausa activa y los juegos de confianza no usan IA.
+- **Costo medido en `uso_ia`:** la consulta del 13-dic, solo de lectura, encontró pocas llamadas, todas de las pruebas de ese día:
+  - ciudadano (Haiku): unos 1.740 tokens de entrada y 130 de salida, por USD 0,00024 cada turno;
+  - evaluador (Sonnet): unos 3.820 tokens de entrada y 600 de salida, por USD 0,0136 cada lectura;
+  - chat (Sonnet): unos 5.050 tokens de entrada y 490 de salida, por USD 0,015 cada pregunta.
+
+  Antes ya se había medido el chat en unos USD 0,016 por pregunta. La muestra es pequeña: los costos hay que medirlos otra vez en el piloto.
+- **Costo por sesión con IA:** una conversación de 6 turnos más las tres lecturas del evaluador cuestan unos USD 0,042. Para Tradúcelo, que aún no tiene llamadas registradas, se supone el mismo costo.
+- **Chat:** 4 preguntas por servidor al mes, a USD 0,016.
+- **Total de IA:** unos **USD 0,49 por servidor al mes**. Claude es el 67 % del costo del piloto y el 90 % del costo a escala.
+- **Videos y audios:** unos 50 MB por servidor al mes. Cada reel pesa unos 4 MB y Front Door los cachea.
+- **Lo que no se incluye:**
+  - el firewall web con reglas administradas, que exige Front Door Premium (USD 330 al mes de base);
+  - los puntos de conexión privados (unos USD 73 al mes más en Container Apps, ver arriba);
+  - el soporte de Microsoft;
+  - las personas que operan la app;
+  - la voz y los videos nuevos, que se generan una sola vez.
+- **Cómo bajar el costo de la IA:** con una sola lectura del evaluador en lugar de tres, la IA baja a unos USD 0,21 por servidor al mes. Otra opción es calificar Tradúcelo con Haiku. El tope diario de `uso_ia` ya impide pasarse del presupuesto.
+
+**Créditos y licenciamiento:** estos son precios de lista, sin descuentos. Si la Alcaldía compra Azure con los instrumentos de Colombia Compra Eficiente con Microsoft (los acuerdos marco de nube pública y de licenciamiento, en la Tienda Virtual del Estado Colombiano), se aplican los precios y descuentos de ese acuerdo. Además, puede comprometer un consumo y pagar Claude en Foundry dentro de la misma factura. Hay que verificar con la Dirección de TIC cuál acuerdo está vigente y si hay créditos de Azure disponibles. Las cuentas de Entra ID de los servidores ya existen en el tenant de la Alcaldía, así que el ingreso no suma licencias.
 
 ## Motor adaptativo
 
@@ -403,7 +521,7 @@ Cuatro algoritmos sencillos trabajan juntos en cada sesión; la regla de oro es 
 | Modelo del aprendiz | Seguimiento bayesiano del conocimiento (BKT) por habilidad | Acierto o fallo por criterio (puntaje ≥ 0,7 cuenta como acierto) | Probabilidad de dominio P(L) por habilidad | [pyBKT](https://github.com/CAHLR/pyBKT) o 30 líneas propias |
 | Dificultad | Elo: habilidad θ del servidor y dificultad b del reto | Resultado del reto | θ y b actualizados; probabilidad de acierto P | Python propio |
 | Selección | Bandido contextual LinUCB | Dominio, P de acierto, canal, días sin repasar, racha | Reto con mayor puntaje esperado + exploración | numpy |
-| Repaso | Calendario fijo de 1, 3 y 7 días tras dominar | Fecha de dominio | Retos de repaso programados | Python propio |
+| Repaso | Calendario fijo de 1, 3, 7 y 90 días tras dominar, en configuración; el de 90 mide la «Recordación a 3 meses» | Fecha de dominio | Retos de repaso programados | Python propio |
 
 Las fórmulas de actualización de BKT:
 
@@ -415,7 +533,7 @@ P(L_{t+1}) = P(L \mid \text{obs}) + \big(1 - P(L \mid \text{obs})\big)\,T
 
 Con P(L₀) = 0,30, T = 0,15, G = 0,20 y S = 0,10, una secuencia acierto, fallo, acierto, acierto, acierto lleva el dominio a 0,71, 0,35, 0,75, 0,94 y 0,99. Con 0,95 la habilidad se da por dominada y pasa a repaso.
 
-**Reglas que el motor no rompe:** solo retos con probabilidad de acierto entre 0,6 y 0,8, ningún caso repetido en 7 días y máximo una habilidad nueva por día.
+**Reglas que el motor no rompe:** solo retos con probabilidad de acierto entre 0,6 y 0,8, ningún caso repetido en 7 días y máximo una habilidad nueva por día (el tope va en configuración). La cuenta demo es la excepción: para que el jurado nunca se quede en «Vuelve mañana», empieza varias habilidades el mismo día y repite preguntas cuando se le acaban.
 
 ### Cómo se evalúa el motor
 
@@ -476,10 +594,12 @@ La propuesta es viable porque usa piezas probadas, cuesta menos de USD 3 por ser
 
 ### Stack
 
+Esta tabla es el stack objetivo del diseño completo. Lo que corre hoy está en «Arquitectura». Todavía no se usan LangGraph, Redis, Langfuse ni Remotion: los agentes llaman a Claude con el SDK de Anthropic, y los reels se hicieron una sola vez.
+
 | Capa | Tecnología | Por qué | Alternativa |
 | --- | --- | --- | --- |
 | App del servidor | React como app instalable (PWA) | Funciona en el navegador del celular, sin tienda de aplicaciones | Next.js |
-| Panel | React con gráficas | Mismo código y mismo despliegue que la app | Power BI conectado a la base |
+| Panel | React con gráficas | Mismo código y mismo despliegue que la app | Exportar los agregados en CSV (sin conexión a Power BI) |
 | API | Python con FastAPI | Es el lenguaje que prefiere la Alcaldía y el de la IA | Django |
 | Agentes | LangGraph con Agent Skills | El flujo de cada agente queda explícito; casos y rúbrica se editan sin tocar código | LangChain simple |
 | Modelos de lenguaje | Claude Sonnet 5.5 (ciudadano y evaluador) y Haiku 5.5 (tareas rápidas) | Mejor equilibrio entre calidad y precio | GPT-6 Luna, modelos abiertos |
@@ -490,11 +610,13 @@ La propuesta es viable porque usa piezas probadas, cuesta menos de USD 3 por ser
 | Imágenes | Nano Banana 3 | Estilo consistente por escena | Imágenes de un banco propio |
 | Video | Remotion | Plantillas de video escritas en código | FFmpeg, gratis pero más rígido |
 | Trazas de IA | Langfuse | Ver cada llamada, su costo y su calidad | Azure Monitor |
-| Hackathon | Vercel (front y API) y Supabase (base de datos e ingreso) | Planes gratuitos y un solo lugar para desplegar; Azure queda para producción | Render para la API |
-| Producción | Azure: App Service, PostgreSQL Flexible, Blob Storage con CDN | Nube que el Distrito ya usa y documentada con Docker | Cualquier nube con contenedores |
+| Hackathon (lo que corre hoy) | Vercel Pro (front y API) y Supabase (base de datos e ingreso) | Un solo lugar para desplegar; Azure queda para producción | Render para la API |
+| Producción (propuesta) | Azure: Static Web Apps, Container Apps, PostgreSQL Flexible, Blob Storage con Front Door y Claude en Foundry | Nube que el Distrito ya usa; la API ya está en Docker | Cualquier nube con contenedores |
 | Inicio de sesión | Supabase Auth con Google y Microsoft; en producción, Entra ID de la Alcaldía | Sin contraseñas nuevas; Microsoft cubre a quien ya usa Office 365 | Enlace mágico por correo |
 
 ### Costo variable por servidor al mes
+
+Las cifras de esta sección y de las dos siguientes son del diseño completo: un reel diario personalizado y 22 sesiones al mes, todas con conversación. El costo de lo que ya está construido, desplegado en Azure, está en «Arquitectura en Azure → Costos mensuales en Azure»: entre USD 0,54 y USD 0,73 por servidor al mes.
 
 Se asumen 22 sesiones al mes, cada una con 6 turnos del ciudadano simulado, 3 lecturas del evaluador y un reel (gancho personal sobre un cuerpo ya generado).
 
@@ -1007,6 +1129,13 @@ La persona 4 graba el video de 2 minutos y hace la entrega (CP-23, CP-24); las d
 | 12-dic | El ingreso con Microsoft pasa al sprint 2; el sprint 1 cierra con Google y las cuentas demo | La cuenta personal de Microsoft no tiene directorio de Entra y registrar la app exige crear una cuenta de Azure; el botón ya existe y se prende con `VITE_INGRESO_MICROSOFT` |
 | 12-dic | Se construyen el pop-up aleatorio y el cálculo 2SLS (D17); en la demo corren sobre jugadores sintéticos | La medición de la confianza es central en el reto, y el sorteo permite decir si practicar causa el cambio; con datos reales queda para el piloto |
 | 12-dic | Vercel conectado a GitHub, con dos proyectos: cuidadores-play (`web/`) y cuidadores-api (`api/`); el proyecto inicial «soluciones» pasó a ser el front | Cada push a `main` despliega y cada PR tiene vista previa |
+| 12-dic | XP, racha, meta diaria y liga se calculan con los eventos; la liga llena sus grupos de 20 con jugadores sintéticos marcados «jugador de ejemplo» | No hace falta otra fuente de verdad, y la demo tiene grupos completos sin inventar personas reales |
+| 12-dic | Ranking opcional (D23): quien no quiere aparecer sale de la liga | Nadie ve su alias ni su XP; su racha y su XP siguen contando para él |
+| 12-dic | La pausa activa no mueve el BKT de autocuidado; solo cuenta como práctica | Hacer una pausa no muestra si la persona sabe cuidarse |
+| 12-dic | Panel de aprendizaje con los 4 indicadores oficiales arriba, solo en grupos de 10 o más | La pertinencia frente al reto pesa en la nota; ningún puntaje sirve para evaluar el desempeño |
+| 12-dic | «Cuidadores recurrentes» = de quienes lograron dominar una habilidad, cuántos practicaron cada una de las 4 semanas siguientes | Definición propuesta, por acordar con la Secretaría: la hoja del reto no dice qué es «logro previo» |
+| 12-dic | Satisfacción laboral con una encuesta voluntaria de 3 ítems (1 a 5) tras la primera sesión y cada 4 semanas | Nadie la mide hoy; el panel muestra la variación entre la primera y la última respuesta |
+| 12-dic | Dos ejes para los juegos: qué entrenan (diez habilidades en tres dimensiones) y cómo se juegan (tipo); la sesión diaria llega primero, en /sesion | Cierra D1 y D24: el motor ya no mezcla «técnica + empatía» y la persona ve su avance por dimensión en /progreso |
 
 ## Preguntas abiertas
 

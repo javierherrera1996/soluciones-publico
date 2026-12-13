@@ -1,0 +1,310 @@
+/* Juegos rápidos (SPEC §15 y §16): columna centrada de 720 px como máximo, botones grandes y una acción abajo. */
+
+.sr-solo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.juego-pantalla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; margin: 0 auto; overflow-wrap: anywhere; }
+
+/* Encabezado */
+.juego-encabezado { display: grid; gap: 8px; }
+.juego-encabezado-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.juego-etiqueta { width: fit-content; padding: 4px 10px; border-radius: 999px; background: var(--azul-fondo); color: var(--azul-texto); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.juego-foco { scroll-margin-top: 72px; }
+.juego-foco:focus { outline: none; }
+.juego-foco:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 8px; }
+.juego-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Barra de avance */
+.juego-barra { height: 10px; border-radius: 999px; background: var(--linea); overflow: hidden; }
+.juego-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--verde); transition: width 300ms ease; }
+
+/* Acción principal abajo: queda a la vista sobre la navegación inferior. */
+.juego-pie {
+  position: sticky;
+  bottom: calc(var(--alto-nav) + env(safe-area-inset-bottom) + 8px);
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+  background: linear-gradient(to bottom, transparent, var(--fondo) 16px);
+}
+.juego-acciones { display: grid; gap: 10px; padding-top: 8px; }
+@media (min-width: 768px) {
+  .juego-pie { bottom: 16px; }
+  .juego-acciones { grid-template-columns: 1fr 1fr; }
+}
+.juego-ayuda { color: var(--secundario); font-size: 15px; text-align: center; }
+
+/* Cita del Manual */
+.cita-manual { margin: 0; display: grid; gap: 4px; padding: 10px 12px; border-left: 5px solid var(--azul); border-radius: 10px; background: var(--azul-fondo); }
+.cita-manual figcaption { font-weight: 800; color: var(--azul-texto); font-size: 15px; }
+.cita-manual blockquote { margin: 0; font-weight: 600; font-style: italic; font-size: 15px; }
+
+/* Avance por habilidad */
+.avance-lista { display: grid; gap: 12px; }
+.avance-item { display: grid; gap: 4px; }
+.avance-fila { display: flex; justify-content: space-between; gap: 8px; }
+.avance-item .juego-barra { height: 12px; }
+
+/* Marcas ✓ / ✗ con texto */
+.marca-resultado { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1px solid; border-radius: 999px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.marca-bien { color: var(--verde-texto); background: var(--verde-fondo); border-color: var(--verde); }
+.marca-mal { color: var(--rojo-texto); background: var(--rojo-fondo); border-color: var(--rojo); }
+
+/* Chat */
+.chat { display: grid; gap: 10px; }
+.charla-fila { display: flex; align-items: flex-end; gap: 8px; }
+.charla-fila-yo { justify-content: flex-end; }
+.charla-cara { font-size: 40px; line-height: 1; flex: none; }
+.charla {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--linea);
+  background: var(--tarjeta);
+  font-weight: 700;
+}
+.charla-ciudadano { border-bottom-left-radius: 4px; }
+.charla-yo { border-color: var(--azul); background: var(--azul-fondo); border-bottom-right-radius: 4px; color: var(--texto); }
+.charla-aparece { animation: charla-aparece 240ms ease-out; }
+@keyframes charla-aparece {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.juego-opciones { display: grid; gap: 10px; }
+.respuesta-boton {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  text-align: left;
+  border: 1.5px solid var(--azul);
+
+  border-radius: 14px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font-weight: 800;
+  cursor: pointer;
+}
+.respuesta-boton:hover:not(:disabled) { background: var(--azul-fondo); }
+.respuesta-boton:active:not(:disabled) { transform: translateY(2px); }
+.respuesta-boton:disabled { cursor: default; }
+
+/* Canal */
+.canal { display: inline-flex; gap: 6px; align-items: center; color: var(--secundario); font-size: 15px; }
+
+/* 1 · /jugar */
+.jugar-lista { display: grid; gap: 14px; }
+@media (min-width: 768px) {
+  .jugar-lista { grid-template-columns: 1fr 1fr; }
+}
+.jugar-tarjeta { gap: 10px; }
+.jugar-tarjeta-cabeza { display: flex; align-items: center; gap: 12px; }
+.jugar-icono { font-size: 44px; line-height: 1; }
+.jugar-tarjeta h2 { font-size: 20px; }
+.jugar-entrena { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 2 · ¿Qué le faltó? */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 999px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+}
+.chip[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-fondo); color: var(--azul-texto); }
+.chip-marca { font-weight: 800; }
+.colega { gap: 8px; }
+.colega blockquote { margin: 0; font-weight: 600; }
+.chips-resultado { display: grid; gap: 10px; }
+.chip-resultado { display: grid; gap: 4px; padding: 10px 14px; border: 1.5px solid; border-radius: 16px; }
+.chip-resultado-bien { border-color: var(--verde); background: var(--verde-fondo); }
+.chip-resultado-mal { border-color: var(--rojo); background: var(--rojo-fondo); }
+.chip-resultado-estado { font-weight: 800; font-size: 15px; }
+.chip-resultado-bien .chip-resultado-estado { color: var(--verde-texto); }
+.chip-resultado-mal .chip-resultado-estado { color: var(--rojo-texto); }
+
+/* 3 · Termómetro */
+.termometro { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.termometro-cara { font-size: 56px; line-height: 1; }
+.termometro-datos { display: grid; gap: 6px; min-width: 0; }
+.termometro-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.termometro-numero { font-size: 28px; font-weight: 800; }
+.termometro-tubo { position: relative; height: 22px; border-radius: 999px; background: var(--linea); overflow: visible; }
+.termometro-nivel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--naranja);
+  transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 600ms ease;
+}
+.termometro-nivel-bajo { background: var(--rojo); }
+.termometro-nivel-alto { background: var(--verde); }
+.termometro-meta { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--oscuro); }
+.termometro-meta-texto { color: var(--secundario); font-size: 13px; }
+.termometro-efecto {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  font-size: 15px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-weight: 800;
+  animation: efecto-sube 1400ms ease-out forwards;
+  pointer-events: none;
+}
+.termometro-efecto-sube { color: var(--verde-texto); background: var(--verde-fondo); border-color: var(--verde); }
+.termometro-efecto-baja { color: var(--rojo-texto); background: var(--rojo-fondo); border-color: var(--rojo); }
+.termometro-efecto-igual { color: var(--secundario); background: var(--fondo); border-color: var(--linea); }
+@keyframes efecto-sube {
+  0% { opacity: 0; transform: translateY(8px); }
+  15% { opacity: 1; transform: none; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+.termometro-fijo { position: sticky; top: 64px; z-index: 4; }
+@media (min-width: 768px) {
+  .termometro-fijo { top: 8px; }
+}
+.decisiones { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.decision { gap: 8px; }
+.decision-cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.decision-mejor { padding: 8px 12px; border: 1px dashed var(--verde); border-radius: 12px; background: var(--verde-fondo); }
+
+/* 4 · La fila */
+.fila-banner { margin: 0; display: grid; gap: 4px; }
+.fila-banner img { width: 100%; height: auto; max-height: 260px; object-fit: cover; border-radius: 14px; border: 1.5px solid var(--linea); display: block; }
+.fila-banner figcaption { color: var(--secundario); font-size: 13px; }
+.personas { display: grid; gap: 10px; }
+.persona {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 14px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+.persona[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-fondo); }
+.persona-emoji { font-size: 44px; line-height: 1; }
+.persona-texto { display: grid; gap: 4px; min-width: 0; }
+.persona-dice { color: var(--secundario); font-style: italic; font-weight: 600; }
+.persona-numero {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--apagado);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--apagado);
+}
+.persona[aria-pressed="true"] .persona-numero { border-style: solid; border-color: var(--azul); background: var(--azul); color: #fff; }
+.persona-envoltura { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: stretch; }
+.persona-flechas { display: grid; gap: 6px; }
+.persona-flecha {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--azul-texto);
+  font-weight: 800;
+  cursor: pointer;
+}
+.persona-flecha:disabled { color: var(--apagado); cursor: default; }
+.fila-resultado { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fila-reiniciar { min-height: 44px; font-weight: 800; }
+.fila-reiniciar:disabled { color: var(--apagado); cursor: default; text-decoration: none; }
+.fila-instrucciones { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.fila-resultado-item { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: start; }
+.fila-posicion { font-size: 22px; font-weight: 800; min-width: 28px; text-align: center; }
+.orden-correcto { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.orden-correcto li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--verde); border-radius: 999px; background: var(--verde-fondo); font-weight: 800; }
+
+/* Resumen */
+.resumen-juego { text-align: center; justify-items: center; gap: 8px; }
+.resumen-juego-emoji { font-size: 64px; line-height: 1; }
+.resumen-juego-cifra { font-size: 40px; font-weight: 800; color: var(--verde-texto); }
+
+@media (prefers-reduced-motion: reduce) {
+  .juego-barra > span,
+  .termometro-nivel { transition: none; }
+  .charla-aparece,
+  .termometro-efecto { animation: none; }
+}
+
+.escucha-entrada { text-decoration: none; text-align: center; }
+
+/* Rediseño visual (13-dic): entrada corta entre juegos, barra de acción de vidrio y efecto al acertar o fallar.
+   Los fotogramas (efecto-*) están en componentes/componentes.css; con «reducir movimiento» casi no duran. */
+.juego-pantalla, .ia-juego { animation: efecto-entra 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.juego-barra > span { background: linear-gradient(90deg, var(--azul), #4aa3ec); }
+.respuesta-boton { transition: transform 120ms var(--ease-salto), background-color 120ms ease, border-color 120ms ease; }
+.respuesta-boton:hover:not(:disabled) { transform: translateY(-1px); }
+.marca-bien, .chip-resultado-bien { animation: efecto-acierto 560ms var(--ease-salto) backwards; }
+.marca-mal, .chip-resultado-mal { animation: efecto-error 420ms ease-in-out backwards; }
+.persona[aria-pressed="true"] .persona-numero { color: var(--sobre-acento); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .juego-pie {
+    padding: 8px;
+    border: 1px solid var(--vidrio-borde);
+    border-radius: 26px;
+    background: var(--vidrio);
+    -webkit-backdrop-filter: var(--vidrio-desenfoque);
+    backdrop-filter: var(--vidrio-desenfoque);
+    box-shadow: var(--sombra-suave);
+  }
+}
+.termometro-meta { background: var(--texto); }
+
+/* «Azul vidrio» (13-dic): respuestas, chips y personas como tarjetas de vidrio con sombra suave; el cierre del juego
+   es el banner azul con el puntaje en un círculo blanco («8 de 10»). */
+.respuesta-boton, .persona, .chip {
+  border: 1.5px solid var(--borde-suave); background: var(--vidrio-fuerte); box-shadow: 0 2px 10px rgb(27 43 75 / 0.06);
+  font-weight: 600;
+}
+.respuesta-boton { border-color: color-mix(in srgb, var(--azul) 35%, transparent); border-radius: 14px; }
+.respuesta-boton:hover:not(:disabled), .persona:hover, .chip:hover { box-shadow: 0 6px 18px rgb(20 60 120 / 0.12); }
+.chip { min-height: 48px; }
+.chip[aria-pressed="true"], .persona[aria-pressed="true"] {
+  border-color: var(--azul); background: var(--azul-fondo); box-shadow: inset 0 0 0 1px var(--azul), 0 4px 14px rgb(20 99 169 / 0.14);
+}
+.charla { border: 1px solid var(--borde-suave); box-shadow: 0 2px 8px rgb(27 43 75 / 0.05); font-weight: 500; }
+.charla-yo { border-color: color-mix(in srgb, var(--azul) 35%, transparent); }
+.cita-manual { border-left-width: 4px; border-radius: 4px 12px 12px 4px; }
+.marca-resultado { border-width: 1px; font-weight: 700; }
+.chip-resultado { border-width: 1px; border-left-width: 5px; border-radius: 12px; }
+.fila-banner img { border: 1px solid var(--borde-suave); border-radius: var(--radio); }
+.resumen-juego { padding: 24px 20px; }
+.resumen-juego .resumen-juego-cifra {
+  display: grid; place-items: center; width: 112px; height: 112px; margin: 4px auto; border-radius: 50%;
+  background: #fff; color: #1463a9; font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+  box-shadow: 0 10px 28px rgb(4 22 54 / 0.35), inset 0 -4px 10px rgb(20 99 169 / 0.12);
+  animation: efecto-premio 700ms var(--ease-salto) backwards;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .juego-pie { border-radius: 20px; }
+  .respuesta-boton, .persona, .chip { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}

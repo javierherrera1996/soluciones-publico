@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_que_le_falto_resultado.schema.json",
+  "title": "Salida de POST /v1/juegos/que_le_falto/{id}/respuesta",
+  "type": "object",
+  "properties": {
+    "juego": {
+      "const": "que_le_falto"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "En qué parte de la sesión diaria se jugó; null o ausente si se jugó suelto."
+    },
+    "aciertos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "$ref": "juego_avance.schema.json"
+      },
+      "maxItems": 10
+    },
+    "repetido": {
+      "type": "boolean",
+      "description": "true si la persona ya había jugado este caso en los últimos 7 días: se califica, pero no mueve el motor ni cuenta de nuevo."
+    },
+    "perfecto": {
+      "type": "boolean"
+    },
+    "opciones": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "falta": {
+            "type": "boolean"
+          },
+          "marcada": {
+            "type": "boolean"
+          },
+          "acierto": {
+            "type": "boolean"
+          },
+          "habilidad": {
+            "enum": [
+              "protocolos_atencion",
+              "atencion_diferencial",
+              "gestion_peticiones",
+              "lenguaje_claro",
+              "empatia",
+              "manejo_conflicto",
+              "autocuidado",
+              "orientacion_ciudadania",
+              "trabajo_equipo",
+              "adaptacion_aprendizaje"
+            ],
+            "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+          }
+        },
+        "required": [
+          "id",
+          "texto",
+          "falta",
+          "marcada",
+          "acierto",
+          "habilidad"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "explicacion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "respuesta_mejorada": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "juego",
+    "item_id",
+    "momento",
+    "aciertos",
+    "total",
+    "habilidades",
+    "repetido",
+    "perfecto",
+    "opciones",
+    "explicacion",
+    "respuesta_mejorada",
+    "fuentes"
+  ],
+  "additionalProperties": false
+}

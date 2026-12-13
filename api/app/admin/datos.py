@@ -73,16 +73,25 @@ def tapar_correo(correo: str) -> str:
     return f"{usuario[:2]}***@{dominio}"
 
 
+NOMBRE_OCULTO = "Persona real (oculta)"
+
+
 def listar_usuarios(
     sesion: Session, rol: Rol | None = None, q: str | None = None, para_demo: bool = False
 ) -> list[UsuarioAdmin]:
-    """Con `para_demo=True` (la pide una cuenta demo, que es pública) tapa los correos de personas reales
-    y busca solo por nombre. Los correos de otras cuentas demo se ven completos."""
-    usuarios = [_usuario(f) for f in sesion.execute(consulta_lista(rol, q, buscar_correo=not para_demo)).all()]
-    if para_demo:
-        for u in usuarios:
-            if not u.perfil.es_demo:
-                u.perfil.correo = tapar_correo(u.perfil.correo)
+    """Con `para_demo=True` (la pide una cuenta demo, que es pública) las personas reales salen con el nombre
+    oculto y el correo tapado, y la búsqueda solo mira lo que se ve: así no sirve para averiguar si alguien
+    está registrado. Las otras cuentas demo se ven completas."""
+    if not para_demo:
+        return [_usuario(f) for f in sesion.execute(consulta_lista(rol, q)).all()]
+    usuarios = [_usuario(f) for f in sesion.execute(consulta_lista(rol)).all()]
+    for u in usuarios:
+        if not u.perfil.es_demo:
+            u.perfil.nombre = NOMBRE_OCULTO
+            u.perfil.correo = tapar_correo(u.perfil.correo)
+    texto = (q or "").strip().lower()
+    if texto:
+        usuarios = [u for u in usuarios if u.perfil.es_demo and texto in (u.perfil.nombre or "").lower()]
     return usuarios
 
 

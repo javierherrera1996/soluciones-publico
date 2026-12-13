@@ -1,0 +1,1566 @@
+{
+  "preguntas": [
+    {
+      "id": "m-derechos-01",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para presentar una petición, la ciudadanía necesita una persona apoderada que la represente.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Presentar peticiones es un derecho: se puede hacer de forma verbal, escrita o por medios virtuales, sin necesidad de una persona apoderada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 7",
+          "texto": "Presentar peticiones y solicitudes de forma verbal, escrita o por medios virtuales, en los horarios de atención publicados por la entidad y sin necesidad de contar con una persona apoderada para su representación.",
+          "capitulo": "I",
+          "pagina": 7,
+          "pagina_pdf": 7,
+          "entrada": "I-derechos",
+          "cita": 2
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": -0.9,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-derechos-02",
+      "tipo": "opcion_multiple",
+      "enunciado": "Según el Manual, ¿cuál de estos es un deber de la ciudadanía?",
+      "opciones": [
+        "Presentar sus peticiones solo por escrito.",
+        "Hacer cada petición por medio de una persona apoderada.",
+        "Actuar de buena fe y entregar información veraz.",
+        "Saber de antemano qué entidad atiende su solicitud."
+      ],
+      "correcta": 2,
+      "explicacion": "Entre los deberes de la ciudadanía está actuar de forma transparente y de buena fe y entregar información veraz. Las otras opciones no son deberes: la persona puede pedir de forma verbal, escrita o virtual y sin apoderado, y si la solicitud es de otra entidad, el servidor la orienta.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 8",
+          "texto": "Actuar de forma transparente y de buena fe, y entregar de manera voluntaria y oportuna información veraz a la Administración Distrital en el marco del servicio.",
+          "capitulo": "I",
+          "pagina": 8,
+          "pagina_pdf": 8,
+          "entrada": "I-deberes",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 7",
+          "texto": "Presentar peticiones y solicitudes de forma verbal, escrita o por medios virtuales, en los horarios de atención publicados por la entidad y sin necesidad de contar con una persona apoderada para su representación.",
+          "capitulo": "I",
+          "pagina": 7,
+          "pagina_pdf": 7,
+          "entrada": "I-derechos",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 7",
+          "texto": "Analizar si la solicitud compete a la entidad; de lo contrario, remitirla a la entidad encargada e informar de ello a la ciudadana o ciudadano.",
+          "capitulo": "II",
+          "pagina": 7,
+          "pagina_pdf": 31,
+          "entrada": "II-no-competencia",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": -0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-turnos-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Todas las sillas prioritarias de la sala están ocupadas y entra un señor mayor con bastón. ¿Qué haces?",
+      "opciones": [
+        "Pides con amabilidad que le cedan una de las otras sillas.",
+        "Le pides que espere de pie hasta que se desocupe una silla prioritaria.",
+        "Le das un turno regular, porque ya no quedan sillas prioritarias.",
+        "Le sugieres que vuelva en un horario con menos gente."
+      ],
+      "correcta": 0,
+      "explicacion": "Cuando las sillas prioritarias se llenan, el Manual pide ceder las otras sillas a los grupos con atención prioritaria, como las personas mayores.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+          "texto": "Cuando las sillas prioritarias se ocupen, se deben ceder las otras sillas a los grupos poblacionales definidos.",
+          "capitulo": "II",
+          "pagina": 10,
+          "pagina_pdf": 34,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 6
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.2,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-gestantes-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Llega una mujer con su bebé de cuatro meses en brazos a un punto de atención lleno de gente. ¿Qué haces?",
+      "opciones": [
+        "Le das un turno regular, porque quien hace el trámite es ella y no el bebé.",
+        "Le pides que haga la fila general y que avise si el bebé se inquieta.",
+        "Le sugieres que vuelva otro día sin el bebé, para que espere más cómoda.",
+        "Le asignas un turno prioritario y le indicas dónde la van a atender, por ejemplo, una sala preferente o una sala de lactancia."
+      ],
+      "correcta": 3,
+      "explicacion": "Las personas con niños de brazos o de primera infancia tienen atención prioritaria. El Manual pide asignarles turno prioritario e indicarles la zona donde serán atendidas.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 5",
+          "texto": "Hace referencia a la atención a las personas en estado de gestación, lactantes, posparto, así como a personas con niños de brazos o de primera infancia, es decir, hasta los cinco años cumplidos, quienes son sujetos de atención prioritaria.",
+          "capitulo": "III",
+          "pagina": 5,
+          "pagina_pdf": 53,
+          "entrada": "III-1.1",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 5",
+          "texto": "Asigne un turno prioritario.",
+          "capitulo": "III",
+          "pagina": 5,
+          "pagina_pdf": 53,
+          "entrada": "III-1.1",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 5",
+          "texto": "Indique cuál es la zona en donde será atendida ya sea una sala preferente si es el caso o en un espacio cómodo como las salas de lactancia.",
+          "capitulo": "III",
+          "pagina": 5,
+          "pagina_pdf": 53,
+          "entrada": "III-1.1",
+          "cita": 4
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.9,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-presencial-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Una ciudadana se sienta en tu módulo. ¿Con qué frase empiezas la atención?",
+      "opciones": [
+        "«Siguiente. La cédula, por favor.»",
+        "«Buenos días. Mi nombre es Andrea Ruiz. ¿En qué le puedo servir?»",
+        "«¿Sí? ¿Qué necesita?»",
+        "«Hola. Espere que termino esto y ya la atiendo.»"
+      ],
+      "correcta": 1,
+      "explicacion": "El protocolo presencial pide saludar («Buenos días»), decir su nombre y apellido y preguntar «¿En qué le puedo servir?». Así la persona sabe quién la atiende y que tiene toda su atención.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 8",
+          "texto": "Saludar diciendo: “Buenos días/tardes/noches”",
+          "capitulo": "II",
+          "pagina": 8,
+          "pagina_pdf": 32,
+          "entrada": "II-presencial",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+          "texto": "Mi nombre es (primer nombre y apellido), (espera a que el ciudadano o ciudadana dé su nombre y continua la conversación dándole trato de usted).",
+          "capitulo": "II",
+          "pagina": 11,
+          "pagina_pdf": 35,
+          "entrada": "II-presencial",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+          "texto": "¿En qué le puedo servir?",
+          "capitulo": "II",
+          "pagina": 11,
+          "pagina_pdf": 35,
+          "entrada": "II-presencial",
+          "cita": 6
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -1.2,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-presencial-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Decirle «mamita» o «abuelita» a una ciudadana es una forma cercana y válida de dar buen trato.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual dice que en ningún momento es válido usar diminutivos o expresiones como «mamita», «abuelita» o «mi amor»: pueden incomodar o malinterpretarse.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "en ningún momento es válido dirigirse a la ciudadanía con diminutivos o expresiones que puedan incomodarle o ser malinterpretadas como: “mamita, abuelita, hijita, papito, muñeca, princesa, mi amor”, etc.",
+          "capitulo": "II",
+          "pagina": 12,
+          "pagina_pdf": 36,
+          "entrada": "II-presencial-trato",
+          "cita": 7
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -1.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-presencial-03",
+      "tipo": "opcion_multiple",
+      "enunciado": "Para resolver el trámite de un ciudadano tienes que ir un momento a otra oficina. ¿Qué haces antes de levantarte?",
+      "opciones": [
+        "Te levantas rápido y sin decir nada, para no hacerlo esperar más.",
+        "Le pides que vuelva a hacer la fila mientras regresas.",
+        "Le explicas por qué te vas a retirar y cuánto tiempo, más o menos, tendrá que esperar.",
+        "Le dices «ya vengo» y sales."
+      ],
+      "correcta": 2,
+      "explicacion": "Si debe retirarse del módulo por la solicitud de la persona, el Manual pide informarle por qué y el tiempo aproximado que debe esperar.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Cuando sea necesario retirarse del módulo de atención para realizar gestiones relacionadas con la solicitud del ciudadano o la ciudadana, informar porqué debe hacerlo y el tiempo aproximado que debe esperar.",
+          "capitulo": "II",
+          "pagina": 12,
+          "pagina_pdf": 36,
+          "entrada": "II-presencial-trato",
+          "cita": 8
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -0.5,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-presencial-04",
+      "tipo": "opcion_multiple",
+      "enunciado": "Según el protocolo del canal presencial, ¿qué haces al final de la atención, antes de despedirte?",
+      "opciones": [
+        "Confirmas que la información quedó clara, le cuentas qué le falta para terminar y le preguntas si hay algo más en que le puedas servir.",
+        "Llamas al siguiente turno mientras la persona recoge sus papeles.",
+        "Le entregas un volante con la información y das por terminada la atención.",
+        "Le repites los requisitos más rápido, para no demorar la fila."
+      ],
+      "correcta": 0,
+      "explicacion": "Antes de cerrar hay que confirmar que la persona entendió, informarle lo que tiene pendiente y preguntar si hay algo más en que se le pueda servir.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Confirmar con la persona si la información recibida está clara o el trámite fue atendido en su totalidad, e infórmele sobre actividades pendientes o adicionales a realizar para culminar con su requerimiento.",
+          "capitulo": "II",
+          "pagina": 12,
+          "pagina_pdf": 36,
+          "entrada": "II-presencial",
+          "cita": 8
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "Finalizar la atención preguntando si hay algo más en que le pueda servir.",
+          "capitulo": "II",
+          "pagina": 12,
+          "pagina_pdf": 36,
+          "entrada": "II-presencial",
+          "cita": 10
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": 0.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-telefonico-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "¿Qué dice el protocolo del canal telefónico sobre poner una llamada en espera?",
+      "opciones": [
+        "Que la pongas en espera sin avisar, para no hacerle perder tiempo.",
+        "Que es mejor colgar y devolver la llamada cuando tengas el dato.",
+        "Que nunca se puede poner una llamada en espera.",
+        "Que expliques por qué la pones en espera y cuánto durará, más o menos, y que mientras tanto retomes la llamada para que la persona se sienta acompañada."
+      ],
+      "correcta": 3,
+      "explicacion": "El Manual pide explicar la razón de la espera y su tiempo aproximado, y retomar la llamada constantemente para que la persona no cuelgue. Y no se debe colgar la llamada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 17",
+          "texto": "Explicar a la persona porque debe poner la llamada en espera e infórmele el tiempo aproximado de espera.",
+          "capitulo": "II",
+          "pagina": 17,
+          "pagina_pdf": 41,
+          "entrada": "II-telefonico",
+          "cita": 6
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 17",
+          "texto": "Durante los tiempos de espera, debe retomarse la llamada constantemente para que la persona sienta acompañamiento permanente y no decida colgar la llamada.",
+          "capitulo": "II",
+          "pagina": 17,
+          "pagina_pdf": 41,
+          "entrada": "II-telefonico-pautas",
+          "cita": 9
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 16",
+          "texto": "No se debe colgar la llamada que ingresa a la entidad o dejar de contestarla, pues estas actuaciones generan una imagen negativa del servicio telefónico que presta el Distrito Capital.",
+          "capitulo": "II",
+          "pagina": 16,
+          "pagina_pdf": 40,
+          "entrada": "II-telefonico",
+          "cita": 1
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -0.5,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-telefonico-03",
+      "tipo": "opcion_multiple",
+      "enunciado": "Por teléfono, un ciudadano te explica un problema con un pago. ¿Qué frase te ayuda a confirmar que entendiste lo que necesita?",
+      "opciones": [
+        "«Repítame todo otra vez desde el principio.»",
+        "«Entiendo que usted requiere saber por qué su pago no aparece. ¿Es así?»",
+        "«Eh… mmm… no sé… espere…»",
+        "«Ajá. ¿Algo más?»"
+      ],
+      "correcta": 1,
+      "explicacion": "El Manual propone verificar la necesidad con frases como «Entiendo que usted requiere…». También pide prestar total atención para no volver a pedir datos que ya dio, y evitar titubeos y silencios.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 17",
+          "texto": "Verificar que entiende la necesidad con frases como: “Entiendo que usted requiere…”.",
+          "capitulo": "II",
+          "pagina": 17,
+          "pagina_pdf": 41,
+          "entrada": "II-telefonico",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 17",
+          "texto": "Prestar total atención a la persona: durante la llamada para no incurrir en el error de solicitar nuevamente datos o aclaraciones que ya habían sido brindadas.",
+          "capitulo": "II",
+          "pagina": 17,
+          "pagina_pdf": 41,
+          "entrada": "II-telefonico",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 17",
+          "texto": "Transmitir seguridad a la ciudadanía. Omitir titubeos y silencios puesto que estos pueden dar la sensación de inseguridad y desconocimiento de los temas que se están tratando.",
+          "capitulo": "II",
+          "pagina": 17,
+          "pagina_pdf": 41,
+          "entrada": "II-telefonico-pautas",
+          "cita": 7
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -0.6,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-virtual-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "En el chat, un ciudadano escribe solo: «necesito lo del certificado». ¿Qué le respondes?",
+      "opciones": [
+        "«¿Puede por favor precisarme con más detalle su solicitud?»",
+        "«NO ENTIENDO QUÉ NECESITA. ESCRIBA BIEN.»",
+        "«Debe especificar el trámite conforme a la normatividad vigente.»",
+        "«¿Cuál certificado? Hay muchos.»"
+      ],
+      "correcta": 0,
+      "explicacion": "En el canal virtual hay que aclarar la solicitud con amabilidad, por ejemplo: «¿puede por favor precisarme con más detalle su solicitud?». En el chat se evitan las mayúsculas sostenidas, y siempre se usan palabras comunes.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+          "texto": "Pregunta, por ejemplo: “¿puede por favor precisarme con más detalle su solicitud?”.",
+          "capitulo": "II",
+          "pagina": 22,
+          "pagina_pdf": 46,
+          "entrada": "II-virtual",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 22",
+          "texto": "Para el chat, evitar utilizar mayúsculas sostenidas, excepto cuando corresponda por reglas de ortografía",
+          "capitulo": "II",
+          "pagina": 22,
+          "pagina_pdf": 46,
+          "entrada": "II-virtual",
+          "cita": 6
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -0.6,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-virtual-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si la videollamada con un ciudadano se corta antes de terminar, igual debes preparar la respuesta y enviarla al correo que te dio la persona.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si se corta la comunicación, el Manual pide elaborar la respuesta y enviarla al correo electrónico que indicó la persona.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 23",
+          "texto": "Si se corta la comunicación se debe elaborar la respuesta y enviarla a la dirección de correo electrónico indicada por la persona.",
+          "capitulo": "II",
+          "pagina": 23,
+          "pagina_pdf": 47,
+          "entrada": "II-no-resuelto-inmediato",
+          "cita": 3
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": 0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-lenguaje-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Debes decirle a un ciudadano que le falta un documento. ¿Cuál frase está en lenguaje claro?",
+      "opciones": [
+        "«Conforme a la normatividad vigente, su solicitud carece de los soportes documentales requeridos.»",
+        "«Usted no trajo lo que era. Vuelva cuando lo tenga.»",
+        "«Para seguir con su trámite necesitamos una copia de su recibo. Cuando la tenga, la puede traer a este punto.»",
+        "«Su solicitud, que no puede continuar porque, según lo que exige el procedimiento, faltan soportes, queda en espera.»"
+      ],
+      "correcta": 2,
+      "explicacion": "El lenguaje claro usa palabras comunes, frases sin oraciones subordinadas y un tono cordial, no de órdenes. La correcta dice qué falta y qué hacer, en pocas palabras.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Usar un lenguaje simple, para que la ciudadanía pueda a la primera lectura entender la información, esto incluye emplear palabras comunes o explicar las palabras especializadas",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "evitar las oraciones subordinadas, es decir, aquellas que dependen de una principal y que pueden desconcentrar la información principal",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+          "texto": "Usar un tono cercano. El lenguaje claro también tiene que ver con el tono con el que nos comunicamos, por ejemplo, ¿estoy entregando información de manera cordial o estoy dando órdenes?, ¿utilizo un tono cálido o autoritario?",
+          "capitulo": "I",
+          "pagina": 18,
+          "pagina_pdf": 18,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 2
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -0.4,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-lenguaje-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Según el Manual, el lenguaje claro también tiene que ver con el tono: no es lo mismo informar con cordialidad que dar órdenes.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El Manual pide usar un tono cercano y preguntarse si se está entregando la información de manera cordial o dando órdenes.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+          "texto": "Usar un tono cercano. El lenguaje claro también tiene que ver con el tono con el que nos comunicamos, por ejemplo, ¿estoy entregando información de manera cordial o estoy dando órdenes?, ¿utilizo un tono cálido o autoritario?",
+          "capitulo": "I",
+          "pagina": 18,
+          "pagina_pdf": 18,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 2
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -0.8,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-lenguaje-03",
+      "tipo": "opcion_multiple",
+      "enunciado": "Vas a responder por escrito una petición. Según el Manual, ¿qué va en el cuerpo de la respuesta?",
+      "opciones": [
+        "La despedida y los canales de atención de la entidad.",
+        "La respuesta directa a la solicitud: qué debe hacer la persona o cuáles son los pasos, requisitos o acciones.",
+        "Las normas que aplican, copiadas completas.",
+        "La historia de cómo se tramitó la petición dentro de la entidad."
+      ],
+      "correcta": 1,
+      "explicacion": "El cuerpo responde de manera directa la solicitud e incluye qué hacer, los pasos, los requisitos o las acciones. La despedida y los canales de atención van en el cierre.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Cuerpo: es el apartado en el que se responde de manera directa la solicitud o petición, incluye qué debe hacer o cuáles son los pasos, requisitos o acciones a tomar.",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Cierre: es el mensaje de despedida, el cual puede incluir canales o puntos de atención.",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 4
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": 0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-lenguaje-04",
+      "tipo": "opcion_multiple",
+      "enunciado": "Atiendes a una mujer trans. El nombre que aparece en su cédula no es el que ella usa. ¿Cómo la llamas?",
+      "opciones": [
+        "Por el nombre de la cédula, porque es el dato oficial.",
+        "Por el nombre de la cédula, pero en voz baja para no incomodarla.",
+        "No usas ningún nombre durante la atención, para no equivocarte.",
+        "Por el nombre que ella te dio; si no lo sabes, le preguntas cómo desea ser llamada."
+      ],
+      "correcta": 3,
+      "explicacion": "El Manual pide preguntar a la persona cómo desea ser llamada, usar el nombre que ella suministró y no el de la cédula, y tratarla según el género con el que se identifica.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 45",
+          "texto": "Preguntar a la persona como desea ser llamada.",
+          "capitulo": "III",
+          "pagina": 45,
+          "pagina_pdf": 93,
+          "entrada": "III-1.14",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 46",
+          "texto": "utilice el nombre que la persona haya suministrado, no el nombre que aparece en la cédula de ciudadanía.",
+          "capitulo": "III",
+          "pagina": 46,
+          "pagina_pdf": 94,
+          "entrada": "III-1.14",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 46",
+          "texto": "Refiérase a las personas transgénero de una manera respetuosa, según el género con el que se haya identificado.",
+          "capitulo": "III",
+          "pagina": 46,
+          "pagina_pdf": 94,
+          "entrada": "III-1.14",
+          "cita": 5
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-radicado-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Acabas de registrar en el sistema la petición de un ciudadano. ¿Qué haces antes de terminar la atención?",
+      "opciones": [
+        "Le das el número de radicado y le explicas cómo puede hacerle seguimiento.",
+        "Le dices que el número le llegará después, sin explicarle más.",
+        "Le dices que no necesita el número: si quiere saber cómo va, que vuelva al punto.",
+        "Anotas el número en tu cuaderno por si él llama a preguntar."
+      ],
+      "correcta": 0,
+      "explicacion": "Obtener el radicado es un derecho de la ciudadanía, porque con él puede conocer el estado de su solicitud. Por eso el Manual pide entregar el número y explicar cómo hacer seguimiento.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "En caso de haber registrado una petición, brindar el número de radicado y explique cómo puede hacer seguimiento.",
+          "capitulo": "II",
+          "pagina": 12,
+          "pagina_pdf": 36,
+          "entrada": "II-radicado",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 7",
+          "texto": "Obtener el radicado de la petición, con el fin de conocer el estado del trámite o servicio solicitado.",
+          "capitulo": "I",
+          "pagina": 7,
+          "pagina_pdf": 7,
+          "entrada": "II-radicado",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": -1.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-radicado-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Una persona puede decidir, en cualquier momento, presentar su petición de forma anónima.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El Manual pide tener en cuenta que la persona puede expresar, en cualquier momento, su deseo de ejercer su derecho de petición de manera anónima.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 7",
+          "texto": "Tener en cuenta que la persona puede expresar, en cualquier momento, su deseo de realizar su derecho de petición de manera anónima.",
+          "capitulo": "II",
+          "pagina": 7,
+          "pagina_pdf": 31,
+          "entrada": "II-radicado",
+          "cita": 1
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": 0.4,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-competencia-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Por teléfono, una ciudadana pide algo que tu entidad no atiende. ¿Qué haces?",
+      "opciones": [
+        "Le dices que eso no es aquí y terminas la llamada.",
+        "Le tomas los datos y le dices que tu entidad se lo resuelve.",
+        "Le explicas por qué debe comunicarse con otra entidad y le das los datos de contacto y el horario de atención de esa entidad.",
+        "Le pides que busque en internet qué entidad le corresponde."
+      ],
+      "correcta": 2,
+      "explicacion": "Si la entidad no es la competente, el Manual pide explicar por qué la persona debe comunicarse con otra entidad y darle sus datos de contacto y horario. Si hace falta transferir la llamada, se hace de manera correcta.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+          "texto": "Si la entidad con la que se comunicó la persona no es la competente para resolver la solicitud, explicar por qué debe comunicarse con otra entidad, e informar los datos de contacto y el horario de atención.",
+          "capitulo": "II",
+          "pagina": 18,
+          "pagina_pdf": 42,
+          "entrada": "II-no-competencia",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+          "texto": "Identificar de acuerdo con el relato de la persona, si es necesario transferir la llamada y realice la transferencia de manera correcta.",
+          "capitulo": "II",
+          "pagina": 18,
+          "pagina_pdf": 42,
+          "entrada": "II-no-competencia",
+          "cita": 3
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": -0.7,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-discapacidad-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Atiendes a una persona con discapacidad intelectual. Para terminar su trámite debe traer otro documento. ¿Qué haces?",
+      "opciones": [
+        "Se lo dices rápido y con el nombre técnico del documento, para que lo pida igual.",
+        "Se lo explicas con palabras sencillas y se lo dejas anotado por escrito.",
+        "Le entregas la lista completa de requisitos para que la lea en la casa.",
+        "Se lo explicas una vez y llamas al siguiente turno."
+      ],
+      "correcta": 1,
+      "explicacion": "Con una persona con discapacidad intelectual hay que tener paciencia, hablar de forma natural y sencilla, sin lenguaje técnico, y dejar por escrito si debe presentar un documento adicional.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+          "texto": "Consignar por escrito si la persona debe presentar algún documento adicional o anotar la dirección en caso de que la persona deba dirigirse a otra sede.",
+          "capitulo": "III",
+          "pagina": 29,
+          "pagina_pdf": 77,
+          "entrada": "III-1.10-intelectual",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+          "texto": "Evitar el lenguaje técnico y complejo, adoptar una manera de hablar natural y sencilla.",
+          "capitulo": "III",
+          "pagina": 29,
+          "pagina_pdf": 77,
+          "entrada": "III-1.10-intelectual",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+          "texto": "Ser paciente tanto al hablar como al escuchar pues puede que la persona se demore más en entender los conceptos, y suministrar la información requerida.",
+          "capitulo": "III",
+          "pagina": 29,
+          "pagina_pdf": 77,
+          "entrada": "III-1.10-intelectual",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": -0.6,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-discapacidad-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cuando atiendes a una persona con discapacidad psicosocial, conviene estar a la defensiva, porque puede agredir.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual pide evitar el estereotipo de que una persona con discapacidad psicosocial puede agredir o hacer daño.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 29",
+          "texto": "Evitar reproducir estereotipos sobre las personas con discapacidad psicosocial o mental como asumir que es una persona que puede agredir o hacer daño.",
+          "capitulo": "III",
+          "pagina": 29,
+          "pagina_pdf": 77,
+          "entrada": "III-1.10-psicosocial",
+          "cita": 3
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -1.1,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-mayores-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Un señor de 80 años se acerca a tu módulo. ¿Cómo lo saludas?",
+      "opciones": [
+        "«Hola, abuelito, ¿en qué le ayudo?»",
+        "«Siéntese, mi viejo, que yo le hago todo.»",
+        "«¿Vino con algún familiar que me explique?»",
+        "«Buenos días, señor. ¿Me dice su nombre, por favor? Cuénteme en qué le puedo servir.»"
+      ],
+      "correcta": 3,
+      "explicacion": "A las personas mayores se les habla de usted, se les llama por su nombre y se evitan palabras como «viejo» o diminutivos como «abuelita». Tampoco se las sobreprotege: no necesitan ser sobre atendidas.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 22",
+          "texto": "dirigirse a ellas con respeto, hablándoles de usted salvo que expresen lo contrario.",
+          "capitulo": "III",
+          "pagina": 22,
+          "pagina_pdf": 70,
+          "entrada": "III-1.9",
+          "cita": 6
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 22",
+          "texto": "Es recomendable llamarlas por su nombre, evitar interrumpirlas mientras hablan, y abstenerse de entrar en discusiones, mostrando consideración por sus creencias.",
+          "capitulo": "III",
+          "pagina": 22,
+          "pagina_pdf": 70,
+          "entrada": "III-1.9",
+          "cita": 7
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 21",
+          "texto": "Es importante utilizar un lenguaje adecuado y no discriminatorio como: “viejo”, “anciano”; “persona de edad”, “adulto mayor”, “tercera edad”, “veteranos(as)”, “cucho”.",
+          "capitulo": "III",
+          "pagina": 21,
+          "pagina_pdf": 69,
+          "entrada": "III-1.9",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+          "texto": "en ningún momento es válido dirigirse a la ciudadanía con diminutivos o expresiones que puedan incomodarle o ser malinterpretadas como: “mamita, abuelita, hijita, papito, muñeca, princesa, mi amor”, etc.",
+          "capitulo": "II",
+          "pagina": 12,
+          "pagina_pdf": 36,
+          "entrada": "II-presencial-trato",
+          "cita": 7
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 21",
+          "texto": "Evitar el proteccionismo excesivo, las personas mayores no necesitan ser sobre atendidas, excepto para necesidades concretas o que ellas mismas nos pueden indicar.",
+          "capitulo": "III",
+          "pagina": 21,
+          "pagina_pdf": 69,
+          "entrada": "III-1.9",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -1.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-mayores-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "El Manual recomienda decir «adulto mayor» o «tercera edad» en vez de «persona mayor».",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es al revés: el Manual pide no usar «adulto mayor», «tercera edad» ni «anciano», y reemplazarlos por «persona mayor» o «población mayor».",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 21",
+          "texto": "Es importante utilizar un lenguaje adecuado y no discriminatorio como: “viejo”, “anciano”; “persona de edad”, “adulto mayor”, “tercera edad”, “veteranos(as)”, “cucho”.",
+          "capitulo": "III",
+          "pagina": 21,
+          "pagina_pdf": 69,
+          "entrada": "III-1.9",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 21",
+          "texto": "Estos pueden ser reemplazados por “persona mayor”, “población mayor”, “población longeva”, “hombres y mujeres mayores”.",
+          "capitulo": "III",
+          "pagina": 21,
+          "pagina_pdf": 69,
+          "entrada": "III-1.9",
+          "cita": 4
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "lenguaje_claro",
+      "curso": null,
+      "dificultad_b": 0.8,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-migrantes-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Llega una persona con acento de otro país y pregunta por un servicio. ¿Qué haces?",
+      "opciones": [
+        "La escuchas sin interrumpir y le preguntas qué necesita, sin dar por hecho de dónde es ni cuál es su situación.",
+        "Le das de una vez la información para población venezolana.",
+        "Le hablas más duro y despacio, para que te entienda mejor.",
+        "Le pides que vuelva con alguien que le ayude a explicar."
+      ],
+      "correcta": 0,
+      "explicacion": "El protocolo para población migrante pide escuchar sin interrumpir, no subir el tono de voz y no dar por hecho la nacionalidad, la condición ni la información que necesita la persona.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+          "texto": "Mantenga una actitud empática y profesional: escuche activamente sin interrumpir, evite subir el tono de voz o mostrar indiferencia y mantenga una postura corporal abierta y receptiva.",
+          "capitulo": "III",
+          "pagina": 20,
+          "pagina_pdf": 68,
+          "entrada": "III-1.8",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 20",
+          "texto": "No estereotipe ni dé por hecho la nacionalidad, condición o necesidad de información de la persona.",
+          "capitulo": "III",
+          "pagina": 20,
+          "pagina_pdf": 68,
+          "entrada": "III-1.8",
+          "cita": 4
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.5,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-victimas-01",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para entender bien la solicitud de una víctima del conflicto armado, conviene pedirle que cuente cómo vivió los hechos.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual pide no preguntar por la vivencia de los hechos victimizantes: hacerlo es una acción con daño.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 39",
+          "texto": "Evitar preguntar por la vivencia de los hechos victimizantes en el marco del conflicto armado interno; ello se constituye en una acción con daño.",
+          "capitulo": "III",
+          "pagina": 39,
+          "pagina_pdf": 87,
+          "entrada": "III-1.12",
+          "cita": 5
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": 0.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-etnicas-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Una persona que habla una lengua nativa quiere presentar una petición verbal en su idioma, y en el punto no hay intérprete. ¿Qué dice el Manual?",
+      "opciones": [
+        "Que debe volver con alguien que le traduzca al español.",
+        "Que las peticiones solo se reciben en español.",
+        "Que se deja constancia y se graba la solicitud, para traducirla y responderle después.",
+        "Que el servidor radica lo que alcance a entender."
+      ],
+      "correcta": 2,
+      "explicacion": "Quien habla una lengua nativa puede presentar peticiones verbales en su idioma, y la entidad debe garantizar la atención, la traducción y la respuesta. Si no hay intérprete, se deja constancia y se graba la solicitud.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 35",
+          "texto": "Según el Decreto 1166 de 2016, si una persona habla una lengua nativa o dialecto oficial, puede presentar peticiones verbales en su idioma. La entidad debe garantizar la atención, traducción y respuesta.",
+          "capitulo": "III",
+          "pagina": 35,
+          "pagina_pdf": 83,
+          "entrada": "III-1.11",
+          "cita": 6
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 35",
+          "texto": "Si no hay intérprete, se debe dejar constancia y grabar la solicitud para traducirla y responder posteriormente.",
+          "capitulo": "III",
+          "pagina": 35,
+          "pagina_pdf": 83,
+          "entrada": "III-1.11",
+          "cita": 7
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "gestion_peticiones",
+      "curso": null,
+      "dificultad_b": 0.7,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-etnicas-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Al registrar a una persona, puedes marcarla como parte de una comunidad étnica por sus rasgos físicos o su ropa, sin preguntarle.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual pide hacer la pregunta y no asumir la pertenencia étnica por los rasgos, el aspecto o la vestimenta: lo que prima es el autorreconocimiento.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 35",
+          "texto": "no omita hacer esta pregunta, ni asuma la pertenecía étnica de las personas en razón a sus rasgos físicos aspecto o vestimenta, recuerde que lo que prima es el auto reconocimiento.",
+          "capitulo": "III",
+          "pagina": 35,
+          "pagina_pdf": 83,
+          "entrada": "III-1.11",
+          "cita": 5
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "atencion_diferencial",
+      "curso": null,
+      "dificultad_b": -0.7,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-alterada-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Un ciudadano reclama, molesto, porque lo hicieron venir dos veces por el mismo trámite. ¿Qué le dices?",
+      "opciones": [
+        "«Eso no fue culpa mía, lo atendió otro compañero.»",
+        "«Gracias por compartirlo. Vamos a revisar juntos cómo podemos solucionarlo.»",
+        "«Usted debió leer bien los requisitos la primera vez.»",
+        "«Tranquilo, eso le pasa a mucha gente.»"
+      ],
+      "correcta": 1,
+      "explicacion": "Es una frase de contención del Manual. Las otras escalan el conflicto: justificar con excusas, discutir quién tiene la razón o decir «tranquilo».",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "“Gracias por compartirlo, vamos a revisar juntos cómo podemos solucionarlo”.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No justifique errores con excusas. En cambio, explique con claridad y transparencia.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7-contencion",
+          "cita": 5
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No entre en debates sobre quién tiene la razón.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7",
+          "cita": 6
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": -0.5,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-alterada-02",
+      "tipo": "opcion_multiple",
+      "enunciado": "Ya escuchaste a un ciudadano y le explicaste su caso, pero sigue gritando y la situación va subiendo. ¿Qué haces?",
+      "opciones": [
+        "Le respondes con el mismo tono, para que vea que no te dejas.",
+        "Sales del módulo y te le acercas para pedirle que se retire.",
+        "Le repites lo mismo, más despacio, hasta que lo acepte.",
+        "Le dices que necesitas ausentarte un momento y pides apoyo."
+      ],
+      "correcta": 3,
+      "explicacion": "Si la situación escala, el Manual pide indicar que necesita ausentarse un momento y solicitar apoyo, manteniendo una distancia segura y sin confrontar.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Si la situación escala, indique que necesita ausentarse un momento y solicite apoyo.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7-riesgo",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Mantenga una distancia segura, sin confrontar.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7-riesgo",
+          "cita": 1
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": 0.2,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-alterada-03",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si pides que te acompañe un compañero o alguien de seguridad, debes hacerlo sin alertar ni alterar más a la persona.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El Manual pide solicitar ese acompañamiento sin alertar o alterar más a la persona.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Solicite el acompañamiento de un compañero o personal de seguridad, sin alertar o alterar más a la persona.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7-riesgo",
+          "cita": 0
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": -0.3,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-alterada-04",
+      "tipo": "opcion_multiple",
+      "enunciado": "Una ciudadana te cuenta, muy molesta, todo lo que ha pasado con su trámite. ¿Qué frase le muestra que la estás escuchando?",
+      "opciones": [
+        "«Ajá, ajá…», mientras sigues mirando la pantalla.",
+        "«Vaya al grano, por favor, que hay fila.»",
+        "«Le estoy escuchando atentamente.»",
+        "«Ya sé lo que me va a decir.»"
+      ],
+      "correcta": 2,
+      "explicacion": "«Le estoy escuchando atentamente» es una de las frases de contención del Manual. Mostrar indiferencia o sacar conclusiones antes de que la persona termine aumenta la molestia.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 59",
+          "texto": "“Le estoy escuchando atentamente”",
+          "capitulo": "III",
+          "pagina": 59,
+          "pagina_pdf": 107,
+          "entrada": "III-2.7-contencion",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "Evite subir el tono de voz o mostrar indiferencia: mantenga una postura corporal abierta y receptiva",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7-contencion",
+          "cita": 4
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+          "texto": "Evitar sacar conclusiones precipitadas de lo que se cree va a decir el ciudadano o la ciudadana.",
+          "capitulo": "II",
+          "pagina": 11,
+          "pagina_pdf": 35,
+          "entrada": "II-presencial-trato",
+          "cita": 5
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "empatia",
+      "curso": null,
+      "dificultad_b": -0.9,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-alterada-05",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si un ciudadano alterado reclama algo que no es cierto, lo mejor es discutir hasta dejar claro quién tiene la razón.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual pide no entrar en debates sobre quién tiene la razón: eso escala el conflicto.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 60",
+          "texto": "No entre en debates sobre quién tiene la razón.",
+          "capitulo": "III",
+          "pagina": 60,
+          "pagina_pdf": 108,
+          "entrada": "III-2.7",
+          "cita": 6
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": -0.8,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-crisis-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Un ciudadano empieza a temblar y a respirar rápido en tu módulo, después de recibir una noticia muy dura. ¿Qué le dices, con voz baja y pausada?",
+      "opciones": [
+        "«Está seguro aquí. Respiremos juntos lentamente.»",
+        "«Respire, que no es para tanto.»",
+        "«Si no se calma, tengo que llamar al siguiente turno.»",
+        "«Mejor vuelva otro día, cuando esté más tranquilo.»"
+      ],
+      "correcta": 0,
+      "explicacion": "En una crisis emocional el Manual pide usar un tono de voz bajo y pausado y decir frases de confianza, como «Está seguro/a aquí. Respiremos juntos lentamente».",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Use un tono de voz bajo y pausado y exprésele frases de confianza, por ejemplo: “Está seguro/a aquí. Respiremos juntos lentamente...”",
+          "capitulo": "III",
+          "pagina": 56,
+          "pagina_pdf": 104,
+          "entrada": "III-2.5",
+          "cita": 2
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "empatia",
+      "curso": null,
+      "dificultad_b": -0.8,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-sobrecarga-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Llevas horas atendiendo y, después de una atención difícil, notas que estás tenso. Según el Manual, ¿qué te dices para reconocer la emoción?",
+      "opciones": [
+        "«Aquí no pasa nada, no siento nada.»",
+        "«Me siento tenso, pero puedo manejar esta situación.»",
+        "«Ese ciudadano me arruinó el día.»",
+        "«Ya no aguanto más, no sirvo para esto.»"
+      ],
+      "correcta": 1,
+      "explicacion": "El protocolo de sobrecarga emocional pide reconocer la emoción, por ejemplo: «me siento tenso/a, pero puedo manejar esta situación». Después se retoma la atención con actitud neutral y voz calmada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 57",
+          "texto": "Reconozca la emoción, por ejemplo: “me siento tenso/a, pero puedo manejar esta situación”.",
+          "capitulo": "III",
+          "pagina": 57,
+          "pagina_pdf": 105,
+          "entrada": "III-2.6",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 57",
+          "texto": "Retome la atención con actitud neutral y voz calmada.",
+          "capitulo": "III",
+          "pagina": 57,
+          "pagina_pdf": 105,
+          "entrada": "III-2.6",
+          "cita": 4
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "autocuidado",
+      "curso": null,
+      "dificultad_b": -0.5,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-sobrecarga-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para que un ciudadano molesto se sienta comprendido, puedes darle la razón diciéndole que en la entidad «nada funciona».",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El Manual pide validar la molestia sin desautorizar a la entidad, y nunca culpar al sistema, al equipo o a los superiores frente a la ciudadanía.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 58",
+          "texto": "Valide la molestia o inconformidad de la persona sin desautorizar la institución o la entidad.",
+          "capitulo": "III",
+          "pagina": 58,
+          "pagina_pdf": 106,
+          "entrada": "III-2.6-pautas",
+          "cita": 3
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 58",
+          "texto": "Nunca culpe al sistema, al equipo de trabajo o superiores frente a la ciudadanía.",
+          "capitulo": "III",
+          "pagina": 58,
+          "pagina_pdf": 106,
+          "entrada": "III-2.6-pautas",
+          "cita": 0
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": 0.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-congestion-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "La sala está llena y la espera va a ser larga. ¿Qué anuncias a las personas que esperan?",
+      "opciones": [
+        "«Hoy está imposible. No sabemos a qué hora los vamos a atender.»",
+        "«El sistema es lento y no hay personal: eso no es culpa nuestra.»",
+        "No anuncias nada, para no generar más molestia.",
+        "«Les informamos que por alta demanda el tiempo de espera puede ser mayor al habitual. Agradecemos su comprensión. Si desea, puede consultar otras alternativas de atención.»"
+      ],
+      "correcta": 3,
+      "explicacion": "En una congestión el Manual pide anunciar de manera empática lo que está pasando, con esa frase, y ofrecer alternativas. Y nunca se culpa al sistema ni al equipo frente a la ciudadanía.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Anuncie de manera empática lo que está pasando:",
+          "capitulo": "III",
+          "pagina": 56,
+          "pagina_pdf": 104,
+          "entrada": "III-2.4",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "“Les informamos que por alta demanda el tiempo de espera puede ser mayor al habitual. Agradecemos su comprensión. Si desea, puede consultar otras alternativas de atención”.",
+          "capitulo": "III",
+          "pagina": 56,
+          "pagina_pdf": 104,
+          "entrada": "III-2.4",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 58",
+          "texto": "Nunca culpe al sistema, al equipo de trabajo o superiores frente a la ciudadanía.",
+          "capitulo": "III",
+          "pagina": 58,
+          "pagina_pdf": 106,
+          "entrada": "III-2.6-pautas",
+          "cita": 0
+        }
+      ],
+      "grupo": "tecnica",
+      "habilidad": "protocolos_atencion",
+      "curso": null,
+      "dificultad_b": -0.9,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-congestion-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si en una sala congestionada notas señales de descontento o agitación, debes avisar al líder o coordinador del punto para que pida apoyo de seguridad.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Así lo pide el protocolo de congestión, para garantizar un ambiente seguro.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 56",
+          "texto": "Si identifica señales de descontento o agitación en el público, poner en conocimiento al líder o coordinador del punto para que este solicite el apoyo de seguridad, para garantizar un ambiente seguro.",
+          "capitulo": "III",
+          "pagina": 56,
+          "pagina_pdf": 104,
+          "entrada": "III-2.4",
+          "cita": 6
+        }
+      ],
+      "grupo": "socioemocional",
+      "habilidad": "manejo_conflicto",
+      "curso": null,
+      "dificultad_b": -0.2,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-estrategica-01",
+      "tipo": "opcion_multiple",
+      "enunciado": "Tu punto de atención empezó a usar un sistema nuevo y a varias personas del equipo les está costando. ¿Qué actitud corresponde a la competencia «Adaptación al cambio»?",
+      "opciones": [
+        "Seguir trabajando como antes hasta que el sistema nuevo falle.",
+        "Quejarse con la ciudadanía de que el sistema nuevo es peor.",
+        "Enfrentar la situación nueva con flexibilidad y buscar cómo sacarle provecho al cambio.",
+        "Esperar a que otra persona aprenda a usarlo y preguntarle todo después."
+      ],
+      "correcta": 2,
+      "explicacion": "El Manual define la adaptación al cambio como enfrentar con flexibilidad las situaciones nuevas, con un manejo positivo y constructivo de los cambios.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Adaptación al cambio: Enfrentar con flexibilidad las situaciones nuevas asumiendo un manejo positivo y constructivo de los cambios.",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-adaptacion-cambio",
+          "cita": 0
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "adaptacion_aprendizaje",
+      "curso": null,
+      "dificultad_b": -0.6,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-estrategica-02",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el Manual, la competencia «Trabajo en equipo» es trabajar con otras personas de forma integrada y armónica para lograr metas comunes de la entidad.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Esa es la definición del Manual: trabajar con otros de forma integrada y armónica para lograr metas institucionales comunes.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Trabajo en equipo: Trabajar con otros de forma integrada y armónica para la consecución de metas institucionales comunes.",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-trabajo-equipo",
+          "cita": 0
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "trabajo_equipo",
+      "curso": null,
+      "dificultad_b": -1.0,
+      "estado": "aprobada"
+    },
+    {
+      "id": "m-estrategica-03",
+      "tipo": "opcion_multiple",
+      "enunciado": "Según el Manual, ¿qué es la competencia «Aprendizaje continuo»?",
+      "opciones": [
+        "Identificar, incorporar y aplicar conocimientos nuevos sobre normas, tecnologías y métodos de trabajo, para mantener al día tu forma de trabajar.",
+        "Asistir a todas las capacitaciones, aunque no se apliquen en el puesto.",
+        "Aprender de memoria el Manual completo.",
+        "Trabajar con otras personas de forma integrada para lograr metas comunes."
+      ],
+      "correcta": 0,
+      "explicacion": "El aprendizaje continuo es identificar, incorporar y aplicar conocimientos nuevos sobre regulaciones, tecnologías, métodos y programas de trabajo. La última opción es la definición de «Trabajo en equipo».",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 6",
+          "texto": "Aprendizaje continuo: Identificar, incorporar y aplicar nuevos conocimientos sobre regulaciones vigentes, tecnologías disponibles,",
+          "capitulo": "I",
+          "pagina": 6,
+          "pagina_pdf": 6,
+          "entrada": "I-competencia-aprendizaje-continuo",
+          "cita": 0
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 7",
+          "texto": "métodos y programas de trabajo, para mantener actualizada la efectividad de sus prácticas laborales y su visión del contexto.",
+          "capitulo": "I",
+          "pagina": 7,
+          "pagina_pdf": 7,
+          "entrada": "I-competencia-aprendizaje-continuo",
+          "cita": 1
+        }
+      ],
+      "grupo": "estrategica",
+      "habilidad": "adaptacion_aprendizaje",
+      "curso": null,
+      "dificultad_b": -0.2,
+      "estado": "aprobada"
+    }
+  ]
+}

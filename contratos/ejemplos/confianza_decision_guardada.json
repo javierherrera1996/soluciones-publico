@@ -1,0 +1,10 @@
+{
+  "ronda": "base",
+  "juego": "bienes_publicos",
+  "decision": {
+    "aporta": 6
+  },
+  "decidido": "2026-12-13T15:20:00Z",
+  "resultado_desde": "2026-12-14",
+  "resultado": null
+}

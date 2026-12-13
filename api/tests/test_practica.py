@@ -16,6 +16,7 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 from uuid import UUID
 
@@ -28,6 +29,7 @@ from sqlalchemy.dialects import postgresql
 from app.auth import usuario_actual
 from app.esquemas import Perfil
 from app.main import app
+from app.motor.servicio import motor_practica
 from app.practica.repositorio import FilaJuego, RepositorioPractica, repositorio_practica
 from app.routers.practica import fecha_de_hoy
 
@@ -206,6 +208,7 @@ def cliente(repo, ctx) -> TestClient:
     app.dependency_overrides[usuario_actual] = lambda: ctx.perfil
     app.dependency_overrides[repositorio_practica] = lambda: repo
     app.dependency_overrides[fecha_de_hoy] = lambda: ctx.hoy
+    app.dependency_overrides[motor_practica] = lambda: SimpleNamespace(autoevaluacion=lambda *_: None)  # test_motor_*
     yield TestClient(app)
     app.dependency_overrides.clear()
 

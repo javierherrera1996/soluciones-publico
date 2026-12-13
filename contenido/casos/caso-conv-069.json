@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-069",
+  "titulo": "¿Qué es el plan de desarrollo local?",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "confundido",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.3,
+  "enunciado": "Buenas tardes. Vine porque me dijeron que hay un plan para mi localidad y que uno puede opinar, pero la verdad no entiendo nada de eso. No sé ni por dónde empezar.",
+  "respuesta_modelo": "Buenas tardes. Entiendo que se sienta confundido: esos temas son nuevos para mucha gente. El plan de desarrollo local es la lista de obras y proyectos que se harán en su localidad. Pase a la ventanilla 4 con este formulario de opinión. Allí lo llenamos juntos hoy. Le llega la confirmación a su correo antes del viernes. ¿Le explico algo más?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 35",
+      "texto": "Atender a las personas sin prejuicios o estigmas por su cultura, origen o raza.",
+      "capitulo": "III",
+      "pagina": 35,
+      "pagina_pdf": 83,
+      "entrada": "III-1.11",
+      "cita": 1
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 11",
+      "texto": "No distraerse mientras presta servicio a la ciudadanía, especialmente no contestar o chatear en el celular, ni usar audífonos.",
+      "capitulo": "II",
+      "pagina": 11,
+      "pagina_pdf": 35,
+      "entrada": "II-presencial-trato",
+      "cita": 2
+    }
+  ],
+  "orden": 8
+}

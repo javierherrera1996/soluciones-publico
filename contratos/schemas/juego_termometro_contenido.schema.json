@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_termometro_contenido.schema.json",
+  "title": "Ítem del Termómetro del ciudadano con la retroalimentación (contenido/juegos/termometro.json y tabla juegos_items)",
+  "description": "Conversación con opciones de hasta 7 nodos. El ánimo va de 0 (furioso) a 100 (tranquilo) y cambia con cada respuesta. Cada decisión alimenta la habilidad de su nodo: acierta si elige la opción que más sube el ánimo.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^term-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "canal": {
+      "enum": [
+        "ventanilla",
+        "telefono",
+        "digital"
+      ]
+    },
+    "perfil": {
+      "type": "object",
+      "properties": {
+        "animo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "prisa": {
+          "enum": [
+            "baja",
+            "media",
+            "alta"
+          ]
+        },
+        "conocimiento_tramite": {
+          "enum": [
+            "bajo",
+            "medio",
+            "alto"
+          ]
+        }
+      },
+      "required": [
+        "animo"
+      ],
+      "additionalProperties": false
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocolos_atencion",
+          "atencion_diferencial",
+          "gestion_peticiones",
+          "lenguaje_claro",
+          "empatia",
+          "manejo_conflicto",
+          "autocuidado",
+          "orientacion_ciudadania",
+          "trabajo_equipo",
+          "adaptacion_aprendizaje"
+        ],
+        "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "animo_inicial": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "meta": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Ánimo con el que se gana."
+    },
+    "inicio": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "nodos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "ciudadano": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "Lo que dice el ciudadano en este turno, máximo 40 palabras."
+          },
+          "fin": {
+            "type": "boolean"
+          },
+          "habilidad": {
+            "oneOf": [
+              {
+                "enum": [
+                  "protocolos_atencion",
+                  "atencion_diferencial",
+                  "gestion_peticiones",
+                  "lenguaje_claro",
+                  "empatia",
+                  "manejo_conflicto",
+                  "autocuidado",
+                  "orientacion_ciudadania",
+                  "trabajo_equipo",
+                  "adaptacion_aprendizaje"
+                ],
+                "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "La habilidad que entrena la decisión de este turno; null en los finales."
+          },
+          "opciones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 40
+                },
+                "texto": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "description": "Lo que responde el servidor."
+                },
+                "efecto": {
+                  "type": "integer",
+                  "minimum": -40,
+                  "maximum": 40,
+                  "description": "Cuánto sube o baja el ánimo (0 a 100)."
+                },
+                "va_a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 40
+                },
+                "retro": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "description": "Por qué sube o baja, en una frase."
+                },
+                "fuente": {
+                  "$ref": "fuente.schema.json"
+                }
+              },
+              "required": [
+                "id",
+                "texto",
+                "efecto",
+                "va_a",
+                "retro",
+                "fuente"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "id",
+          "ciudadano",
+          "fin",
+          "habilidad",
+          "opciones"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 7
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "dificultad_b": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3,
+      "description": "Dificultad inicial (Elo). Regla de GENERAR_CASOS.md §3."
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "aprobado",
+        "descartado"
+      ],
+      "description": "Al usuario solo llegan los aprobados."
+    },
+    "ficticio": {
+      "const": true,
+      "description": "Todo caso es inventado y la app lo dice en pantalla."
+    },
+    "semilla_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 40,
+      "description": "Semilla de docs/contexto/juegos/semillas_casos.jsonl."
+    },
+    "modelo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80,
+      "description": "Modelo que lo generó, o «escrito a mano»."
+    }
+  },
+  "required": [
+    "id",
+    "titulo",
+    "canal",
+    "perfil",
+    "habilidades",
+    "animo_inicial",
+    "meta",
+    "inicio",
+    "nodos",
+    "fuentes",
+    "dificultad_b",
+    "estado",
+    "ficticio"
+  ],
+  "additionalProperties": false
+}

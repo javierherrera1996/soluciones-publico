@@ -1,0 +1,122 @@
+{
+  "generado": "2026-12-12",
+  "parametros": {
+    "aprendices": 20,
+    "sesiones": 6,
+    "retos_por_sesion": 5,
+    "habilidades": 10,
+    "retos_por_habilidad": 24,
+    "semilla": 2026
+  },
+  "umbral": 0.95,
+  "estrategias": {
+    "adaptativo": {
+      "nombre": "Motor adaptativo",
+      "sesiones_hasta_dominar": {
+        "mediana": null,
+        "promedio": null,
+        "dominaron_pct": 0.0
+      },
+      "error_bkt_final": 0.306,
+      "curva": [
+        {
+          "sesion": 0,
+          "dominio_real": 0.28,
+          "dominio_estimado": 0.3,
+          "error_bkt": 0.412
+        },
+        {
+          "sesion": 1,
+          "dominio_real": 0.33,
+          "dominio_estimado": 0.352,
+          "error_bkt": 0.388
+        },
+        {
+          "sesion": 2,
+          "dominio_real": 0.395,
+          "dominio_estimado": 0.388,
+          "error_bkt": 0.373
+        },
+        {
+          "sesion": 3,
+          "dominio_real": 0.435,
+          "dominio_estimado": 0.431,
+          "error_bkt": 0.345
+        },
+        {
+          "sesion": 4,
+          "dominio_real": 0.47,
+          "dominio_estimado": 0.474,
+          "error_bkt": 0.345
+        },
+        {
+          "sesion": 5,
+          "dominio_real": 0.505,
+          "dominio_estimado": 0.519,
+          "error_bkt": 0.328
+        },
+        {
+          "sesion": 6,
+          "dominio_real": 0.57,
+          "dominio_estimado": 0.562,
+          "error_bkt": 0.306
+        }
+      ]
+    },
+    "orden_fijo": {
+      "nombre": "Orden fijo",
+      "sesiones_hasta_dominar": {
+        "mediana": null,
+        "promedio": 3.0,
+        "dominaron_pct": 5.0
+      },
+      "error_bkt_final": 0.271,
+      "curva": [
+        {
+          "sesion": 0,
+          "dominio_real": 0.28,
+          "dominio_estimado": 0.3,
+          "error_bkt": 0.412
+        },
+        {
+          "sesion": 1,
+          "dominio_real": 0.36,
+          "dominio_estimado": 0.358,
+          "error_bkt": 0.395
+        },
+        {
+          "sesion": 2,
+          "dominio_real": 0.425,
+          "dominio_estimado": 0.405,
+          "error_bkt": 0.356
+        },
+        {
+          "sesion": 3,
+          "dominio_real": 0.48,
+          "dominio_estimado": 0.447,
+          "error_bkt": 0.306
+        },
+        {
+          "sesion": 4,
+          "dominio_real": 0.53,
+          "dominio_estimado": 0.501,
+          "error_bkt": 0.281
+        },
+        {
+          "sesion": 5,
+          "dominio_real": 0.555,
+          "dominio_estimado": 0.553,
+          "error_bkt": 0.285
+        },
+        {
+          "sesion": 6,
+          "dominio_real": 0.595,
+          "dominio_estimado": 0.583,
+          "error_bkt": 0.271
+        }
+      ]
+    }
+  },
+  "conclusion": "Con estas sesiones, la mitad de los aprendices no alcanza a dominar todas las habilidades.",
+  "sintetico": true
+}

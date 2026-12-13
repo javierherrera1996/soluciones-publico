@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/traducelo_frase.schema.json",
+  "title": "Respuesta de GET /v1/traducelo/siguiente: la frase difícil, sin la versión clara",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^tc-[a-z0-9-]+$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contexto": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frase_funcionario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tiempo_s": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 120
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "El momento de la sesión del día que abrió el juego, o null si se abrió suelto."
+    }
+  },
+  "required": [
+    "id",
+    "titulo",
+    "contexto",
+    "frase_funcionario",
+    "tiempo_s",
+    "habilidades",
+    "momento"
+  ],
+  "additionalProperties": false
+}

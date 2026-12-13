@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/aprendizaje_simulacion.schema.json",
+  "title": "contenido/simulacion/resultado.json: motor adaptativo contra orden fijo",
+  "description": "Lo escribe api/scripts/simular_aprendices.py (HAC-43). dominio_real es la fracción de habilidades que el aprendiz de verdad sabe; dominio_estimado, el P(L) promedio del BKT.",
+  "type": "object",
+  "properties": {
+    "generado": {
+      "type": "string",
+      "format": "date"
+    },
+    "parametros": {
+      "type": "object",
+      "properties": {
+        "aprendices": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sesiones": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retos_por_sesion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "habilidades": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retos_por_habilidad": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "semilla": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "aprendices",
+        "sesiones",
+        "retos_por_sesion",
+        "habilidades",
+        "retos_por_habilidad",
+        "semilla"
+      ],
+      "additionalProperties": false
+    },
+    "umbral": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "estrategias": {
+      "type": "object",
+      "properties": {
+        "adaptativo": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sesiones_hasta_dominar": {
+              "type": "object",
+              "properties": {
+                "mediana": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "promedio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "dominaron_pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "mediana",
+                "promedio",
+                "dominaron_pct"
+              ],
+              "additionalProperties": false
+            },
+            "error_bkt_final": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "curva": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "sesion": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "dominio_real": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "dominio_estimado": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "error_bkt": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "sesion",
+                  "dominio_real",
+                  "dominio_estimado",
+                  "error_bkt"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "nombre",
+            "sesiones_hasta_dominar",
+            "error_bkt_final",
+            "curva"
+          ],
+          "additionalProperties": false
+        },
+        "orden_fijo": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sesiones_hasta_dominar": {
+              "type": "object",
+              "properties": {
+                "mediana": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "promedio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "dominaron_pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "mediana",
+                "promedio",
+                "dominaron_pct"
+              ],
+              "additionalProperties": false
+            },
+            "error_bkt_final": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "curva": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "sesion": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "dominio_real": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "dominio_estimado": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "error_bkt": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "sesion",
+                  "dominio_real",
+                  "dominio_estimado",
+                  "error_bkt"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "nombre",
+            "sesiones_hasta_dominar",
+            "error_bkt_final",
+            "curva"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "adaptativo",
+        "orden_fijo"
+      ],
+      "additionalProperties": false
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sintetico": {
+      "const": true
+    }
+  },
+  "required": [
+    "generado",
+    "parametros",
+    "umbral",
+    "estrategias",
+    "conclusion",
+    "sintetico"
+  ],
+  "additionalProperties": false
+}

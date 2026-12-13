@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-144",
+  "titulo": "El certificado del conjunto",
+  "habilidades": [
+    "gestion_peticiones",
+    "lenguaje_claro"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "preocupado",
+    "prisa": "media",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.2,
+  "enunciado": "Buenas tardes. Necesito un papel que diga que mi conjunto está legalmente constituido como propiedad horizontal, porque me lo piden para un trámite. Me dijeron que lo pidiera aquí, ¿me lo pueden dar?",
+  "respuesta_modelo": "Entiendo su preocupación: usted necesita ese papel para su trámite y no quiere perder el viaje. Aquí no lo expedimos; le corresponde a otra entidad. Hoy mismo le paso su solicitud a esa entidad y le entrego este comprobante de traslado. Le llega la respuesta a su correo antes del viernes. Si prefiere ir en persona, le anoto su dirección y su horario de atención.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 7",
+      "texto": "Analizar si la solicitud compete a la entidad; de lo contrario, remitirla a la entidad encargada e informar de ello a la ciudadana o ciudadano.",
+      "capitulo": "II",
+      "pagina": 7,
+      "pagina_pdf": 31,
+      "entrada": "II-no-competencia",
+      "cita": 0
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+      "texto": "Si la entidad con la que se comunicó la persona no es la competente para resolver la solicitud, explicar por qué debe comunicarse con otra entidad, e informar los datos de contacto y el horario de atención.",
+      "capitulo": "II",
+      "pagina": 18,
+      "pagina_pdf": 42,
+      "entrada": "II-no-competencia",
+      "cita": 2
+    }
+  ],
+  "orden": 13
+}

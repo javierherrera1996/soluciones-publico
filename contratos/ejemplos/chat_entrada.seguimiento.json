@@ -1,0 +1,16 @@
+{
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "texto": "¿Qué hago si llega una persona sorda y no hay intérprete?"
+    },
+    {
+      "rol": "asistente",
+      "texto": "Lo primero es que la persona no se quede esperando sin respuesta.\n1. Verifica si hay intérprete de lengua de señas virtual o presencial.\n2. Mientras tanto, comunícate por escrito, en papel o en el celular."
+    },
+    {
+      "rol": "usuario",
+      "texto": "¿Y si tampoco hay intérprete virtual?"
+    }
+  ]
+}

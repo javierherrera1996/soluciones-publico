@@ -1,0 +1,112 @@
+{
+  "frase_id": "tc-034",
+  "momento": "calentamiento",
+  "fuera_de_tiempo": false,
+  "criterios": [
+    {
+      "id": "claridad",
+      "nombre": "Claridad",
+      "puntaje": 1,
+      "lecturas": [
+        1,
+        1,
+        1
+      ],
+      "incierto": false,
+      "evidencia": "llene el formulario y llévelo a la ventanilla 4",
+      "retroalimentacion": "Cambiaste «allegar el formulario diligenciado» por palabras de todos los días.",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+        "texto": "Usar un tono cercano. El lenguaje claro también tiene que ver con el tono con el que nos comunicamos, por ejemplo, ¿estoy entregando información de manera cordial o estoy dando órdenes?, ¿utilizo un tono cálido o autoritario?",
+        "capitulo": "I",
+        "pagina": 18,
+        "pagina_pdf": 18,
+        "entrada": "I-lenguaje-claro-redaccion",
+        "cita": 2
+      }
+    },
+    {
+      "id": "brevedad",
+      "nombre": "Brevedad",
+      "puntaje": 1,
+      "lecturas": [
+        1,
+        0.75,
+        1
+      ],
+      "incierto": false,
+      "evidencia": "Recibimos su queja.",
+      "retroalimentacion": "Tres frases cortas, sin oraciones de más.",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+        "texto": "evitar las oraciones subordinadas, es decir, aquellas que dependen de una principal y que pueden desconcentrar la información principal",
+        "capitulo": "I",
+        "pagina": 17,
+        "pagina_pdf": 17,
+        "entrada": "I-lenguaje-claro-redaccion",
+        "cita": 1
+      }
+    },
+    {
+      "id": "datos",
+      "nombre": "Sin perder datos",
+      "puntaje": 0.75,
+      "lecturas": [
+        0.75,
+        0.75,
+        0.5
+      ],
+      "incierto": false,
+      "evidencia": "",
+      "retroalimentacion": "Conservaste la ventanilla y la fecha, pero no dijiste de qué era la queja (presunta negligencia).",
+      "cita": {
+        "tipo": "manual",
+        "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+        "texto": "Priorizar los mensajes más importantes, es decir, qué es aquello que es indispensable y que responde efectivamente a las necesidades de información ciudadana.",
+        "capitulo": "I",
+        "pagina": 17,
+        "pagina_pdf": 17,
+        "entrada": "I-lenguaje-claro-indicaciones",
+        "cita": 2
+      }
+    }
+  ],
+  "comentario": "Muy clara y corta. Revisa siempre que no se te quede ningún dato de la frase original.",
+  "intento_manipulacion": false,
+  "aciertos": 3,
+  "total": 3,
+  "habilidades": [
+    {
+      "id": "lenguaje_claro",
+      "antes": 0.3,
+      "despues": 0.7781
+    }
+  ],
+  "version_clara": "Recibimos su queja porque un funcionario no atendió su solicitud. Gracias por avisarnos. Para seguir con ella, llene el formulario y llévelo a la ventanilla 4 antes del 15 de marzo. Si no lo lleva, tendremos que cerrar su queja.",
+  "datos_obligatorios": [
+    "Queja por presunta negligencia",
+    "Formulario diligenciado",
+    "Ventanilla 4",
+    "Antes del 15 de marzo"
+  ],
+  "problemas": [
+    "jerga",
+    "voz_pasiva",
+    "tono_distante",
+    "frase_larga"
+  ],
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+      "texto": "Usar un tono cercano. El lenguaje claro también tiene que ver con el tono con el que nos comunicamos, por ejemplo, ¿estoy entregando información de manera cordial o estoy dando órdenes?, ¿utilizo un tono cálido o autoritario?",
+      "capitulo": "I",
+      "pagina": 18,
+      "pagina_pdf": 18,
+      "entrada": "I-lenguaje-claro-redaccion",
+      "cita": 2
+    }
+  ]
+}

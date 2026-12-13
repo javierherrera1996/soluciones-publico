@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_consentimiento.schema.json",
+  "title": "POST /v1/confianza/consentimiento: acepto el texto",
+  "description": "Responde confianza_estado. Una versión que no es la vigente da VALIDACION.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "La versión del texto que se leyó (consentimiento.texto.version)."
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false
+}

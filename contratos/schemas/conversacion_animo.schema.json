@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_animo.schema.json",
+  "title": "Ánimo del ciudadano simulado: el termómetro de la pantalla",
+  "type": "object",
+  "properties": {
+    "valor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "0 es furioso y 100 contento."
+    },
+    "nivel": {
+      "enum": [
+        "furioso",
+        "molesto",
+        "inquieto",
+        "tranquilo",
+        "contento"
+      ]
+    }
+  },
+  "required": [
+    "valor",
+    "nivel"
+  ],
+  "additionalProperties": false
+}

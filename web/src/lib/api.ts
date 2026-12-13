@@ -29,6 +29,12 @@ const PREDETERMINADOS: Record<CodigoError, { estado: number; mensaje: string; re
   LIMITE: { estado: 429, mensaje: "Vas muy rápido. Espera un momento e intenta de nuevo.", reintentable: true },
   LLM_NO_DISPONIBLE: { estado: 503, mensaje: "El ciudadano no respondió a tiempo. Intenta de nuevo.", reintentable: true },
   SALIDA_INVALIDA: { estado: 502, mensaje: "No pudimos calificar esta respuesta. Intenta de nuevo.", reintentable: true },
+  // Un servicio del que depende la ruta no está configurado o no responde (p. ej. la IA sin ANTHROPIC_API_KEY).
+  NO_DISPONIBLE: {
+    estado: 503,
+    mensaje: "El servicio no está disponible en este momento. Intenta en un momento.",
+    reintentable: true,
+  },
 };
 
 const CODIGOS = Object.keys(PREDETERMINADOS) as CodigoError[];

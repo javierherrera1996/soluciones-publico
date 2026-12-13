@@ -28,13 +28,15 @@ def _alembic(*args: str) -> str:
     return r.stdout
 
 
-def test_una_sola_cadena_y_0005_es_la_cabeza():
+def test_una_sola_cadena_y_0014_es_la_cabeza():
     from alembic.config import Config as ConfigAlembic
     from alembic.script import ScriptDirectory
 
     guion = ScriptDirectory.from_config(ConfigAlembic(str(API / "alembic.ini")))
-    assert guion.get_heads() == ["0005"]
-    assert [r.revision for r in guion.walk_revisions()] == ["0005", "0004", "0003", "0002", "0001"]
+    assert guion.get_heads() == ["0014"]
+    assert [r.revision for r in guion.walk_revisions()] == [
+        "0014", "0011", "0013", "0009", "0012", "0008", "0007", "0006", "0005", "0004", "0003", "0002", "0001",
+    ]
 
 
 @pytest.fixture(scope="module")
@@ -52,13 +54,23 @@ def _bloques_do(texto: str) -> list[str]:
 
 
 def _tablas_creadas(texto: str) -> dict[str, str]:
-    return dict(re.findall(r"^create table public\.(\w+) \(\n(.*?)\n\);", texto, flags=re.S | re.M))
+    """Cuerpo de cada `create table`, más las columnas que agregan después los `alter table ... add column`."""
+    tablas = dict(re.findall(r"^create table public\.(\w+) \(\n(.*?)\n\);", texto, flags=re.S | re.M))
+    for tabla, columna in re.findall(r"^alter table public\.(\w+) add column (.+?);$", texto, flags=re.M):
+        tablas[tabla] += "\n  " + columna + ","
+    # Una columna que se agrega sin `not null`, se llena y luego se vuelve obligatoria (0007, habilidades.dimension).
+    for tabla, columna in re.findall(r"^alter table public\.(\w+) alter column (\w+) set not null;+$", texto, flags=re.M):
+        tablas[tabla] += f"\n  {columna} not null,"
+    return tablas
 
 
 def test_genera_todas_las_migraciones_en_una_transaccion(sql):
     assert sql.startswith("BEGIN;")
     assert "-- Running upgrade  -> 0001" in sql
-    for anterior, siguiente in (("0001", "0002"), ("0002", "0003"), ("0003", "0004"), ("0004", "0005")):
+    pares = (("0001", "0002"), ("0002", "0003"), ("0003", "0004"), ("0004", "0005"), ("0005", "0006"),
+             ("0006", "0007"), ("0007", "0008"), ("0008", "0012"), ("0012", "0009"), ("0009", "0013"),
+             ("0013", "0011"), ("0011", "0014"))
+    for anterior, siguiente in pares:
         assert f"-- Running upgrade {anterior} -> {siguiente}" in sql
     assert sql.count("BEGIN;") == 1
     assert sql.rstrip().endswith("COMMIT;")
@@ -266,3 +278,112 @@ def test_bajada_de_0005_borra_sus_tablas_en_orden():
     bajada = _alembic("downgrade", "0005:0004", "--sql")
     borradas = re.findall(r"^drop table public\.(\w+);", bajada, flags=re.M)
     assert borradas == list(reversed(TABLAS_SPRINT_3))
+
+
+def test_0006_agrega_la_imagen_opcional_a_preguntas(sql, sql_bajada):
+    assert "alter table public.preguntas add column imagen jsonb;" in sql
+    assert "preguntas_imagen_check" in sql
+    assert "alter table public.preguntas drop column imagen;" in sql_bajada
+
+
+def test_0007_da_dimension_a_las_diez_habilidades(sql, sql_bajada):
+    assert "alter table public.habilidades add column dimension text;" in sql
+    for habilidad, dimension in (("empatia", "socioemocional"), ("lenguaje_claro", "tecnica")):
+        assert f"update public.habilidades set dimension = '{dimension}' where id = '{habilidad}';" in sql
+    for nueva in ("protocolos_atencion", "atencion_diferencial", "autocuidado", "orientacion_ciudadania",
+                  "trabajo_equipo", "adaptacion_aprendizaje"):
+        assert f"('{nueva}', " in sql
+    assert "habilidades_dimension_check" in sql
+    assert "alter table public.habilidades drop column dimension;" in sql_bajada
+
+
+def test_0008_crea_los_juegos_de_confianza_y_el_pop_up(sql, sql_bajada):
+    tablas = _tablas_creadas(sql)
+    decisiones = tablas["decisiones_confianza"]
+    assert "ronda text not null check (ronda in ('base','semana4','semana8'))" in decisiones
+    assert "juego text not null check (juego in ('dictador','ultimatum','confianza','bienes_publicos'))" in decisiones
+    assert "constraint decisiones_confianza_servidor_id_ronda_juego_key unique (servidor_id, ronda, juego)" in decisiones
+    assert "origen text not null check (origen in ('popup_random','boton_normal'))" in tablas["inicios_practica"]
+    servidores = tablas["servidores"]
+    assert "pop_up_asignado boolean" in servidores and "sintetico boolean not null default false" in servidores
+    for tabla in ("consentimientos_confianza", "decisiones_confianza", "resultados_confianza", "inicios_practica"):
+        assert f"drop table public.{tabla}" in sql_bajada
+    assert "alter table public.servidores drop column pop_up_asignado;" in sql_bajada
+
+
+def test_0009_deriva_el_grupo_y_crea_la_sesion_diaria(sql, sql_bajada):
+    """El grupo de una pregunta sale de su habilidad (disparadores), una aprobada lleva habilidad, y el plan del día
+    y LinUCB tienen sus tablas, con RLS."""
+    assert "preguntas_aprobada_con_habilidad_check check (estado <> 'aprobada' or habilidad_id is not null)" in sql
+    assert "update public.preguntas set estado = 'borrador' where estado = 'aprobada' and habilidad_id is null;" in sql
+    assert "create trigger preguntas_grupo_de_la_habilidad before insert or update of habilidad_id, grupo" in sql
+    assert "create trigger habilidades_dimension_a_preguntas after update of dimension" in sql
+    assert "language plpgsql set search_path = public" in sql
+    bloque = next(b for b in _bloques_do(sql) if "grupo_de_la_habilidad" in b)
+    assert "revoke execute on function %s from anon" in bloque
+    tablas = _tablas_creadas(sql)
+    plan = tablas["planes_sesion"]
+    assert "constraint planes_sesion_servidor_id_fecha_momento_key unique (servidor_id, fecha, momento)" in plan
+    assert "momento text not null check (momento in ('calentamiento','reto','bonus'))" in plan
+    assert "habilidad_id text not null references public.habilidades(id)" in plan
+    assert "primary key (momento, juego)" in tablas["linucb_brazos"]
+    for tabla in ("planes_sesion", "linucb_brazos"):
+        assert f"alter table public.{tabla} enable row level security" in sql
+        assert f"drop table public.{tabla}" in sql_bajada
+    assert "drop function public.grupo_de_la_habilidad();" in sql_bajada
+    assert "alter table public.preguntas drop constraint preguntas_aprobada_con_habilidad_check;" in sql_bajada
+def test_0012_crea_las_tablas_de_los_juegos_con_ia(sql, sql_bajada):
+    tablas = _tablas_creadas(sql)
+    assert "fuentes jsonb" in tablas["casos"]
+    conversaciones = tablas["conversaciones"]
+    assert "momento text check (momento in ('calentamiento','reto','bonus'))" in conversaciones
+    assert "estado text not null default 'abierta' check (estado in ('abierta','calificada'))" in conversaciones
+    assert "constraint turnos_conversacion_conversacion_id_n_key unique (conversacion_id, n)" in tablas["turnos_conversacion"]
+    assert "id bigint generated always as identity primary key" in tablas["uso_ia"]
+    assert "perfil_id uuid references public.perfiles(id) on delete set null" in tablas["uso_ia"]
+    for tabla in ("conversaciones", "turnos_conversacion", "frases_traducelo", "intentos_traducelo", "uso_ia"):
+        assert f"drop table public.{tabla}" in sql_bajada
+    assert "alter table public.casos drop column fuentes" in sql_bajada
+
+
+def test_0014_crea_las_fotos_del_dominio_por_ronda(sql, sql_bajada):
+    fotos = _tablas_creadas(sql)["fotos_dominio"]
+    columnas = _columnas(fotos)
+    assert "references public.servidores(id) on delete cascade" in columnas["servidor_id"]
+    assert "check (ronda in ('base','semana4','semana8'))" in columnas["ronda"]
+    assert "references public.habilidades(id)" in columnas["habilidad_id"]
+    assert "check (p_dominio between 0 and 1)" in columnas["p_dominio"]
+    assert "primary key (servidor_id, ronda, habilidad_id)" in fotos
+    assert "drop table public.fotos_dominio;" in sql_bajada
+
+
+def test_0011_crea_los_juegos_sin_ia(sql, sql_bajada):
+    tablas = _tablas_creadas(sql)
+    items = tablas["juegos_items"]
+    assert "juego text not null check (juego in ('que_le_falto','termometro','la_fila'))" in items
+    assert "estado text not null default 'borrador' check (estado in ('borrador','aprobado','descartado'))" in items
+    assert "contenido jsonb not null check (jsonb_typeof(contenido) = 'object')" in items
+    respuestas = tablas["juegos_respuestas"]
+    assert "servidor_id uuid not null references public.servidores(id) on delete cascade" in respuestas
+    assert "momento text check (momento in ('calentamiento','reto','bonus'))" in respuestas
+    for tabla in ("juegos_items", "juegos_respuestas"):
+        assert f"alter table public.{tabla} enable row level security" in sql
+        assert f"drop table public.{tabla}" in sql_bajada
+    assert sql_bajada.index("drop table public.juegos_respuestas") < sql_bajada.index("drop table public.juegos_items")
+
+
+def test_0013_crea_la_liga_semanal_y_el_ranking_opcional(sql, sql_bajada):
+    tablas = _tablas_creadas(sql)
+    liga = tablas["liga_semanal"]
+    assert "division text not null check (division in ('bronce','plata','oro','diamante'))" in liga
+    assert "resultado text check (resultado in ('sube','baja','se_queda'))" in liga
+    assert "primary key (semana, servidor_id)" in liga
+    assert "en_liga boolean not null default true" in tablas["preferencias_juego"]
+    encuesta = tablas["encuesta_satisfaccion"]
+    for item in ("preparado", "valorado", "satisfecho"):
+        assert f"{item} smallint check ({item} between 1 and 5)" in encuesta
+    assert "omitida boolean not null default false" in encuesta
+    assert "servidor_id uuid not null references public.servidores(id) on delete cascade" in encuesta
+    for tabla in ("liga_semanal", "preferencias_juego", "encuesta_satisfaccion"):
+        assert f"drop table public.{tabla}" in sql_bajada
+        assert f"alter table public.{tabla} enable row level security" in sql

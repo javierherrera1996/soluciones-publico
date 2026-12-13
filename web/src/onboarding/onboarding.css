@@ -1,0 +1,109 @@
+/* Bienvenida de la primera vez y bloque «Autorización de datos» de Perfil. Estilo «Azul vidrio» (SPEC §15). */
+
+.bienvenida-fondo {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.bienvenida {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  padding: 24px 20px;
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 24px;
+  background: var(--vidrio-fuerte);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  box-shadow: var(--sombra-flota);
+  animation: bienvenida-entra 0.28s ease-out;
+}
+@keyframes bienvenida-entra {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.bienvenida-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bienvenida-paso-texto { color: var(--secundario); font-size: 14px; font-weight: 600; }
+.bienvenida-puntos { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bienvenida-puntos li { width: 8px; height: 8px; border-radius: 999px; background: var(--linea); transition: width 0.2s ease; }
+.bienvenida-puntos li.hecho { background: color-mix(in srgb, var(--azul) 45%, transparent); }
+.bienvenida-puntos li.actual { width: 24px; background: var(--azul); }
+
+.bienvenida-cuerpo { display: grid; gap: 12px; min-width: 0; }
+.bienvenida-cuerpo h2 { font-size: 24px; outline: none; overflow-wrap: anywhere; }
+.bienvenida-cuerpo h2:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 6px; }
+.bienvenida-cuerpo p { overflow-wrap: anywhere; }
+.bienvenida-icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #fff;
+  background: var(--heroe);
+  box-shadow: var(--sombra-azul);
+}
+.bienvenida-lista { display: grid; gap: 10px; }
+.bienvenida-lista li { padding: 12px 14px; border-radius: 12px; background: var(--azul-fondo); color: var(--texto); }
+.bienvenida-campo { display: grid; gap: 6px; font-weight: 600; }
+.bienvenida-campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--azul) 40%, transparent);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+}
+.bienvenida-check { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--azul-fondo); cursor: pointer; }
+.bienvenida-check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--azul); }
+.bienvenida-nota { color: var(--secundario); font-size: 14px; }
+
+.bienvenida-acciones { display: flex; align-items: center; gap: 12px; }
+.bienvenida-acciones .boton { flex: 1; }
+.bienvenida-saltar {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--secundario);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bienvenida-saltar:hover { color: var(--texto); }
+
+@media (min-width: 768px) {
+  .bienvenida { padding: 32px; }
+  .bienvenida-cuerpo h2 { font-size: 28px; }
+}
+
+/* Perfil · Autorización de datos */
+.autorizacion-datos { gap: 10px; }
+.autorizacion-estado { display: inline-block; margin-right: 6px; padding: 1px 10px; border: 2px solid; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.autorizacion-ok { color: var(--verde-texto); background: var(--verde-fondo); border-color: var(--verde-borde); }
+.autorizacion-pendiente { color: var(--naranja-texto); background: var(--naranja-fondo); border-color: var(--naranja); }
+.autorizacion-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.boton-pequeno {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--azul) 55%, transparent);
+  border-radius: 12px;
+  background: var(--vidrio-fuerte);
+  color: var(--azul-texto);
+  font-weight: 600;
+  cursor: pointer;
+}
+.boton-pequeno-principal { background: var(--primario); border-color: var(--primario); color: var(--sobre-primario); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida { animation: none; }
+  .bienvenida-puntos li { transition: none; }
+}

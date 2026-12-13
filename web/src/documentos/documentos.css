@@ -1,0 +1,40 @@
+/* A4 · Documentos. Celular primero (SPEC §15). .campo-texto y .solo-lector vienen de admin/admin.css. */
+
+.documentos { display: grid; gap: 16px; max-width: 960px; min-width: 0; }
+.documentos-encabezado { display: grid; gap: 8px; }
+.documentos-seccion { display: grid; gap: 12px; min-width: 0; }
+
+.documentos-formulario { display: grid; gap: 14px; }
+.documentos-campos fieldset { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.documentos-campo { display: grid; gap: 6px; font-weight: 800; }
+.documentos-texto { min-height: 200px; resize: vertical; line-height: 1.4; font-weight: 600; }
+.documentos-cuenta { margin-top: -4px; }
+.documentos-archivo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.documentos-enviar { display: grid; }
+.documentos-campos fieldset:disabled .campo-texto { background: var(--fondo); color: var(--secundario); }
+
+.documentos-zona-aviso:empty { display: none; }
+.documentos-aviso {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  font-size: 15px;
+}
+.documentos-aviso-datos { background: var(--naranja-fondo); border-color: var(--naranja); color: var(--naranja-texto); }
+.documentos-aviso-info { background: var(--azul-fondo); border-color: var(--azul); color: var(--azul-texto); }
+.documentos-aviso-ok { background: var(--verde-fondo); border-color: var(--verde); color: var(--verde-texto); }
+.documentos-aviso-error { background: var(--rojo-fondo); border-color: var(--rojo); color: var(--rojo-texto); }
+
+.documentos-lista { display: grid; gap: 12px; }
+.documento { display: grid; gap: 10px; min-width: 0; }
+.documento-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.documento-cabecera h3 { font-weight: 800; font-size: 18px; overflow-wrap: anywhere; }
+.documento-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.documento-enlace { font-weight: 800; }
+
+@media (min-width: 768px) {
+  .documentos { gap: 24px; }
+  .documentos-enviar { justify-content: start; }
+}

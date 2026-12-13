@@ -1,0 +1,706 @@
+{
+  "frases": [
+    {
+      "id": "tc-001",
+      "titulo": "Su queja fue trasladada",
+      "contexto": "Una servidora responde por correo electrónico a un ciudadano que presentó una queja porque un funcionario no atendió a su mamá enferma en la ventanilla.",
+      "frase_funcionario": "Se informa que, en atención a su queja por presunta negligencia, la misma fue trasladada por competencia a la Oficina de Control Interno Disciplinario, dependencia que emitirá pronunciamiento de fondo dentro de los quince días hábiles siguientes al recibo.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "La queja se envió a la Oficina de Control Interno Disciplinario",
+        "La respuesta llega en 15 días hábiles",
+        "La respuesta llega después de que la oficina reciba la queja"
+      ],
+      "version_clara": "Recibimos su queja porque no atendieron bien a su mamá. Lamentamos lo ocurrido. Enviamos su queja a la Oficina de Control Interno Disciplinario, que revisa estos casos. Esa oficina le responde en 15 días hábiles, contados desde que reciba la queja.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 16",
+          "texto": "Es la forma de expresión precisa, sencilla, útil y fácil de entender de las comunicaciones del Estado, para que la ciudadanía ejerza autónomamente sus derechos y cumpla sus deberes.",
+          "capitulo": "I",
+          "pagina": 16,
+          "pagina_pdf": 16,
+          "entrada": "I-lenguaje-claro",
+          "cita": 0
+        }
+      ],
+      "orden": 1
+    },
+    {
+      "id": "tc-004",
+      "titulo": "Su idea de proyecto no es de esta entidad",
+      "contexto": "Una servidora de la alcaldía local responde por correo a una vecina que envió la idea de un proyecto para su barrio.",
+      "frase_funcionario": "Se le informa que, una vez evaluada la formulación del proyecto presentado, la misma fue trasladada por competencia a la entidad nacional respectiva, sin que se haya anexado el oficio de traslado, y que la respuesta de fondo será comunicada oportunamente.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "La idea de proyecto se envió a una entidad nacional porque a ella le corresponde",
+        "No se adjuntó la carta del traslado",
+        "Esa entidad le dará la respuesta de fondo"
+      ],
+      "version_clara": "Revisamos su idea de proyecto. Este tema le corresponde a una entidad nacional, y allá la enviamos. Con este correo no pudimos adjuntarle la carta del traslado. Esa entidad le enviará la respuesta.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 16",
+          "texto": "Una comunicación es clara cuando pone en primer lugar a la ciudadanía, es decir, reconoce sus particularidades y procura, teniendo en cuenta los diferentes enfoques, acercar la información pública de manera amable, cercana y entendible.",
+          "capitulo": "I",
+          "pagina": 16,
+          "pagina_pdf": 16,
+          "entrada": "I-lenguaje-claro",
+          "cita": 1
+        }
+      ],
+      "orden": 2
+    },
+    {
+      "id": "tc-007",
+      "titulo": "Respuesta a un reclamo por mala atención",
+      "contexto": "Una servidora de la oficina de atención responde por correo a Camila, que reclamó por el maltrato que recibió en una ventanilla.",
+      "frase_funcionario": "Se informa que, en atención a su reclamo por presunta mala atención, se dará traslado a la dependencia competente para que se adelante la verificación pertinente, y que se le comunicará la decisión una vez se surta el trámite interno el 14 de marzo.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "Reclamo por mala atención en la ventanilla",
+        "Lo revisa el área encargada",
+        "Respuesta el 14 de marzo"
+      ],
+      "version_clara": "Camila, recibimos su reclamo por la mala atención en la ventanilla. Lo va a revisar el área encargada de la atención al público. Le respondemos con lo que se decida el 14 de marzo, por correo.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 16",
+          "texto": "cada momento de interacción con la ciudadanía debe ser confiable y cercano; y cada contenido público debe ser fácil de encontrar, comprender y usar.",
+          "capitulo": "I",
+          "pagina": 16,
+          "pagina_pdf": 16,
+          "entrada": "I-lenguaje-claro",
+          "cita": 2
+        }
+      ],
+      "orden": 3
+    },
+    {
+      "id": "tc-010",
+      "titulo": "Permiso para su evento en el parque",
+      "contexto": "Una funcionaria responde por correo a un ciudadano que pidió permiso para hacer una actividad comunitaria en un parque de bolsillo de su barrio.",
+      "frase_funcionario": "Se le informa que, en virtud de la competencia asignada, su solicitud de aprovechamiento del parque de bolsillo fue trasladada a la dependencia respectiva, y que deberá aportar el formulario diligenciado para que sea evaluada.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "La solicitud fue trasladada a otra dependencia",
+        "Debe entregar el formulario diligenciado",
+        "El permiso es para usar el parque de bolsillo"
+      ],
+      "version_clara": "Su solicitud para usar el parque de bolsillo la tiene ahora otra oficina, que es la encargada de este permiso. Para que la estudien, usted debe entregar el formulario lleno.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 16",
+          "texto": "Esto implica no solo la adaptación de contenidos, sino la construcción de una cultura de la simplicidad, de comunicaciones más empáticas y efectivas",
+          "capitulo": "I",
+          "pagina": 16,
+          "pagina_pdf": 16,
+          "entrada": "I-lenguaje-claro",
+          "cita": 3
+        }
+      ],
+      "orden": 4
+    },
+    {
+      "id": "tc-013",
+      "titulo": "Traslado de su denuncia por maltrato animal",
+      "contexto": "Una servidora de la línea de atención le escribe por correo a un ciudadano que denunció el maltrato de un perro en su cuadra.",
+      "frase_funcionario": "Se le informa que, en razón a que la competencia para conocer de su petición no corresponde a esta entidad, se dio traslado por competencia a la autoridad respectiva, sin que se anexe el oficio correspondiente, dentro de los cinco días hábiles siguientes.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "Esta entidad no es la competente para resolver su denuncia",
+        "La denuncia se envió a otra entidad",
+        "El envío se hizo en cinco días hábiles",
+        "No se adjunta el documento del traslado"
+      ],
+      "version_clara": "Esta entidad no es la encargada de resolver su denuncia. Por eso la enviamos a otra entidad que sí lo es. Lo hicimos en cinco días hábiles. En este correo no va adjunto el documento del envío. Si lo necesita, respóndanos y se lo mandamos.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 16",
+          "texto": "Pensar en la ciudadanía, es decir, ponerse en los zapatos de quién nos lee para identificar sus preguntas, intereses, necesidades, expectativas y nivel de conocimiento",
+          "capitulo": "I",
+          "pagina": 16,
+          "pagina_pdf": 16,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 0
+        }
+      ],
+      "orden": 5
+    },
+    {
+      "id": "tc-016",
+      "titulo": "Su propuesta para el plan de desarrollo local",
+      "contexto": "Una funcionaria de la alcaldía local responde por correo a un vecino que pidió incluir un parque en el plan de desarrollo local.",
+      "frase_funcionario": "Se informa que su solicitud fue trasladada a la Oficina de Planeación Local para ser evaluada en el marco del PDL, y que una vez surtida la mesa de concertación será comunicada la decisión adoptada, previa revisión de viabilidad.",
+      "problemas": [
+        "jerga",
+        "siglas",
+        "voz_pasiva",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "La solicitud pasó a la Oficina de Planeación Local",
+        "Allí la evalúan para el plan de desarrollo local",
+        "La decisión se le comunica después de la mesa de concertación"
+      ],
+      "version_clara": "Su solicitud del parque ya está en la Oficina de Planeación Local. Allí la revisan para el plan de desarrollo local, que es la lista de obras que hará la alcaldía. Después hay una mesa de trabajo con la comunidad. Le contamos la decisión por correo antes del viernes 15.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 16",
+          "texto": "¿A quién le escribo? ¿Qué necesita saber o qué solicita? ¿Qué quiero que haga la persona después de leer el documento o respuesta?",
+          "capitulo": "I",
+          "pagina": 16,
+          "pagina_pdf": 16,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 1
+        }
+      ],
+      "orden": 6
+    },
+    {
+      "id": "tc-019",
+      "titulo": "Datos de la localidad y un traslado",
+      "contexto": "Una servidora responde por correo a una vecina que pidió cifras de población y de colegios de su localidad.",
+      "frase_funcionario": "Se informa que su solicitud fue trasladada por competencia a la oficina de planeación, dependencia que emitirá respuesta de fondo dentro de los términos de ley, una vez consolidada la información estadística requerida.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "Su solicitud pasó a la oficina de planeación",
+        "Esa oficina le responde",
+        "La respuesta llega dentro del plazo de ley"
+      ],
+      "version_clara": "Su solicitud de cifras pasó a la oficina de planeación, que tiene esos datos. Ellos le responden dentro del plazo que fija la ley, cuando reúnan las cifras. Yo le aviso si hay alguna novedad.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Priorizar los mensajes más importantes, es decir, qué es aquello que es indispensable y que responde efectivamente a las necesidades de información ciudadana.",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 2
+        }
+      ],
+      "orden": 7
+    },
+    {
+      "id": "tc-022",
+      "titulo": "Traslado sin documento",
+      "contexto": "Una funcionaria de la ventanilla de contratación responde por correo a un ciudadano que preguntó por la ejecución de un contrato.",
+      "frase_funcionario": "Se informa que, en virtud de la competencia asignada, su solicitud fue trasladada por la SG a la entidad competente, sin que se anexara el oficio de traslado, por lo cual deberá allegarse dicho documento antes del viernes.",
+      "problemas": [
+        "jerga",
+        "siglas",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "Su solicitud se trasladó a otra entidad",
+        "No se anexó el documento de traslado",
+        "El documento se debe entregar antes del viernes"
+      ],
+      "version_clara": "Su solicitud la debe resolver otra entidad, y por eso se la enviamos. No le adjuntamos el documento de traslado. Por favor, llévelo a la ventanilla 4 antes del viernes.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Cuerpo: es el apartado en el que se responde de manera directa la solicitud o petición, incluye qué debe hacer o cuáles son los pasos, requisitos o acciones a tomar.",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 3
+        }
+      ],
+      "orden": 8
+    },
+    {
+      "id": "tc-025",
+      "titulo": "Certificado de propiedad horizontal",
+      "contexto": "Una servidora responde por correo electrónico a un ciudadano que pidió el certificado de propiedad horizontal de su edificio.",
+      "frase_funcionario": "Se informa que, en virtud de lo dispuesto en la Ley 675, el certificado de PH será expedido una vez sea verificada la documentación aportada, y le será remitido por el medio dispuesto, sin perjuicio de requerimientos adicionales.",
+      "problemas": [
+        "jerga",
+        "siglas",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "certificado de propiedad horizontal",
+        "revisión de los documentos que usted envió",
+        "respuesta por correo electrónico",
+        "puede pedirle más documentos"
+      ],
+      "version_clara": "Revisaremos los documentos que usted envió. Luego le enviaremos por correo el certificado de propiedad horizontal, que es el que prueba que su edificio está bajo ese régimen. Si falta algún documento, se lo pediremos por el mismo correo. Si tiene dudas, respóndanos ahí.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "Cierre: es el mensaje de despedida, el cual puede incluir canales o puntos de atención.",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-indicaciones",
+          "cita": 4
+        }
+      ],
+      "orden": 9
+    },
+    {
+      "id": "tc-031",
+      "titulo": "Traslado de su solicitud de veeduría",
+      "contexto": "Una funcionaria de la ventanilla de atención responde por correo electrónico a un líder comunitario que pidió información para hacer seguimiento a una obra de su barrio.",
+      "frase_funcionario": "Dado que la competencia para atender su solicitud, la cual busca ejercer control social sobre la obra, corresponde a una entidad del orden nacional, se dio traslado, aunque no se anexó el oficio, y la respuesta le llegará allá.",
+      "problemas": [
+        "frase_larga",
+        "voz_pasiva",
+        "jerga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "Su solicitud no la atendemos nosotros sino una entidad nacional",
+        "Ya la enviamos a esa entidad",
+        "No adjuntamos el documento del traslado",
+        "La respuesta le llega de esa entidad"
+      ],
+      "version_clara": "Su solicitud de seguimiento a la obra no es de nuestra entidad. Le toca a una entidad nacional. Ya se la enviamos. Hoy no le adjuntamos el documento del traslado. Esa entidad le responde a usted directamente.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 17",
+          "texto": "evitar las oraciones subordinadas, es decir, aquellas que dependen de una principal y que pueden desconcentrar la información principal",
+          "capitulo": "I",
+          "pagina": 17,
+          "pagina_pdf": 17,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 1
+        }
+      ],
+      "orden": 10
+    },
+    {
+      "id": "tc-034",
+      "titulo": "Respuesta a una queja por negligencia",
+      "contexto": "Una servidora de la oficina de quejas responde por correo a un ciudadano que denunció que un funcionario no atendió su solicitud.",
+      "frase_funcionario": "Se informa al peticionario que, una vez surtido el trámite de la queja por presunta negligencia, deberá allegar el formulario diligenciado en la ventanilla 4 antes del 15 de marzo, de lo contrario se procederá al archivo.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "tono_distante",
+        "frase_larga"
+      ],
+      "datos_obligatorios": [
+        "Queja por presunta negligencia",
+        "Formulario diligenciado",
+        "Ventanilla 4",
+        "Antes del 15 de marzo"
+      ],
+      "version_clara": "Recibimos su queja porque un funcionario no atendió su solicitud. Gracias por avisarnos. Para seguir con ella, llene el formulario y llévelo a la ventanilla 4 antes del 15 de marzo. Si no lo lleva, tendremos que cerrar su queja.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+          "texto": "Usar un tono cercano. El lenguaje claro también tiene que ver con el tono con el que nos comunicamos, por ejemplo, ¿estoy entregando información de manera cordial o estoy dando órdenes?, ¿utilizo un tono cálido o autoritario?",
+          "capitulo": "I",
+          "pagina": 18,
+          "pagina_pdf": 18,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 2
+        }
+      ],
+      "orden": 11
+    },
+    {
+      "id": "tc-037",
+      "titulo": "Su proyecto no es de esta área",
+      "contexto": "Una funcionaria de la alcaldía local responde por correo a un vecino que presentó la idea de un proyecto de parque para su barrio.",
+      "frase_funcionario": "Se informa que, una vez evaluada la iniciativa presentada, la misma fue trasladada por competencia a la Oficina de Planeación Local, donde será revisada y se emitirá el pronunciamiento correspondiente dentro de quince días hábiles.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "Su idea de proyecto pasó a la Oficina de Planeación Local",
+        "Allí la revisan y le dan la respuesta",
+        "Plazo: quince días hábiles"
+      ],
+      "version_clara": "Revisamos su idea de proyecto. Esa revisión le corresponde a la Oficina de Planeación Local, y ya le enviamos su idea. Ellos la estudian y le responden en quince días hábiles.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+          "texto": "Revisar el documento. Luego de escribir, vale la pena releer el documento para identificar errores, vacíos o información que pueda eliminarse.",
+          "capitulo": "I",
+          "pagina": 18,
+          "pagina_pdf": 18,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 4
+        }
+      ],
+      "orden": 12
+    },
+    {
+      "id": "tc-040",
+      "titulo": "Respuesta a un reclamo por mal trato",
+      "contexto": "Un servidor de la oficina de atención responde por correo a Camila, una mujer trans, que reclamó porque en la ventanilla la llamaron por su nombre anterior.",
+      "frase_funcionario": "Se informa que su reclamo por presunto maltrato fue trasladado a la Oficina de Control Interno Disciplinario, donde será evaluado y, una vez surtido el trámite, se comunicará al peticionario la decisión adoptada a más tardar el 14 de marzo.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "lenguaje_no_incluyente",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "Su reclamo pasó a la Oficina de Control Interno Disciplinario",
+        "Esa oficina revisará lo ocurrido",
+        "Respuesta a más tardar el 14 de marzo",
+        "Camila"
+      ],
+      "version_clara": "Camila, lamento que la hayan llamado por un nombre que no es el suyo. Su reclamo pasó a la Oficina de Control Interno Disciplinario. Esa oficina revisará lo ocurrido. Le contamos la decisión a más tardar el 14 de marzo.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 19",
+          "texto": "relacionado con la utilización del nombre identitario y el uso de pronombres para interactuar con la ciudadanía de acuerdo con su identidad de género.",
+          "capitulo": "I",
+          "pagina": 19,
+          "pagina_pdf": 19,
+          "entrada": "I-lenguaje-incluyente",
+          "cita": 2
+        }
+      ],
+      "orden": 13
+    },
+    {
+      "id": "tc-043",
+      "titulo": "El permiso del parque de bolsillo",
+      "contexto": "Un servidor de la Secretaría le responde por correo a una persona que pidió usar un parque de bolsillo para un evento comunitario.",
+      "frase_funcionario": "Se informa que la solicitud de aprovechamiento del espacio público en el parque de bolsillo fue radicada, y que el acto administrativo de autorización será notificado por el aplicativo una vez se verifique el cumplimiento de requisitos por parte del peticionario.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "Recibimos la solicitud para usar el parque de bolsillo",
+        "Se revisa si cumple los requisitos",
+        "La decisión sobre el permiso se avisa después de la revisión",
+        "El aviso llega por el aplicativo"
+      ],
+      "version_clara": "Recibimos su solicitud para usar el parque de bolsillo. Primero revisamos si cumple los requisitos. Cuando termine la revisión, le avisamos por el aplicativo si le damos el permiso.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 30",
+          "texto": "Utilizar terminología apropiada, tener en cuenta la siguiente tabla:",
+          "capitulo": "III",
+          "pagina": 30,
+          "pagina_pdf": 78,
+          "entrada": "III-1.10-terminologia",
+          "cita": 0
+        }
+      ],
+      "orden": 14
+    },
+    {
+      "id": "tc-046",
+      "titulo": "Denuncia por maltrato a un perro",
+      "contexto": "Una funcionaria de la ventanilla de atención responde por correo a un ciudadano que denunció el maltrato de un perro de su vecino, un señor en silla de ruedas.",
+      "frase_funcionario": "Se informa que, en atención a su petición, la misma fue trasladada por competencia a la dependencia de protección animal, y que una vez se practique la visita técnica por parte del personal, se comunicará lo pertinente al peticionario.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "La denuncia pasó al equipo de protección animal",
+        "Habrá una visita al lugar del perro",
+        "La respuesta le llega al ciudadano por correo"
+      ],
+      "version_clara": "Recibimos su denuncia. La enviamos al equipo de protección animal, que es quien atiende estos casos. Ese equipo visitará el lugar donde está el perro. Cuando termine la visita, le contamos el resultado por correo.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 30",
+          "texto": "Expresión incorrecta Discapacitado Persona en condición de discapacidad Minusválido Enano Retardado mental Enfermo mental Mongólico Inválido Lisiado Paralítico La y el ciego La y el sordo",
+          "capitulo": "III",
+          "pagina": 30,
+          "pagina_pdf": 78,
+          "entrada": "III-1.10-terminologia",
+          "cita": 1
+        }
+      ],
+      "orden": 15
+    },
+    {
+      "id": "tc-049",
+      "titulo": "Sesión del plan de desarrollo local",
+      "contexto": "Una funcionaria de la alcaldía local le escribe por correo a un ciudadano con discapacidad visual que pidió participar en las decisiones del plan de desarrollo local.",
+      "frase_funcionario": "Se informa al peticionario que, en el marco de los encuentros ciudadanos del PDL, la participación de los discapacitados visuales será garantizada mediante la radicación previa del formulario de inscripción ante la JAL antes del 15 de marzo.",
+      "problemas": [
+        "siglas",
+        "voz_pasiva",
+        "lenguaje_no_incluyente",
+        "frase_larga",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "Encuentros ciudadanos del plan de desarrollo local",
+        "Entregar el formulario de inscripción antes del 15 de marzo",
+        "Se entrega a la Junta Administradora Local (JAL)",
+        "Se garantiza la participación de personas con discapacidad visual"
+      ],
+      "version_clara": "Usted puede participar en los encuentros ciudadanos del plan de desarrollo local, donde los vecinos opinan sobre las obras de la localidad. Garantizamos su participación como persona con discapacidad visual. Entregue el formulario de inscripción a la Junta Administradora Local antes del 15 de marzo.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": -0.5,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 30",
+          "texto": "Expresión correcta Persona con discapacidad Persona de talla baja Persona con discapacidad intelectual Persona con discapacidad física Persona ciega Persona con discapacidad visual Persona sorda Persona con discapacidad auditiva",
+          "capitulo": "III",
+          "pagina": 30,
+          "pagina_pdf": 78,
+          "entrada": "III-1.10-terminologia",
+          "cita": 2
+        }
+      ],
+      "orden": 16
+    },
+    {
+      "id": "tc-038",
+      "titulo": "Su solicitud sin respuesta",
+      "contexto": "Una funcionaria de la ventanilla de atención responde por correo electrónico a un ciudadano que radicó una solicitud hace semanas y aún no recibe respuesta.",
+      "frase_funcionario": "Se le informa que, una vez verificado el aplicativo, su solicitud fue trasladada por competencia a la entidad respectiva, sin que se anexara el oficio de traslado, razón por la cual se procederá a su remisión el viernes.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "frase_larga",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "Su solicitud fue trasladada a otra entidad",
+        "Falta el documento (oficio) que acompaña el traslado",
+        "Ese documento se envía el viernes",
+        "La respuesta le llega a su correo"
+      ],
+      "version_clara": "Revisé su caso. Su solicitud le corresponde a otra entidad y la enviamos allá, pero se nos quedó sin el documento que acompaña ese envío. Ese documento sale el viernes. Cuando la otra entidad lo reciba, le avisamos a su correo.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": 0.0,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 18",
+          "texto": "Revisar el documento. Luego de escribir, vale la pena releer el documento para identificar errores, vacíos o información que pueda eliminarse.",
+          "capitulo": "I",
+          "pagina": 18,
+          "pagina_pdf": 18,
+          "entrada": "I-lenguaje-claro-redaccion",
+          "cita": 4
+        }
+      ],
+      "orden": 17
+    },
+    {
+      "id": "tc-041",
+      "titulo": "Restitución de un puesto en el andén",
+      "contexto": "Una funcionaria de la alcaldía local le responde por correo a Camila, una vendedora de la calle que pidió que le explicaran por qué retiraron su puesto.",
+      "frase_funcionario": "Se le informa que, en cumplimiento de la diligencia de restitución del espacio público, el elemento fue retirado y debe acreditarse la titularidad del permiso mediante el formulario 7 ante la ventanilla 4 antes del 15 de marzo.",
+      "problemas": [
+        "jerga",
+        "voz_pasiva",
+        "sin_paso_siguiente",
+        "tono_distante"
+      ],
+      "datos_obligatorios": [
+        "puesto retirado del andén",
+        "formulario 7",
+        "ventanilla 4",
+        "antes del 15 de marzo"
+      ],
+      "version_clara": "Señora Camila, retiramos su puesto porque estaba en un andén que debe quedar libre para el paso de la gente. Si usted tiene permiso para vender ahí, demuéstrelo. Lleve el formulario 7 a la ventanilla 4 antes del 15 de marzo.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": 0.0,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo I, página 19",
+          "texto": "relacionado con la utilización del nombre identitario y el uso de pronombres para interactuar con la ciudadanía de acuerdo con su identidad de género.",
+          "capitulo": "I",
+          "pagina": 19,
+          "pagina_pdf": 19,
+          "entrada": "I-lenguaje-incluyente",
+          "cita": 2
+        }
+      ],
+      "orden": 18
+    },
+    {
+      "id": "tc-050",
+      "titulo": "Proyecto del barrio y accesibilidad",
+      "contexto": "Una servidora de la alcaldía local responde por correo a un ciudadano que pidió información sobre un proyecto de obra en su barrio.",
+      "frase_funcionario": "Se informa que el proyecto fue priorizado en el marco del POAI y será socializado con los discapacitados de la UPZ el 12 de marzo en el salón comunal; la inscripción se efectúa mediante el formulario 3.",
+      "problemas": [
+        "siglas",
+        "voz_pasiva",
+        "lenguaje_no_incluyente",
+        "sin_paso_siguiente"
+      ],
+      "datos_obligatorios": [
+        "12 de marzo",
+        "salón comunal",
+        "formulario 3",
+        "personas con discapacidad del barrio"
+      ],
+      "version_clara": "Su proyecto quedó entre los elegidos para este año. El 12 de marzo lo presentaremos en el salón comunal a las personas con discapacidad del barrio. Para asistir, llene el formulario 3.",
+      "tiempo_s": 40,
+      "habilidades": [
+        "lenguaje_claro"
+      ],
+      "dificultad_b": 0.0,
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 30",
+          "texto": "Expresión correcta Persona con discapacidad Persona de talla baja Persona con discapacidad intelectual Persona con discapacidad física Persona ciega Persona con discapacidad visual Persona sorda Persona con discapacidad auditiva",
+          "capitulo": "III",
+          "pagina": 30,
+          "pagina_pdf": 78,
+          "entrada": "III-1.10-terminologia",
+          "cita": 2
+        }
+      ],
+      "orden": 19
+    }
+  ]
+}

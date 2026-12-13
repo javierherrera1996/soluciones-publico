@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-002",
+  "titulo": "Una calle sin arreglo y un bebé inquieto",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "molesto",
+    "prisa": "alta",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.9,
+  "enunciado": "Llevo media hora con el bebé en brazos y ya me tocó cargarlo cuando se me durmió. Vine a preguntar por el arreglo de la calle de mi barrio, que está llena de huecos y por donde no pasa ningún bus, y nadie me da razón. Necesito que me atiendan rápido, que tengo que volver a mi casa.",
+  "respuesta_modelo": "Entiendo su molestia: media hora con un bebé en brazos cansa mucho. Le doy turno prioritario ahora y la atiendo yo mismo. Pase a la sala preferente, junto a la ventanilla 4, y allí se sienta cómoda. Voy a registrar su solicitud por la calle con huecos; le llega la respuesta a su correo antes del viernes.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 5",
+      "texto": "Asigne un turno prioritario.",
+      "capitulo": "III",
+      "pagina": 5,
+      "pagina_pdf": 53,
+      "entrada": "III-1.1",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 5",
+      "texto": "Brinde atención y orientación rápida y oportuna.",
+      "capitulo": "III",
+      "pagina": 5,
+      "pagina_pdf": 53,
+      "entrada": "III-1.1",
+      "cita": 3
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 5",
+      "texto": "Indique cuál es la zona en donde será atendida ya sea una sala preferente si es el caso o en un espacio cómodo como las salas de lactancia.",
+      "capitulo": "III",
+      "pagina": 5,
+      "pagina_pdf": 53,
+      "entrada": "III-1.1",
+      "cita": 4
+    }
+  ],
+  "orden": 14
+}

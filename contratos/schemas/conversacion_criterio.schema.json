@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_criterio.schema.json",
+  "title": "Un criterio calificado por el evaluador (tres lecturas y la mediana, SPEC §6 y §7)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversación: empatia, claridad, solucion o plazo. Tradúcelo: claridad, brevedad o datos."
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "puntaje": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "La mediana de las lecturas. 0,7 o más es un acierto para el motor."
+    },
+    "lecturas": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "incierto": {
+      "type": "boolean",
+      "description": "Las lecturas se separaron más de 0,3, hubo menos de dos o un intento de manipulación: no mueve el motor."
+    },
+    "evidencia": {
+      "type": "string",
+      "description": "La frase de la persona que justifica el puntaje (puede venir vacía)."
+    },
+    "retroalimentacion": {
+      "type": "string"
+    },
+    "cita": {
+      "anyOf": [
+        {
+          "$ref": "fuente.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "La cita del Manual que respalda la retroalimentación."
+    }
+  },
+  "required": [
+    "id",
+    "nombre",
+    "puntaje",
+    "lecturas",
+    "incierto",
+    "evidencia",
+    "retroalimentacion",
+    "cita"
+  ],
+  "additionalProperties": false
+}

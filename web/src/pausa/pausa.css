@@ -1,0 +1,37 @@
+/* Pausa activa: respiración 4-4-4 y un estiramiento. Celular primero (SPEC §15). */
+.pausa { display: grid; gap: 16px; max-width: 560px; }
+.pausa-tarjeta { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 20px 16px; }
+.pausa-tarjeta p { max-width: 44ch; }
+.pausa-acciones { display: grid; gap: 10px; width: min(360px, 100%); }
+.pausa-fase { font-size: 30px; font-weight: 800; color: var(--azul-texto); min-height: 1.3em; }
+.pausa-cuenta { font-size: 18px; color: var(--secundario); font-variant-numeric: tabular-nums; }
+.pausa-progreso { width: min(320px, 100%); height: 12px; border-radius: 999px; background: var(--azul-fondo); overflow: hidden; }
+.pausa-progreso span { display: block; height: 100%; background: var(--azul); border-radius: 999px; transition: width 1s linear; }
+.pausa-fuente { font-size: 14px; color: var(--secundario); }
+
+.respiracion-circulo { width: 220px; height: 220px; display: grid; place-items: center; }
+.respiracion-circulo span {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #e6f0fa 0%, #a9cdf0 55%, #1463a9 100%);
+  border: 2px solid #0a3a6e;
+  transform: scale(0.5);
+  transition: transform 4s ease-in-out;
+}
+.respiracion-inhala span, .respiracion-sosten span { transform: scale(1); }
+.respiracion-exhala span, .respiracion-quieto span { transform: scale(0.5); }
+.respiracion-sosten span { box-shadow: 0 0 0 10px rgb(20 99 169 / 0.18); }
+
+.figura .figura-brazo { transform-box: view-box; }
+.figura-brazo-izq { transform-origin: 48px 56px; }
+.figura-brazo-der { transform-origin: 72px 56px; }
+.figura-animada .figura-brazo-izq { animation: brazo-izq 8s ease-in-out infinite; }
+.figura-animada .figura-brazo-der { animation: brazo-der 8s ease-in-out infinite; }
+@keyframes brazo-izq { 0%, 10% { transform: rotate(0); } 40%, 60% { transform: rotate(168deg); } 90%, 100% { transform: rotate(0); } }
+@keyframes brazo-der { 0%, 10% { transform: rotate(0); } 40%, 60% { transform: rotate(-168deg); } 90%, 100% { transform: rotate(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .respiracion-circulo span, .pausa-progreso span { transition: none; }
+  .figura-animada .figura-brazo-izq, .figura-animada .figura-brazo-der { animation: none; }
+  .figura-animada .figura-brazo-izq { transform: rotate(168deg); }
+  .figura-animada .figura-brazo-der { transform: rotate(-168deg); }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/imagen.schema.json",
+  "title": "Imagen de una pregunta",
+  "description": "Opcional. Una escena que acompaña el enunciado. Toda imagen lleva texto alternativo; las generadas con IA lo dicen en credito. Nunca personas reales ni logos de entidades.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2000,
+      "pattern": "^(https://|/preguntas/)",
+      "description": "Ruta del front (/preguntas/archivo.webp) o enlace https."
+    },
+    "alt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "Qué muestra la imagen, para lectores de pantalla. Lenguaje claro."
+    },
+    "credito": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Origen de la imagen, p. ej. «Imagen generada con IA (Gemini 3.1 Flash Image)»."
+    }
+  },
+  "required": [
+    "url",
+    "alt"
+  ],
+  "additionalProperties": false
+}

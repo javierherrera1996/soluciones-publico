@@ -38,7 +38,7 @@ def test_pregunta_es_lo_de_pregunta_admin_sin_la_respuesta():
     publica, admin = SCHEMAS["pregunta"]["properties"], SCHEMAS["pregunta_admin"]["properties"]
     assert all(admin[k] == v for k, v in publica.items())
     assert {"correcta", "explicacion", "fuentes"} <= set(admin) - set(publica)
-    assert not errores("pregunta", {k: ADMIN[k] for k in publica})
+    assert not errores("pregunta", {k: ADMIN[k] for k in publica if k in ADMIN})  # imagen es opcional
     assert errores("pregunta", ADMIN)  # con la correcta no cumple: additionalProperties
 
 

@@ -1,0 +1,175 @@
+{
+  "semana": "2026-12-07",
+  "cierra": "2026-12-14T05:00:00Z",
+  "participa": true,
+  "division": "bronce",
+  "grupo": 0,
+  "cupos": {
+    "suben": 5,
+    "bajan": 0
+  },
+  "jugadores": [
+    {
+      "posicion": 1,
+      "alias": "Laura",
+      "xp_semana": 100,
+      "soy_yo": true,
+      "sintetico": false,
+      "zona": "sube"
+    },
+    {
+      "posicion": 2,
+      "alias": "Diana O.",
+      "xp_semana": 86,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "sube"
+    },
+    {
+      "posicion": 3,
+      "alias": "Lorena M.",
+      "xp_semana": 85,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "sube"
+    },
+    {
+      "posicion": 4,
+      "alias": "Mauricio V.",
+      "xp_semana": 76,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "sube"
+    },
+    {
+      "posicion": 5,
+      "alias": "Marcela C.",
+      "xp_semana": 72,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "sube"
+    },
+    {
+      "posicion": 6,
+      "alias": "Natalia R.",
+      "xp_semana": 67,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 7,
+      "alias": "Iván N.",
+      "xp_semana": 65,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 8,
+      "alias": "Daniela T.",
+      "xp_semana": 61,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 9,
+      "alias": "Óscar D.",
+      "xp_semana": 61,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 10,
+      "alias": "Iván N.",
+      "xp_semana": 59,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 11,
+      "alias": "Felipe J.",
+      "xp_semana": 55,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 12,
+      "alias": "Lorena M.",
+      "xp_semana": 55,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 13,
+      "alias": "Natalia R.",
+      "xp_semana": 52,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 14,
+      "alias": "Paola I.",
+      "xp_semana": 52,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 15,
+      "alias": "Jorge H.",
+      "xp_semana": 20,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 16,
+      "alias": "Natalia R.",
+      "xp_semana": 11,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 17,
+      "alias": "Mauricio V.",
+      "xp_semana": 7,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 18,
+      "alias": "Daniela T.",
+      "xp_semana": 0,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 19,
+      "alias": "Lorena M.",
+      "xp_semana": 0,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    },
+    {
+      "posicion": 20,
+      "alias": "Marcela C.",
+      "xp_semana": 0,
+      "soy_yo": false,
+      "sintetico": true,
+      "zona": "se_queda"
+    }
+  ],
+  "anterior": null,
+  "hay_sinteticos": true
+}

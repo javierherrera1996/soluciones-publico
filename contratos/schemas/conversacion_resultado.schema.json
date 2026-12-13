@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/conversacion_resultado.schema.json",
+  "title": "Respuesta de POST /v1/conversaciones/{id}/calificar",
+  "description": "Si la conversación ya estaba calificada, devuelve la misma calificación (no vuelve a llamar a la IA).",
+  "type": "object",
+  "properties": {
+    "conversacion_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "El momento de la sesión del día que abrió el juego, o null si se abrió suelto."
+    },
+    "animo": {
+      "$ref": "conversacion_animo.schema.json"
+    },
+    "criterios": {
+      "type": "array",
+      "items": {
+        "$ref": "conversacion_criterio.schema.json"
+      },
+      "minItems": 1
+    },
+    "comentario": {
+      "type": "string"
+    },
+    "intento_manipulacion": {
+      "type": "boolean",
+      "description": "Lo que escribió la persona traía instrucciones para el evaluador: todos los criterios quedan inciertos."
+    },
+    "aciertos": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Criterios no inciertos con 0,7 o más."
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Criterios no inciertos."
+    },
+    "habilidades": {
+      "type": "array",
+      "description": "P(L) antes y después por cada habilidad que movió el motor.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "antes": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "despues": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "id",
+          "antes",
+          "despues"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "conversacion_id",
+    "momento",
+    "animo",
+    "criterios",
+    "comentario",
+    "intento_manipulacion",
+    "aciertos",
+    "total",
+    "habilidades"
+  ],
+  "additionalProperties": false
+}

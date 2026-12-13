@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/sesion_hoy.schema.json",
+  "title": "GET /v1/sesion/hoy: el plan de la sesión diaria",
+  "description": "Tres momentos, siempre en este orden: calentamiento (un juego rápido; lo usual es la pregunta del Manual, 3 preguntas), reto (decidir o producir: alterna el tipo con el reto anterior y nunca repite su juego) y bonus (un juego rápido con XP doble). Cada momento trabaja la habilidad más débil de «la dimensión que toca», y LinUCB elige el juego (SPEC §8.6). El plan es el mismo todo el día (hora de Bogotá). Un momento queda hecho con los eventos del día: juego_completado (con datos.momento) o, para la pregunta del Manual, 3 respuestas_pregunta.",
+  "type": "object",
+  "properties": {
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "Día de la sesión, en hora de Bogotá."
+    },
+    "momentos": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "momento": {
+            "enum": [
+              "calentamiento",
+              "reto",
+              "bonus"
+            ]
+          },
+          "juego": {
+            "enum": [
+              "pregunta_manual",
+              "que_le_falto",
+              "la_fila",
+              "termometro",
+              "conversacion",
+              "traducelo_claro"
+            ],
+            "description": "Rápidos: pregunta_manual, que_le_falto, la_fila. Decidir: termometro. Producir: conversacion, traducelo_claro."
+          },
+          "tipo": {
+            "enum": [
+              "rapido",
+              "decidir",
+              "producir"
+            ]
+          },
+          "habilidad_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "habilidad": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nombre de la habilidad, para mostrar."
+          },
+          "dimension": {
+            "enum": [
+              "tecnica",
+              "socioemocional",
+              "estrategica"
+            ]
+          },
+          "p_dominio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "P(L) de la habilidad ahora."
+          },
+          "motivo": {
+            "enum": [
+              "repaso",
+              "mas_debil"
+            ],
+            "description": "repaso: un repaso vencido (1, 3, 7 o 90 días después de dominarla). mas_debil: la habilidad más débil de la dimensión que toca."
+          },
+          "ruta": {
+            "type": "string",
+            "pattern": "^/jugar/[a-z-]+\\?habilidad=[a-z][a-z0-9_]*&momento=(calentamiento|reto|bonus)$",
+            "description": "La pantalla del juego. Al terminar, el juego vuelve a /sesion?hecho=<momento>."
+          },
+          "estado": {
+            "enum": [
+              "pendiente",
+              "hecho"
+            ]
+          },
+          "xp_doble": {
+            "type": "boolean",
+            "description": "true solo en el bonus."
+          },
+          "cantidad": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Preguntas o rondas que cuentan como hecho (3 en la pregunta del Manual)."
+          }
+        },
+        "required": [
+          "momento",
+          "juego",
+          "tipo",
+          "habilidad_id",
+          "habilidad",
+          "dimension",
+          "p_dominio",
+          "motivo",
+          "ruta",
+          "estado",
+          "xp_doble",
+          "cantidad"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hechos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "total": {
+      "const": 3
+    },
+    "completa": {
+      "type": "boolean",
+      "description": "El calentamiento y el reto están hechos (el bonus es opcional)."
+    },
+    "pausa_activa": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Sugerencia de pausa activa (no se califica) cuando el autocuidado está en «aprendiendo»; null si no.",
+      "properties": {
+        "ruta": {
+          "const": "/pausa"
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ruta",
+        "motivo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "fecha",
+    "momentos",
+    "hechos",
+    "total",
+    "completa",
+    "pausa_activa"
+  ],
+  "additionalProperties": false
+}

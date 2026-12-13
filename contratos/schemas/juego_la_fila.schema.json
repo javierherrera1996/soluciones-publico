@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_la_fila.schema.json",
+  "title": "La fila: GET /v1/juegos/la_fila/siguiente (sin el orden correcto)",
+  "type": "object",
+  "properties": {
+    "juego": {
+      "const": "la_fila"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^fila-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "contexto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocolos_atencion",
+          "atencion_diferencial",
+          "gestion_peticiones",
+          "lenguaje_claro",
+          "empatia",
+          "manejo_conflicto",
+          "autocuidado",
+          "orientacion_ciudadania",
+          "trabajo_equipo",
+          "adaptacion_aprendizaje"
+        ],
+        "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "emoji": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Dibujo de la persona (emoji), solo decorativo: la descripción dice quién es."
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Quién es, como lo ve quien asigna turnos. Sin nombres completos."
+          },
+          "dice": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Lo que le dice a quien asigna turnos, si dice algo."
+          },
+          "llegada": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "description": "Orden de llegada a la fila, desde 1."
+          }
+        },
+        "required": [
+          "id",
+          "emoji",
+          "descripcion",
+          "dice",
+          "llegada"
+        ],
+        "additionalProperties": false
+      },
+      "description": "En orden de llegada."
+    },
+    "ficticio": {
+      "const": true,
+      "description": "Todo caso es inventado y la app lo dice en pantalla."
+    }
+  },
+  "required": [
+    "juego",
+    "id",
+    "titulo",
+    "contexto",
+    "habilidades",
+    "personas",
+    "ficticio"
+  ],
+  "additionalProperties": false
+}

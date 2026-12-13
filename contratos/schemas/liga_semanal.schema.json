@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/liga_semanal.schema.json",
+  "title": "GET /v1/liga: el grupo de la semana",
+  "description": "Grupos de 20 por división (bronce, plata, oro, diamante). Lo que falte para 20 se llena con jugadores sintéticos marcados.",
+  "type": "object",
+  "properties": {
+    "semana": {
+      "type": "string",
+      "format": "date",
+      "description": "El lunes de la semana (hora de Bogotá)."
+    },
+    "cierra": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Cuándo cierra la semana: el lunes siguiente a las 00:00 de Bogotá."
+    },
+    "participa": {
+      "type": "boolean",
+      "description": "false si la persona decidió no aparecer (D23): no ve ni está en ningún grupo."
+    },
+    "division": {
+      "anyOf": [
+        {
+          "enum": [
+            "bronce",
+            "plata",
+            "oro",
+            "diamante"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "grupo": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "cupos": {
+      "type": "object",
+      "properties": {
+        "suben": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bajan": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "suben",
+        "bajan"
+      ],
+      "additionalProperties": false,
+      "description": "Cuántos suben y cuántos bajan al cerrar la semana."
+    },
+    "jugadores": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "posicion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "xp_semana": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "soy_yo": {
+            "type": "boolean"
+          },
+          "sintetico": {
+            "type": "boolean",
+            "description": "Jugador de ejemplo de la demo; el front lo marca siempre."
+          },
+          "zona": {
+            "enum": [
+              "sube",
+              "baja",
+              "se_queda"
+            ],
+            "description": "Lo que pasaría si la semana cerrara ahora."
+          }
+        },
+        "required": [
+          "posicion",
+          "alias",
+          "xp_semana",
+          "soy_yo",
+          "sintetico",
+          "zona"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "anterior": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "semana": {
+              "type": "string",
+              "format": "date"
+            },
+            "division": {
+              "enum": [
+                "bronce",
+                "plata",
+                "oro",
+                "diamante"
+              ]
+            },
+            "posicion": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "resultado": {
+              "enum": [
+                "sube",
+                "baja",
+                "se_queda"
+              ]
+            }
+          },
+          "required": [
+            "semana",
+            "division",
+            "posicion",
+            "resultado"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Cómo le fue la última semana que estuvo en la liga."
+    },
+    "hay_sinteticos": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "semana",
+    "cierra",
+    "participa",
+    "division",
+    "grupo",
+    "cupos",
+    "jugadores",
+    "anterior",
+    "hay_sinteticos"
+  ],
+  "additionalProperties": false
+}

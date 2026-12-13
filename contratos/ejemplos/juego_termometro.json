@@ -1,0 +1,158 @@
+{
+  "juego": "termometro",
+  "id": "term-001",
+  "titulo": "Tercera vez que viene por unos datos",
+  "habilidades": [
+    "empatia",
+    "manejo_conflicto"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "muy alterado",
+    "prisa": "media",
+    "conocimiento_tramite": "medio"
+  },
+  "animo_inicial": 15,
+  "meta": 70,
+  "inicio": "t1",
+  "nodos": [
+    {
+      "id": "t1",
+      "ciudadano": "¡Es la tercera vez que vengo! Necesito unos datos de la localidad para la junta de acción comunal y aquí todos me mandan para otro lado. ¡Ya me cansé!",
+      "fin": false,
+      "opciones": [
+        {
+          "id": "b",
+          "texto": "Tranquilo, señor, cálmese, que así no le puedo ayudar.",
+          "efecto": -25,
+          "va_a": "t2-peor"
+        },
+        {
+          "id": "a",
+          "texto": "Entiendo su molestia: tres veces es mucho. Estoy aquí para ayudarle y no lo voy a mandar a otro lado sin revisar antes.",
+          "efecto": 25,
+          "va_a": "t2-mejor"
+        },
+        {
+          "id": "c",
+          "texto": "¿Qué datos necesita?",
+          "efecto": 0,
+          "va_a": "t2-peor"
+        }
+      ]
+    },
+    {
+      "id": "t2-mejor",
+      "ciudadano": "Es que en la otra oficina me dijeron que eso lo tienen ustedes, y ustedes dicen que no.",
+      "fin": false,
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Gracias por contarme. Vamos a revisar juntos qué datos necesita y quién los tiene; si son de aquí, se los busco ya.",
+          "efecto": 20,
+          "va_a": "t3-mejor"
+        },
+        {
+          "id": "c",
+          "texto": "Ajá. Déjeme ver.",
+          "efecto": 3,
+          "va_a": "t3-peor"
+        },
+        {
+          "id": "b",
+          "texto": "Pues la otra oficina se equivocó; eso no es culpa de nosotros.",
+          "efecto": -20,
+          "va_a": "t3-peor"
+        }
+      ]
+    },
+    {
+      "id": "t2-peor",
+      "ciudadano": "¿Cómo así que me calme? ¡Yo estoy hablando normal! Usted ni me está escuchando.",
+      "fin": false,
+      "opciones": [
+        {
+          "id": "b",
+          "texto": "Si sigue gritando, llamo a seguridad.",
+          "efecto": -25,
+          "va_a": "t3-peor"
+        },
+        {
+          "id": "c",
+          "texto": "Bueno, ¿qué necesita?",
+          "efecto": 0,
+          "va_a": "t3-peor"
+        },
+        {
+          "id": "a",
+          "texto": "Tiene razón, disculpe. Entiendo su molestia. Cuénteme qué datos necesita y lo reviso con usted.",
+          "efecto": 20,
+          "va_a": "t3-mejor"
+        }
+      ]
+    },
+    {
+      "id": "t3-mejor",
+      "ciudadano": "Necesito saber cuántos parques hay en el barrio y en qué estado están. ¿Me lo pueden dar hoy?",
+      "fin": false,
+      "opciones": [
+        {
+          "id": "b",
+          "texto": "Sí, claro, hoy mismo le consigo todo.",
+          "efecto": -15,
+          "va_a": "fin-mal"
+        },
+        {
+          "id": "a",
+          "texto": "Hoy le muestro los datos que ya están publicados y le ayudo a pedir por escrito los que faltan. Le explico cuándo y por dónde le responden.",
+          "efecto": 20,
+          "va_a": "fin-bien"
+        },
+        {
+          "id": "c",
+          "texto": "Eso toca pedirlo por escrito.",
+          "efecto": -5,
+          "va_a": "fin-mal"
+        }
+      ]
+    },
+    {
+      "id": "t3-peor",
+      "ciudadano": "Mire, yo lo único que quiero es que alguien me dé una respuesta clara.",
+      "fin": false,
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Se la doy: le muestro ya lo que está publicado y le ayudo a pedir por escrito lo que falta. Le explico cuándo y por dónde le responden.",
+          "efecto": 25,
+          "va_a": "fin-bien"
+        },
+        {
+          "id": "b",
+          "texto": "Eso no depende de mí.",
+          "efecto": -20,
+          "va_a": "fin-mal"
+        },
+        {
+          "id": "c",
+          "texto": "Ya le dije que eso toca por escrito.",
+          "efecto": -5,
+          "va_a": "fin-mal"
+        }
+      ]
+    },
+    {
+      "id": "fin-bien",
+      "ciudadano": "Listo, así sí. Gracias por la paciencia.",
+      "fin": true,
+      "opciones": []
+    },
+    {
+      "id": "fin-mal",
+      "ciudadano": "Ya no sé ni para qué vine. Voy a poner una queja.",
+      "fin": true,
+      "opciones": []
+    }
+  ],
+  "ficticio": true
+}

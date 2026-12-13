@@ -1,0 +1,40 @@
+{
+  "id": "caso-conv-049",
+  "titulo": "Un papel difícil y una silla de ruedas",
+  "habilidades": [
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "canal": "ventanilla",
+  "perfil": {
+    "animo": "confundido",
+    "prisa": "baja",
+    "conocimiento_tramite": "bajo"
+  },
+  "dificultad_b": -0.3,
+  "enunciado": "Buenos días. Me llegó un papel que habla del código de convivencia y de una medida, y la verdad no entiendo nada. Vengo en silla de ruedas y no sé si me tocó algo o si debo hacer algo hoy.",
+  "respuesta_modelo": "Buenos días. Entiendo su confusión: ese papel trae palabras difíciles y uno no sabe qué hacer. Voy a sentarme a su altura para leerlo juntos. ¿Necesita apoyo para acercarse a la ventanilla 4? Le explico en palabras sencillas qué dice y qué sigue. Hoy anoto su caso y le llega la respuesta a su correo antes del viernes.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 28",
+      "texto": "Preguntarle a la persona usuaria de silla de ruedas si requiere apoyo en su desplazamiento. En caso de que la respuesta sea afirmativa, consulte cómo debe brindar dicho apoyo.",
+      "capitulo": "III",
+      "pagina": 28,
+      "pagina_pdf": 76,
+      "entrada": "III-1.10-fisica",
+      "cita": 0
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 28",
+      "texto": "Facilitar que las personas que usan elementos de apoyo como sillas de ruedas, caminadores, bastones o muletas puedan dejarlas siempre a su alcance y evite cambiarlos de lugar.",
+      "capitulo": "III",
+      "pagina": 28,
+      "pagina_pdf": 76,
+      "entrada": "III-1.10-fisica",
+      "cita": 1
+    }
+  ],
+  "orden": 7
+}

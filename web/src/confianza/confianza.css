@@ -1,0 +1,370 @@
+/* Juegos de confianza y la invitación a practicar. Celular primero (SPEC §15); 768 px o más, vista de computador. */
+
+.conf-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Ficha: una moneda naranja con relieve. */
+.ficha {
+  --tam: 34px;
+  display: inline-block;
+  width: var(--tam);
+  height: var(--tam);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd27a 0 18%, #ffb020 19% 55%, var(--naranja) 56%);
+  border: 1px solid var(--naranja-texto);
+
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+  animation: ficha-entra 280ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.ficha-mini { --tam: 16px; border-width: 1px; box-shadow: none; }
+.ficha-grande { --tam: 44px; flex: none; }
+.ficha-enorme { --tam: 64px; flex: none; }
+@keyframes ficha-entra {
+  0% { transform: translateY(-10px) scale(0.2); opacity: 0; }
+  70% { transform: translateY(0) scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Repartidor: dos bandejas de 10 huecos y los botones − / +. */
+.repartidor { display: grid; gap: 10px; position: relative; }
+.repartidor-quieto { opacity: 0.7; }
+.bandeja {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1.5px solid var(--verde);
+  border-radius: 16px;
+  background: var(--verde-fondo);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bandeja-azul { border-color: var(--azul); background: var(--azul-fondo); }
+.bandeja-naranja { border-color: var(--naranja); background: var(--naranja-fondo); }
+.bandeja-morado { border-color: var(--morado); background: var(--morado-fondo); }
+.bandeja-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.bandeja-mia .bandeja-titulo { color: var(--verde-texto); }
+.bandeja-azul .bandeja-titulo { color: var(--azul-texto); }
+.bandeja-naranja .bandeja-titulo { color: var(--naranja-texto); }
+.bandeja-morado .bandeja-titulo { color: var(--morado-texto); }
+.bandeja-cuenta { font-size: 28px; font-weight: 800; line-height: 1; }
+.bandeja-huecos {
+  display: grid;
+  grid-template-columns: repeat(5, 44px);
+  justify-content: center;
+  gap: 6px;
+}
+.bandeja-huecos > span { justify-self: center; align-self: center; cursor: pointer; }
+.bandeja-huecos .ficha { --tam: 40px; touch-action: none; }
+.hueco {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px dashed rgba(60, 60, 60, 0.22);
+  background: rgba(255, 255, 255, 0.5);
+}
+.ficha-levantada { opacity: 0.35; }
+.ficha-fantasma {
+  --tam: 44px;
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1.1);
+  animation: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+.repartidor-controles {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  gap: 8px;
+}
+.control-ficha {
+  height: 56px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 16px;
+  background: var(--tarjeta);
+  color: var(--azul-texto);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.control-ficha:active:not(:disabled) { transform: translateY(2px); }
+.control-ficha:disabled { opacity: 0.4; cursor: not-allowed; }
+.repartidor-valor { text-align: center; font-weight: 800; }
+
+/* Cada juego. */
+.confianza h3 { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.juego { display: grid; gap: 16px; max-width: 640px; }
+.juego-instruccion { font-size: 18px; }
+.juego-resumen {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+}
+.juego-parte { display: grid; gap: 12px; }
+.juego-paso {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  font-size: 15px;
+}
+.juego-confirmar { display: grid; max-width: 420px; }
+.juego-encabezado { display: grid; gap: 6px; }
+.juego-encabezado-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.juego-etiqueta { color: var(--azul-texto); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.juego-encabezado h1:focus { outline: none; }
+
+/* Ultimátum: el mínimo aceptable. */
+.minimo { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.minimo legend { font-weight: 800; margin-bottom: 8px; padding: 0; }
+.minimo-opciones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.minimo-opcion {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 0 6px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 14px;
+  background: var(--tarjeta);
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+.minimo-opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.minimo-opcion:focus-within { outline: 3px solid var(--azul); outline-offset: 2px; }
+.minimo-numero { font-size: 22px; font-weight: 800; line-height: 1; }
+.minimo-texto { font-size: 12px; min-height: 15px; }
+.minimo-acepta { background: var(--verde-fondo); border-color: var(--verde); color: var(--verde-texto); }
+.minimo-rechaza { background: var(--rojo-fondo); border-color: color-mix(in srgb, var(--rojo) 40%, transparent); color: var(--rojo-texto); }
+.minimo-opcion:has(input:checked) { box-shadow: 0 0 0 3px var(--verde-borde); }
+
+/* Confianza: lo enviado crece ×3 y la tabla de devolución. */
+.triple {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  position: relative;
+}
+.triple-por {
+  position: absolute;
+  top: -14px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--naranja);
+  color: #fff;
+  font-weight: 800;
+}
+.triple-activo .triple-por { animation: triple-late 1.2s ease-in-out infinite; }
+@keyframes triple-late { 50% { transform: scale(1.15); } }
+.triple-numero {
+  display: inline-block;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--naranja-texto);
+  animation: numero-crece 380ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes numero-crece { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
+.fila-fichas { display: flex; flex-wrap: wrap; gap: 4px; min-height: 16px; }
+.triple-fichas .ficha-mini:nth-child(3n + 2) { animation-delay: 70ms !important; }
+.triple-fichas .ficha-mini:nth-child(3n) { animation-delay: 140ms !important; }
+.triple-fichas .ficha-mini:nth-child(3n + 1) { animation-delay: 0ms !important; }
+
+.tabla-devolver { display: grid; gap: 8px; }
+.fila-devolver {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: var(--tarjeta);
+}
+.fila-devolver-vacia { border-style: dashed; background: var(--fondo); }
+.fila-devolver input[type="range"] { width: 100%; height: 32px; accent-color: var(--naranja); cursor: pointer; }
+.fila-devolver-vacia input[type="range"] { accent-color: var(--apagado); }
+.fila-devolver-texto { font-size: 15px; }
+.fila-devolver-vacia .fila-devolver-texto { color: var(--secundario); }
+
+/* Bienes públicos: la barra que se llena hasta la meta de 20. */
+.umbral { display: grid; gap: 8px; }
+.umbral-cabeza { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; }
+.umbral-barra {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--linea);
+  overflow: hidden;
+  border: 1px solid var(--morado);
+}
+.umbral-tuyo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--morado);
+  border-radius: 999px;
+  transition: width 350ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.umbral-faltan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(135deg, var(--morado-fondo) 0 8px, var(--tarjeta) 8px 16px);
+  transition: left 350ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.umbral-meta {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--morado-texto);
+}
+.umbral-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; color: var(--secundario); }
+.umbral-muestra { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--morado); }
+.umbral-muestra-tuyo { background: var(--morado); }
+.umbral-muestra-faltan { background: repeating-linear-gradient(135deg, var(--morado-fondo) 0 3px, var(--tarjeta) 3px 6px); margin-left: 8px; }
+
+/* Lista de juegos. */
+.confianza-juegos { display: grid; gap: 12px; }
+.tarjeta-juego { display: grid; gap: 10px; align-content: start; }
+.tarjeta-juego-cabeza { display: flex; align-items: center; gap: 10px; }
+.tarjeta-juego-cabeza h2 { flex: 1; }
+.tarjeta-juego-numero {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--azul-fondo);
+  color: var(--azul-texto);
+  font-weight: 800;
+}
+.tarjeta-juego-ultimatum .tarjeta-juego-numero { background: var(--verde-fondo); color: var(--verde-texto); }
+.tarjeta-juego-confianza .tarjeta-juego-numero { background: var(--naranja-fondo); color: var(--naranja-texto); }
+.tarjeta-juego-bienes_publicos .tarjeta-juego-numero { background: var(--morado-fondo); color: var(--morado-texto); }
+.tarjeta-juego-hecha { opacity: 0.85; }
+.confianza-ronda { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.confianza-aviso { display: flex; align-items: center; gap: 14px; }
+.confianza-aviso > div { display: grid; gap: 4px; }
+.selector-ronda { display: grid; gap: 8px; }
+.selector-ronda-opciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.selector-ronda-opcion {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--linea);
+
+  border-radius: 999px;
+  background: var(--tarjeta);
+  color: var(--azul-texto);
+  font-weight: 800;
+  cursor: pointer;
+}
+.selector-ronda-opcion.activa { background: var(--azul-fondo); border-color: var(--azul); }
+.selector-ronda-opcion.activa::before { content: "✓ "; }
+
+/* Consentimiento. */
+.consentimiento { display: grid; gap: 14px; max-width: 720px; }
+.consentimiento-puntos { display: grid; gap: 10px; }
+.consentimiento-puntos li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px 10px 16px;
+  border-left: 5px solid var(--azul);
+  border-radius: 10px;
+  background: var(--azul-fondo);
+}
+.consentimiento-puntos li span { font-weight: 600; }
+.consentimiento-acciones { display: grid; gap: 10px; max-width: 420px; }
+.consentimiento-acciones a.boton { text-decoration: none; }
+
+/* Al guardar y resultados. */
+.hecho { display: grid; gap: 16px; max-width: 640px; }
+.hecho h2:focus { outline: none; }
+.hecho-espera { display: grid; gap: 8px; }
+.hecho-acciones { display: grid; gap: 10px; max-width: 420px; }
+.hecho-acciones a.boton { text-decoration: none; }
+.resultado { display: grid; gap: 10px; animation: resultado-entra 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes resultado-entra { 0% { transform: translateY(12px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.resultado-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.resultado-fichas { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--naranja-texto); }
+.resultado-numero { font-size: 44px; line-height: 1; }
+.resultados-ronda { display: grid; gap: 12px; }
+.resultados-lista { display: grid; gap: 12px; }
+.total-fichas { display: flex; align-items: center; gap: 16px; }
+.total-fichas > div { display: grid; gap: 4px; }
+.total-fichas-numero { font-size: 48px; font-weight: 800; line-height: 1; color: var(--naranja-texto); }
+.total-fichas-numero span:last-child { font-size: 20px; }
+.pendientes { display: grid; gap: 8px; }
+.pendientes ul { display: grid; gap: 4px; }
+
+/* Invitación a practicar (pop-up). */
+.invitacion-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 16px;
+  background: rgb(11 21 48 / 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fondo-entra 200ms ease-out both;
+}
+@keyframes fondo-entra { from { opacity: 0; } }
+.invitacion {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  padding: 24px 20px;
+  box-shadow: var(--sombra-flota);
+  animation: invitacion-entra 360ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes invitacion-entra { from { transform: translateY(40px); opacity: 0; } }
+/* «5 min» en una píldora azul clara (antes, un círculo verde). */
+.invitacion-reloj {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--azul) 30%, transparent);
+  border-radius: 999px;
+  background: var(--azul-fondo);
+  color: var(--azul-texto);
+  line-height: 1;
+}
+.invitacion-reloj::before { content: "⏱"; align-self: center; font-size: 16px; }
+.invitacion-reloj span { font-size: 20px; font-weight: 800; }
+.invitacion-reloj small { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.invitacion-acciones { display: grid; gap: 10px; width: 100%; }
+
+@media (min-width: 768px) {
+  .repartidor { grid-template-columns: 1fr auto 1fr; align-items: start; }
+  .repartidor-controles { grid-template-columns: 56px; grid-auto-rows: auto; justify-items: center; align-self: center; }
+  .repartidor-valor { order: -1; max-width: 120px; font-size: 15px; }
+  .minimo-opciones { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+  .tabla-devolver { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .confianza-juegos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resultados-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invitacion-fondo { align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha, .resultado, .invitacion, .invitacion-fondo, .triple-numero, .triple-activo .triple-por { animation: none !important; }
+  .umbral-tuyo, .umbral-faltan, .minimo-opcion { transition: none; }
+}

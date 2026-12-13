@@ -1,0 +1,58 @@
+/* 04 · Liga (usuario). Celular primero (SPEC §15). */
+.liga-resumen { display: grid; gap: 16px; }
+.liga-cifras { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.liga-cifra { display: grid; }
+.liga-cifra strong { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.liga-cifra span { font-size: 14px; color: var(--secundario); }
+
+.division { border-width: 2px; }
+.division-bronce { background: #f7e6d6; border-color: #b8732e; color: #7a4310; }
+.division-plata { background: #eef1f4; border-color: #9aa5b1; color: #4a5560; }
+.division-oro { background: #fff6cc; border-color: #e0a800; color: #7a5a00; }
+.division-diamante { background: var(--azul-fondo); border-color: var(--azul); color: var(--azul-texto); }
+
+.liga-grupo-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.liga-tabla { display: grid; gap: 6px; counter-reset: none; }
+.liga-fila {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 10px 12px; border: 1px solid var(--linea); border-radius: 14px; background: var(--tarjeta);
+}
+.liga-fila-sube { border-left: 6px solid var(--verde); }
+.liga-fila-baja { border-left: 6px solid var(--rojo); }
+.liga-fila-yo { border-color: var(--azul); background: var(--azul-fondo); }
+.liga-posicion { font-weight: 800; font-size: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.liga-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.liga-nombre strong { overflow-wrap: anywhere; }
+.liga-xp { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.liga-xp small { display: block; font-size: 12px; font-weight: 700; }
+.liga-zona-sube { color: var(--verde-texto); }
+.liga-zona-baja { color: var(--rojo-texto); }
+.liga-separador {
+  display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--secundario);
+  padding: 2px 4px;
+}
+.liga-separador::before, .liga-separador::after { content: ""; flex: 1; border-top: 2px dashed var(--linea); }
+
+.liga-interruptor { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.liga-interruptor input {
+  appearance: none; flex: none; width: 52px; height: 30px; margin: 2px 0 0; border-radius: 999px;
+  background: var(--linea); position: relative; cursor: pointer; transition: background 0.2s;
+}
+.liga-interruptor input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); transition: transform 0.2s;
+}
+.liga-interruptor input:checked { background: var(--verde); }
+.liga-interruptor input:checked::after { transform: translateX(22px); }
+.liga-interruptor input:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.liga-pausa { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.liga-pausa svg { flex: none; }
+
+@media (min-width: 768px) {
+  .liga-columnas { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .liga-columnas > div { display: grid; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liga-interruptor input, .liga-interruptor input::after { transition: none; }
+}

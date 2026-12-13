@@ -1,0 +1,1461 @@
+{
+  "juego": "la_fila",
+  "items": [
+    {
+      "id": "fila-001",
+      "titulo": "Lunes a las 8 en un punto de atención",
+      "contexto": "Son las 8:05 de la mañana en un punto de atención. Usted asigna los turnos y ya llegaron cinco personas.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "joven",
+          "emoji": "🧑",
+          "descripcion": "Un joven con audífonos que viene a pedir un certificado.",
+          "dice": "Tengo afán, entro a trabajar a las 9.",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "Tener afán no da turno prioritario: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "gestante",
+          "emoji": "🤰",
+          "descripcion": "Una mujer embarazada que viene a actualizar sus datos.",
+          "dice": null,
+          "llegada": 2,
+          "prioritaria": true,
+          "motivo": "Las mujeres embarazadas tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Mujeres en estado de embarazo, lactantes o personas con niños o niñas de primera infancia.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios",
+            "cita": 3
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "senora",
+          "emoji": "🧓",
+          "descripcion": "Una señora de unos 75 años, con bastón.",
+          "dice": "Vengo a preguntar por un pago.",
+          "llegada": 3,
+          "prioritaria": true,
+          "motivo": "Las personas mayores tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Población migrante, refugiada y retornada. • Personas mayores. • Personas con discapacidad. • Personas víctimas del conflicto armado.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "senor",
+          "emoji": "👨",
+          "descripcion": "Un señor que viene a radicar una queja por un andén dañado.",
+          "dice": null,
+          "llegada": 4,
+          "prioritaria": false,
+          "motivo": "Va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "perro",
+          "emoji": "🦮",
+          "descripcion": "Un hombre ciego con su perro de asistencia.",
+          "dice": null,
+          "llegada": 5,
+          "prioritaria": true,
+          "motivo": "A quien llega con un animal de asistencia se le da turno de atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 17",
+            "texto": "Dar turno de atención prioritaria.",
+            "capitulo": "III",
+            "pagina": 17,
+            "entrada": "III-1.7",
+            "cita": 3
+          },
+          "habilidad": "atencion_diferencial"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.5,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "escrito a mano"
+    },
+    {
+      "id": "fila-002",
+      "titulo": "Martes en el SuperCADE",
+      "contexto": "Son las 10:30 de la mañana de un martes en un SuperCADE. Usted asigna los turnos y ya llegaron cinco personas.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "hombre-carpeta",
+          "emoji": "🧑‍💼",
+          "descripcion": "Un hombre con una carpeta que viene a pedir un certificado.",
+          "dice": "Buenos días. ¿Me da un turno para el certificado, por favor?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "senor-mayor",
+          "emoji": "🧓",
+          "descripcion": "Un señor que viene a preguntar por un pago.",
+          "dice": "Buenos días. Tengo 78 años. ¿Dónde espero mi turno?",
+          "llegada": 2,
+          "prioritaria": true,
+          "motivo": "Tiene 78 años, y las personas mayores tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Personas mayores.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "mujer-afan",
+          "emoji": "⏰",
+          "descripcion": "Una mujer que llega con prisa y se acerca directo al módulo de turnos.",
+          "dice": "Tengo mucho afán, ¿me deja pasar primero? Es una vuelta rápida.",
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "mama-bebe",
+          "emoji": "🤱",
+          "descripcion": "Una mujer que llega con su bebé de seis meses en brazos.",
+          "dice": "Buenos días. Vengo con mi bebé a actualizar unos datos.",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "Viene con su bebé, y las personas con niños o niñas de primera infancia tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Mujeres en estado de embarazo, lactantes o personas con niños o niñas de primera infancia.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios",
+            "cita": 3
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "hombre-documentos",
+          "emoji": "🧑",
+          "descripcion": "Un hombre que llegó de último y viene a radicar unos documentos.",
+          "dice": "Buenos días. ¿Me da turno para radicar unos documentos?",
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-003",
+      "titulo": "Media mañana en la alcaldía local",
+      "contexto": "Son las 10 de la mañana en el punto de atención de una alcaldía local. Usted asigna los turnos y ya llegaron cinco personas.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "senor-conocido",
+          "emoji": "🙋‍♂️",
+          "descripcion": "Un señor que llegó primero, con una carpeta en la mano.",
+          "dice": "Buenos días. Conozco a alguien que trabaja aquí, ¿me puede pasar de una vez?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "Conocer a alguien de la entidad no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "mujer-silla",
+          "emoji": "👩‍🦽",
+          "descripcion": "Una mujer con discapacidad física que se desplaza en silla de ruedas.",
+          "dice": "Buenos días. Vengo a hacer una solicitud. ¿Dónde pido el turno?",
+          "llegada": 2,
+          "prioritaria": true,
+          "motivo": "Es una persona con discapacidad, y las personas con discapacidad tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Personas con discapacidad.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "hombre-queja",
+          "emoji": "🧑",
+          "descripcion": "Un hombre que viene a radicar una queja por el ruido de un vecino.",
+          "dice": null,
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "adolescente",
+          "emoji": "🧒",
+          "descripcion": "Un adolescente que llegó solo, con un formulario en la mano.",
+          "dice": "Buenos días. Tengo 15 años y vengo a entregar este formulario.",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "Tiene 15 años, y los niños, niñas y adolescentes tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Niños, niñas, adolescentes.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "mujer-certificado",
+          "emoji": "👩",
+          "descripcion": "Una mujer que llegó de última y viene a pedir un certificado.",
+          "dice": "Buenos días. ¿Cuánto se demora más o menos el turno?",
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-004",
+      "titulo": "A la hora de abrir",
+      "contexto": "Son las 7 de la mañana y un CADE acaba de abrir sus puertas. Usted asigna los turnos a las cuatro personas que esperaban afuera.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "veterano-sin-certificado",
+          "emoji": "🧔",
+          "descripcion": "Un hombre de 45 años que llegó primero, con una carpeta de papeles.",
+          "dice": "Buenos días. Soy veterano de la fuerza pública, pero hoy no traje el certificado. ¿Me da turno prioritario?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "Sin el certificado de veterano no se le puede dar turno preferencial, y no hace parte de otro grupo prioritario.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 12",
+            "texto": "Si la persona no cuenta con el certificado no se le puede asignar turno preferencial, sin embargo, si hace parte de otra población preferencial si se le debe asignar.",
+            "capitulo": "III",
+            "pagina": 12,
+            "entrada": "III-1.5",
+            "cita": 4
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "hombre-maletin",
+          "emoji": "💼",
+          "descripcion": "Un hombre con un maletín que viene a pedir un certificado.",
+          "dice": "Buenos días. Vengo por un certificado, espero mi turno.",
+          "llegada": 2,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "mujer-migrante",
+          "emoji": "🙋‍♀️",
+          "descripcion": "Una mujer migrante que llegó hace dos meses a Bogotá y viene a pedir orientación.",
+          "dice": "Buenos días. Soy migrante, llevo dos meses en Bogotá y necesito orientación para un trámite.",
+          "llegada": 3,
+          "prioritaria": true,
+          "motivo": "Es migrante, y la población migrante, refugiada y retornada tiene atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Población migrante, refugiada y retornada.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "senor-afan",
+          "emoji": "⏰",
+          "descripcion": "Un señor que llegó de último y mira el reloj a cada rato.",
+          "dice": "Tengo mucho afán, ¿me puede pasar primero? Tengo que volver al trabajo.",
+          "llegada": 4,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.2,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-005",
+      "titulo": "Viernes a las cuatro",
+      "contexto": "Son las 4 de la tarde de un viernes en un SuperCADE con la sala llena. Usted asigna los turnos y ya llegaron seis personas.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "hombre-carpeta",
+          "emoji": "🧑‍💼",
+          "descripcion": "Un hombre con una carpeta de papeles que llegó primero.",
+          "dice": "Buenas tardes. Vengo a pedir un certificado. ¿Me da el turno, por favor?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "cuidadora",
+          "emoji": "👩",
+          "descripcion": "Una mujer que viene sola a hacer un trámite para su mamá.",
+          "dice": "Buenas tardes. Soy la cuidadora de mi mamá, que tiene una discapacidad. Vengo a hacer un trámite por ella.",
+          "llegada": 2,
+          "prioritaria": true,
+          "motivo": "El Manual recomienda priorizar la atención de cuidadoras y cuidadores de personas con discapacidad, como ella.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "La Secretaría General de la Alcaldía Mayor de Bogotá recomienda priorizar la atención de cuidadores y cuidadoras de personas mayores y personas con discapacidad.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios",
+            "cita": 7
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "joven-formulario",
+          "emoji": "🧑",
+          "descripcion": "Un joven que viene a radicar un formulario.",
+          "dice": "Buenas tardes. Quiero un turno para radicar un formulario.",
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "hombre-perro",
+          "emoji": "🦮",
+          "descripcion": "Un hombre que llega con su perro de asistencia, que lleva arnés.",
+          "dice": "Buenas tardes. Vengo con mi perro de asistencia. ¿Me da un turno?",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "Llega con su perro de asistencia, y las personas con mascota de apoyo o asistencia tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Personas con mascota de apoyo o asistencia.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "senor-afan",
+          "emoji": "⏰",
+          "descripcion": "Un señor que camina de un lado a otro y se acerca varias veces al módulo.",
+          "dice": "Tengo mucho afán, se me va el bus. ¿Me deja pasar primero, por favor?",
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "senora-mayor",
+          "emoji": "🧓",
+          "descripcion": "Una señora que llegó de última, con una carpeta en la mano.",
+          "dice": "Buenas tardes. Tengo 72 años. ¿Dónde pido el turno para preguntar por un pago?",
+          "llegada": 6,
+          "prioritaria": true,
+          "motivo": "Tiene 72 años, y las personas mayores tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Personas mayores.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.2,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-006",
+      "titulo": "Miércoles en la oficina de atención",
+      "contexto": "Son las 10:30 de la mañana de un miércoles en una oficina de atención a la ciudadanía. Usted asigna los turnos a quienes van llegando.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "mujer-afan",
+          "emoji": "⏱️",
+          "descripcion": "Una mujer que llega primero y se acerca al mostrador con prisa.",
+          "dice": "Buenos días. Tengo mucho afán, ¿me deja pasar primero? Es una consulta rápida.",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "hombre-talla-baja",
+          "emoji": "🧍",
+          "descripcion": "Un hombre de talla baja que viene a pedir un certificado.",
+          "dice": "Buenos días. ¿Me da un turno para un certificado, por favor?",
+          "llegada": 2,
+          "prioritaria": true,
+          "motivo": "El Manual incluye a las personas de talla baja en la discapacidad física, y las personas con discapacidad tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 28",
+            "texto": "También se incluye a las personas de talla baja, conforme a la Ley 1275 de 2009.",
+            "capitulo": "III",
+            "pagina": 28,
+            "entrada": "III-1.10-fisica"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "senor-carpeta",
+          "emoji": "🧑",
+          "descripcion": "Un señor con una carpeta de documentos que viene a radicar una petición.",
+          "dice": "Buenos días. Necesito un turno para radicar esto, por favor.",
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "policia-uniforme",
+          "emoji": "👮‍♀️",
+          "descripcion": "Una policía con el uniforme puesto que viene a hacer un trámite personal.",
+          "dice": "Buenos días. ¿Dónde pido el turno para hacer una solicitud?",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "El Manual pide dar atención prioritaria al personal uniformado de la fuerza pública que hace trámites con el uniforme puesto.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "las entidades del Distrito brindarán atención preferencial y prioritaria al personal uniformado de la fuerza pública que, portando el uniforme, adelante trámites o presente solicitudes",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "joven-cita",
+          "emoji": "🙂",
+          "descripcion": "Un joven que llegó de último y viene a preguntar por una cita.",
+          "dice": null,
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+          "texto": "Personas con discapacidad.",
+          "capitulo": "II",
+          "pagina": 10,
+          "entrada": "II-turnos-prioritarios"
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 28",
+          "texto": "También se incluye a las personas de talla baja, conforme a la Ley 1275 de 2009.",
+          "capitulo": "III",
+          "pagina": 28,
+          "entrada": "III-1.10-fisica"
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-007",
+      "titulo": "Martes a media mañana",
+      "contexto": "Son las 10:15 de la mañana en el punto de atención de una secretaría, y la sala empieza a llenarse. Usted asigna los turnos a las cinco personas que acaban de llegar.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "hombre-carpeta",
+          "emoji": "🧑‍💼",
+          "descripcion": "Persona adulta con una carpeta bajo el brazo. Llegó primero y espera de pie junto a la entrada.",
+          "dice": "Buenos días. Vengo a pedir el certificado. Llegué primero, ¿me da turno?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "No presenta ninguna condición de atención prioritaria del Manual, así que va en el turno regular por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "persona-calle",
+          "emoji": "🎒",
+          "descripcion": "Persona con ropa desgastada y un costal grande. Se queda cerca de la puerta, sin entrar del todo.",
+          "dice": "Buenas. Necesito preguntar por un formulario. ¿Puedo pasar?",
+          "llegada": 2,
+          "prioritaria": true,
+          "motivo": "Es una persona habitante de calle, población con atención prioritaria según el Manual, así que se le asigna turno antes que a quienes van en turno regular.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Persona habitante de calle.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "conocido-jefe",
+          "emoji": "🤝",
+          "descripcion": "Persona joven con afán, que mira el celular y se acerca al mostrador con confianza.",
+          "dice": "Yo conozco a alguien de aquí. ¿Me puede pasar rapidito? Es una vuelta corta.",
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "Conocer a alguien de la entidad no es una condición de atención prioritaria; le corresponde el turno regular por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "madre-bebe",
+          "emoji": "🤱",
+          "descripcion": "Mujer que carga un bebé pequeño en brazos y lleva un bolso con pañales. Se ve cansada.",
+          "dice": "Buenos días. El bebé tiene hambre y se está inquietando. ¿Cuánto falta para mi turno?",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "Es una mujer con un bebé de primera infancia, condición de atención prioritaria según el Manual, así que pasa antes del turno regular.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Mujeres en estado de embarazo, lactantes o personas con niños o niñas de primera infancia.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios",
+            "cita": 3
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "senor-gorra",
+          "emoji": "🧢",
+          "descripcion": "Persona adulta con gorra, sin acompañante ni ayudas especiales. Llegó de último y espera con calma.",
+          "dice": null,
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "No presenta ninguna condición de atención prioritaria del Manual, por lo que va en el turno regular, según su orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5"
+    },
+    {
+      "id": "fila-008",
+      "titulo": "Lunes a primera hora",
+      "contexto": "Son las 7:30 de la mañana de un lunes en un CADE, y la sala empieza a llenarse. Usted asigna los turnos.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "veterano-certificado",
+          "emoji": "🎖️",
+          "descripcion": "Un hombre que llega con una carpeta y saca su certificado de veterano de la fuerza pública.",
+          "dice": "Buenos días. Soy veterano, aquí está mi certificado. Está vigente.",
+          "llegada": 1,
+          "prioritaria": true,
+          "motivo": "Los veteranos de la fuerza pública tienen atención prioritaria, y él muestra su certificado vigente.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Veterano de la fuerza pública.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "mujer-morral",
+          "emoji": "🎒",
+          "descripcion": "Una mujer con un morral que viene a pedir un certificado.",
+          "dice": "Buenos días. ¿Me asigna un turno para el certificado?",
+          "llegada": 2,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "senor-afan",
+          "emoji": "⏰",
+          "descripcion": "Un señor que mira el reloj a cada rato y se acerca al módulo.",
+          "dice": "Tengo mucho afán, ¿me deja pasar de una vez? Es una vuelta rápida.",
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "mujer-victima",
+          "emoji": "👩",
+          "descripcion": "Una mujer que se acerca al módulo y habla en voz baja, con discreción.",
+          "dice": "Buenos días. Soy víctima del conflicto armado y vengo a hacer un trámite.",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "Las personas víctimas del conflicto armado tienen atención prioritaria, y ella lo cuenta al pedir el turno.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Personas víctimas del conflicto armado.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "joven-formulario",
+          "emoji": "🙂",
+          "descripcion": "Un joven que llegó de último con un formulario en la mano.",
+          "dice": null,
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 11",
+          "texto": "Identificación: verifique que la persona presente el documento oficial que acredite su credencial como Veterano de Guerra, es decir, el certificado de distinción como veterano de la Fuerza Pública, verifique su fecha de vencimiento.",
+          "capitulo": "III",
+          "pagina": 11,
+          "entrada": "III-1.5",
+          "cita": 1
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-009",
+      "titulo": "Mediodía en el SuperCADE",
+      "contexto": "Son las 12:30 del día en un SuperCADE y hay varias personas en la entrada. Usted asigna los turnos.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "mujer-carpeta",
+          "emoji": "🧑‍💼",
+          "descripcion": "Una mujer con una carpeta de papeles que llegó primero.",
+          "dice": "Buenas tardes. Vengo a radicar un formulario. ¿Me da turno, por favor?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "senor-conocido",
+          "emoji": "🙋",
+          "descripcion": "Un señor que se acerca al módulo de turnos con mucha confianza.",
+          "dice": "Yo conozco a alguien que trabaja aquí. ¿Será que me adelanta el turno?",
+          "llegada": 2,
+          "prioritaria": false,
+          "motivo": "Conocer a alguien de la entidad no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "mujer-escoltas",
+          "emoji": "🛡️",
+          "descripcion": "Una mujer que llega con dos escoltas de su esquema de protección.",
+          "dice": "Buenas tardes. Tengo protección personal y vengo con mis escoltas a hacer una diligencia.",
+          "llegada": 3,
+          "prioritaria": true,
+          "motivo": "Llega con sus escoltas, y las personas con protección personal tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Personas con protección personal.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "joven-celular",
+          "emoji": "📱",
+          "descripcion": "Un joven con el celular en la mano que viene a pedir un certificado.",
+          "dice": "Hola, buenas tardes. ¿Cómo hago para pedir turno para el certificado?",
+          "llegada": 4,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "hombre-sordo",
+          "emoji": "🧏‍♂️",
+          "descripcion": "Un hombre con discapacidad auditiva que le muestra un mensaje escrito en su celular.",
+          "dice": "Soy una persona sorda. Necesito un turno para una diligencia, por favor.",
+          "llegada": 5,
+          "prioritaria": true,
+          "motivo": "Es una persona con discapacidad auditiva, y las personas con discapacidad tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Personas con discapacidad.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 13",
+          "texto": "se prioriza su atención para que las personas protegidas no permanezcan por un tiempo prolongado en las instalaciones, ya que ello puede implicar un riesgo para la persona protegida o los demás visitantes del punto.",
+          "capitulo": "III",
+          "pagina": 13,
+          "entrada": "III-1.6",
+          "cita": 1
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 27",
+          "texto": "Si no entiende lo que la persona con discapacidad auditiva está tratando de decir, solicítele que lo repita o si le es posible que lo escriba, no se debe aparentar que ha comprendido lo transmitido",
+          "capitulo": "III",
+          "pagina": 27,
+          "entrada": "III-1.10-auditiva",
+          "cita": 4
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-010",
+      "titulo": "Sábado en la mañana",
+      "contexto": "Son las 9:30 de la mañana de un sábado en el punto de atención de una alcaldía local. Usted asigna los turnos y ya llegaron seis personas.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "mujer-embarazada",
+          "emoji": "🤰",
+          "descripcion": "Una mujer embarazada que viene a pedir un formulario.",
+          "dice": "Buenos días. Tengo siete meses de embarazo. ¿Me da un turno?",
+          "llegada": 1,
+          "prioritaria": true,
+          "motivo": "Las mujeres en estado de embarazo tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Mujeres en estado de embarazo, lactantes o personas con niños o niñas de primera infancia.",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios",
+            "cita": 3
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "hombre-carpeta",
+          "emoji": "🧑‍💼",
+          "descripcion": "Un hombre con una carpeta que llegó justo después de la mujer embarazada.",
+          "dice": "Buenos días. Necesito un turno para el certificado, por favor.",
+          "llegada": 2,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "veterano-sin-certificado",
+          "emoji": "🧔",
+          "descripcion": "Un hombre de 50 años que cuenta que es veterano de la fuerza pública.",
+          "dice": "No traje el certificado de veterano, pero ¿igual me pasa primero?",
+          "llegada": 3,
+          "prioritaria": false,
+          "motivo": "Sin el certificado de veterano no se le puede dar turno preferencial, y no hace parte de otro grupo prioritario.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo III, página 12",
+            "texto": "Si la persona no cuenta con el certificado no se le puede asignar turno preferencial, sin embargo, si hace parte de otra población preferencial si se le debe asignar.",
+            "capitulo": "III",
+            "pagina": 12,
+            "entrada": "III-1.5",
+            "cita": 4
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "senor-mayor",
+          "emoji": "🧓",
+          "descripcion": "Un señor que viene a hacer una consulta.",
+          "dice": "Buenos días. Tengo 80 años. ¿Me regala un turno, por favor?",
+          "llegada": 4,
+          "prioritaria": true,
+          "motivo": "Tiene 80 años, y las personas mayores tienen atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Personas mayores.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "mujer-afan",
+          "emoji": "⏰",
+          "descripcion": "Una mujer que mira el reloj varias veces y se acerca al mostrador.",
+          "dice": "Tengo mucho afán, ¿me deja pasar primero? Es una cosa rapidita.",
+          "llegada": 5,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "joven-celular",
+          "emoji": "🧑",
+          "descripcion": "Un joven que llegó de último, con el celular en la mano.",
+          "dice": null,
+          "llegada": 6,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": 0.2,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    },
+    {
+      "id": "fila-011",
+      "titulo": "Martes en la ventanilla de radicación",
+      "contexto": "Son las 10 de la mañana de un martes en una sede de atención a la ciudadanía. Usted asigna los turnos para la ventanilla de radicación.",
+      "habilidades": [
+        "atencion_diferencial",
+        "protocolos_atencion"
+      ],
+      "personas": [
+        {
+          "id": "hombre-afan",
+          "emoji": "⏰",
+          "descripcion": "Un hombre con maletín que llegó primero y se acerca al mostrador.",
+          "dice": "Buenos días. Tengo una reunión en una hora. ¿Me deja pasar de primero?",
+          "llegada": 1,
+          "prioritaria": false,
+          "motivo": "Tener afán no da atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "joven-carpeta",
+          "emoji": "📁",
+          "descripcion": "Una joven con una carpeta de documentos que viene a radicar una petición.",
+          "dice": null,
+          "llegada": 2,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "hombre-retornado",
+          "emoji": "🧑",
+          "descripcion": "Un colombiano retornado: volvió hace un mes al país, después de vivir diez años afuera.",
+          "dice": "Buenos días. Soy colombiano retornado y vengo a radicar una solicitud.",
+          "llegada": 3,
+          "prioritaria": true,
+          "motivo": "Es colombiano retornado, y la población migrante, refugiada y retornada tiene atención prioritaria.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "Población migrante, refugiada y retornada.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "atencion_diferencial"
+        },
+        {
+          "id": "mujer-papeles",
+          "emoji": "👩",
+          "descripcion": "Una mujer que espera sentada con unos papeles para radicar.",
+          "dice": "Buenos días. Vengo a radicar estos papeles, por favor.",
+          "llegada": 4,
+          "prioritaria": false,
+          "motivo": "No hace parte de ningún grupo con atención prioritaria: va en el turno regular, por orden de llegada.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+            "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+            "capitulo": "II",
+            "pagina": 9,
+            "entrada": "II-turnos-prioritarios"
+          },
+          "habilidad": "protocolos_atencion"
+        },
+        {
+          "id": "cuidador",
+          "emoji": "👨",
+          "descripcion": "Un hombre que cuida a su papá de 85 años y viene solo a radicar unos documentos por él.",
+          "dice": "Buenos días. Soy el cuidador de mi papá, que tiene 85 años. Vengo a radicar algo por él.",
+          "llegada": 5,
+          "prioritaria": true,
+          "motivo": "El Manual recomienda priorizar la atención de cuidadores y cuidadoras de personas mayores, como él.",
+          "fuente": {
+            "tipo": "manual",
+            "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 10",
+            "texto": "La Secretaría General de la Alcaldía Mayor de Bogotá recomienda priorizar la atención de cuidadores y cuidadoras de personas mayores y personas con discapacidad.",
+            "capitulo": "II",
+            "pagina": 10,
+            "entrada": "II-turnos-prioritarios",
+            "cita": 7
+          },
+          "habilidad": "atencion_diferencial"
+        }
+      ],
+      "regla": "Primero, las personas con atención prioritaria. Después, el turno regular por orden de llegada.",
+      "fuentes": [
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "según el numeral 6° del artículo 5° de la Ley 1437 de 2011, toda persona tiene derecho a recibir atención especial y preferente si se trata de:",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios",
+          "cita": 2
+        },
+        {
+          "tipo": "manual",
+          "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 9",
+          "texto": "Igualmente, se realiza la asignación del turno regular de acuerdo con el trámite requerido y el orden de llegada",
+          "capitulo": "II",
+          "pagina": 9,
+          "entrada": "II-turnos-prioritarios"
+        }
+      ],
+      "dificultad_b": -0.4,
+      "estado": "aprobado",
+      "ficticio": true,
+      "semilla_id": null,
+      "modelo": "claude-sonnet-5-5, corregido a mano"
+    }
+  ]
+}

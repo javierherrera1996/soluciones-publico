@@ -1,0 +1,29 @@
+{
+  "juego": "pregunta_manual",
+  "momento": "calentamiento",
+  "aciertos": 2,
+  "total": 3,
+  "habilidades": [
+    {
+      "id": "manejo_conflicto",
+      "aciertos": 1,
+      "total": 1,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.6316
+    },
+    {
+      "id": "gestion_peticiones",
+      "aciertos": 0,
+      "total": 1,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.1655
+    },
+    {
+      "id": "empatia",
+      "aciertos": 1,
+      "total": 1,
+      "p_dominio_antes": 0.3,
+      "p_dominio_despues": 0.6316
+    }
+  ]
+}

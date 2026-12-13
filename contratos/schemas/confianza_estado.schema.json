@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/confianza_estado.schema.json",
+  "title": "GET /v1/confianza/estado: consentimiento, rondas y juegos",
+  "description": "Antes de responder, la API empareja y paga lo que ya esté listo. La cuenta demo tiene las tres rondas abiertas.",
+  "type": "object",
+  "properties": {
+    "consentimiento": {
+      "type": "object",
+      "properties": {
+        "aceptado": {
+          "type": "boolean",
+          "description": "Aceptó la versión vigente del texto."
+        },
+        "version_aceptada": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "texto": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "titulo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "introduccion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "puntos": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "titulo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "texto": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "titulo",
+                  "texto"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "cuando": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "version",
+            "titulo",
+            "introduccion",
+            "puntos",
+            "cuando"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "aceptado",
+        "version_aceptada",
+        "texto"
+      ],
+      "additionalProperties": false
+    },
+    "ronda_disponible": {
+      "oneOf": [
+        {
+          "enum": [
+            "base",
+            "semana4",
+            "semana8"
+          ],
+          "description": "base: la primera vez; semana4 y semana8: 28 y 56 días después de la base."
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "La ronda que puede jugar hoy; null si ninguna."
+    },
+    "pendientes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "dictador",
+          "ultimatum",
+          "confianza",
+          "bienes_publicos"
+        ]
+      },
+      "description": "Juegos sin jugar de la ronda disponible."
+    },
+    "hechos": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "dictador",
+          "ultimatum",
+          "confianza",
+          "bienes_publicos"
+        ]
+      },
+      "description": "Juegos ya jugados de la ronda disponible."
+    },
+    "rondas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ronda": {
+            "enum": [
+              "base",
+              "semana4",
+              "semana8"
+            ],
+            "description": "base: la primera vez; semana4 y semana8: 28 y 56 días después de la base."
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "enum": [
+              "abierta",
+              "completa",
+              "proxima",
+              "cerrada"
+            ],
+            "description": "abierta: se puede jugar hoy. completa: jugó los 4. proxima: aún no abre. cerrada: ya pasó y quedaron juegos sin jugar."
+          },
+          "abre": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Día en que abre (Bogotá); null sin línea base o en la demo."
+          },
+          "juegos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "juego": {
+                  "enum": [
+                    "dictador",
+                    "ultimatum",
+                    "confianza",
+                    "bienes_publicos"
+                  ]
+                },
+                "nombre": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "hecho": {
+                  "type": "boolean"
+                },
+                "resultado_listo": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "juego",
+                "nombre",
+                "hecho",
+                "resultado_listo"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "ronda",
+          "nombre",
+          "estado",
+          "abre",
+          "juegos"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "fichas_totales": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "resultados_listos": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "consentimiento",
+    "ronda_disponible",
+    "pendientes",
+    "hechos",
+    "rondas",
+    "fichas_totales",
+    "resultados_listos"
+  ],
+  "additionalProperties": false
+}

@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends
 from app.auth import requiere_rol, usuario_actual
 from app.errores import ErrorApi
 from app.esquemas import Perfil
+from app.motor.servicio import MotorPractica, motor_practica
 from app.practica.esquemas import (
     LIGA_INICIAL,
     META_DIARIA,
@@ -109,6 +110,7 @@ def autoevaluar(
     perfil: Perfil = Depends(solo_usuario),
     repo: RepositorioPractica = Depends(repositorio_practica),
     hoy: date = Depends(fecha_de_hoy),
+    motor: MotorPractica = Depends(motor_practica),
 ) -> EstadoJuego:
     """Guarda la autoevaluación de una respuesta propia; cuenta como caso completado y actualiza la racha.
 
@@ -121,6 +123,7 @@ def autoevaluar(
     if estado == "evaluada":
         return estado_juego(repo.juego_de(servidor_id), hoy)
     repo.guardar_autoevaluacion(respuesta_id, entrada.para_guardar())
+    motor.autoevaluacion(servidor_id, respuesta_id, entrada.para_guardar())  # BKT del caso (SPEC §7)
     actual = repo.juego_de(servidor_id, bloquear=True) or JUEGO_VACIO
     nuevo = replace(actual, racha=racha_tras_practicar(actual.racha, actual.ultima_practica, hoy), ultima_practica=hoy)
     repo.guardar_racha(servidor_id, nuevo.racha, nuevo.ultima_practica)

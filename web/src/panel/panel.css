@@ -1,0 +1,76 @@
+/* A · Panel de aprendizaje (admin). Celular primero (SPEC §15). Gráficas: serie 1 azul, serie 2 naranja (validadas
+   con el validador de paleta: contraste 3:1 y separación para daltonismo). El texto nunca va en el color de la serie. */
+.aprendizaje { --serie-1: var(--azul); --serie-2: var(--naranja); --rejilla: var(--linea); display: grid; gap: 16px; max-width: 1100px; }
+.aprendizaje-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.aprendizaje-filtros select {
+  font: inherit; min-height: 48px; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta);
+}
+.aprendizaje-filtros label { display: grid; gap: 4px; font-size: 14px; }
+.aprendizaje-cargando { opacity: 0.55; transition: opacity 0.2s; }
+.aprendizaje-rejilla { display: grid; gap: 16px; }
+.aprendizaje-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { display: grid; gap: 2px; align-content: start; }
+.tile-etiqueta { font-size: 14px; color: var(--secundario); }
+.tile-valor { font-size: 30px; font-weight: 800; line-height: 1.1; }
+.tile-detalle { font-size: 13px; color: var(--secundario); }
+.pequeno { font-size: 14px; font-weight: 700; color: var(--secundario); font-style: italic; }
+
+/* Columnas (uso por semana) */
+.columnas { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; align-items: end; height: 180px; padding-top: 20px; border-bottom: 1px solid var(--rejilla); }
+.columna { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; outline: none; }
+.columna-barra { width: min(24px, 80%); background: var(--serie-1); border-radius: 4px 4px 0 0; min-height: 2px; }
+.columna:hover .columna-barra, .columna:focus-visible .columna-barra { filter: brightness(1.12); }
+.columna:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 6px; }
+.columna-valor { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.columna-vacia { font-size: 11px; color: var(--secundario); writing-mode: vertical-rl; transform: rotate(180deg); }
+.columnas-ejes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; font-size: 12px; color: var(--secundario); text-align: center; }
+
+/* Barras horizontales */
+.barras { display: grid; gap: 10px; }
+.barras-grupo { font-size: 14px; font-weight: 800; color: var(--secundario); margin-top: 4px; }
+.barra-fila { display: grid; grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); gap: 10px; align-items: center; }
+.barra-etiqueta { font-size: 15px; overflow-wrap: anywhere; }
+.barra-pista { position: relative; display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.barra-relleno { height: 14px; background: var(--serie-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.barra-valor { font-size: 14px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.barra-referencia { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--secundario); pointer-events: none; }
+.barras-referencia-nombre { font-size: 13px; color: var(--secundario); }
+
+/* Línea (simulación) */
+.linea { position: relative; }
+.linea svg { display: block; width: 100%; overflow: visible; }
+.linea svg:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 8px; }
+.linea-ejes text { font: 700 12px "Inter", system-ui, sans-serif; fill: var(--secundario); }
+.linea-rejilla line { stroke: var(--rejilla); stroke-width: 1; }
+.linea-serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.linea-punto { stroke: var(--tarjeta); stroke-width: 2; }
+.linea-cruz { stroke: var(--secundario); stroke-width: 1; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.tooltip {
+  position: absolute; z-index: 5; pointer-events: none; min-width: 150px; padding: 8px 10px; border-radius: 10px;
+  background: var(--oscuro); color: #fff; font-size: 13px; box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+}
+.tooltip strong { font-size: 15px; }
+.tooltip div { display: flex; align-items: center; gap: 6px; }
+.tooltip i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; }
+
+.tabla-datos { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla-datos th, .tabla-datos td { padding: 8px 6px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.tabla-datos td.num, .tabla-datos th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla-desplazable { overflow-x: auto; }
+details.datos summary { cursor: pointer; color: var(--azul-texto); font-size: 14px; min-height: 32px; display: flex; align-items: center; }
+
+@media (min-width: 768px) {
+  .aprendizaje-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .aprendizaje-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .aprendizaje-ancho { grid-column: 1 / -1; }
+}
+
+/* Indicadores oficiales del reto */
+.indicadores { display: grid; gap: 10px; }
+.indicadores-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.indicador { gap: 4px; }
+.indicador .pill { white-space: normal; margin-top: 4px; }
+.indicador-nota { font-style: italic; }

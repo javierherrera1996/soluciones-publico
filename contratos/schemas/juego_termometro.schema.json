@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_termometro.schema.json",
+  "title": "Termómetro del ciudadano: GET /v1/juegos/termometro/siguiente",
+  "description": "Trae el efecto de cada opción para mover el termómetro en vivo. La explicación y la cita de cada decisión llegan al final, en juego_termometro_resultado.",
+  "type": "object",
+  "properties": {
+    "juego": {
+      "const": "termometro"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^term-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "canal": {
+      "enum": [
+        "ventanilla",
+        "telefono",
+        "digital"
+      ]
+    },
+    "perfil": {
+      "type": "object",
+      "properties": {
+        "animo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "prisa": {
+          "enum": [
+            "baja",
+            "media",
+            "alta"
+          ]
+        },
+        "conocimiento_tramite": {
+          "enum": [
+            "bajo",
+            "medio",
+            "alto"
+          ]
+        }
+      },
+      "required": [
+        "animo"
+      ],
+      "additionalProperties": false
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocolos_atencion",
+          "atencion_diferencial",
+          "gestion_peticiones",
+          "lenguaje_claro",
+          "empatia",
+          "manejo_conflicto",
+          "autocuidado",
+          "orientacion_ciudadania",
+          "trabajo_equipo",
+          "adaptacion_aprendizaje"
+        ],
+        "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "animo_inicial": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "meta": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "inicio": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "nodos": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "ciudadano": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "fin": {
+            "type": "boolean"
+          },
+          "opciones": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 40
+                },
+                "texto": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "efecto": {
+                  "type": "integer",
+                  "minimum": -40,
+                  "maximum": 40
+                },
+                "va_a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "texto",
+                "efecto",
+                "va_a"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "ciudadano",
+          "fin",
+          "opciones"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ficticio": {
+      "const": true,
+      "description": "Todo caso es inventado y la app lo dice en pantalla."
+    }
+  },
+  "required": [
+    "juego",
+    "id",
+    "titulo",
+    "canal",
+    "perfil",
+    "habilidades",
+    "animo_inicial",
+    "meta",
+    "inicio",
+    "nodos",
+    "ficticio"
+  ],
+  "additionalProperties": false
+}

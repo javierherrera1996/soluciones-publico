@@ -1,0 +1,50 @@
+{
+  "id": "caso-conv-139",
+  "titulo": "¿Ya quedó mi petición?",
+  "habilidades": [
+    "gestion_peticiones",
+    "lenguaje_claro"
+  ],
+  "canal": "digital",
+  "perfil": {
+    "animo": "preocupado",
+    "prisa": "media",
+    "conocimiento_tramite": "medio"
+  },
+  "dificultad_b": 0.2,
+  "enunciado": "Buenas, les escribí por el chat hace un rato sobre los vendedores ambulantes que se toman el andén frente a mi local. No sé si quedó registrada o si ya la dan por cerrada. ¿Me pueden confirmar?",
+  "respuesta_modelo": "Entiendo su preocupación: usted quiere saber que su petición no se perdió. Quedó registrada y su número de radicado es 4821. Con ese número puede ver el estado en la opción «Consultar mi petición» del portal. Esta no está cerrada: el viernes le llega una respuesta parcial a su correo, con lo que se ha hecho hasta ahora. ¿Quiere que le explique cómo consultarla?",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+      "texto": "En caso de haber registrado una petición, brindar el número de radicado y explique cómo puede hacer seguimiento.",
+      "capitulo": "II",
+      "pagina": 12,
+      "pagina_pdf": 36,
+      "entrada": "II-radicado",
+      "cita": 2
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+      "texto": "Registrar la información en los sistemas o aplicativos destinados para tal fin.",
+      "capitulo": "II",
+      "pagina": 12,
+      "pagina_pdf": 36,
+      "entrada": "II-radicado",
+      "cita": 3
+    },
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 18",
+      "texto": "Informar el número de radicado asignado a la petición para su respectivo seguimiento.",
+      "capitulo": "II",
+      "pagina": 18,
+      "pagina_pdf": 42,
+      "entrada": "II-radicado",
+      "cita": 4
+    }
+  ],
+  "orden": 12
+}

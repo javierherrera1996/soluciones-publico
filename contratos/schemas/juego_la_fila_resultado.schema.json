@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/juego_la_fila_resultado.schema.json",
+  "title": "Salida de POST /v1/juegos/la_fila/{id}/respuesta",
+  "type": "object",
+  "properties": {
+    "juego": {
+      "const": "la_fila"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "momento": {
+      "enum": [
+        "calentamiento",
+        "reto",
+        "bonus",
+        null
+      ],
+      "description": "En qué parte de la sesión diaria se jugó; null o ausente si se jugó suelto."
+    },
+    "aciertos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "habilidades": {
+      "type": "array",
+      "items": {
+        "$ref": "juego_avance.schema.json"
+      },
+      "maxItems": 10
+    },
+    "repetido": {
+      "type": "boolean",
+      "description": "true si la persona ya había jugado este caso en los últimos 7 días: se califica, pero no mueve el motor ni cuenta de nuevo."
+    },
+    "orden_correcto": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+      },
+      "minItems": 4,
+      "maxItems": 6,
+      "description": "Un orden correcto: prioritarias por llegada y después el turno regular por llegada."
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "description": "En el orden que eligió la persona.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "emoji": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Dibujo de la persona (emoji), solo decorativo: la descripción dice quién es."
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Quién es, como lo ve quien asigna turnos. Sin nombres completos."
+          },
+          "dice": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Lo que le dice a quien asigna turnos, si dice algo."
+          },
+          "llegada": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "description": "Orden de llegada a la fila, desde 1."
+          },
+          "prioritaria": {
+            "type": "boolean"
+          },
+          "posicion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "acierto": {
+            "type": "boolean"
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "fuente": {
+            "$ref": "fuente.schema.json"
+          },
+          "habilidad": {
+            "enum": [
+              "protocolos_atencion",
+              "atencion_diferencial",
+              "gestion_peticiones",
+              "lenguaje_claro",
+              "empatia",
+              "manejo_conflicto",
+              "autocuidado",
+              "orientacion_ciudadania",
+              "trabajo_equipo",
+              "adaptacion_aprendizaje"
+            ],
+            "description": "Una de las diez habilidades (SPEC §4, «Dos ejes»)."
+          }
+        },
+        "required": [
+          "id",
+          "emoji",
+          "descripcion",
+          "dice",
+          "llegada",
+          "prioritaria",
+          "posicion",
+          "acierto",
+          "motivo",
+          "fuente",
+          "habilidad"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "regla": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "fuente.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "juego",
+    "item_id",
+    "momento",
+    "aciertos",
+    "total",
+    "habilidades",
+    "repetido",
+    "orden_correcto",
+    "personas",
+    "regla",
+    "fuentes"
+  ],
+  "additionalProperties": false
+}

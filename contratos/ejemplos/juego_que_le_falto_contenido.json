@@ -1,0 +1,67 @@
+{
+  "id": "qlf-004",
+  "titulo": "Un permiso para un evento, sin fecha de respuesta",
+  "canal": "digital",
+  "habilidades": [
+    "gestion_peticiones",
+    "empatia",
+    "lenguaje_claro"
+  ],
+  "enunciado": "Pedí permiso para hacer la novena de diciembre en el parque del barrio y nadie me contesta. ¿Me lo dan o no?",
+  "respuesta_colega": "Entiendo su preocupación: la novena es pronto y usted necesita saber. Su solicitud ya está registrada. La revisa el área encargada de los permisos para eventos en parques. Si falta algún documento, el área se lo pedirá.",
+  "opciones": [
+    {
+      "id": "emocion",
+      "texto": "Reconocer su preocupación",
+      "falta": false,
+      "criterio": "empatia",
+      "habilidad": "empatia"
+    },
+    {
+      "id": "fecha",
+      "texto": "Cuándo le van a responder",
+      "falta": true,
+      "criterio": "plazo",
+      "habilidad": "gestion_peticiones"
+    },
+    {
+      "id": "quien",
+      "texto": "Quién revisa la solicitud",
+      "falta": false,
+      "criterio": "solucion",
+      "habilidad": "gestion_peticiones"
+    },
+    {
+      "id": "medio",
+      "texto": "Por dónde le llega la respuesta",
+      "falta": true,
+      "criterio": "plazo",
+      "habilidad": "gestion_peticiones"
+    },
+    {
+      "id": "frases",
+      "texto": "Frases cortas y fáciles",
+      "falta": false,
+      "criterio": "claridad",
+      "habilidad": "lenguaje_claro"
+    }
+  ],
+  "explicacion": "Le faltó el plazo: el Manual pide decir la fecha en que se atenderá la solicitud y el medio por el que se le responderá. Sin eso, la persona vuelve a escribir.",
+  "respuesta_mejorada": "Entiendo su preocupación: la novena es pronto y usted necesita saber. Su solicitud ya está registrada y la revisa el área de permisos para eventos en parques. Le respondemos a su correo a más tardar este miércoles, para que alcance a organizarse.",
+  "fuentes": [
+    {
+      "tipo": "manual",
+      "referencia": "Manual de Servicio a la Ciudadanía V3, capítulo II, página 12",
+      "texto": "Explicar al ciudadano o ciudadana la razón por la cual su solicitud no puede ser resuelta de forma inmediata, e informar la fecha en que su requerimiento será atendido y el medio por el cual se le notificará o responderá.",
+      "capitulo": "II",
+      "pagina": 12,
+      "entrada": "II-no-resuelto-inmediato",
+      "cita": 0
+    }
+  ],
+  "dificultad_b": -1.0,
+  "estado": "aprobado",
+  "ficticio": true,
+  "semilla_id": "s-qlf-004",
+  "modelo": "escrito a mano"
+}
