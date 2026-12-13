@@ -2,7 +2,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DemoNoDisponible } from "../lib/demo";
-import { AVISO_REGRESO_FALLIDO, quitarParametrosDeRegreso } from "../lib/supabase";
+import { AVISO_ENLACE_VENCIDO, AVISO_REGRESO_FALLIDO, quitarParametrosDeRegreso } from "../lib/supabase";
 import { fuenteSimulada, fuenteSupabase, rolDeTokenSimulado, TOKEN_SIMULADO } from "./fuentes";
 
 function almacenEnMemoria(): Storage {
@@ -48,6 +48,7 @@ type AuthFalso = {
   initialize: ReturnType<typeof vi.fn>;
   getSession: ReturnType<typeof vi.fn>;
   setSession: ReturnType<typeof vi.fn>;
+  verifyOtp: ReturnType<typeof vi.fn>;
 };
 
 function clienteFalso(auth: Partial<AuthFalso>): SupabaseClient {
@@ -109,6 +110,37 @@ describe("fuenteSupabase: regreso de Google o Microsoft", () => {
 
     await expect(fuente.revisarRegreso?.()).resolves.toBe(AVISO_REGRESO_FALLIDO);
     expect(window.location.href).toBe(`${window.location.origin}/`);
+  });
+
+  it("el enlace del correo (?token_hash=…&type=email) abre la sesión en cualquier navegador y limpia la URL", async () => {
+    window.history.replaceState(null, "", "/?token_hash=abc123&type=email");
+    const verifyOtp = vi.fn(async () => ({ data: { session: { access_token: "a" }, user: {} }, error: null }));
+    const initialize = vi.fn(async () => ({ error: null }));
+    const fuente = fuenteSupabase(clienteFalso({ verifyOtp, initialize }), { apiUrl: API });
+
+    await expect(fuente.revisarRegreso?.()).resolves.toBeNull();
+    expect(verifyOtp).toHaveBeenCalledWith({ token_hash: "abc123", type: "email" });
+    expect(initialize).not.toHaveBeenCalled();
+    expect(window.location.href).toBe(`${window.location.origin}/`);
+  });
+
+  it("un enlace del correo ya usado o vencido avisa que entre con su correo y contraseña", async () => {
+    window.history.replaceState(null, "", "/?token_hash=usado&type=email");
+    const verifyOtp = vi.fn(async () => ({ data: { session: null, user: null }, error: { message: "Token has expired or is invalid" } }));
+    const fuente = fuenteSupabase(clienteFalso({ verifyOtp }), { apiUrl: API });
+
+    await expect(fuente.revisarRegreso?.()).resolves.toBe(AVISO_ENLACE_VENCIDO);
+    expect(window.location.search).toBe("");
+  });
+
+  it("un ?type= sin token_hash no es un regreso: no avisa ni se borra", async () => {
+    window.history.replaceState(null, "", "/jugar?type=rapido");
+    const verifyOtp = vi.fn();
+    const fuente = fuenteSupabase(clienteFalso({ verifyOtp }), { apiUrl: API });
+
+    await expect(fuente.revisarRegreso?.()).resolves.toBeNull();
+    expect(verifyOtp).not.toHaveBeenCalled();
+    expect(window.location.search).toBe("?type=rapido");
   });
 
   it("sin parámetros de regreso no avisa ni toca la URL", async () => {

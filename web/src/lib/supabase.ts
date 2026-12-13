@@ -33,10 +33,32 @@ export async function entrarConProveedor(proveedor: ProveedorOAuth): Promise<voi
   if (error) throw error;
 }
 
-export const AVISO_REGRESO_FALLIDO = "No pudimos completar el ingreso. Intenta de nuevo.";
+export const AVISO_REGRESO_FALLIDO =
+  "No pudimos completar el ingreso. Si venías de confirmar tu correo, ya quedó confirmado: entra con tu correo y contraseña.";
 
-// Lo que Supabase agrega a la URL al volver de Google o Microsoft (PKCE: ?code=…&sb_flow_id=…; si falla: ?error=…).
-const PARAMETROS_DE_REGRESO = ["code", "sb_flow_id", "error", "error_code", "error_description"];
+export const AVISO_ENLACE_VENCIDO =
+  "Ese enlace ya se usó o venció. Si ya confirmaste tu correo, entra con tu correo y contraseña.";
+
+// Lo que Supabase agrega a la URL al volver de Google o Microsoft (PKCE: ?code=…&sb_flow_id=…; si falla: ?error=…),
+// y lo que trae el enlace del correo de confirmación (?token_hash=…&type=email).
+const PARAMETROS_DE_REGRESO = ["code", "sb_flow_id", "error", "error_code", "error_description", "token_hash"];
+
+/** Tipos de enlace de correo que la app acepta verificar. */
+const TIPOS_DE_ENLACE = ["email", "signup", "email_change"] as const;
+export type TipoEnlaceCorreo = (typeof TIPOS_DE_ENLACE)[number];
+
+/**
+ * El enlace del correo de confirmación trae ?token_hash=…&type=email (plantilla de Supabase). A diferencia del ?code=
+ * de PKCE, se puede verificar en cualquier navegador o celular, no solo en el que creó la cuenta.
+ * Devuelve null si la URL no trae un enlace de correo válido.
+ */
+export function enlaceDeCorreo(ventana: Pick<Window, "location"> = window): { tokenHash: string; tipo: TipoEnlaceCorreo } | null {
+  const url = new URL(ventana.location.href);
+  const tokenHash = url.searchParams.get("token_hash");
+  const tipo = url.searchParams.get("type");
+  if (!tokenHash || !tipo || !(TIPOS_DE_ENLACE as readonly string[]).includes(tipo)) return null;
+  return { tokenHash, tipo: tipo as TipoEnlaceCorreo };
+}
 
 /**
  * Quita de la URL los parámetros del regreso de OAuth, sin recargar ni tocar el resto de la URL.
@@ -46,7 +68,9 @@ const PARAMETROS_DE_REGRESO = ["code", "sb_flow_id", "error", "error_code", "err
 export function quitarParametrosDeRegreso(ventana: Pick<Window, "location" | "history"> = window): boolean {
   const url = new URL(ventana.location.href);
   const hash = new URLSearchParams(url.hash.slice(1));
-  const enBusqueda = PARAMETROS_DE_REGRESO.filter((nombre) => url.searchParams.has(nombre));
+  // «type» solo es del regreso cuando acompaña a token_hash (enlace del correo); si no, puede ser de otra pantalla.
+  const nombres = url.searchParams.has("token_hash") ? [...PARAMETROS_DE_REGRESO, "type"] : PARAMETROS_DE_REGRESO;
+  const enBusqueda = nombres.filter((nombre) => url.searchParams.has(nombre));
   const enHash = PARAMETROS_DE_REGRESO.filter((nombre) => hash.has(nombre));
   if (enBusqueda.length === 0 && enHash.length === 0) return false;
 

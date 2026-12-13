@@ -107,6 +107,9 @@
   .jugar-lista { grid-template-columns: 1fr 1fr; }
 }
 .jugar-tarjeta { gap: 10px; }
+/* En la cuadrícula las tarjetas de una fila miden lo mismo: el botón Jugar baja al fondo para quedar alineado con el de al lado. */
+.jugar-lista > .jugar-tarjeta { display: flex; flex-direction: column; }
+.jugar-lista > .jugar-tarjeta > :last-child { margin-top: auto; }
 .jugar-tarjeta-cabeza { display: flex; align-items: center; gap: 12px; }
 .jugar-icono { font-size: 44px; line-height: 1; }
 .jugar-tarjeta h2 { font-size: 20px; }

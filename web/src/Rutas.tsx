@@ -15,6 +15,7 @@ import { JugarPregunta } from "./paginas/JugarPregunta";
 import { JugarQueLeFalto } from "./paginas/JugarQueLeFalto";
 import { JugarTermometro } from "./paginas/JugarTermometro";
 import { Inicio } from "./paginas/Inicio";
+import { JugarSede } from "./sede/LaSede";
 import { Aprendizaje } from "./paginas/Aprendizaje";
 import { Liga } from "./paginas/Liga";
 import { Panel } from "./paginas/Panel";
@@ -57,6 +58,7 @@ export function Rutas() {
           <Route path="/jugar/que-le-falto" element={<JugarQueLeFalto />} />
           <Route path="/jugar/termometro" element={<JugarTermometro />} />
           <Route path="/jugar/la-fila" element={<JugarLaFila />} />
+          <Route path="/jugar/la-sede" element={<JugarSede />} />
           <Route path="/pausa" element={<Pausa />} />
           <Route path="/chat" element={<Chat />} />
         </Route>

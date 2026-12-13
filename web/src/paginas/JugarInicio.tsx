@@ -29,6 +29,7 @@ function Icono({ d }: { d: string }) {
 
 const ICONO_AUDIO = "M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z";
 const ICONO_CONFIANZA = "M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z";
+const ICONO_SEDE = "M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01";
 const ICONO_PAUSA = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6";
 
 /** Los cuatro juegos de J (SPEC §16). Las rutas son las del contrato entre pantallas. */
@@ -91,6 +92,16 @@ export function JugarInicio() {
         </h1>
         <p className="secundario">Juegos cortos para practicar lo que pide el Manual. Elige uno y dale.</p>
       </header>
+      <Tarjeta tono="morado" className="jugar-tarjeta">
+        <div className="jugar-tarjeta-cabeza">
+          <span className="jugar-icono" aria-hidden="true"><Icono d={ICONO_SEDE} /></span>
+          <div>
+            <h2>La sede</h2>
+            <p>Retos en la ventanilla, en pixel art: una ciudadana brava, una petición, el sistema caído y una emergencia. Tú decides qué hace Laura.</p>
+          </div>
+        </div>
+        <Link to="/jugar/la-sede" className="boton boton-principal escucha-entrada">Jugar en la sede</Link>
+      </Tarjeta>
       <Tarjeta tono="morado" className="jugar-tarjeta">
         <div className="jugar-tarjeta-cabeza">
           <span className="jugar-icono" aria-hidden="true"><Icono d={ICONO_AUDIO} /></span>

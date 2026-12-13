@@ -1,7 +1,9 @@
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { entrarDemo, type OpcionesDemo } from "../lib/demo";
 import {
+  AVISO_ENLACE_VENCIDO,
   AVISO_REGRESO_FALLIDO,
+  enlaceDeCorreo,
   crearCuentaConCorreo,
   entrarConCorreo,
   quitarParametrosDeRegreso,
@@ -56,6 +58,13 @@ export function fuenteSupabase(cliente: SupabaseClient, opciones: OpcionesDemo):
     entrarConCorreo: (correo, clave) => entrarConCorreo(cliente.auth, correo, clave),
     crearCuenta: (correo, clave) => crearCuentaConCorreo(cliente.auth, correo, clave),
     async revisarRegreso() {
+      // Enlace del correo de confirmación: se verifica aquí, sirve en cualquier navegador y abre la sesión.
+      const enlace = enlaceDeCorreo();
+      if (enlace) {
+        const { data, error } = await cliente.auth.verifyOtp({ token_hash: enlace.tokenHash, type: enlace.tipo });
+        quitarParametrosDeRegreso();
+        return error || !data.session ? AVISO_ENLACE_VENCIDO : null;
+      }
       // initialize() devuelve el resultado de la inicialización que ya corrió (detectSessionInUrl).
       const { error } = await cliente.auth.initialize();
       if (!quitarParametrosDeRegreso()) return null;

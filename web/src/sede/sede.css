@@ -1,0 +1,87 @@
+/* La sede: escena pixel art de 1280 × 720 que se escala al ancho; diálogo y opciones van debajo, a tamaño normal.
+   Las cajas crema (diálogo, opciones, cierre) fijan su texto oscuro; la lista de casos usa la paleta para leerse en claro y oscuro. */
+.sede-lista .sede-casos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.sede-caso { background: var(--tarjeta); color: var(--texto); border: 2px solid var(--borde-suave); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.sede-caso h2 { margin: 0; font-size: 22px; }
+.sede-caso p { margin: 0; }
+.sede-caso .boton { margin-top: auto; }
+.sede-caso-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sede-habilidad { font-size: 14px; font-weight: 700; }
+.sede-eje { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #fff; }
+.sede-eje-socio { background: #c2255c; }
+.sede-eje-tecnica { background: #1864ab; }
+.sede-eje-estrategica { background: #5f3dc4; }
+.sede-estrellas { display: inline-flex; gap: 2px; }
+.sede-volver { display: inline-block; margin-top: 16px; }
+
+.sede-partida { gap: 10px; }
+.sede-cabeza { display: flex; align-items: center; gap: 12px; }
+.sede-titulo { margin: 2px 0 0; font-size: 24px; }
+.sede-salir { all: unset; cursor: pointer; font-weight: 800; padding: 10px 12px; border: 2px solid currentColor; border-radius: 10px; min-height: 24px; }
+.sede-salir:focus-visible, .sede-opcion:focus-visible, .sede-caja:focus-visible { outline: 3px solid #1c7ed6; outline-offset: 2px; }
+
+.sede-marco { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 3px solid #1d1a1f; border-radius: 10px; background: #e9dcc4; }
+.sede-escena { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+.sede-escena .px { position: absolute; }
+.sede-escena .capa { will-change: transform; }
+.sede-piso { left: 0; top: 306px; width: 1280px; height: 414px; background: repeating-conic-gradient(#e9dcc4 0 25%, #dccdb2 0 50%) 0 0 / 80px 80px; }
+.sede-pantalla { left: 540px; top: 28px; width: 330px; height: 106px; background: #18213a; border: 6px solid #39466b; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.sede-pantalla-l1 { font-size: 30px; font-weight: 800; color: #ffb347; letter-spacing: .08em; }
+.sede-pantalla-l2 { font-size: 18px; font-weight: 800; color: #ff8a5b; letter-spacing: .06em; }
+.sede-pantalla.caida { background: #3a0d0d; border-color: #e03131; }
+.sede-pantalla.caida .sede-pantalla-l1 { color: #ff6b6b; }
+@keyframes sede-parpadeo { 50% { opacity: 0; } }
+.sede-parpadeo { animation: sede-parpadeo 1s steps(2) infinite; }
+.sede-cerrada { top: 196px; padding: 4px 8px; background: #e03131; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .06em; }
+.sede-vidrio { top: 132px; width: 6px; height: 92px; background: rgba(165, 212, 238, .6); border: 2px solid rgba(110, 165, 200, .9); box-sizing: border-box; }
+.sede-placa { top: 258px; width: 128px; height: 28px; background: #fffaf0; border: 3px solid #1d1a1f; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.sede-globo { z-index: 11; width: 40px; height: 40px; background: #fff; border: 3px solid #1d1a1f; border-radius: 6px; box-sizing: border-box; transform-origin: 50% 100%; }
+.sede-globo-cola { position: absolute; left: 13px; bottom: -9px; width: 10px; height: 10px; background: #fff; border-right: 3px solid #1d1a1f; border-bottom: 3px solid #1d1a1f; transform: rotate(45deg); }
+.sede-medidor { z-index: 9; left: 96px; top: 112px; width: 280px; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #fffaf0; border: 5px solid #1d1a1f; border-radius: 6px; font-size: 17px; font-weight: 800; }
+.sede-segmentos { display: flex; gap: 3px; }
+.sede-segmentos span { width: 15px; height: 20px; border: 2px solid #1d1a1f; box-sizing: border-box; }
+.sede-max { z-index: 9; left: 430px; top: 64px; transform-origin: 50% 100%; white-space: nowrap; font-size: 40px; font-weight: 900; color: #ffd43b; text-shadow: 3px 0 #1d1a1f, -3px 0 #1d1a1f, 0 3px #1d1a1f, 0 -3px #1d1a1f, 3px 3px #1d1a1f, -3px -3px #1d1a1f, 3px -3px #1d1a1f, -3px 3px #1d1a1f; }
+.sede-reto { z-index: 13; top: 20px; padding: 12px 20px 14px; background: #fffaf0; border: 5px solid #1d1a1f; border-radius: 6px; }
+.sede-reto-k { font-size: 16px; font-weight: 800; letter-spacing: .08em; color: #c92a2a; }
+.sede-reto-t { font-size: 32px; font-weight: 900; color: #1d1a1f; }
+
+.sede-medidor-html { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+.sede-barra { flex: 1; height: 16px; border: 2px solid #1d1a1f; border-radius: 4px; background: #efe6d4; overflow: hidden; }
+.sede-barra span { display: block; height: 100%; transition: width .4s ease, background .4s ease; }
+
+.sede-abajo { display: flex; flex-direction: column; gap: 10px; }
+.sede-veredicto { align-self: flex-start; color: #fff; font-weight: 800; font-size: 15px; padding: 8px 12px; border: 3px solid #1d1a1f; border-radius: 6px; }
+.sede-veredicto.ok { background: #2f9e44; }
+.sede-veredicto.mal { background: #e03131; }
+.sede-menu { display: flex; flex-direction: column; gap: 6px; background: #fffaf0; border: 4px solid #1d1a1f; border-radius: 8px; padding: 8px; }
+.sede-opcion { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border-radius: 6px; font-weight: 700; font-size: 18px; color: #1d1a1f; }
+.sede-opcion:hover:not(.usado), .sede-opcion:focus-visible { background: #f1e6cf; }
+.sede-opcion.usado { color: #8a8273; text-decoration: line-through; cursor: default; }
+.sede-cursor { width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid #1d1a1f; opacity: 0; flex: 0 0 auto; }
+.sede-opcion:hover:not(.usado) .sede-cursor, .sede-opcion:focus-visible .sede-cursor { opacity: 1; }
+.sede-caja { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: 110px; padding: 26px 22px 30px; background: #fffaf0; border: 5px solid #1d1a1f; border-radius: 8px; box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 6px #1d1a1f; cursor: pointer; }
+.sede-caja:disabled { cursor: default; }
+.sede-quien { position: absolute; left: 18px; top: -16px; color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .06em; padding: 5px 10px; border: 3px solid #1d1a1f; border-radius: 4px; }
+.sede-texto { font-size: 21px; line-height: 1.35; font-weight: 600; color: #1d1a1f; }
+.sede-flecha { position: absolute; right: 18px; bottom: 12px; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 12px solid #1d1a1f; animation: sede-parpadeo 1s steps(2) infinite; }
+.sede-pista { position: absolute; right: 42px; bottom: 8px; font-size: 12px; color: #6b6458; }
+
+.sede-fin { background: #fffaf0; color: #1d1a1f; border: 4px solid #1d1a1f; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.sede-fin h2 { margin: 0; font-size: 30px; color: #2f9e44; outline: none; }
+.sede-fin p { margin: 0; }
+.sede-leccion { font-size: 19px; font-weight: 700; }
+.sede-premio { display: flex; align-items: center; gap: 12px; }
+.sede-xp { font-weight: 900; background: #ffd43b; border: 3px solid #1d1a1f; padding: 4px 10px; }
+.sede-resumen { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.sede-resumen li { display: flex; flex-direction: column; gap: 3px; }
+.sede-resumen em { font-style: normal; color: #55554f; font-size: 14px; }
+.sede-si { color: #2b8a3e; font-weight: 700; }
+.sede-no { color: #c92a2a; font-weight: 700; }
+.sede-fuente { font-size: 13px; color: #6b6458; }
+.sede-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 600px) {
+  .sede-texto { font-size: 18px; }
+  .sede-opcion { font-size: 16px; }
+  .sede-titulo { font-size: 20px; }
+}
