@@ -43,11 +43,15 @@ describe("Mi progreso", () => {
     expect(screen.getByText(/no sirve para evaluarte/)).toBeTruthy();
   });
 
-  it("está en el menú del usuario, después de Hoy", async () => {
+  it("está en el menú del usuario: 5 destinos abajo y 4 en la barra lateral, con Perfil junto al avatar", async () => {
     abrirApp("/progreso");
     await screen.findByRole("heading", { level: 1, name: "Mi progreso" });
-    for (const menu of screen.getAllByRole("navigation", { name: "Principal" })) {
-      expect(within(menu).getAllByRole("link").map((a) => a.textContent)).toEqual(["Hoy", "Inicio", "Progreso", "Liga", "Perfil", "Confianza", "Jugar", "Pregúntale"]);
+    const [lateral, inferior] = screen.getAllByRole("navigation", { name: "Principal" });
+    expect(within(lateral).getAllByRole("link").map((a) => a.textContent)).toEqual(["Hoy", "Practicar", "Progreso", "Pregúntale"]);
+    expect(within(inferior).getAllByRole("link").map((a) => a.textContent)).toEqual(["Hoy", "Practicar", "Progreso", "Pregúntale", "Perfil"]);
+    for (const menu of [lateral, inferior]) {
+      expect(within(menu).getByRole("link", { name: "Progreso" }).className).toContain("active");
+      expect(within(menu).getByRole("link", { name: "Hoy" }).getAttribute("href")).toBe("/sesion?vista=resumen");
     }
   });
 

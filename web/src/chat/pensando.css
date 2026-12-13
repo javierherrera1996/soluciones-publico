@@ -1,0 +1,22 @@
+/* Estado de «pensando» del chat. Solo variables del tema. */
+.pensando { display: grid; gap: 6px; }
+.pensando-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pensando-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pensando-pasos li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--apagado); }
+.pensando-marca {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; flex: none;
+  border: 2px solid var(--linea); font-size: 12px; font-weight: 800;
+}
+.pensando-pasos .pensando-paso--hecho { color: var(--secundario); }
+.pensando-paso--hecho .pensando-marca { background: var(--verde-fondo); border-color: var(--verde); color: var(--verde-texto); }
+.pensando-pasos .pensando-paso--ahora { color: var(--texto); font-weight: 700; }
+.pensando-paso--ahora .pensando-marca {
+  border-color: var(--azul); border-top-color: transparent; animation: pensando-gira 0.9s linear infinite;
+}
+@keyframes pensando-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pensando-paso--ahora .pensando-marca { animation: none; border-top-color: var(--azul); }
+}

@@ -1,6 +1,7 @@
 import { AccesoPersonas } from "../admin/AccesoPersonas";
 import { ClienteQueryDeRespaldo } from "../admin/ClienteQueryDeRespaldo";
 import { Tarjeta } from "../componentes/Tarjeta";
+import { MedidorUso } from "../componentes/uso-ia/MedidorUso";
 import { nombreDePila } from "../lib/nombres";
 import { useSesion } from "../sesion/sesion";
 import "../admin/admin.css";
@@ -17,6 +18,7 @@ export function Panel() {
       <div className="panel-fila">
         <ClienteQueryDeRespaldo>
           <AccesoPersonas />
+          <MedidorUso />
         </ClienteQueryDeRespaldo>
         <Tarjeta tono="azul">
           <h2>Muy pronto</h2>

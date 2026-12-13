@@ -82,7 +82,7 @@ export function Bienvenida({ perfil, registro }: { perfil: Perfil; registro: Reg
         className="bienvenida"
         role="dialog"
         aria-modal="true"
-        aria-label="Te damos la bienvenida a Cuidadores Play"
+        aria-label="Te damos la bienvenida a ConfiApp"
         aria-describedby={`${ids}-paso`}
         onKeyDown={teclas}
       >
@@ -98,7 +98,7 @@ export function Bienvenida({ perfil, registro }: { perfil: Perfil; registro: Reg
         </div>
 
         {paso === 1 && (
-          <Paso icono={<IconoHola />} titulo="Te damos la bienvenida a Cuidadores Play" tituloId={tituloId} refTitulo={titulo}>
+          <Paso icono={<IconoHola />} titulo="Te damos la bienvenida a ConfiApp" tituloId={tituloId} refTitulo={titulo}>
             <p>Una práctica corta cada día para atender mejor a la ciudadanía.</p>
             <p className="secundario">
               Los juegos se basan en el Manual de Servicio a la Ciudadanía. <strong>No sirve para evaluar a nadie</strong>: tus

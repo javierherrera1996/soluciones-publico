@@ -220,7 +220,7 @@
   font-size: 20px;
   color: var(--apagado);
 }
-.persona[aria-pressed="true"] .persona-numero { border-style: solid; border-color: var(--azul); background: var(--azul); color: #fff; }
+.persona[aria-pressed="true"] .persona-numero { border-style: solid; border-color: var(--azul); background: var(--primario); color: var(--sobre-primario); }
 .persona-envoltura { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: stretch; }
 .persona-flechas { display: grid; gap: 6px; }
 .persona-flecha {
@@ -260,12 +260,12 @@
 /* Rediseño visual (13-dic): entrada corta entre juegos, barra de acción de vidrio y efecto al acertar o fallar.
    Los fotogramas (efecto-*) están en componentes/componentes.css; con «reducir movimiento» casi no duran. */
 .juego-pantalla, .ia-juego { animation: efecto-entra 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-.juego-barra > span { background: linear-gradient(90deg, var(--azul), #4aa3ec); }
+.juego-barra > span { background: linear-gradient(90deg, var(--azul), var(--azul-brillo)); }
 .respuesta-boton { transition: transform 120ms var(--ease-salto), background-color 120ms ease, border-color 120ms ease; }
 .respuesta-boton:hover:not(:disabled) { transform: translateY(-1px); }
 .marca-bien, .chip-resultado-bien { animation: efecto-acierto 560ms var(--ease-salto) backwards; }
 .marca-mal, .chip-resultado-mal { animation: efecto-error 420ms ease-in-out backwards; }
-.persona[aria-pressed="true"] .persona-numero { color: var(--sobre-acento); }
+.persona[aria-pressed="true"] .persona-numero { color: var(--sobre-primario); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .juego-pie {
     padding: 8px;
@@ -300,7 +300,7 @@
 .resumen-juego { padding: 24px 20px; }
 .resumen-juego .resumen-juego-cifra {
   display: grid; place-items: center; width: 112px; height: 112px; margin: 4px auto; border-radius: 50%;
-  background: #fff; color: #1463a9; font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+  background: #fff; color: var(--heroe-cifra); font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
   box-shadow: 0 10px 28px rgb(4 22 54 / 0.35), inset 0 -4px 10px rgb(20 99 169 / 0.12);
   animation: efecto-premio 700ms var(--ease-salto) backwards;
 }
@@ -308,3 +308,13 @@
   .juego-pie { border-radius: 20px; }
   .respuesta-boton, .persona, .chip { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 }
+
+/* «Practicar» (SPEC §15.5): catálogo amplio, íconos SVG y abajo los juegos de confianza y la pausa. */
+.jugar-catalogo .jugar-icono { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 14px; background: var(--azul-fondo); color: var(--azul-texto); font-size: 0; }
+.jugar-mas { display: grid; gap: 12px; }
+.jugar-mas h2 { font-size: 20px; }
+.jugar-mas-lista { display: grid; gap: 12px; }
+@media (min-width: 768px) { .jugar-mas-lista { grid-template-columns: 1fr 1fr; } }
+.jugar-mas-enlace { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 16px; border: 1px solid var(--borde-suave); border-radius: var(--radio); background: var(--tarjeta); color: var(--texto); text-decoration: none; }
+.jugar-mas-enlace:hover { box-shadow: var(--sombra-suave); }
+.jugar-mas-enlace > span:last-child { display: grid; gap: 2px; }

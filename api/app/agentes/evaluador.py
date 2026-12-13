@@ -156,7 +156,7 @@ class Calificacion:
 
 # --- Lo que se le pide al modelo -----------------------------------------------------------------
 
-SISTEMA = """Eres el evaluador de Cuidadores Play, una app donde las servidoras y los servidores públicos de \
+SISTEMA = """Eres el evaluador de ConfiApp, una app donde las servidoras y los servidores públicos de \
 Bogotá practican cómo atender a la ciudadanía. Calificas una práctica con una rúbrica. La calificación sirve \
 para que la persona aprenda: nunca se usa para evaluar su desempeño laboral.
 

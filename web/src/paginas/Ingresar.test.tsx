@@ -10,10 +10,12 @@ import yoUsuario from "../../../contratos/ejemplos/yo.json";
 import { config } from "../config";
 import { crearClienteApi } from "../lib/api";
 import { MENSAJE_DEMO_NO_DISPONIBLE } from "../lib/demo";
-import { fuenteSupabase } from "../sesion/fuentes";
+import { MENSAJES_CORREO, motivoDeError } from "../lib/supabase";
+import { fuenteSimulada, fuenteSupabase, TOKEN_SIMULADO } from "../sesion/fuentes";
 import { GuardaInvitado } from "../sesion/guardas";
 import { ProveedorSesion } from "../sesion/sesion";
 import { Ingresar } from "./Ingresar";
+import { MENSAJE_CONFIRMAR } from "./IngresoCorreo";
 
 afterEach(cleanup);
 
@@ -24,8 +26,14 @@ function sesionDe(token: string): Session {
   return { access_token: token, refresh_token: `refresco-${token}`, user: { id: `id-${token}` } } as Session;
 }
 
+type RespuestaAuth = { data: { session: Session | null; user: unknown }; error: unknown };
+type Correo = { email: string; password: string; options?: { emailRedirectTo?: string } };
+
 /** Lo que fuenteSupabase usa de supabase-js: sesión en memoria y aviso a onAuthStateChange. */
-function supabaseFalso(inicial: Session | null = null) {
+function supabaseFalso(
+  inicial: Session | null = null,
+  { entrar, registrar }: { entrar?: (c: Correo) => RespuestaAuth; registrar?: (c: Correo) => RespuestaAuth } = {},
+) {
   let sesion = inicial;
   const oyentes = new Set<(evento: string, s: Session | null) => void>();
   const avisar = (evento: string) => oyentes.forEach((oyente) => oyente(evento, sesion));
@@ -40,6 +48,23 @@ function supabaseFalso(inicial: Session | null = null) {
       sesion = sesionDe(access_token);
       setTimeout(() => avisar("SIGNED_IN"), 0);
       return { data: { session: sesion, user: sesion.user }, error: null };
+    }),
+    // Correo y contraseña: por defecto entra con token-usuario (perfil usuario) y avisa SIGNED_IN.
+    signInWithPassword: vi.fn(async (c: Correo) => {
+      const r = entrar ? entrar(c) : { data: { session: sesionDe("token-usuario"), user: {} }, error: null };
+      if (r.data.session) {
+        sesion = r.data.session;
+        setTimeout(() => avisar("SIGNED_IN"), 0);
+      }
+      return r;
+    }),
+    signUp: vi.fn(async (c: Correo) => {
+      const r = registrar ? registrar(c) : { data: { session: null, user: { identities: [{}] } }, error: null };
+      if (r.data.session) {
+        sesion = r.data.session;
+        setTimeout(() => avisar("SIGNED_IN"), 0);
+      }
+      return r;
     }),
     signOut: vi.fn(async () => {
       sesion = null;
@@ -101,13 +126,22 @@ const ubicacion = () => screen.getByTestId("ubicacion").textContent;
 const boton = (nombre: RegExp) => screen.findByRole("button", { name: nombre });
 
 describe("00 · Ingreso", () => {
-  it("el héroe dice qué es Cuidadores Play; «Probar como usuario» es el botón principal y el admin, un enlace discreto", async () => {
+  it("pantalla partida: formulario con «Probar como usuario» como botón principal, panel con titular y 3 señales, y el admin como enlace discreto", async () => {
     abrir();
-    expect(await screen.findByRole("heading", { level: 1, name: "Cuidadores Play" })).toBeTruthy();
-    expect(screen.getByText(/práctica diaria de 5 minutos para servidores públicos/i)).toBeTruthy();
-    expect(screen.getByText(/basados en el Manual de Servicio a la Ciudadanía. No sirve para evaluar a nadie/i)).toBeTruthy();
-    expect(within(screen.getByRole("list", { name: "Beneficios" })).getAllByRole("listitem")).toHaveLength(3);
+    expect(await screen.findByRole("main")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Entra a practicar" })).toBeTruthy();
+    expect(screen.getByText("ConfiApp")).toBeTruthy();
+    expect(screen.getByText("5 minutos al día para atender mejor a la ciudadanía")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Cada conversación construye confianza." })).toBeTruthy();
+    expect(screen.getByText(/casos reales del Manual de Servicio a la Ciudadanía. Sin evaluaciones: es para aprender/i)).toBeTruthy();
+    const senales = within(screen.getByRole("list", { name: "Así es ConfiApp" })).getAllByRole("listitem");
+    expect(senales.map((s) => s.textContent)).toEqual(["Basado en el Manual", "5 min al día", "No evalúa tu desempeño"]);
+    expect(screen.getByText("Imagen generada con IA")).toBeTruthy();
+    expect(screen.getByText("Cuenta de prueba con datos ficticios")).toBeTruthy();
+    // La flecha y los destellos son decorativos.
+    expect(document.querySelector(".ingreso-flecha")?.getAttribute("aria-hidden")).toBe("true");
     expect((await boton(/probar como usuario/i)).className).toContain("boton-principal");
+    expect((await boton(/entrar con google/i)).className).toContain("boton-secundario");
     const admin = await boton(/ver panel de administración \(demo\)/i);
     expect(admin.className).not.toContain("boton");
     expect(admin.closest("p")?.textContent).toMatch(/¿eres de la secretaría\?/i);
@@ -205,5 +239,174 @@ describe("00 · Ingreso", () => {
     } finally {
       config.ingresoMicrosoft = antes;
     }
+  });
+});
+
+/** Error de supabase-js (AuthApiError): code, status y message. */
+function errorAuth(code: string, status: number, message: string) {
+  return Object.assign(new Error(message), { name: "AuthApiError", code, status, __isAuthError: true });
+}
+
+/** Abre «Entrar con correo», elige la pestaña y llena correo y contraseña. */
+async function llenarCorreo(pestana: "Entrar" | "Crear cuenta", correo: string, clave: string) {
+  const abrirFormulario = await boton(/entrar con correo/i);
+  expect(abrirFormulario.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(abrirFormulario);
+  expect(abrirFormulario.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(screen.getByRole("tab", { name: pestana }));
+  fireEvent.change(screen.getByLabelText("Correo"), { target: { value: correo } });
+  fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: clave } });
+}
+
+const enviarFormulario = () => fireEvent.submit(screen.getByLabelText("Correo").closest("form")!);
+
+describe("00 · Ingreso con correo", () => {
+  it("«Entrar con correo» va con borde bajo Google y despliega las pestañas Entrar y Crear cuenta; «Probar como usuario» sigue siendo el principal", async () => {
+    abrir();
+    const correo = await boton(/entrar con correo/i);
+    expect(correo.className).toContain("boton-secundario");
+    expect((await boton(/probar como usuario/i)).className).toContain("boton-principal");
+    expect(screen.queryByRole("tablist")).toBeNull();
+
+    fireEvent.click(correo);
+    const pestanas = within(screen.getByRole("tablist")).getAllByRole("tab");
+    expect(pestanas.map((p) => p.textContent)).toEqual(["Entrar", "Crear cuenta"]);
+    expect(pestanas[0].getAttribute("aria-selected")).toBe("true");
+    const campoCorreo = screen.getByLabelText("Correo") as HTMLInputElement;
+    expect(campoCorreo.type).toBe("email");
+    expect(campoCorreo.autocomplete).toBe("email");
+    const clave = screen.getByLabelText("Contraseña") as HTMLInputElement;
+    expect(clave.type).toBe("password");
+    expect(clave.autocomplete).toBe("current-password");
+    expect(screen.queryByText(/olvidaste/i)).toBeNull();
+
+    // Mostrar u ocultar la contraseña.
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar contraseña" }));
+    expect(clave.type).toBe("text");
+    fireEvent.click(screen.getByRole("button", { name: "Ocultar contraseña" }));
+    expect(clave.type).toBe("password");
+
+    // Crear cuenta: new-password y la ayuda visible, ligada al campo.
+    fireEvent.keyDown(pestanas[0], { key: "ArrowRight" });
+    expect(screen.getByRole("tab", { name: "Crear cuenta" }).getAttribute("aria-selected")).toBe("true");
+    expect(clave.autocomplete).toBe("new-password");
+    const ayuda = screen.getByText("Al menos 8 caracteres");
+    expect(clave.getAttribute("aria-describedby")).toContain(ayuda.id);
+    expect(screen.getByRole("button", { name: "Crear cuenta" }).getAttribute("type")).toBe("submit");
+  });
+
+  it("Entrar: llama signInWithPassword con el correo y la contraseña y lleva a /sesion", async () => {
+    const { supabase } = abrir();
+    await llenarCorreo("Entrar", "  ana@ejemplo.test ", "clave-segura");
+    enviarFormulario();
+
+    expect((await boton(/^entrando/i)).getAttribute("aria-busy")).toBe("true");
+    await waitFor(() => expect(ubicacion()).toBe("/sesion"));
+    expect(supabase.auth.signInWithPassword).toHaveBeenCalledWith({ email: "ana@ejemplo.test", password: "clave-segura" });
+  });
+
+  it("Entrar con credenciales inválidas o sin confirmar muestra el error en español", async () => {
+    const supabase = supabaseFalso(null, {
+      entrar: ({ password }) => ({
+        data: { session: null, user: null },
+        error:
+          password === "mala"
+            ? errorAuth("invalid_credentials", 400, "Invalid login credentials")
+            : errorAuth("email_not_confirmed", 400, "Email not confirmed"),
+      }),
+    });
+    abrir({ supabase });
+    await llenarCorreo("Entrar", "ana@ejemplo.test", "mala");
+    enviarFormulario();
+
+    const alerta = await screen.findByRole("alert");
+    expect(alerta.textContent).toBe(MENSAJES_CORREO.credenciales);
+    expect(alerta.getAttribute("aria-live")).toBe("assertive");
+    expect(ubicacion()).toBe("/ingresar");
+    expect(((await boton(/^entrar$/i)) as HTMLButtonElement).disabled).toBe(false);
+
+    fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: "otra-clave" } });
+    enviarFormulario();
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toBe(MENSAJES_CORREO.sin_confirmar));
+  });
+
+  it("Crear cuenta con sesión (confirmación apagada): llama signUp con emailRedirectTo y entra directo", async () => {
+    const supabase = supabaseFalso(null, {
+      registrar: () => ({ data: { session: sesionDe("token-usuario"), user: { identities: [{}] } }, error: null }),
+    });
+    abrir({ supabase });
+    await llenarCorreo("Crear cuenta", "nuevo@ejemplo.test", "clave-larga-1");
+    enviarFormulario();
+
+    expect((await boton(/creando cuenta/i)).getAttribute("aria-busy")).toBe("true");
+    await waitFor(() => expect(ubicacion()).toBe("/sesion"));
+    expect(supabase.auth.signUp).toHaveBeenCalledWith({
+      email: "nuevo@ejemplo.test",
+      password: "clave-larga-1",
+      options: { emailRedirectTo: window.location.origin },
+    });
+  });
+
+  it("Crear cuenta sin sesión (confirmación prendida): pide confirmar el correo y deja la pestaña Entrar lista", async () => {
+    const { supabase } = abrir();
+    await llenarCorreo("Crear cuenta", "nuevo@ejemplo.test", "clave-larga-1");
+    enviarFormulario();
+
+    expect((await screen.findByRole("status")).textContent).toBe(MENSAJE_CONFIRMAR);
+    expect(supabase.auth.signUp).toHaveBeenCalledTimes(1);
+    expect(ubicacion()).toBe("/ingresar");
+    expect(screen.getByRole("tab", { name: "Entrar" }).getAttribute("aria-selected")).toBe("true");
+    expect((screen.getByLabelText("Correo") as HTMLInputElement).value).toBe("nuevo@ejemplo.test");
+    expect((screen.getByLabelText("Contraseña") as HTMLInputElement).value).toBe("");
+  });
+
+  it("Crear cuenta con un correo ya registrado lo dice, con la confirmación apagada (error) o prendida (sin identidades)", async () => {
+    let llamada = 0;
+    const supabase = supabaseFalso(null, {
+      registrar: () =>
+        ++llamada === 1
+          ? { data: { session: null, user: null }, error: errorAuth("user_already_exists", 422, "User already registered") }
+          : { data: { session: null, user: { identities: [] } }, error: null },
+    });
+    abrir({ supabase });
+    await llenarCorreo("Crear cuenta", "ana@ejemplo.test", "clave-larga-1");
+    enviarFormulario();
+    expect((await screen.findByRole("alert")).textContent).toBe("Ya existe una cuenta con ese correo: entra en la pestaña Entrar.");
+
+    enviarFormulario();
+    await waitFor(() => expect(supabase.auth.signUp).toHaveBeenCalledTimes(2));
+    expect((await screen.findByRole("alert")).textContent).toBe(MENSAJES_CORREO.ya_registrado);
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("Crear cuenta con una contraseña de menos de 8 caracteres no llama a Supabase y marca el campo", async () => {
+    const { supabase } = abrir();
+    await llenarCorreo("Crear cuenta", "ana@ejemplo.test", "corta1");
+    enviarFormulario();
+
+    expect((await screen.findByRole("alert")).textContent).toBe("La contraseña debe tener al menos 8 caracteres.");
+    expect(supabase.auth.signUp).not.toHaveBeenCalled();
+    const clave = screen.getByLabelText("Contraseña");
+    expect(clave.getAttribute("aria-invalid")).toBe("true");
+    expect(clave.getAttribute("aria-describedby")).toContain(screen.getByRole("alert").id);
+  });
+
+  it("traduce contraseña débil, límite de envíos y error de red", () => {
+    expect(motivoDeError(errorAuth("weak_password", 422, "Password should be at least 6 characters."))).toBe("clave_debil");
+    expect(motivoDeError(errorAuth("over_email_send_rate_limit", 429, "email rate limit exceeded"))).toBe("limite");
+    expect(motivoDeError(Object.assign(new Error("Failed to fetch"), { name: "AuthRetryableFetchError", status: 0 }))).toBe("red");
+    expect(motivoDeError(new TypeError("Failed to fetch"))).toBe("red");
+    expect(MENSAJES_CORREO.limite).toBe("Demasiados intentos; espera unos minutos.");
+  });
+
+  it("en modo mocks (fuente simulada) entrar y crear cuenta salen bien y abren la sesión de usuario", async () => {
+    const datos = new Map<string, string>();
+    const almacen = { getItem: (k: string) => datos.get(k) ?? null, setItem: (k: string, v: string) => void datos.set(k, v), removeItem: (k: string) => void datos.delete(k) } as unknown as Storage;
+    const simulada = fuenteSimulada(() => almacen);
+    expect(await simulada.crearCuenta?.("nuevo@ejemplo.test", "clave-larga-1")).toEqual({ conSesion: true });
+    expect((await simulada.leer())?.token).toBe(TOKEN_SIMULADO.usuario);
+    await simulada.cerrar();
+    await simulada.entrarConCorreo?.("ana@ejemplo.test", "clave");
+    expect((await simulada.leer())?.token).toBe(TOKEN_SIMULADO.usuario);
   });
 });

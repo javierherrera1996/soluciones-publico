@@ -28,14 +28,14 @@ def _alembic(*args: str) -> str:
     return r.stdout
 
 
-def test_una_sola_cadena_y_0015_es_la_cabeza():
+def test_una_sola_cadena_y_0016_es_la_cabeza():
     from alembic.config import Config as ConfigAlembic
     from alembic.script import ScriptDirectory
 
     guion = ScriptDirectory.from_config(ConfigAlembic(str(API / "alembic.ini")))
-    assert guion.get_heads() == ["0015"]
+    assert guion.get_heads() == ["0016"]
     assert [r.revision for r in guion.walk_revisions()] == [
-        "0015", "0014", "0011", "0013", "0009", "0012", "0008", "0007", "0006", "0005", "0004", "0003", "0002", "0001",
+        "0016", "0015", "0014", "0011", "0013", "0009", "0012", "0008", "0007", "0006", "0005", "0004", "0003", "0002", "0001",
     ]
 
 
@@ -69,7 +69,7 @@ def test_genera_todas_las_migraciones_en_una_transaccion(sql):
     assert "-- Running upgrade  -> 0001" in sql
     pares = (("0001", "0002"), ("0002", "0003"), ("0003", "0004"), ("0004", "0005"), ("0005", "0006"),
              ("0006", "0007"), ("0007", "0008"), ("0008", "0012"), ("0012", "0009"), ("0009", "0013"),
-             ("0013", "0011"), ("0011", "0014"), ("0014", "0015"))
+             ("0013", "0011"), ("0011", "0014"), ("0014", "0015"), ("0015", "0016"))
     for anterior, siguiente in pares:
         assert f"-- Running upgrade {anterior} -> {siguiente}" in sql
     assert sql.count("BEGIN;") == 1
@@ -101,7 +101,7 @@ def test_casos_lleva_canal(sql):
 
 def test_disparador_y_llave_a_auth_solo_si_existe_el_esquema_auth(sql):
     bloques = [b for b in _bloques_do(sql) if "create or replace function public.crear_perfil" in b]
-    assert len(bloques) == 1
+    assert len(bloques) == 2  # 0001 la crea y 0016 la ajusta
     bloque = bloques[0]
     assert bloque.splitlines()[2].strip() == CONDICION_AUTH
     assert "add constraint perfiles_id_fkey foreign key (id) references auth.users(id) on delete cascade" in bloque
@@ -402,7 +402,26 @@ def test_0015_agrega_el_registro_y_la_constancia_de_autorizaciones(sql, sql_baja
     assert "alter table public.autorizaciones_datos enable row level security" in sql
     # No toca el disparador que crea el perfil.
     assert sql.index("create trigger al_crear_usuario") < sql.index("-- Running upgrade 0014 -> 0015")
-    assert "crear_perfil" not in sql[sql.index("-- Running upgrade 0014 -> 0015"):]
+    assert "crear_perfil" not in sql[sql.index("-- Running upgrade 0014 -> 0015") : sql.index("-- Running upgrade 0015 -> 0016")]
     assert "drop table public.autorizaciones_datos" in sql_bajada
     for columna in ("entidad", "canal", "registro_completo_en"):
         assert f"alter table public.perfiles drop column {columna}" in sql_bajada
+
+
+def test_0016_una_cuenta_con_correo_y_clave_nunca_nace_admin(sql, sql_bajada):
+    """Con proveedor 'email' (correo y contraseña), el perfil nace usuario aunque el correo esté en admins_iniciales."""
+    seccion = sql[sql.index("-- Running upgrade 0015 -> 0016") :]
+    bloques = [b for b in _bloques_do(seccion) if "create or replace function public.crear_perfil" in b]
+    assert len(bloques) == 1
+    bloque = bloques[0]
+    assert bloque.splitlines()[2].strip() == CONDICION_AUTH
+    assert "security definer set search_path = public" in bloque
+    condicion = re.search(r"^\s*if (.+) then$", bloque.split("v_proveedor := new.raw_app_meta_data->>'provider';")[1], flags=re.M)
+    assert condicion and condicion.group(1).startswith("coalesce(v_proveedor, '') <> 'email' and exists (select 1 from public.admins_iniciales")
+    # El resto queda igual: usuario con servidor y juego; no recrea el disparador ni cambia permisos.
+    assert "'usuario', v_proveedor, s_id" in bloque and "insert into public.juego (servidor_id) values (s_id)" in bloque
+    assert "create trigger" not in seccion and "grant " not in seccion and "revoke " not in seccion
+    # La bajada devuelve la condición de 0001.
+    bajada = sql_bajada[sql_bajada.index("-- Running downgrade 0016 -> 0015") : sql_bajada.index("-- Running downgrade 0015 -> 0014")]
+    assert "if exists (select 1 from public.admins_iniciales a where lower(a.correo) = lower(new.email)) then" in bajada
+    assert "<> 'email'" not in bajada

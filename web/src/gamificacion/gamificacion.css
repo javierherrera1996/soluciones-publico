@@ -6,20 +6,18 @@
 .racha-apagada { color: var(--secundario); }
 .racha-apagada .racha-llama { filter: grayscale(1); opacity: 0.55; }
 .racha-crece .racha-llama { animation: racha-crece 1.2s ease-out; }
-.racha-viva .racha-llama { animation: racha-baila 2.4s ease-in-out infinite; }
 .racha-grande { font-size: 28px; gap: 10px; }
 .racha-texto { display: grid; line-height: 1.1; }
 .racha-texto small { font-size: 14px; font-weight: 700; color: var(--secundario); }
 @keyframes racha-crece {
-  0% { transform: scale(var(--escala)) ; }
+  0% { transform: scale(var(--escala)); }
   35% { transform: scale(calc(var(--escala) * 1.6)) rotate(-6deg); }
   60% { transform: scale(calc(var(--escala) * 1.25)) rotate(4deg); }
   100% { transform: scale(var(--escala)); }
 }
-@keyframes racha-baila {
-  0%, 100% { transform: scale(var(--escala)) rotate(0); }
-  50% { transform: scale(calc(var(--escala) * 1.06)) rotate(-2deg); }
-}
+
+/* La llama se mueve con animaciones dentro del SVG (Racha.tsx). Sin práctica hoy, un poco menos de color. */
+.racha-tibia .racha-llama { filter: saturate(0.7) brightness(0.97); }
 
 /* Meta diaria --------------------------------------------------------------------------------------------------- */
 .meta { display: grid; gap: 10px; }
@@ -28,7 +26,7 @@
 .meta-anillo circle { fill: none; stroke-width: 6; }
 .meta-anillo .meta-pista { stroke: var(--linea); }
 .meta-anillo .meta-tramo { stroke: var(--verde); stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
-.meta-anillo text { font: 800 15px "Inter", system-ui, sans-serif; fill: var(--texto); }
+.meta-anillo text { font: 800 15px var(--fuente-cuerpo); fill: var(--texto); }
 .meta-momentos { display: flex; flex-wrap: wrap; gap: 8px; }
 .meta-momento {
   display: inline-flex; align-items: center; gap: 6px;
@@ -106,7 +104,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .racha-llama, .racha-crece .racha-llama, .racha-viva .racha-llama, .meta-cumplida .meta-anillo,
+  .racha-llama, .racha-crece .racha-llama, .meta-cumplida .meta-anillo,
   .marcador-xp-sube, .insignia-nivel, .aviso-celebracion { animation: none; }
   .xp-vuela { animation: xp-quieta 1.3s ease forwards; }
   .confeti { display: none; }
@@ -145,7 +143,7 @@
 /* Rediseño visual (13-dic): el aviso de premio entra con vidrio y la insignia salta con un destello.
    Con «reducir movimiento» no se anima (arriba). */
 .aviso-celebracion { box-shadow: var(--sombra-suave); color: var(--texto); }
-.insignia-nivel { position: relative; overflow: hidden; color: #2a0f40; animation: efecto-premio 0.8s var(--ease-salto); }
+.insignia-nivel { position: relative; overflow: hidden; color: var(--marca-marino); animation: efecto-premio 0.8s var(--ease-salto); }
 .insignia-nivel::after {
   content: ""; position: absolute; inset: -20%; width: 40%;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
@@ -170,7 +168,7 @@
 .marcador-lateral .marcador-dato:first-child { background: var(--naranja-fondo); }
 .marcador-nivel { font-size: 12px; font-weight: 600; line-height: 1.3; }
 .barra-nivel { height: 8px; }
-.barra-nivel span { background: linear-gradient(90deg, var(--azul), #4aa3ec); }
+.barra-nivel span { background: linear-gradient(90deg, var(--azul), var(--azul-brillo)); }
 .marcador-cabecera .racha, .marcador-cabecera .marcador-xp {
   min-height: 32px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--borde-suave);
   background: var(--vidrio-fuerte); box-shadow: 0 2px 8px rgb(27 43 75 / 0.06);

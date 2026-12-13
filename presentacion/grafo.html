@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfiApp · Grafo del proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F2ECE1;--papel2:#E8DFCF;--papel3:#FBF8F2;--tinta:#0F1A33;--tinta2:#3B4560;--gris:#7A7263;--azul:#1463A9;--amarillo:#F8C94A;--rojo:#D9412B;--verde:#2E7D5B;--morado:#6A5AE0;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0A1224;font-family:var(--disp);color:var(--tinta)}
+#lienzo{position:absolute;left:50%;top:50%;width:1440px;height:880px;transform-origin:center;background:var(--papel);overflow:hidden}
+#lienzo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:absolute;left:40px;top:26px;right:40px;display:flex;justify-content:space-between;align-items:flex-start}
+.turno{font:700 11px/1 var(--mono);letter-spacing:.14em;display:flex;align-items:center;gap:10px;color:var(--tinta2)}
+.turno b{background:var(--tinta);color:var(--amarillo);padding:5px 8px 5px 10px;border-radius:3px}
+h1{font-weight:800;font-size:40px;letter-spacing:-.035em;line-height:1;margin-top:12px}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.1em}
+.filtros{display:flex;gap:8px;margin-top:4px}
+.filtros button{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--papel3);border:1.5px solid var(--tinta);border-radius:4px;padding:8px 11px;cursor:pointer;box-shadow:2px 2px 0 var(--tinta);transition:transform .15s,box-shadow .15s,background .2s}
+.filtros button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--tinta)}
+.filtros button.on{background:var(--tinta);color:var(--amarillo)}
+.col-tit{position:absolute;top:132px;font:700 11px var(--mono);letter-spacing:.14em;color:var(--gris);text-transform:uppercase}
+.col-tit span{display:block;font:500 10px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--tinta2);margin-top:3px}
+svg#aristas{position:absolute;left:0;top:0;width:1440px;height:880px;pointer-events:none}
+.ar{fill:none;stroke:#8d8676;stroke-width:1.5;transition:stroke .25s,opacity .25s,stroke-width .25s}
+.ar.p{stroke-dasharray:3 6}
+.ar.dibuja{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:traza 1.1s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d)}
+@keyframes traza{to{stroke-dashoffset:0}}
+.ar.vivo{stroke:var(--azul);stroke-width:2.6;opacity:1;stroke-dasharray:7 6!important;animation:fluye .7s linear infinite!important}
+@keyframes fluye{to{stroke-dashoffset:-26}}
+.ar.apagado{opacity:.12}
+.nodo{position:absolute;background:var(--papel3);border:1.5px solid var(--tinta);border-radius:5px;padding:8px 12px;font:700 14px/1.2 var(--disp);box-shadow:3px 3px 0 var(--tinta);cursor:pointer;
+  opacity:0;transform:translateY(10px);animation:entra .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d);transition:opacity .25s,box-shadow .2s,background .2s}
+@keyframes entra{to{opacity:1;transform:none}}
+.nodo small{display:block;font:500 10.5px/1.35 var(--mono);color:var(--tinta2);margin-top:2px}
+.nodo::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:5px;border-radius:5px 0 0 5px;background:var(--c,var(--tinta))}
+.nodo.centro{background:var(--amarillo)}
+.nodo.punteado{border-style:dashed;box-shadow:none}
+.nodo.apagado{opacity:.22!important}
+.nodo.foco{box-shadow:5px 5px 0 var(--azul);background:#fff}
+.nodo.vecino{box-shadow:4px 4px 0 var(--azul)}
+#detalle{position:absolute;left:40px;right:40px;bottom:22px;height:74px;display:flex;gap:24px;align-items:center;border-top:1.5px solid var(--tinta);padding-top:14px}
+#detalle .tit{font:800 22px var(--disp);letter-spacing:-.02em;min-width:290px}
+#detalle .tit small{display:block;font:700 11px var(--mono);letter-spacing:.08em;color:var(--azul);margin-top:4px}
+#detalle p{font-size:15px;line-height:1.4;color:var(--tinta2);max-width:820px}
+.leyenda{position:absolute;right:40px;top:96px;display:flex;gap:16px;font:700 10px var(--mono);letter-spacing:.08em;color:var(--tinta2)}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nodo{opacity:1;transform:none}.ar.dibuja{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <header>
+    <div>
+      <div class="turno"><b>CONFIAPP</b> GRAFO DEL PROYECTO · ESTADO AL 13-DIC-2026</div>
+      <h1>Cómo se conectan <em>las piezas</em></h1>
+    </div>
+    <div class="filtros" id="filtros">
+      <button data-f="todo" class="on">Todo</button>
+      <button data-f="servidor">Ruta del servidor</button>
+      <button data-f="ia">Ruta de la IA</button>
+      <button data-f="impacto">Ruta del impacto</button>
+    </div>
+  </header>
+  <div class="leyenda">
+    <span><i style="background:var(--azul)"></i>APP</span><span><i style="background:var(--rojo)"></i>API</span><span><i style="background:var(--verde)"></i>NÚCLEO</span><span><i style="background:var(--morado)"></i>DATOS E IA</span><span>- - - LECTURA O ARCHIVOS</span>
+  </div>
+  <div class="col-tit" style="left:40px">Personas</div>
+  <div class="col-tit" style="left:226px">App<span>web/src/</span></div>
+  <div class="col-tit" style="left:516px">API<span>api/app/</span></div>
+  <div class="col-tit" style="left:826px">Núcleo<span>api/app/</span></div>
+  <div class="col-tit" style="left:1092px">Datos e IA</div>
+  <svg id="aristas"></svg>
+  <div id="nodos"></div>
+  <div id="detalle"><div class="tit">Pasa el cursor por un nodo<small>O TOCA UNO PARA FIJARLO</small></div><p>Cada pantalla de la app habla con un módulo de la API. Los seis juegos convergen en un solo motor, la IA siempre pasa por las guardas y <b>contratos/</b> es la fuente de verdad entre el front y la API.</p></div>
+</div>
+
+<script>
+const C={web:'var(--azul)',api:'var(--rojo)',nuc:'var(--verde)',dat:'var(--morado)',per:'var(--tinta)'};
+const X={per:40,web:226,api:516,nuc:826,dat:1092};
+const W={per:150,web:250,api:262,nuc:200,dat:300};
+// id, columna, y, título, subtítulo, ruta, descripción
+const N=[
+ ['servidor','per',318,'Servidor/a','rol usuario','—','Practica cinco minutos al día desde el celular o el computador. Solo ve su propio detalle.'],
+ ['secretaria','per',650,'Secretaría General','rol admin','—','Ve los paneles con agregados de 10 personas o más y gestiona personas y casos.'],
+ ['hoy','web',176,'Hoy · sesión diaria','calentamiento, reto, bonus','web/src/sesion','La puerta de entrada: tres tarjetas que arma el motor cada día y que se marcan al terminar cada juego.'],
+ ['juegos','web',232,'Juegos rápidos y Termómetro','Manual, ¿Qué le faltó?, La fila','web/src/juegos · web/src/pregunta','Juegos que se califican con reglas fijas, sin IA. Cada respuesta mueve el dominio de su habilidad.'],
+ ['conversa','web',288,'Ciudadano IA y Tradúcelo','juegos de producir','web/src/conversacion · web/src/traducelo','La persona escribe; la IA hace de ciudadano y un evaluador califica por criterio de la rúbrica.'],
+ ['escucha','web',344,'Escucha y decide','llamadas con audio','web/src/paginas/JugarEscucha.tsx','Llamadas grabadas en dos turnos: tu primera respuesta cambia lo que escuchas después. Se califica en el navegador; todavía no alimenta el motor.'],
+ ['chat','web',400,'Pregúntale a la IA','chat con el Manual','web/src/chat','Preguntas libres sobre escenarios de atención. Cada respuesta trae citas del Manual verificadas.'],
+ ['progreso','web',456,'Progreso, credenciales y liga','racha, XP, insignias','web/src/progreso · web/src/liga','Anillos por dimensión, insignias y la liga semanal con ranking opcional.'],
+ ['confW','web',512,'Juegos de confianza','cuatro juegos de medición','web/src/confianza','Miden la confianza con consentimiento. No enseñan, no dan XP y no entran al motor.'],
+ ['regW','web',576,'Registro y autorización','bienvenida y Ley 1581','web/src/onboarding','Primer ingreso: nombre, entidad, canal y autorización expresa de datos, versionada.'],
+ ['paneles','web',650,'Paneles del admin','aprendizaje e impacto','web/src/panel · web/src/impacto · web/src/admin','Los 4 indicadores oficiales, el panel de confianza e impacto y la gestión de usuarios.'],
+ ['sesion','api',176,'sesion','plan del día con LinUCB','api/app/sesion','Elige la habilidad más débil y el juego de cada momento con un bandido LinUCB que se premia por lo aprendido.'],
+ ['juegosA','api',232,'juegos','calificar con reglas','api/app/juegos','Entrega el siguiente caso y califica ¿Qué le faltó?, el Termómetro y La fila.'],
+ ['agentes','api',288,'agentes','ciudadano y evaluador','api/app/agentes','El ciudadano simulado (Haiku) y el evaluador escalonado: Haiku primero, Sonnet solo si duda.'],
+ ['chatA','api',400,'chat','citas verificadas','api/app/chat','Busca de 3 a 5 entradas del Manual, pide la respuesta y deja solo las citas que aparecen tal cual.'],
+ ['gamif','api',456,'gamificacion','XP, racha, liga, encuesta','api/app/gamificacion','Calcula XP, racha, nivel, liga y la encuesta de satisfacción a partir de los eventos.'],
+ ['confA','api',512,'confianza','decisiones y emparejamiento','api/app/confianza','Guarda las decisiones con método de estrategia y empareja a las personas cada noche.'],
+ ['auth','api',576,'auth · registro','token y rol desde la base','api/app/auth.py · api/app/registro','Verifica el token de Supabase en cada solicitud y lee el rol de la tabla perfiles; nunca confía en el front.'],
+ ['panelA','api',650,'panel · admin','indicadores oficiales','api/app/panel · api/app/admin','Agrega los 4 indicadores del reto con su estado: dato real, sintético o pendiente.'],
+ ['notif','api',724,'notificaciones','web push con VAPID','api/app/notificaciones','Recordatorios al navegador para sostener el hábito.'],
+ ['motor','nuc',200,'motor','BKT + Elo + repasos','api/app/motor','Estima el dominio por habilidad (BKT), ajusta la dificultad (Elo) y programa repasos espaciados.'],
+ ['guardas','nuc',420,'guardas','gasto y datos personales','api/app/agentes/costo.py · datos_personales.py','Tope diario de gasto en IA y filtro que rechaza correos, teléfonos y cédulas antes de llamar al modelo.'],
+ ['impacto','nuc',560,'impacto','ITT, 2SLS y poder','api/app/impacto','Índices de confianza, ITT (principal), LATE por 2SLS, poder estadístico y simulación con 200 jugadores ficticios.'],
+ ['contenido','dat',176,'contenido/','casos, juegos y Manual en JSON','contenido/','Lo edita el equipo de contenido sin tocar código. Todo es ficticio y cita el Manual tal cual.'],
+ ['claude','dat',262,'Claude','Haiku por defecto · Sonnet si duda','API de Anthropic','Solo recibe texto de práctica sin datos personales. Cada salida se valida contra su schema.'],
+ ['estaticos','dat',344,'Archivos estáticos','audios, voz y efectos','web/public','Llamadas grabadas y sonidos generados una sola vez y servidos como archivos.'],
+ ['postgres','dat',480,'PostgreSQL (Supabase)','35 tablas · 15 migraciones · RLS','api/app/db','Una sola base, que solo toca la API. Migraciones con Alembic, de la 0001 a la 0015.'],
+ ['cron','dat',620,'Tareas programadas','pg_cron + pg_net','api/scripts/cron_*.sql','Cada hora despachan avisos y a medianoche emparejan los juegos de confianza.'],
+ ['contratos','dat',724,'contratos/','JSON Schema y ejemplos','contratos/','La fuente de verdad entre equipos: el front valida cada respuesta de la API contra su schema.'],
+];
+const E=[
+ ['servidor','hoy'],['servidor','juegos'],['servidor','conversa'],['servidor','escucha'],['servidor','chat'],['servidor','progreso'],['servidor','confW'],['servidor','regW'],
+ ['secretaria','paneles'],
+ ['hoy','sesion'],['juegos','juegosA'],['conversa','agentes'],['escucha','estaticos','p'],['chat','chatA'],['progreso','gamif'],['confW','confA'],['regW','auth'],['paneles','panelA'],['paneles','impacto'],
+ ['sesion','motor'],['juegosA','motor'],['agentes','motor'],['agentes','guardas'],['chatA','guardas'],['guardas','claude'],
+ ['motor','postgres'],['gamif','postgres'],['confA','postgres'],['auth','postgres'],['panelA','postgres'],['impacto','postgres'],['notif','postgres'],
+ ['juegosA','contenido','p'],['chatA','contenido','p'],['cron','confA'],['cron','notif'],
+];
+const RUTAS={
+  servidor:['servidor','hoy','sesion','motor','postgres','juegos','juegosA','progreso','gamif'],
+  ia:['conversa','agentes','chat','chatA','guardas','claude','contenido','servidor'],
+  impacto:['confW','confA','cron','impacto','paneles','panelA','postgres','secretaria','servidor'],
+};
+const lienzo=document.getElementById('lienzo'),cont=document.getElementById('nodos'),svg=document.getElementById('aristas'),det=document.getElementById('detalle');
+function ajustar(){const s=Math.min(innerWidth/1440,innerHeight/880);lienzo.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',ajustar);ajustar();
+const orden={per:0,web:1,api:2,nuc:3,dat:4};
+N.forEach(([id,col,y,t,sub],k)=>{
+  const d=document.createElement('div');d.className='nodo'+(id==='motor'?' centro':'')+(id==='contratos'?' punteado':'');d.id='n-'+id;
+  d.style.cssText=`left:${X[col]}px;top:${y}px;width:${W[col]}px;--c:${C[col]};--d:${orden[col]*180+k*14}ms`;
+  d.innerHTML=`${t}<small>${sub}</small>`;cont.appendChild(d);
+});
+const vecinos={};N.forEach(n=>vecinos[n[0]]=new Set());E.forEach(([a,b])=>{vecinos[a].add(b);vecinos[b].add(a)});
+function dibujar(){
+  let h='';E.forEach(([a,b,cl=''],k)=>{
+    const A=document.getElementById('n-'+a),B=document.getElementById('n-'+b);
+    const x1=A.offsetLeft+A.offsetWidth,y1=A.offsetTop+A.offsetHeight/2,x2=B.offsetLeft,y2=B.offsetTop+B.offsetHeight/2,dx=(x2-x1)*.5;
+    const len=Math.hypot(x2-x1,y2-y1)*1.25|0;
+    h+=`<path id="e-${k}" data-a="${a}" data-b="${b}" class="ar ${cl} ${cl?'':'dibuja'}" style="--len:${len};--d:${700+k*30}ms" d="M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}"/>`;
+  });svg.innerHTML=h;
+}
+const info=id=>N.find(n=>n[0]===id);
+function resaltar(ids,foco){
+  const set=new Set(ids);
+  document.querySelectorAll('.nodo').forEach(n=>{const id=n.id.slice(2);n.classList.toggle('apagado',!set.has(id));n.classList.toggle('foco',id===foco);n.classList.toggle('vecino',set.has(id)&&id!==foco&&!!foco)});
+  document.querySelectorAll('.ar').forEach(p=>{const on=set.has(p.dataset.a)&&set.has(p.dataset.b)&&(!foco||p.dataset.a===foco||p.dataset.b===foco);p.classList.toggle('vivo',on);p.classList.toggle('apagado',!on)});
+}
+function limpiar(){document.querySelectorAll('.nodo').forEach(n=>n.classList.remove('apagado','foco','vecino'));document.querySelectorAll('.ar').forEach(p=>p.classList.remove('vivo','apagado'))}
+function mostrar(id){const [,,,t,,ruta,desc]=info(id);det.innerHTML=`<div class="tit">${t}<small>${ruta}</small></div><p>${desc}</p>`}
+let fijo=null;
+cont.addEventListener('mouseover',e=>{const n=e.target.closest('.nodo');if(!n||fijo)return;const id=n.id.slice(2);resaltar([id,...vecinos[id]],id);mostrar(id)});
+cont.addEventListener('mouseout',e=>{if(fijo)return;if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.nodo'))aplicarFiltro()});
+cont.addEventListener('click',e=>{const n=e.target.closest('.nodo');if(!n)return;const id=n.id.slice(2);fijo=fijo===id?null:id;if(fijo){resaltar([id,...vecinos[id]],id);mostrar(id)}else aplicarFiltro()});
+let filtro='todo';
+function aplicarFiltro(){if(filtro==='todo')limpiar();else resaltar(RUTAS[filtro],null)}
+document.getElementById('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fijo=null;filtro=b.dataset.f;
+  document.querySelectorAll('#filtros button').forEach(x=>x.classList.toggle('on',x===b));aplicarFiltro();
+  const txt={todo:['Todo el sistema','Cada pantalla de la app habla con un módulo de la API. Los seis juegos convergen en un solo motor y la IA siempre pasa por las guardas.'],
+    servidor:['Ruta del servidor','Abre «Hoy», el motor arma la sesión, juega y su dominio, XP y racha quedan en la base.'],
+    ia:['Ruta de la IA','La conversación y el chat pasan por las guardas (tope de gasto y filtro de datos personales) antes de llegar a Claude.'],
+    impacto:['Ruta del impacto','Las decisiones de los juegos de confianza se emparejan cada noche y el módulo de impacto estima el efecto para el panel de la Secretaría.']}[filtro];
+  det.innerHTML=`<div class="tit">${txt[0]}<small>FILTRO</small></div><p>${txt[1]}</p>`});
+dibujar();if(document.fonts)document.fonts.ready.then(dibujar);
+</script>
+</body>
+</html>

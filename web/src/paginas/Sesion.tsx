@@ -2,14 +2,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Boton } from "../componentes/Boton";
 import { EstadoCargando, EstadoError } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import { Tarjeta } from "../componentes/Tarjeta";
+import { PanelConsejos } from "../componentes/consejos/PanelConsejos";
 import { nombreDePila } from "../lib/nombres";
 import { avisarInicio, useSesionHoy, type OrigenPractica } from "../sesion/hoy/consultas";
 import { esMomento, fechaBogota, hechosLocales, marcarHechoLocal } from "../sesion/hoy/hechosLocales";
 import { TarjetaMomento, type Situacion } from "../sesion/hoy/TarjetaMomento";
-import { MENSAJE_HECHO } from "../sesion/hoy/textos";
+import { MENSAJE_HECHO, MOMENTO, nombreJuego } from "../sesion/hoy/textos";
 import type { Momento, MomentoSesion } from "../sesion/hoy/tipos";
 import { useSesion } from "../sesion/sesion";
+import { ColumnaConstancia, PasosSesion } from "../sesion/hoy/SiguientePaso";
+import { CierreDia } from "../sesion/hoy/CierreDia";
 import { reproducir, useSonido } from "../sonidos/sonidos";
 import "../sesion/hoy/hoy.css";
 import "./paginas.css";
@@ -63,6 +67,7 @@ export function Sesion() {
   const todo = momentos.length > 0 && momentos.every((m) => m.estado === "hecho");
   const actual = momentos.find((m) => m.estado === "pendiente" && (m.momento !== "bonus" || completa))?.momento ?? null;
   const hechos = momentos.filter((m) => m.estado === "hecho").length;
+  const siguiente = momentos.find((m) => m.momento === actual);
   const siguienteAutomatico = !completa && params.get("vista") !== "resumen"
     ? momentos.find((m) => m.momento === actual)
     : undefined;
@@ -106,15 +111,13 @@ export function Sesion() {
         <div>
           <h1>Sesión de hoy</h1>
           <p className="secundario">
-            Hola, {nombreDePila(perfil?.nombre, perfil?.correo)}. Unos 5 minutos: calentamiento, reto y un bonus opcional.
+            Hola, {nombreDePila(perfil?.nombre, perfil?.correo)}.{" "}
+            {todo ? "Ya hiciste tu práctica de hoy." : "Unos 5 minutos: calentamiento, reto y un bonus opcional."}
           </p>
         </div>
-        <Link to="/progreso" className="sesion-enlace">
-          Ver mi progreso
-        </Link>
       </header>
 
-      {consulta.isPending && <EstadoCargando texto="Armando tu sesión…" />}
+      {consulta.isPending && <Esqueleto texto="Armando tu sesión…" forma="heroe" />}
       {consulta.isError && (
         <EstadoError
           titulo="No pudimos armar tu sesión"
@@ -125,73 +128,116 @@ export function Sesion() {
       )}
 
       {sesion && (
-        <>
-          <div className="sesion-avance" role="group" aria-label="Avance de hoy">
-            <p>
-              Llevas <strong>{hechos}</strong> de {momentos.length}
-            </p>
-            <div
-              className="barra"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={momentos.length}
-              aria-valuenow={hechos}
-              aria-label="Momentos hechos"
-            >
-              <span className="barra-relleno sesion-barra" style={{ width: `${(hechos / momentos.length) * 100}%` }} />
+        <div className="hoy-columnas">
+          <div className="hoy-principal">
+            {!completa && siguiente && (
+              <Tarjeta tono="azul" className="hoy-heroe" aria-labelledby="hoy-heroe-titulo">
+                <p className="etiqueta hoy-heroe-rotulo">Tu siguiente paso</p>
+                <h2 id="hoy-heroe-titulo">
+                  {hechos === 0 ? "Empieza tu práctica de hoy" : `Sigue con el ${MOMENTO[siguiente.momento].nombre.toLocaleLowerCase("es-CO")}`}
+                </h2>
+                <p className="hoy-heroe-detalle">
+                  {nombreJuego(siguiente.juego)} · {MOMENTO[siguiente.momento].duracion} · entrena {siguiente.habilidad.toLocaleLowerCase("es-CO")}
+                </p>
+                <PasosSesion momentos={momentos} actual={actual} />
+                <Boton className="hoy-heroe-boton" onClick={() => void empezar(siguiente)} disabled={empezando !== null}>
+                  {empezando
+                    ? "Abriendo…"
+                    : hechos === 0
+                      ? "Empezar tu práctica de hoy (5 min)"
+                      : `Continuar: ${MOMENTO[siguiente.momento].nombre} · ${MOMENTO[siguiente.momento].numero} de ${momentos.length}`}
+                </Boton>
+              </Tarjeta>
+            )}
+
+            {recien && !completa && (
+              <p className="sesion-aviso" role="status">
+                {MENSAJE_HECHO[recien]}
+              </p>
+            )}
+
+            {todo && <CierreDia />}
+
+            {completa && !todo && (
+              <Tarjeta tono="verde" className="sesion-celebra" role="status">
+                <span className="sesion-confeti" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <h2>¡Sesión completa!</h2>
+                <p>Hiciste el calentamiento y el reto. ¿Vas por el bonus? Da XP doble.</p>
+                <PasosSesion momentos={momentos} actual={actual} />
+                {siguiente && (
+                  <Boton className="hoy-heroe-boton" onClick={() => void empezar(siguiente)} disabled={empezando !== null}>
+                    {empezando ? "Abriendo…" : "Ir por el bonus (XP doble)"}
+                  </Boton>
+                )}
+              </Tarjeta>
+            )}
+
+            {usuario && !todo && <PanelConsejos usuario={usuario} />}
+
+            {!todo && (
+            <>
+            <div className="sesion-avance" role="group" aria-label="Avance de hoy">
+              <p>
+                Llevas <strong>{hechos}</strong> de {momentos.length}
+              </p>
+              <div
+                className="barra"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={momentos.length}
+                aria-valuenow={hechos}
+                aria-label="Momentos hechos"
+              >
+                <span className="barra-relleno sesion-barra" style={{ width: `${(hechos / momentos.length) * 100}%` }} />
+              </div>
             </div>
+
+            <section className="hoy-detalle" aria-labelledby="hoy-detalle-titulo">
+              <h2 id="hoy-detalle-titulo" className="hoy-subtitulo">Los pasos de hoy</h2>
+              <ol className="sesion-momentos" aria-label="Momentos de la sesión">
+                {momentos.map((m) => (
+                  <TarjetaMomento
+                    key={m.momento}
+                    momento={m}
+                    situacion={situacion(m)}
+                    empezando={empezando === m.momento}
+                    alEmpezar={() => void empezar(m)}
+                    tituloRef={m.momento === actual ? tituloActual : undefined}
+                    compacta
+                  />
+                ))}
+              </ol>
+            </section>
+            </>
+            )}
           </div>
 
-          {recien && !completa && (
-            <p className="sesion-aviso" role="status">
-              {MENSAJE_HECHO[recien]}
-            </p>
-          )}
-
-          {completa && (
-            <Tarjeta tono="verde" className="sesion-celebra" role="status">
-              <span className="sesion-confeti" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-              </span>
-              <h2>{todo ? "¡Todo listo por hoy!" : "¡Sesión completa!"}</h2>
-              <p>
-                {todo
-                  ? "Hiciste el calentamiento, el reto y el bonus. Mañana te espera una sesión nueva."
-                  : "Hiciste el calentamiento y el reto. ¿Vas por el bonus? Da XP doble."}
-              </p>
-              <Link to="/jugar/escucha" className="sesion-enlace sesion-audio">Practicar con audio</Link>
-            </Tarjeta>
-          )}
-
-          {sesion.pausa_activa && (
-            <Tarjeta tono="naranja" className="sesion-pausa">
-              <div>
-                <h2>Pausa activa</h2>
-                <p className="secundario">{sesion.pausa_activa.motivo}</p>
-              </div>
-              <Boton variante="secundario" onClick={() => navegar(sesion.pausa_activa?.ruta ?? "/pausa")}>
-                Tomar una pausa
-              </Boton>
-            </Tarjeta>
-          )}
-
-          <ol className="sesion-momentos" aria-label="Momentos de la sesión">
-            {momentos.map((m) => (
-              <TarjetaMomento
-                key={m.momento}
-                momento={m}
-                situacion={situacion(m)}
-                empezando={empezando === m.momento}
-                alEmpezar={() => void empezar(m)}
-                tituloRef={m.momento === actual ? tituloActual : undefined}
-              />
-            ))}
-          </ol>
-        </>
+          <aside className="hoy-lateral" aria-label="Tu constancia">
+            <ColumnaConstancia />
+            {sesion.pausa_activa && (
+              <Tarjeta tono="naranja" className="sesion-pausa">
+                <div>
+                  <h2>Pausa activa</h2>
+                  <p className="secundario">{sesion.pausa_activa.motivo}</p>
+                </div>
+                <Boton variante="secundario" onClick={() => navegar(sesion.pausa_activa?.ruta ?? "/pausa")}>
+                  Tomar una pausa
+                </Boton>
+              </Tarjeta>
+            )}
+            {!todo && (
+              <Link to="/progreso" className="sesion-enlace">
+                Ver mi progreso
+              </Link>
+            )}
+          </aside>
+        </div>
       )}
     </div>
   );

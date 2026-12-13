@@ -1,7 +1,9 @@
 import { QueryClientContext } from "@tanstack/react-query";
+import { PestanasProgreso } from "../progreso/PestanasProgreso";
 import { useContext } from "react";
 import { Link } from "react-router";
-import { EstadoCargando, EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import { Pill } from "../componentes/Pill";
 import { Tarjeta } from "../componentes/Tarjeta";
 import { useCambiarPreferenciaLiga, useGamificacion, useLiga } from "../gamificacion/consultas";
@@ -26,6 +28,7 @@ function PaginaLiga() {
 
   return (
     <div className="pagina">
+      <PestanasProgreso />
       <div className="pagina-encabezado">
         <h1>Liga de la semana</h1>
         {liga.data?.participa && liga.data.division && <PillDivision division={liga.data.division} />}
@@ -34,7 +37,7 @@ function PaginaLiga() {
       <div className="liga-columnas">
         <div>
           {liga.isPending ? (
-            <EstadoCargando texto="Armando tu grupo…" />
+            <Esqueleto texto="Armando tu grupo…" forma="lista" cuantos={5} />
           ) : liga.isError ? (
             <EstadoError
               titulo="No pudimos traer la liga"

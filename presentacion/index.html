@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfiApp · La confianza se practica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F2ECE1; --papel2:#E8DFCF; --papel3:#FBF8F2;
+  --tinta:#0F1A33; --tinta2:#3B4560; --gris:#7A7263;
+  --azul:#1463A9; --azul2:#5AA2EC; --amarillo:#F8C94A; --rojo:#D9412B; --verde:#2E7D5B; --morado:#6A5AE0;
+  --disp:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0A1224;font-family:var(--disp);color:var(--tinta);-webkit-font-smoothing:antialiased}
+#escenario{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--papel);padding:64px 76px 56px;
+  opacity:0;visibility:hidden;transform:translateY(40px) scale(.985);
+  transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.slide.antes{transform:translateY(-40px) scale(.985)}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slide.tinta{background:var(--tinta);color:var(--papel)}
+.slide.tinta::before{mix-blend-mode:screen;opacity:.12}
+.slide.azul{background:var(--azul);color:#fff}
+
+/* cabecera tipo turno */
+.turno{position:absolute;left:76px;top:24px;font:700 11px/1 var(--mono);letter-spacing:.14em;display:flex;align-items:center;gap:10px;color:var(--tinta2)}
+.turno b{background:var(--tinta);color:var(--amarillo);padding:5px 8px 5px 10px;border-radius:3px;position:relative}
+.turno b::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--papel)}
+.tinta .turno{color:#9aa6c2}.tinta .turno b{background:var(--amarillo);color:var(--tinta)}.tinta .turno b::after{background:var(--tinta)}
+.azul .turno b::after{background:var(--azul)}
+.firma{position:absolute;right:76px;top:24px;font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--gris)}
+.pie{position:absolute;left:76px;bottom:22px;font:500 11px/1.4 var(--mono);color:var(--gris);max-width:960px}
+.tinta .pie,.tinta .firma{color:#7f8aa6}
+
+/* tipografía */
+.k{font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--azul)}
+.tinta .k{color:var(--amarillo)}
+h1{font-weight:800;font-size:150px;line-height:.86;letter-spacing:-.055em}
+h2{font-weight:800;font-size:54px;line-height:.98;letter-spacing:-.035em;max-width:1000px}
+h3{font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+em,.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h2 em{font-size:1.08em}
+p{font-size:17px;line-height:1.45}
+.peq{font-size:14px;line-height:1.4}
+.mono{font-family:var(--mono)}
+.gris{color:var(--tinta2)}.tinta .gris{color:#aab4cc}
+
+/* marcador amarillo */
+.mk{position:relative;white-space:nowrap;z-index:0}
+.mk::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;height:.42em;background:var(--amarillo);z-index:-1;transform:scaleX(0) skewX(-8deg);transform-origin:left;border-radius:2px;transition:transform .7s cubic-bezier(.6,.1,.2,1) calc(var(--d,4)*90ms + 300ms)}
+.on .mk::after{transform:scaleX(1) skewX(-8deg)}
+
+/* apariciones */
+.r{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.on .r{opacity:1;transform:none;transition-delay:calc(var(--d,0)*90ms + 150ms)}
+.rl{opacity:0;transform:translateX(-26px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.on .rl{opacity:1;transform:none;transition-delay:calc(var(--d,0)*90ms + 150ms)}
+.pop{opacity:0;transform:scale(.6);transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.on .pop{opacity:1;transform:none;transition-delay:calc(var(--d,0)*90ms + 150ms)}
+.sello{opacity:0;transform:rotate(var(--rot,-9deg)) scale(2.4);transition:opacity .2s,transform .35s cubic-bezier(.5,0,.75,0)}
+.on .sello{opacity:1;transform:rotate(var(--rot,-9deg)) scale(1);transition-delay:calc(var(--d,0)*90ms + 150ms)}
+.trazo{stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--len,1000);transition:stroke-dashoffset 1.2s cubic-bezier(.6,.1,.3,1)}
+.on .trazo{stroke-dashoffset:0;transition-delay:calc(var(--d,0)*90ms + 200ms)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.rl,.pop,.sello{opacity:1;transform:none}.sello{transform:rotate(var(--rot,-9deg))}.trazo{stroke-dashoffset:0}.mk::after{transform:scaleX(1) skewX(-8deg)}}
+
+/* piezas */
+.tarjeta{background:var(--papel3);border:1.5px solid var(--tinta);border-radius:6px;padding:18px 20px;box-shadow:4px 4px 0 var(--tinta)}
+.tinta .tarjeta{background:#16223f;border-color:#2c3a5e;box-shadow:4px 4px 0 #050a17;color:var(--papel)}
+.ficha{background:var(--papel3);border-radius:4px;padding:16px 18px;position:relative;box-shadow:0 1px 0 var(--papel2),0 12px 24px -14px rgba(15,26,51,.35)}
+.etq{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:3px;border:1.5px solid currentColor}
+.e-azul{color:var(--azul)}.e-rojo{color:var(--rojo)}.e-verde{color:var(--verde)}.e-morado{color:var(--morado)}.e-gris{color:var(--gris)}
+.e-amar{color:var(--tinta);background:var(--amarillo);border-color:var(--amarillo)}
+.stamp{display:inline-block;font:700 13px/1.15 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rojo);border:3px solid var(--rojo);border-radius:6px;padding:8px 12px;text-align:center;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamp.vd{color:var(--verde);border-color:var(--verde)}
+.ic{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-weight:800;letter-spacing:-.05em;line-height:.9}
+.fila{display:flex;gap:18px}
+.col{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;gap:18px}
+.abs{position:absolute}
+
+/* controles */
+#barra{position:fixed;left:0;bottom:0;height:3px;background:var(--amarillo);transition:width .4s;z-index:5}
+#ctl{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;align-items:center;z-index:5;font:700 12px var(--mono);color:#cfd6e6;background:rgba(10,18,36,.85);padding:5px;border-radius:8px}
+#ctl button{background:transparent;border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:6px;width:34px;height:30px;cursor:pointer;font:700 14px var(--mono)}
+#ctl button:hover{background:rgba(255,255,255,.12)}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:32vh;overflow:auto;background:#0A1224;color:#e8ecf5;padding:16px 26px 54px;font:400 17px/1.5 var(--disp);z-index:4;display:none;border-top:3px solid var(--amarillo)}
+#notas.ver{display:block}#notas strong{color:var(--amarillo)}
+.notas{display:none}
+.ayuda{position:fixed;left:16px;bottom:16px;font:500 11px var(--mono);color:#8590aa;z-index:5;transition:opacity 1s}
+
+/* ===== portada: dispensador de turnos ===== */
+.maquina{position:absolute;right:96px;top:120px;width:330px}
+.caja{height:150px;background:linear-gradient(180deg,#1c2b4d,#131f3b);border-radius:18px 18px 8px 8px;border:1.5px solid #2f4170;position:relative;box-shadow:0 30px 60px -20px #000}
+.caja .pant{position:absolute;left:24px;top:22px;right:24px;height:56px;background:#08101f;border-radius:6px;font:700 30px/56px var(--mono);color:var(--amarillo);text-align:center;letter-spacing:.12em;text-shadow:0 0 12px rgba(248,201,74,.6)}
+.caja .ranura{position:absolute;left:38px;right:38px;bottom:22px;height:8px;background:#050a15;border-radius:4px}
+.caja .led{position:absolute;right:20px;top:94px;width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.on .caja .led{animation:titila 1.4s infinite}
+@keyframes titila{50%{opacity:.25}}
+.boleta-mask{position:absolute;left:46px;right:46px;top:146px;height:400px;overflow:hidden}
+.boleta{background:var(--papel3);color:var(--tinta);padding:20px 22px 18px;transform:translateY(-102%);border-radius:0 0 4px 4px;position:relative}
+.on .boleta{animation:imprime 2.2s 1s steps(14,end) forwards}
+@keyframes imprime{to{transform:translateY(0)}}
+.boleta .t{font:700 10px var(--mono);letter-spacing:.2em;color:var(--gris)}
+.boleta .n{font:800 64px/1 var(--disp);letter-spacing:-.04em;margin:4px 0 10px}
+.boleta li{list-style:none;font:500 12.5px/1.9 var(--mono);border-top:1px dashed #cfc6b4}
+.boleta .bar{height:34px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 4px,var(--tinta) 4px 5px,transparent 5px 8px,var(--tinta) 8px 11px,transparent 11px 12px)}
+
+/* ===== puntos de servidores ===== */
+.puntos{display:grid;grid-template-columns:repeat(30,12px);gap:5px}
+.puntos i{width:12px;height:12px;border-radius:50%;background:#2a3757;transform:scale(.4);opacity:.3;transition:transform .5s,opacity .5s}
+.on .puntos i{transform:scale(1);opacity:1;transition-delay:calc(var(--k)*3ms + 300ms)}
+.puntos i.seis{background:var(--amarillo);box-shadow:0 0 0 4px rgba(248,201,74,.2)}
+.puntos i.lejos{background:#1c2744}
+
+/* ===== teléfono ===== */
+.tel{width:286px;height:560px;border-radius:40px;background:var(--tinta);padding:11px;box-shadow:0 40px 60px -30px rgba(15,26,51,.7)}
+.tel-p{height:100%;border-radius:30px;background:#EEF3FA;padding:20px 14px;position:relative;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.tel-p .cab{display:flex;justify-content:space-between;align-items:center}
+.tel-p .cab b{font-size:21px;color:#1B2B4B}
+.rch{font:700 12px system-ui;color:#A65800;background:#FFF3E0;border:1px solid #f6d7a6;padding:4px 9px;border-radius:99px}
+.hero{background:linear-gradient(135deg,#1A6FBF,#0E4A82);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}
+.hero small{font-size:10px;letter-spacing:.1em;font-weight:700;opacity:.8}
+.xpbar{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:8px;overflow:hidden}
+.xpbar i{display:block;height:100%;width:40%;background:var(--amarillo);border-radius:9px;transition:width .8s}
+.mom{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #DCE5F2;border-radius:13px;padding:10px 12px;margin-top:9px;transition:border-color .3s,background .3s}
+.mom .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 13px system-ui;flex:none}
+.mom small{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;color:#4E5D7A;text-transform:uppercase}
+.mom b{font-size:13.5px;color:#1B2B4B}
+.mom .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#2E9E6A;color:#fff;display:grid;place-items:center;font:900 12px system-ui;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.mom.hecho .ok{transform:scale(1)}
+.mom.activo{border-color:#1463A9;background:#F3F8FE}
+.btn{margin-top:12px;background:#1463A9;color:#fff;border-radius:13px;height:44px;display:grid;place-items:center;font:700 15px system-ui;transition:background .3s}
+.vuela{position:absolute;font:800 13px system-ui;background:var(--amarillo);color:#1B2B4B;padding:5px 10px;border-radius:99px;opacity:0;pointer-events:none}
+.vuela.ya{animation:xp 1.1s ease-in forwards}
+@keyframes xp{0%{opacity:0;transform:translate(0,0) scale(.7)}20%{opacity:1;transform:translate(0,-10px) scale(1.05)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.6)}}
+.confeti{position:absolute;inset:0;pointer-events:none}
+.confeti i{position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;opacity:0}
+.confeti.ya i{animation:cae 1.6s ease-in forwards}
+@keyframes cae{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(560px) rotate(720deg)}}
+
+/* respiración */
+.resp{width:118px;height:118px;flex:none;border-radius:50%;background:radial-gradient(circle,#bfe3cf 0%,#8fcfac 60%,#5fae86 100%);display:grid;place-items:center;transform:scale(.62);box-shadow:0 0 0 12px rgba(46,125,91,.12)}
+.on .resp{animation:respira 12s ease-in-out infinite}
+@keyframes respira{0%{transform:scale(.62)}33%{transform:scale(1)}66%{transform:scale(1)}100%{transform:scale(.62)}}
+.resp span{font:700 12px var(--mono);color:#14452f;letter-spacing:.1em}
+
+/* integralidad */
+.juego{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;background:var(--papel3);border-radius:4px;margin-bottom:9px;box-shadow:0 1px 0 var(--papel2)}
+.juego b{font-size:16px;flex:1}
+.juego .tipo{font:700 10px var(--mono);letter-spacing:.12em;color:var(--gris);width:70px}
+.dt{width:14px;height:14px;border-radius:50%;border:1.8px solid #c9bfa9}
+.dt.t{background:var(--azul);border-color:var(--azul)}.dt.s{background:var(--verde);border-color:var(--verde)}.dt.e{background:var(--morado);border-color:var(--morado)}
+.motor{width:200px;height:200px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 10px var(--papel),0 0 0 12px var(--tinta)}
+.on .motor{animation:latido 2.4s 2s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 10px var(--papel),0 0 0 12px var(--tinta),0 0 0 26px rgba(248,201,74,.35)}}
+.flujo{stroke-dasharray:3 7}
+.on .flujo{animation:corre 1s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-20}}
+
+/* motor */
+.aguja{transform-origin:110px 110px;transform:rotate(-80deg);transition:transform 1.6s cubic-bezier(.3,1.4,.5,1) .9s}
+.on .aguja{transform:rotate(18deg)}
+.bkt i{display:block;width:100%;background:var(--azul);border-radius:3px 3px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .bkt i{height:var(--h);transition-delay:calc(var(--k)*160ms + 500ms)}
+.brazo{border:1.5px solid var(--tinta);border-radius:5px;padding:10px 12px;font:700 13px var(--mono);background:var(--papel3);transition:background .3s,color .3s,transform .3s}
+.brazo.elige{background:var(--tinta);color:var(--amarillo);transform:translateX(8px)}
+
+/* gamificación */
+.llama path{transform-origin:50% 90%}
+.on .llama .l1{animation:llama 1.1s ease-in-out infinite alternate}
+.on .llama .l2{animation:llama 0.8s ease-in-out infinite alternate-reverse}
+@keyframes llama{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(1.06,1.14) rotate(2deg)}}
+.barxp{height:20px;border:1.5px solid var(--tinta);border-radius:3px;background:var(--papel3);overflow:hidden}
+.barxp i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--amarillo) 0 10px,#f3bb2c 10px 20px);transition:width 1.8s cubic-bezier(.2,.8,.2,1) .8s}
+.on .barxp i{width:100%}
+.nivel{opacity:0;transform:scale(.4) rotate(-12deg)}
+.on .nivel{animation:sube .6s 2.7s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes sube{to{opacity:1;transform:scale(1) rotate(-6deg)}}
+.esc{display:flex;flex-direction:column-reverse;gap:6px}
+.esc div{border:1.5px solid #3a4a74;border-radius:4px;padding:12px 10px;font:700 12px var(--mono);letter-spacing:.08em;display:flex;justify-content:space-between;transition:background .4s,color .4s}
+.esc div.aqui{background:var(--amarillo);color:var(--tinta);border-color:var(--amarillo)}
+.medalla{width:84px;text-align:center}
+.medalla svg{width:58px;height:58px}
+.medalla p{font:700 10.5px/1.25 var(--mono);margin-top:6px;letter-spacing:.03em}
+
+/* confianza */
+.chip{width:22px;height:22px;border-radius:50%;background:var(--amarillo);border:2px solid #c99716;display:inline-block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.viaja{position:absolute;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .4s}
+
+/* diagramas */
+.nodo{position:absolute;background:var(--papel3);border:1.5px solid var(--tinta);border-radius:5px;padding:9px 12px;font:700 14px/1.2 var(--disp);box-shadow:3px 3px 0 var(--tinta)}
+.nodo small{display:block;font:500 11px/1.35 var(--mono);color:var(--tinta2);margin-top:3px}
+.tinta .nodo{background:#16223f;border-color:#3a4a74;box-shadow:3px 3px 0 #050a17;color:var(--papel)}
+.tinta .nodo small{color:#9aa6c2}
+.nodo.centro{background:var(--amarillo);color:var(--tinta)!important;border-color:var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.tinta .nodo.centro{border-color:var(--amarillo);box-shadow:3px 3px 0 #b88a10}
+.nodo.centro small{color:#5a4410!important}
+svg.aristas{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;overflow:visible}
+.ar{fill:none;stroke:var(--tinta2);stroke-width:1.6}
+.tinta .ar{stroke:#5a6b96}
+.ar.f{stroke:var(--azul);stroke-width:2.4}.tinta .ar.f{stroke:var(--amarillo)}
+.ar.p{stroke-dasharray:3 6!important;stroke-dashoffset:0!important}
+.ar-t{font:700 10.5px var(--mono);letter-spacing:.06em;fill:var(--tinta2)}
+.tinta .ar-t{fill:#aab4cc}
+
+.check{display:flex;gap:12px;align-items:flex-start}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  *,*::before,*::after{transition:none!important}
+  .slide::before{display:none!important}.stamp{mask-image:none!important;-webkit-mask-image:none!important}
+  #escenario{position:static;transform:none!important;height:auto}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;page-break-after:always;break-after:page;height:720px}
+  .r,.rl,.pop{opacity:1!important;transform:none!important}.sello{opacity:1!important;transform:rotate(var(--rot,-9deg))!important}
+  .trazo{stroke-dashoffset:0!important}.mk::after{transform:scaleX(1) skewX(-8deg)!important}
+  .boleta{transform:none!important;animation:none!important}.barxp i{width:100%!important}.nivel{opacity:1!important;transform:rotate(-6deg)!important;animation:none!important}
+  .puntos i{transform:none!important;opacity:1!important}.bkt i{height:var(--h)!important}.aguja{transform:rotate(18deg)!important}
+  #barra,#ctl,#notas,.ayuda{display:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-engrane" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></symbol>
+    <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5.5c4 3.5 9 9 13.5 13M18.5 5c-4.5 4-9 9-13 14"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.5c2 1.5 3.5 3.2 5 5.5 3-5.5 6.5-9.5 11-13"/></symbol>
+    <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-4 3.3-6.5 7-6.5s6.4 2.5 7 6.5"/></symbol>
+    <symbol id="i-edificio" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5V9l7-4.5L19 9v11.5M9 20.5v-6h6v6M8.5 11h1M14.5 11h1"/></symbol>
+    <symbol id="i-grafica" viewBox="0 0 24 24"><path d="M3.5 20.5h17M6 17v-4M10.5 17V9.5M15 17v-6M19.5 17V5.5"/></symbol>
+    <symbol id="i-dado" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="15" cy="9" r=".9" fill="currentColor"/><circle cx="9" cy="15" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-pesa" viewBox="0 0 24 24"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol>
+    <symbol id="i-mano" viewBox="0 0 24 24"><path d="M3 13.5l4-3.5c1-.8 2.2-.9 3.3-.3l1.7 1c.8.4 1.8.3 2.4-.4l2.6-2.8M21 13l-4.5 4.5c-.8.8-2 .9-2.9.3L8 14"/></symbol>
+    <symbol id="i-objetivo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-ciclo" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5M5 3.5v4h4M19 20.5v-4h-4"/></symbol>
+    <symbol id="i-escala" viewBox="0 0 24 24"><path d="M4 19.5l5.5-5.5 4 3.5 6.5-8M15.5 9.5H20V14"/></symbol>
+    <symbol id="i-igual" viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><path d="M3 18c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5M13 18c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5"/></symbol>
+  </defs>
+</svg>
+
+<div id="barra"></div>
+<div id="escenario">
+
+<!-- 1 · PORTADA -->
+<section class="slide tinta">
+  <div class="turno"><b>TURNO A-001</b> HACKATHON GOVTECH 2026 · RETO EMPLEABILIDAD</div>
+  <div class="firma">EQUIPO SOLUCIONES</div>
+  <div style="margin-top:96px">
+    <h1 class="r" style="--d:0">Confi<span style="color:var(--amarillo)">App</span></h1>
+    <p class="r" style="--d:2;font-size:46px;line-height:1.05;margin-top:28px;font-weight:700;letter-spacing:-.02em">La confianza<br><em style="color:var(--amarillo);font-size:1.15em">se practica.</em></p>
+    <p class="r gris" style="--d:3;font-size:19px;margin-top:22px;max-width:560px">Cinco minutos al día para que lo que se aprende en <em>Cuidadores de la Confianza</em> llegue a cada ventanilla de Bogotá.</p>
+  </div>
+  <div class="maquina r" style="--d:1">
+    <div class="caja"><div class="pant">A-001</div><div class="led"></div><div class="ranura"></div></div>
+    <div class="boleta-mask"><div class="boleta">
+      <div class="t">SU TURNO DE PRACTICAR</div>
+      <div class="n">5 min</div>
+      <ul><li>01 · Calentamiento</li><li>02 · Reto con un ciudadano</li><li>03 · Bonus, XP doble</li><li>+ Pausa activa</li></ul>
+      <div class="bar"></div>
+    </div></div>
+  </div>
+  <div class="pie">Secretaría General · Alcaldía Mayor de Bogotá</div>
+  <div class="notas">Somos el equipo Soluciones. Les presentamos <strong>ConfiApp</strong>: cinco minutos al día para que lo que se aprende en Cuidadores de la Confianza llegue a la ventanilla.</div>
+</section>
+
+<!-- 2 · EL PROGRAMA -->
+<section class="slide">
+  <div class="turno"><b>TURNO A-002</b> EL PUNTO DE PARTIDA</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">Cuidadores de la Confianza <em>ya funciona.</em></h2>
+  <p class="r gris" style="--d:1;max-width:760px;margin-top:14px">Es la estrategia distrital que fortalece la relación entre la administración y la ciudadanía. Entrena a servidores y contratistas en tres capacidades.</p>
+  <div class="fila" style="margin-top:34px;gap:22px">
+    <div class="tarjeta r" style="--d:2;flex:1;rotate:-1.2deg"><svg class="ic" style="color:var(--azul)"><use href="#i-engrane"/></svg><h3 style="margin-top:12px">Técnicas</h3><p class="peq gris">Protocolos, atención diferencial, peticiones y lenguaje claro</p></div>
+    <div class="tarjeta r" style="--d:3;flex:1;rotate:.8deg"><svg class="ic" style="color:var(--verde)"><use href="#i-corazon"/></svg><h3 style="margin-top:12px">Socioemocionales</h3><p class="peq gris">Empatía, manejo del conflicto y autocuidado</p></div>
+    <div class="tarjeta r" style="--d:4;flex:1;rotate:-.6deg"><svg class="ic" style="color:var(--morado)"><use href="#i-brujula"/></svg><h3 style="margin-top:12px">Estratégicas</h3><p class="peq gris">Orientación a la ciudadanía, trabajo en equipo y adaptación</p></div>
+  </div>
+  <div class="fila" style="margin-top:40px;gap:56px;align-items:flex-end">
+    <div class="r" style="--d:5"><div class="num" style="font-size:92px">3</div><p class="mono peq" style="margin-top:6px">MODALIDADES<br><span class="gris">presencial · virtual sincrónica · asincrónica</span></p></div>
+    <div class="r" style="--d:6"><div class="num" style="font-size:92px">3</div><p class="mono peq" style="margin-top:6px">SESIONES<br><span class="gris">para certificarse</span></p></div>
+    <div class="r" style="--d:7;position:relative"><div class="num" style="font-size:92px;color:var(--rojo)">6</div><p class="mono peq" style="margin-top:6px">PERSONAS<br><span class="gris">lideran unas 120 sesiones al año</span></p>
+      <svg class="abs" style="left:-30px;top:-22px;width:110px;height:120px;overflow:visible" viewBox="0 0 110 120"><path class="trazo" style="--len:360;--d:9" d="M58 8c28 0 48 22 46 52-2 28-24 48-50 46C28 104 8 82 10 56 12 30 32 10 62 12" fill="none" stroke="var(--rojo)" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <div class="pie">Fuente: hojas del reto, Secretaría General de la Alcaldía Mayor de Bogotá</div>
+  <div class="notas">El programa es sólido: tres capacidades, tres modalidades y tres sesiones para certificarse. Pero miren el número en rojo: <strong>seis personas</strong> sostienen unas 120 sesiones al año.</div>
+</section>
+
+<!-- 3 · EL PROBLEMA -->
+<section class="slide tinta">
+  <div class="turno"><b>TURNO A-003</b> EL PROBLEMA HOY</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">Seis personas <em style="color:var(--amarillo)">no alcanzan</em> para miles de ventanillas.</h2>
+  <div class="fila" style="margin-top:38px;gap:60px">
+    <div class="r" style="--d:1">
+      <div class="puntos" id="puntos"></div>
+      <p class="mono peq gris" style="margin-top:14px"><span style="color:var(--amarillo)">●</span> equipo central (6) &nbsp;&nbsp; ● cada punto ≈ 12 servidores formados</p>
+    </div>
+    <div class="col" style="flex:1;gap:16px">
+      <div class="check rl" style="--d:3"><svg class="ic" style="color:var(--rojo);width:26px"><use href="#i-x"/></svg><p><b>Crecimiento limitado</b> a un equipo de 6 personas.</p></div>
+      <div class="check rl" style="--d:4"><svg class="ic" style="color:var(--rojo);width:26px"><use href="#i-x"/></svg><p><b>Sin práctica ni refuerzo</b> entre sesiones.</p></div>
+      <div class="check rl" style="--d:5"><svg class="ic" style="color:var(--rojo);width:26px"><use href="#i-x"/></svg><p>Entidades y funcionarios <b>sin poder autogestionar</b> lo aprendido.</p></div>
+      <div class="r" style="--d:7;margin-top:14px;border-top:1px dashed #3a4a74;padding-top:18px">
+        <div class="num" style="font-size:84px;color:var(--amarillo)">&lt;30<span style="font-size:.5em">%</span></div>
+        <p class="gris">de lo que se aprende en una capacitación se aplica en el trabajo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pie">Más de 7.000 servidores formados (Alcaldía de Bogotá, nov. 2025) · Transferencia del aprendizaje: ATD</div>
+  <div class="notas">Cada punto son unos doce servidores ya formados. Los amarillos son el equipo central: seis personas. Entre sesiones no hay práctica, y la literatura dice que <strong>menos del 30 %</strong> de lo aprendido llega al puesto de trabajo.</div>
+</section>
+
+<!-- 4 · EL RETO -->
+<section class="slide">
+  <div class="turno"><b>TURNO A-004</b> DEFINICIÓN DEL RETO</div><div class="firma">CONFIAPP</div>
+  <div class="ficha r" style="--d:0;padding:26px 30px 24px;margin-top:6px;max-width:940px">
+    <p class="mono peq gris">RADICADO · RETO EMPLEABILIDAD 2026</p>
+    <p style="font:italic 400 31px/1.2 var(--serif);margin-top:10px">«¿Cómo diseñar una herramienta que acompañe a los servidores públicos <span class="mk" style="--d:3">en su día a día</span>, fortaleciendo sus habilidades técnicas, socioemocionales y estratégicas, para mejorar la calidad del servicio a la ciudadanía?»</p>
+  </div>
+  <div class="abs sello" style="--d:5;--rot:8deg;right:80px;top:84px"><span class="stamp">RECIBIDO<br>13 · DIC · 2026</span></div>
+  <p class="k r" style="--d:4;margin-top:30px">Lo que se espera · y cómo responde ConfiApp</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:14px;gap:26px">
+    <div class="r" style="--d:5"><svg class="ic" style="color:var(--azul)"><use href="#i-objetivo"/></svg><h3 style="margin-top:8px">Aprendizaje aplicado</h3><p class="peq gris">Cambios reales en la atención diaria.</p><p class="peq" style="margin-top:8px;border-top:1.5px solid var(--tinta);padding-top:8px">Casos de ventanilla simulados y un ciudadano con IA que responde.</p></div>
+    <div class="r" style="--d:6"><svg class="ic" style="color:var(--verde)"><use href="#i-ciclo"/></svg><h3 style="margin-top:8px">Continuidad</h3><p class="peq gris">Apropiación sin depender del equipo central.</p><p class="peq" style="margin-top:8px;border-top:1.5px solid var(--tinta);padding-top:8px">Cinco minutos diarios, racha, recordatorios y repasos espaciados.</p></div>
+    <div class="r" style="--d:7"><svg class="ic" style="color:var(--rojo)"><use href="#i-escala"/></svg><h3 style="margin-top:8px">Escalabilidad</h3><p class="peq gris">Cobertura masiva en el Distrito.</p><p class="peq" style="margin-top:8px;border-top:1.5px solid var(--tinta);padding-top:8px">Una app web y una API en Docker que crecen con la demanda.</p></div>
+    <div class="r" style="--d:8"><svg class="ic" style="color:var(--morado)"><use href="#i-igual"/></svg><h3 style="margin-top:8px">Igualdad</h3><p class="peq gris">Acceso equitativo para todos.</p><p class="peq" style="margin-top:8px;border-top:1.5px solid var(--tinta);padding-top:8px">En el celular o el computador, sin instalar nada y en lenguaje claro.</p></div>
+  </div>
+  <div class="notas">Esta es la pregunta del reto. ConfiApp responde a los cuatro resultados que se esperan: <strong>aprendizaje aplicado, continuidad, escalabilidad e igualdad</strong>.</div>
+</section>
+
+<!-- 5 · QUÉ ES -->
+<section class="slide azul">
+  <div class="turno" style="color:#cfe2f6"><b style="background:var(--amarillo);color:var(--tinta)">TURNO A-005</b> LA SOLUCIÓN</div><div class="firma" style="color:#cfe2f6">CONFIAPP</div>
+  <h2 class="r" style="--d:0;font-size:68px;max-width:1080px;margin-top:10px">Un <em style="color:var(--amarillo)">gimnasio diario</em> para la atención ciudadana.</h2>
+  <div class="fila" style="margin-top:46px;gap:0;align-items:stretch">
+    <div class="r" style="--d:2;flex:1;padding-right:28px;border-right:1.5px solid rgba(255,255,255,.3)"><p class="mono peq" style="color:var(--amarillo)">01 · JUEGA</p><h3 style="font-size:26px;margin-top:10px">Cinco minutos al día</h3><p style="margin-top:8px;color:#dbe8f6">Un juego rápido, un reto con un ciudadano simulado por IA y retroalimentación por criterio.</p></div>
+    <div class="r" style="--d:3;flex:1;padding:0 28px;border-right:1.5px solid rgba(255,255,255,.3)"><p class="mono peq" style="color:var(--amarillo)">02 · APRENDE</p><h3 style="font-size:26px;margin-top:10px">El motor se adapta</h3><p style="margin-top:8px;color:#dbe8f6">Elige el siguiente reto según lo que cada persona domina y lo que le falta.</p></div>
+    <div class="r" style="--d:4;flex:1;padding-left:28px"><p class="mono peq" style="color:var(--amarillo)">03 · MIDE</p><h3 style="font-size:26px;margin-top:10px">La Secretaría ve el cambio</h3><p style="margin-top:8px;color:#dbe8f6">Indicadores oficiales y unos juegos que miden la confianza entre colegas.</p></div>
+  </div>
+  <p class="k r" style="--d:6;margin-top:46px;color:var(--amarillo)">Para quién</p>
+  <div class="fila r" style="--d:7;margin-top:12px;gap:34px;font-size:18px">
+    <span class="fila" style="gap:10px;align-items:center"><svg class="ic"><use href="#i-persona"/></svg><span><b>Servidores y contratistas</b> que atienden</span></span>
+    <span class="fila" style="gap:10px;align-items:center"><svg class="ic"><use href="#i-edificio"/></svg><span><b>Entidades</b> que replican</span></span>
+    <span class="fila" style="gap:10px;align-items:center"><svg class="ic"><use href="#i-grafica"/></svg><span><b>Secretaría General</b> que mide</span></span>
+  </div>
+  <div class="notas">ConfiApp funciona como un gimnasio: <strong>poco, pero todos los días</strong>. Juegas, el motor aprende de ti y la Secretaría mide el cambio.</div>
+</section>
+
+<!-- 6 · UN DÍA -->
+<section class="slide" id="s-dia">
+  <div class="turno"><b>TURNO A-006</b> ASÍ SE VE UN DÍA</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">Tres momentos. <em>Cinco minutos.</em></h2>
+  <div class="fila" style="margin-top:24px;gap:44px;align-items:flex-start">
+    <div class="col" style="flex:1;gap:0">
+      <div class="r" style="--d:1;display:grid;grid-template-columns:76px 1fr;gap:16px;padding:12px 0;border-top:1.5px solid var(--tinta)"><span class="mono" style="font-weight:700">0:00</span><div><h3>Calentamiento <span class="etq e-azul" style="margin-left:6px">1 MIN</span></h3><p class="peq gris" style="margin-top:4px">Un juego rápido, sin escribir: Pregunta del Manual, ¿Qué le faltó? o La fila.</p></div></div>
+      <div class="r" style="--d:2;display:grid;grid-template-columns:76px 1fr;gap:16px;padding:12px 0;border-top:1.5px solid var(--tinta)"><span class="mono" style="font-weight:700">1:00</span><div><h3>Reto <span class="etq e-rojo" style="margin-left:6px">3 MIN</span></h3><p class="peq gris" style="margin-top:4px">Decidir con el Termómetro del ciudadano, o producir: conversación con un ciudadano IA o Tradúcelo claro.</p></div></div>
+      <div class="r" style="--d:3;display:grid;grid-template-columns:76px 1fr;gap:16px;padding:12px 0;border-top:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta)"><span class="mono" style="font-weight:700">4:00</span><div><h3>Bonus <span class="etq e-morado" style="margin-left:6px">XP DOBLE</span></h3><p class="peq gris" style="margin-top:4px">Un juego extra para quien quiere más.</p></div></div>
+      <div class="r fila" style="--d:5;margin-top:18px;gap:20px;align-items:center;background:#E3EFE6;border-radius:6px;padding:14px 18px">
+        <div class="resp"><span id="resp-txt">INHALA</span></div>
+        <div><p class="mono peq" style="color:var(--verde);font-weight:700">PAUSA ACTIVA · 1 MIN</p><h3 style="margin-top:4px">Cuidar a quien cuida</h3><p class="peq gris" style="margin-top:4px">Respiración 4-4-4 y un estiramiento. Quien atiende todo el día también necesita una pausa: menos desgaste, mejor atención.</p></div>
+      </div>
+    </div>
+    <div class="r" style="--d:2;position:relative">
+      <div class="tel"><div class="tel-p" id="tel">
+        <div class="cab"><b>Hoy</b><span class="rch">🔥 <span id="t-racha">6</span> días</span></div>
+        <div class="hero"><small>TU PROGRESO</small><div style="font:800 15px system-ui;margin-top:2px">Nivel 4 · <span id="t-xp">390</span> XP</div><div class="xpbar"><i id="t-bar"></i></div></div>
+        <div class="mom"><div class="dot" style="background:#E6F0FA;color:#1463A9">01</div><div><small>Calentamiento</small><b>Pregunta del Manual</b></div><span class="ok">✓</span></div>
+        <div class="mom"><div class="dot" style="background:#FFF3E0;color:#A65800">02</div><div><small>Reto</small><b>Termómetro del ciudadano</b></div><span class="ok">✓</span></div>
+        <div class="mom"><div class="dot" style="background:#EFECFE;color:#5B46C9">03</div><div><small>Bonus · XP doble</small><b>La fila</b></div><span class="ok">✓</span></div>
+        <div class="btn" id="t-btn">Empezar</div>
+        <div class="vuela" id="t-vuela">+10 XP</div>
+        <div class="confeti" id="t-conf"></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notas">Todos los días, la misma forma: <strong>calentamiento, reto y bonus</strong>. Y algo que nos importa: la <strong>pausa activa</strong>. Quien atiende a la ciudadanía todo el día también necesita cuidarse.</div>
+</section>
+
+<!-- 7 · INTEGRALIDAD -->
+<section class="slide">
+  <div class="turno"><b>TURNO A-007</b> INTEGRALIDAD DE LOS JUEGOS</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">Seis juegos, <em>un solo</em> motor.</h2>
+  <p class="r gris" style="--d:1;margin-top:10px;max-width:640px">Cada juego entrena algo distinto, y cada acierto o fallo mueve el dominio de su habilidad en las tres dimensiones del programa.</p>
+  <div class="abs mono r" style="--d:2;left:427px;top:226px;display:flex;gap:12px;font-weight:700;font-size:10px;letter-spacing:.06em">
+    <span style="width:14px;text-align:center;color:var(--azul)">T</span><span style="width:14px;text-align:center;color:var(--verde)">S</span><span style="width:14px;text-align:center;color:var(--morado)">E</span>
+  </div>
+  <div class="abs" style="left:76px;top:246px;width:430px">
+    <div class="juego rl" style="--d:2"><span class="tipo">RÁPIDO</span><b>Pregunta del Manual</b><span class="dt t"></span><span class="dt s"></span><span class="dt e"></span></div>
+    <div class="juego rl" style="--d:3"><span class="tipo">RÁPIDO</span><b>¿Qué le faltó?</b><span class="dt t"></span><span class="dt s"></span><span class="dt e"></span></div>
+    <div class="juego rl" style="--d:4"><span class="tipo">RÁPIDO</span><b>La fila</b><span class="dt t"></span><span class="dt"></span><span class="dt"></span></div>
+    <div class="juego rl" style="--d:5"><span class="tipo">DECIDIR</span><b>Termómetro del ciudadano</b><span class="dt t"></span><span class="dt s"></span><span class="dt"></span></div>
+    <div class="juego rl" style="--d:6"><span class="tipo">PRODUCIR</span><b>Ciudadano simulado con IA</b><span class="dt t"></span><span class="dt s"></span><span class="dt e"></span></div>
+    <div class="juego rl" style="--d:7"><span class="tipo">PRODUCIR</span><b>Tradúcelo claro</b><span class="dt t"></span><span class="dt"></span><span class="dt"></span></div>
+  </div>
+  <svg class="aristas" viewBox="0 0 1280 720">
+    <g fill="none" stroke="var(--tinta)" stroke-width="1.6">
+      <path class="trazo" style="--len:400;--d:8" d="M506 270 C620 270 640 430 760 430"/>
+      <path class="trazo" style="--len:400;--d:8" d="M506 327 C620 327 640 430 760 430"/>
+      <path class="trazo" style="--len:400;--d:9" d="M506 384 C620 384 640 430 760 430"/>
+      <path class="trazo" style="--len:400;--d:9" d="M506 441 C620 441 640 430 760 430"/>
+      <path class="trazo" style="--len:400;--d:10" d="M506 498 C620 498 640 430 760 430"/>
+      <path class="trazo" style="--len:400;--d:10" d="M506 555 C620 555 640 430 760 430"/>
+    </g>
+  </svg>
+  <div class="abs pop" style="--d:11;left:760px;top:330px"><div class="motor"><div><p class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--amarillo)">MOTOR</p><p style="font:800 22px/1.1 var(--disp);margin-top:6px">dominio por<br>habilidad</p><p class="mono" style="font-size:10px;margin-top:8px;color:#9aa6c2">10 habilidades · 3 dimensiones</p></div></div></div>
+  <div class="abs col" style="left:1016px;top:226px;width:200px;gap:12px">
+    <p class="r mono peq" style="--d:12;font-weight:700">+ TAMBIÉN</p>
+    <div class="r ficha" style="--d:12;padding:12px 14px"><h3 style="font-size:16px">Pregúntale a la IA</h3><p class="peq gris">Chat con citas del Manual que la API verifica.</p></div>
+    <div class="r ficha" style="--d:13;padding:12px 14px"><h3 style="font-size:16px">Escucha y decide</h3><p class="peq gris">Llamadas con audio: tu respuesta cambia lo que oyes.</p></div>
+    <div class="r ficha" style="--d:14;padding:12px 14px"><h3 style="font-size:16px">Pausa activa</h3><p class="peq gris">Autocuidado; no se califica.</p></div>
+  </div>
+  <div class="pie"><span style="color:var(--azul)">●</span> técnicas &nbsp; <span style="color:var(--verde)">●</span> socioemocionales &nbsp; <span style="color:var(--morado)">●</span> estratégicas · Cada caso cita el Manual tal cual</div>
+  <div class="notas">La <strong>integralidad</strong>: no es un juego suelto, es un sistema. Seis formatos cubren las tres dimensiones y todos alimentan un único motor. Alrededor, el chat con el Manual, las llamadas con audio y la pausa activa.</div>
+</section>
+
+<!-- 8 · MOTOR -->
+<section class="slide" id="s-motor">
+  <div class="turno"><b>TURNO A-008</b> MOTOR ADAPTATIVO</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">A cada quien, <em>el reto que necesita.</em></h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px">
+    <div class="tarjeta r" style="--d:1;height:330px">
+      <span class="etq e-azul">BKT</span><h3 style="margin-top:12px">¿Cuánto domina?</h3>
+      <div class="bkt fila" style="height:130px;align-items:flex-end;gap:10px;margin-top:18px;border-bottom:1.5px solid var(--tinta);position:relative">
+        <i style="--h:30%;--k:0"></i><i style="--h:44%;--k:1"></i><i style="--h:61%;--k:2"></i><i style="--h:78%;--k:3"></i><i style="--h:96%;--k:4;background:var(--verde)"></i>
+        <span class="abs mono" style="right:0;top:-16px;font-size:10px;color:var(--verde);font-weight:700">0,95 = DOMINA</span>
+        <span class="abs" style="left:0;right:0;top:4%;border-top:1.5px dashed var(--verde)"></span>
+      </div>
+      <p class="peq gris" style="margin-top:12px">Estima la probabilidad de dominar cada habilidad y se actualiza con cada respuesta.</p>
+    </div>
+    <div class="tarjeta r" style="--d:2;height:330px">
+      <span class="etq e-rojo">ELO</span><h3 style="margin-top:12px">¿Qué tan difícil?</h3>
+      <svg viewBox="0 0 220 130" style="width:100%;height:130px;margin-top:18px">
+        <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#d9cfbd" stroke-width="16"/>
+        <path d="M82 24.5 A90 90 0 0 1 166 40" fill="none" stroke="var(--verde)" stroke-width="16"/>
+        <g class="aguja"><line x1="110" y1="110" x2="110" y2="34" stroke="var(--tinta)" stroke-width="3.5" stroke-linecap="round"/></g>
+        <circle cx="110" cy="110" r="7" fill="var(--tinta)"/>
+        <text x="20" y="128" font-family="JetBrains Mono" font-size="10" fill="#7A7263">FÁCIL</text><text x="200" y="128" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#7A7263">DIFÍCIL</text>
+      </svg>
+      <p class="peq gris" style="margin-top:12px">Elige casos con 60 a 80 % de probabilidad de acierto: ni aburrido ni frustrante.</p>
+    </div>
+    <div class="tarjeta r" style="--d:3;height:330px">
+      <span class="etq e-morado">LINUCB</span><h3 style="margin-top:12px">¿Qué juego le sirve?</h3>
+      <div class="col" style="gap:8px;margin-top:18px" id="brazos">
+        <div class="brazo">Termómetro</div><div class="brazo">Ciudadano con IA</div><div class="brazo">Tradúcelo claro</div>
+      </div>
+      <p class="peq gris" style="margin-top:14px">Aprende qué formato le funciona a cada persona. Su premio es <b>lo aprendido, nunca la XP</b>.</p>
+    </div>
+  </div>
+  <div class="pie">El reto va a la habilidad más débil de la dimensión más débil; si hay un repaso vencido, va primero</div>
+  <div class="notas">El motor tiene tres piezas: <strong>BKT</strong> estima lo que la persona domina, <strong>Elo</strong> ajusta la dificultad y <strong>LinUCB</strong> aprende qué juego le sirve a cada quien. Se premia por aprendizaje, no por puntos.</div>
+</section>
+
+<!-- 9 · GAMIFICACIÓN -->
+<section class="slide tinta">
+  <div class="turno"><b>TURNO A-009</b> GAMIFICACIÓN CON PROPÓSITO</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">Se siente como juego. <em style="color:var(--amarillo)">Se mide como aprendizaje.</em></h2>
+  <div class="fila" style="margin-top:48px;gap:24px;align-items:stretch;height:300px">
+    <div class="tarjeta r" style="--d:1;width:210px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <svg class="llama" viewBox="0 0 80 100" style="width:80px;height:100px">
+        <path class="l1" d="M40 6c6 18 26 28 26 54a26 26 0 0 1-52 0c0-14 8-22 12-30 2 8 6 12 10 12-2-14 0-26 4-36z" fill="#F39C12"/>
+        <path class="l2" d="M40 46c4 10 14 14 14 26a14 14 0 0 1-28 0c0-8 5-12 7-17 1 5 3 7 5 7-1-7 0-11 2-16z" fill="var(--amarillo)"/>
+      </svg>
+      <div class="num" style="font-size:70px;color:var(--amarillo)" data-count="12">12</div>
+      <p class="mono peq" style="margin-top:4px">DÍAS DE RACHA</p>
+      <p class="peq gris" style="margin-top:8px">Bonus de hasta 20 XP en la primera práctica del día</p>
+    </div>
+    <div class="col" style="flex:1;gap:22px;justify-content:space-between">
+      <div class="tarjeta r" style="--d:2;position:relative;flex:1;display:flex;flex-direction:column;justify-content:center">
+        <div class="fila" style="justify-content:space-between"><h3>XP y niveles</h3><span class="mono peq gris">10 XP por juego · doble en el bonus</span></div>
+        <div class="barxp" style="margin-top:14px;border-color:#3a4a74"><i></i></div>
+        <div class="fila mono peq gris" style="justify-content:space-between;margin-top:6px"><span>NIVEL 4</span><span>500 XP</span></div>
+        <span class="abs nivel" style="right:18px;top:-18px"><span class="stamp" style="color:var(--amarillo);border-color:var(--amarillo);font-size:15px;background:var(--tinta)">¡NIVEL 5!</span></span>
+      </div>
+      <div class="tarjeta r" style="--d:3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:1.3">
+        <div><h3>Insignias</h3><p class="peq gris" style="margin-top:4px">Una por dimensión y otra por la racha</p></div>
+        <div class="fila" style="gap:2px">
+          <div class="medalla pop" style="--d:6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#1463A9"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M32 18l3.5 9.5 10 .4-7.8 6.2 2.7 9.7L32 38.2l-8.4 5.6 2.7-9.7-7.8-6.2 10-.4z" fill="#F8C94A"/></svg><p>Atención clara</p></div>
+          <div class="medalla pop" style="--d:7"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#2E7D5B"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M32 44s-11-6.6-11-14.6A6.2 6.2 0 0 1 32 26a6.2 6.2 0 0 1 11 3.4C43 37.4 32 44 32 44z" fill="#F8C94A"/></svg><p>Escucha activa</p></div>
+          <div class="medalla pop" style="--d:8"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#6A5AE0"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M32 18l12 14-12 14-12-14z" fill="#F8C94A"/></svg><p>Buen criterio</p></div>
+          <div class="medalla pop" style="--d:9"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#D9412B"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><text x="32" y="40" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="22" fill="#F8C94A">3d</text></svg><p>Tres días seguidos</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tarjeta r" style="--d:4;width:220px">
+      <h3>Liga semanal</h3><p class="peq gris" style="margin-top:4px">Grupos de 20 · cada lunes suben y bajan</p>
+      <div class="esc" id="liga" style="margin-top:14px">
+        <div>BRONCE</div><div>PLATA</div><div>ORO</div><div>DIAMANTE</div>
+      </div>
+    </div>
+  </div>
+  <div class="fila r" style="--d:8;margin-top:40px;gap:34px">
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Ranking opcional:</b> cada quien decide si aparece</p></div>
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Ningún puntaje</b> evalúa el desempeño</p></div>
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Sonidos suaves</b> que se pueden apagar</p></div>
+  </div>
+  <div class="notas">La <strong>gamificación</strong> crea el hábito: racha, XP, niveles, insignias y liga. Pero con cuidado: el ranking es opcional y ningún puntaje se usa para evaluar a nadie.</div>
+</section>
+
+<!-- 10 · JUEGOS DE CONFIANZA -->
+<section class="slide" id="s-conf">
+  <div class="turno"><b>TURNO A-010</b> EVALUACIÓN DE IMPACTO · 1</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">La confianza se mide <em>jugando,</em> no preguntando.</h2>
+  <p class="r gris" style="--d:1;margin-top:10px;max-width:820px">Cuatro juegos clásicos de economía del comportamiento, con 10 fichas y decisiones reales entre colegas. Miden; no enseñan ni califican.</p>
+  <div class="fila" style="margin-top:40px;gap:24px;align-items:stretch">
+    <div class="tarjeta r" style="--d:2;width:470px;position:relative;height:330px">
+      <span class="etq e-amar">JUEGO DE CONFIANZA</span>
+      <p class="peq" style="margin-top:10px">Lo que envías <b>llega triplicado</b>. ¿Cuánto confías? ¿Cuánto te devuelven?</p>
+      <div class="abs" style="left:24px;top:150px;text-align:center"><svg class="ic" style="width:40px;height:40px"><use href="#i-persona"/></svg><p class="mono" style="font-size:10px">TÚ</p></div>
+      <div class="abs" style="right:24px;top:150px;text-align:center"><svg class="ic" style="width:40px;height:40px"><use href="#i-persona"/></svg><p class="mono" style="font-size:10px">COLEGA</p></div>
+      <div class="abs" id="viaje" style="left:80px;top:156px;width:310px;height:40px"></div>
+      <div class="abs mono" id="viaje-txt" style="left:0;right:0;top:226px;text-align:center;font-size:13px;font-weight:700">envías 3 fichas…</div>
+      <p class="abs peq gris" style="left:20px;bottom:16px">Mide <b>confianza</b> y <b>confiabilidad</b></p>
+    </div>
+    <div class="col" style="flex:1;gap:14px;justify-content:space-between">
+      <div class="ficha r" style="--d:3;flex:1;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center"><h3>Dictador</h3><p class="peq gris">Repartes 10 fichas como quieras → <b>generosidad</b>. Separa la confianza del altruismo.</p></div>
+      <div class="ficha r" style="--d:4;flex:1;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center"><h3>Ultimátum</h3><p class="peq gris">Propones un reparto; si lo rechazan, nadie gana → <b>equidad</b>.</p></div>
+      <div class="ficha r" style="--d:5;flex:1;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center"><h3>Bienes públicos</h3><p class="peq gris">Grupos de 4: si juntan 20, el fondo se duplica → <b>cooperación</b>.</p></div>
+    </div>
+  </div>
+  <div class="fila r" style="--d:7;margin-top:30px;gap:10px;flex-wrap:wrap">
+    <span class="etq e-verde">Voluntario</span><span class="etq e-verde">Con consentimiento</span><span class="etq e-verde">Anónimo</span><span class="etq e-verde">Grupos de 10 o más</span><span class="etq e-verde">Nunca evalúa a nadie</span><span class="etq e-azul">Línea base · semana 4 · semana 8</span>
+  </div>
+  <div class="notas">Para la <strong>evaluación de impacto</strong> medimos la confianza con cuatro juegos clásicos. En el de confianza, lo que envías llega triplicado. Son voluntarios, anónimos y nunca califican a nadie.</div>
+</section>
+
+<!-- 11 · IMPACTO -->
+<section class="slide">
+  <div class="turno"><b>TURNO A-011</b> EVALUACIÓN DE IMPACTO · 2</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">¿Practicar <em>causa</em> más confianza?</h2>
+  <div class="fila" style="margin-top:30px;gap:40px;align-items:flex-start">
+    <div class="col" style="width:390px;gap:0">
+      <div class="rl check" style="--d:1;padding:14px 0;border-top:1.5px solid var(--tinta)"><svg class="ic" style="color:var(--morado)"><use href="#i-dado"/></svg><div><h3>Sorteo</h3><p class="peq gris">Al azar, la mitad recibe una invitación extra a practicar.</p></div></div>
+      <div class="rl check" style="--d:2;padding:14px 0;border-top:1.5px solid var(--tinta)"><svg class="ic" style="color:var(--azul)"><use href="#i-pesa"/></svg><div><h3>Practican más</h3><p class="peq gris">En la simulación, unas 14 prácticas más en 8 semanas.</p></div></div>
+      <div class="rl check" style="--d:3;padding:14px 0;border-top:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta)"><svg class="ic" style="color:var(--verde)"><use href="#i-mano"/></svg><div><h3>¿Cambia la confianza?</h3><p class="peq gris">Comparamos los índices de los dos grupos frente a la línea base.</p></div></div>
+      <p class="r peq" style="--d:4;margin-top:14px"><b>Resultado principal: ITT</b>, el efecto de recibir la invitación. Secundario: LATE por 2SLS.</p>
+    </div>
+    <div class="r" style="--d:3;flex:1;position:relative">
+      <p class="mono peq" style="font-weight:700">PROSOCIALIDAD · EFECTO DE LA INVITACIÓN (ITT) · IC 95 %</p>
+      <svg viewBox="0 0 640 230" style="width:100%;margin-top:8px;overflow:visible">
+        <g font-family="JetBrains Mono" font-size="11" fill="#7A7263">
+          <line x1="100" y1="190" x2="620" y2="190" stroke="#0F1A33" stroke-width="1.5"/>
+          <line x1="140" y1="30" x2="140" y2="190" stroke="#D9412B" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="140" y="210" text-anchor="middle">0</text><text x="260" y="210" text-anchor="middle">+0,02</text><text x="380" y="210" text-anchor="middle">+0,04</text><text x="500" y="210" text-anchor="middle">+0,06</text>
+          <text x="146" y="24" fill="#D9412B">sin efecto</text>
+        </g>
+        <text x="0" y="94" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#0F1A33">SEMANA 4</text>
+        <line class="trazo" style="--len:300;--d:6" x1="134" y1="90" x2="396" y2="90" stroke="#9aa3b8" stroke-width="7" stroke-linecap="round"/>
+        <circle class="pop" style="--d:8;transform-origin:265px 90px" cx="265" cy="90" r="9" fill="#9aa3b8"/>
+        <text x="265" y="70" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="15" fill="#7A7263">+0,021</text>
+        <text x="0" y="164" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#0F1A33">SEMANA 8</text>
+        <line class="trazo" style="--len:340;--d:9" x1="229" y1="160" x2="557" y2="160" stroke="#1463A9" stroke-width="7" stroke-linecap="round"/>
+        <circle class="pop" style="--d:11;transform-origin:393px 160px" cx="393" cy="160" r="10" fill="#1463A9"/>
+        <text x="393" y="139" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" fill="#1463A9">+0,042</text>
+        <path class="pop" style="--d:12;transform-origin:398px 178px" d="M398 172 l-6 10 h12z" fill="#2E7D5B"/>
+        <text x="410" y="183" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#2E7D5B">real: +0,043</text>
+      </svg>
+      <p class="peq gris" style="margin-top:4px;max-width:560px">En la semana 4 el intervalo todavía toca el cero; en la semana 8 el efecto aparece y se acerca al verdadero. LATE +0,0029 (verdadero +0,003) · F = 36.</p>
+      <div class="sello abs" style="--d:14;--rot:-6deg;right:0;bottom:-92px"><span class="stamp">SIMULACIÓN · 200 JUGADORES FICTICIOS<br>NO ES EVIDENCIA DE IMPACTO</span></div>
+    </div>
+  </div>
+  <div class="pie">Datos en vivo del panel «Confianza e impacto» de la app, con datos sintéticos (13-dic-2026)</div>
+  <div class="notas">¿Practicar <strong>causa</strong> el cambio? Sorteamos quién recibe una invitación extra, como en un ensayo aleatorio. Lo probamos con 200 jugadores ficticios: a la semana 8 el método estima +0,042 cuando el efecto real era +0,043. Lo decimos claro: <strong>prueba el método, no es evidencia de impacto</strong>. Eso llega con el piloto.</div>
+</section>
+
+<!-- 12 · INDICADORES -->
+<section class="slide tinta">
+  <div class="turno"><b>TURNO A-012</b> INDICADORES DEL RETO</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0">Los cuatro indicadores del reto, <em style="color:var(--amarillo)">ya en el panel.</em></h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px">
+    <div class="tarjeta r" style="--d:1"><p class="mono peq gris">USO ACTIVO MENSUAL</p><div class="num" style="font-size:66px;margin-top:10px"><span data-count="94.1">94,1</span><span style="font-size:.45em">%</span></div><p class="peq gris" style="margin-top:8px">practicó en los últimos 30 días · 190 de 202</p></div>
+    <div class="tarjeta r" style="--d:2"><p class="mono peq gris">RECORDACIÓN A 3 MESES</p><div class="num" style="font-size:66px;margin-top:10px"><span data-count="60.6">60,6</span><span style="font-size:.45em">%</span></div><p class="peq gris" style="margin-top:8px">aciertos en repasos a 90 días · 94 repasos</p></div>
+    <div class="tarjeta r" style="--d:3"><p class="mono peq gris">CUIDADORES RECURRENTES</p><div class="num" style="font-size:66px;margin-top:10px"><span data-count="69.2">69,2</span><span style="font-size:.45em">%</span></div><p class="peq gris" style="margin-top:8px">siguen practicando tras dominar una habilidad</p></div>
+    <div class="tarjeta r" style="--d:4"><p class="mono peq gris">SATISFACCIÓN LABORAL</p><div class="num" style="font-size:66px;margin-top:10px">+<span data-count="0.2">0,2</span></div><p class="peq gris" style="margin-top:8px">puntos de 1 a 5, antes vs. después · 86 personas</p></div>
+  </div>
+  <div class="sello abs" style="--d:6;--rot:-4deg;right:80px;top:170px"><span class="stamp" style="color:var(--amarillo);border-color:var(--amarillo);background:var(--tinta)">DATOS SINTÉTICOS DE DEMOSTRACIÓN</span></div>
+  <p class="k r" style="--d:7;margin-top:36px">Lo que se espera de la solución</p>
+  <div class="grid r" style="--d:8;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:14px">
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Acompañamiento continuo</b><br><span class="gris">sesión diaria y recordatorios</span></p></div>
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Ver avance</b><br><span class="gris">Mi progreso y retroalimentación</span></p></div>
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Casos en tiempo real</b><br><span class="gris">ciudadano IA y llamadas</span></p></div>
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Comparar resultados</b><br><span class="gris">liga y comparación por entidad</span></p></div>
+    <div class="check"><svg class="ic" style="color:var(--amarillo);width:22px"><use href="#i-ok"/></svg><p class="peq"><b>Evidenciar mejora</b><br><span class="gris">panel y exportación a CSV</span></p></div>
+  </div>
+  <div class="pie">Valores en vivo del panel de aprendizaje con 200 jugadores ficticios · solo agregados de 10 personas o más</div>
+  <div class="notas">Los <strong>cuatro indicadores oficiales</strong> ya se calculan en el panel. Hoy muestran datos sintéticos, y el panel lo dice. Con el piloto, los mismos indicadores se llenan con datos reales.</div>
+</section>
+
+<!-- 13 · ARQUITECTURA HOY -->
+<section class="slide">
+  <div class="turno"><b>TURNO A-013</b> ARQUITECTURA TÉCNICA · HOY</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0;font-size:44px">Una sola API en el centro. <em>La app nunca habla directo con la IA.</em></h2>
+  <svg class="aristas" data-aristas="h"></svg>
+  <div class="nodo pop" style="--d:2;left:76px;top:340px;width:160px" id="h-u">Servidor o admin<small>celular o computador</small></div>
+  <div class="nodo pop" style="--d:3;left:300px;top:340px;width:210px" id="h-w">App y panel<small>React · Vite · TypeScript · PWA en Vercel</small></div>
+  <div class="nodo pop" style="--d:4;left:300px;top:210px;width:210px" id="h-sa">Supabase Auth<small>Google y Microsoft</small></div>
+  <div class="nodo pop" style="--d:4;left:300px;top:478px;width:210px" id="h-e">Audios y efectos<small>archivos estáticos pregenerados</small></div>
+  <div class="nodo centro pop" style="--d:5;left:612px;top:326px;width:220px;padding:14px" id="h-a">API FastAPI<small>Python 3.12 · Docker · motor, juegos, chat y paneles</small></div>
+  <div class="nodo pop" style="--d:6;left:940px;top:196px;width:270px" id="h-db">PostgreSQL en Supabase<small>35 tablas · 15 migraciones · RLS</small></div>
+  <div class="nodo pop" style="--d:6;left:940px;top:302px;width:270px" id="h-c">Claude (Anthropic)<small>Haiku por defecto · Sonnet si el evaluador duda</small></div>
+  <div class="nodo pop" style="--d:6;left:940px;top:408px;width:270px" id="h-p">Web push<small>recordatorios al navegador</small></div>
+  <div class="nodo pop" style="--d:6;left:940px;top:500px;width:270px" id="h-cr">Tareas programadas<small>pg_cron: avisos y emparejamiento</small></div>
+  <div class="fila r" style="--d:8;position:absolute;left:76px;right:76px;bottom:52px;gap:24px;flex-wrap:wrap">
+    <span class="mono peq">✓ TOKEN EN CADA SOLICITUD</span><span class="mono peq">✓ ROL LEÍDO DE LA BASE</span><span class="mono peq">✓ SALIDA DE IA VALIDADA</span><span class="mono peq">✓ SIN DATOS PERSONALES A LA IA</span><span class="mono peq">✓ TOPE DIARIO DE GASTO</span>
+  </div>
+  <div class="pie">Grafo completo del proyecto: grafo.html</div>
+  <div class="notas">La <strong>arquitectura de hoy</strong>: una app React, una API FastAPI en el centro, Postgres en Supabase y Claude. Todo pasa por la API, que verifica el token, filtra datos personales y controla el gasto.</div>
+</section>
+
+<!-- 14 · AZURE -->
+<section class="slide tinta">
+  <div class="turno"><b>TURNO A-014</b> PROPUESTA PARA LA ALCALDÍA</div><div class="firma">CONFIAPP</div>
+  <h2 class="r" style="--d:0;font-size:44px">El mismo código, <em style="color:var(--amarillo)">en Azure y con Office 365.</em></h2>
+  <svg class="aristas" data-aristas="z"></svg>
+  <div class="nodo pop" style="--d:2;left:76px;top:316px;width:140px" id="z-u">Servidores y admins</div>
+  <div class="nodo pop" style="--d:3;left:262px;top:196px;width:190px" id="z-id">Microsoft Entra ID<small>cuenta institucional</small></div>
+  <div class="nodo pop" style="--d:3;left:262px;top:306px;width:190px" id="z-swa">Static Web Apps<small>app y panel</small></div>
+  <div class="nodo pop" style="--d:3;left:262px;top:416px;width:190px" id="z-fd">Front Door + Blob<small>audios y efectos</small></div>
+  <div class="nodo centro pop" style="--d:4;left:520px;top:296px;width:190px;padding:14px" id="z-aca">Container Apps<small>la misma imagen Docker de la API</small></div>
+  <div class="nodo pop" style="--d:4;left:520px;top:440px;width:190px" id="z-jobs">Container Apps Jobs<small>tareas programadas</small></div>
+  <div class="nodo pop" style="--d:5;left:776px;top:196px;width:190px" id="z-pg">PostgreSQL Flexible<small>con pgvector</small></div>
+  <div class="nodo pop" style="--d:5;left:776px;top:306px;width:190px" id="z-fo">Claude en Foundry<small>Data Zone US</small></div>
+  <div class="nodo pop" style="--d:5;left:776px;top:416px;width:190px" id="z-kv">Key Vault · Insights<small>secretos y trazas</small></div>
+  <div class="abs r" style="--d:6;left:1010px;top:186px;width:200px">
+    <p class="k">Requisitos del reto</p>
+    <div class="col" style="gap:9px;margin-top:12px">
+      <div class="check"><svg class="ic" style="color:var(--amarillo);width:20px"><use href="#i-ok"/></svg><p class="peq"><b>Open source</b> · Python y React</p></div>
+      <div class="check"><svg class="ic" style="color:var(--amarillo);width:20px"><use href="#i-ok"/></svg><p class="peq"><b>Azure y Office 365</b> · Entra ID</p></div>
+      <div class="check"><svg class="ic" style="color:var(--amarillo);width:20px"><use href="#i-ok"/></svg><p class="peq"><b>Docker</b> · imagen lista</p></div>
+      <div class="check"><svg class="ic" style="color:var(--amarillo);width:20px"><use href="#i-ok"/></svg><p class="peq"><b>Ley 1581</b> · autorización y datos mínimos</p></div>
+      <div class="check"><svg class="ic" style="color:var(--amarillo);width:20px"><use href="#i-ok"/></svg><p class="peq"><b>MIPG y CONPES 42</b> · apoya la meta de entidades certificadas</p></div>
+    </div>
+  </div>
+  <div class="fila r" style="--d:8;position:absolute;left:76px;right:76px;bottom:70px;gap:0;border-top:1.5px solid #3a4a74;padding-top:14px">
+    <div style="flex:1"><p class="mono peq gris">PILOTO · 500 SERVIDORES</p><p><b class="num" style="font-size:32px">≈ USD 154</b> <span class="gris" style="margin-left:6px">al mes</span></p></div>
+    <div style="flex:1"><p class="mono peq gris">BOGOTÁ · 5.000</p><p><b class="num" style="font-size:32px">≈ USD 812</b> <span class="gris" style="margin-left:6px">al mes</span></p></div>
+    <div style="flex:1"><p class="mono peq gris">ESCALA · 20.000</p><p><b class="num" style="font-size:32px">≈ USD 2.468</b> <span class="gris" style="margin-left:6px">al mes</span></p></div>
+  </div>
+  <div class="pie">Estimación del equipo (PRD) con precios de lista de Azure, East US 2, 13-dic-2026, y 20 sesiones al mes por persona. No incluye firewall web, red privada, soporte ni personal. Aún no está desplegado en Azure y puede ser negociable hasta el 80% del costo aprovechando código abierto.</div>
+  <div class="notas">Para la Alcaldía proponemos <strong>Azure</strong>: el mismo contenedor, ingreso con la cuenta de Office 365 y Claude desde Microsoft Foundry. El costo es una estimación: no incluye firewall, red privada, soporte ni personal, y se valida en el piloto.</div>
+</section>
+
+<!-- 15 · ESTADO -->
+<section class="slide">
+  <div class="turno"><b>TURNO A-015</b> ESTADO DEL PROYECTO</div><div class="firma">VERIFICADO 13-DIC-2026</div>
+  <h2 class="r" style="--d:0">Lo que <em>ya funciona</em> y lo que falta.</h2>
+  <div class="fila" style="margin-top:44px;gap:40px;align-items:flex-start">
+    <div style="flex:1.25">
+      <p class="k r" style="--d:1;color:var(--verde)">En producción, probado hoy</p>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px 26px;margin-top:18px">
+        <div class="check rl" style="--d:2"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">App y API en línea, con la base conectada</p></div>
+        <div class="check rl" style="--d:2"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Ingreso con Google, Microsoft y cuentas demo</p></div>
+        <div class="check rl" style="--d:3"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Registro con autorización de datos (Ley 1581)</p></div>
+        <div class="check rl" style="--d:3"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Sesión diaria armada por el motor</p></div>
+        <div class="check rl" style="--d:4"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Seis juegos, chat con el Manual y llamadas con audio</p></div>
+        <div class="check rl" style="--d:4"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Racha, XP, liga e insignias</p></div>
+        <div class="check rl" style="--d:5"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Juegos de confianza y panel de impacto</p></div>
+        <div class="check rl" style="--d:5"><svg class="ic" style="color:var(--verde);width:22px"><use href="#i-ok"/></svg><p class="peq">Panel con los 4 indicadores oficiales</p></div>
+      </div>
+      <div class="r fila" style="--d:6;margin-top:40px;gap:40px;align-items:baseline">
+        <div><span class="num" style="font-size:54px" data-count="1647">1.647</span><p class="mono peq gris">PRUEBAS DE LA API, TODAS PASAN</p></div>
+        <div><span class="num" style="font-size:54px">15</span><p class="mono peq gris">MIGRACIONES DE BASE DE DATOS</p></div>
+      </div>
+    </div>
+    <div class="ficha r" style="--d:4;flex:.85;padding:22px 24px">
+      <p class="k" style="color:var(--rojo)">Lo que falta</p>
+      <div class="col" style="gap:22px;margin-top:18px">
+        <p><b>Piloto con personas reales.</b> <span class="gris peq">Todo el impacto mostrado es simulado.</span></p>
+        <p><b>Revisión de un formador</b> <span class="gris peq">para los casos generados con IA.</span></p>
+        <p><b>Despliegue en Azure</b> <span class="gris peq">y Entra ID de la Alcaldía.</span></p>
+        <p><b>Medir el costo real de la IA</b> <span class="gris peq">en el piloto.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="abs sello" style="--d:8;--rot:6deg;right:86px;top:70px"><span class="stamp vd">EN LÍNEA</span></div>
+  <div class="notas">Somos honestos con el estado: la app está en producción y todo esto funciona hoy. Lo que falta es lo que solo se puede hacer con la Alcaldía: el <strong>piloto real</strong>, la revisión de un formador y el paso a Azure.</div>
+</section>
+
+<!-- 16 · CIERRE -->
+<section class="slide tinta">
+  <div class="turno"><b>TURNO A-016</b> PRUÉBALA</div><div class="firma">EQUIPO SOLUCIONES</div>
+  <div class="fila" style="margin-top:70px;gap:60px;align-items:center">
+    <div style="flex:1.2">
+      <h1 class="r" style="--d:0;font-size:120px">Confi<span style="color:var(--amarillo)">App</span></h1>
+      <p class="r" style="--d:1;font-size:36px;line-height:1.1;font-weight:700;margin-top:22px;letter-spacing:-.02em">Cinco minutos al día para que la confianza <em style="color:var(--amarillo)">se practique</em> en cada ventanilla.</p>
+    </div>
+    <div class="r" style="--d:3;flex:.8;position:relative">
+      <div class="ficha" style="color:var(--tinta);padding:24px 26px;rotate:1.5deg">
+        <p class="mono peq gris">CÓMO ENTRAR</p>
+        <p style="font:800 22px var(--disp);margin-top:10px">cuidadores-play.vercel.app</p>
+        <div class="col" style="gap:8px;margin-top:14px">
+          <p class="peq"><b class="mono">01</b>&nbsp; Toca «Entrar con Google» o «Entrar con Microsoft».</p>
+          <p class="peq"><b class="mono">02</b>&nbsp; O toca «Probar como usuario» y juega sin cuenta.</p>
+        </div>
+      </div>
+      <div class="abs sello" style="--d:6;--rot:-10deg;left:-30px;bottom:-48px"><span class="stamp" style="color:var(--amarillo);border-color:var(--amarillo);font-size:16px;background:var(--tinta)">TURNO ATENDIDO ✓</span></div>
+    </div>
+  </div>
+  <div class="pie">Hackathon GovTech 2026 · Gracias</div>
+  <div class="notas">ConfiApp: <strong>cinco minutos al día</strong> para que la confianza se practique en cada ventanilla. Los invitamos a probarla ahora mismo. Gracias.</div>
+</section>
+
+</div>
+
+<div id="notas"></div>
+<div class="ayuda">← → pasar · N notas · F pantalla completa</div>
+<div id="ctl"><button id="ant" aria-label="Anterior">‹</button><span id="cont">01/16</span><button id="sig" aria-label="Siguiente">›</button></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const esc=document.getElementById('escenario');
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+let timers=[];
+const luego=(f,ms)=>timers.push(setTimeout(f,ms));
+function ajustar(){const s=Math.min(innerWidth/1280,innerHeight/720);esc.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',ajustar);ajustar();
+
+/* 600 puntos: cada uno ≈ 12 servidores; 6 del equipo central */
+(()=>{const c=document.getElementById('puntos');let h='';const seis=new Set([196,197,198,226,227,228]);
+  for(let k=0;k<600;k++)h+=`<i style="--k:${k}" class="${seis.has(k)?'seis':(k%7===3?'lejos':'')}"></i>`;c.innerHTML=h})();
+
+/* aristas de los diagramas: [origen, destino, clase, etiqueta] */
+const ARISTAS={
+  h:[['u','w','f'],['w','sa','','entrar'],['w','a','f','token'],['w','e','p'],['a','db','f'],['a','c','f'],['a','p'],['cr','a','p']],
+  z:[['u','id'],['u','swa','f'],['u','fd'],['swa','aca','f','token'],['jobs','aca','p'],['aca','pg','f'],['aca','fo','f'],['aca','kv','p']]
+};
+function caja(el,base){let x=0,y=0,n=el;while(n&&n!==base){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
+function dibujar(){document.querySelectorAll('svg[data-aristas]').forEach(svg=>{
+  const pref=svg.dataset.aristas,base=svg.closest('.slide');let h='';
+  ARISTAS[pref].forEach(([o,d,cl='',t],n)=>{
+    const A=document.getElementById(pref+'-'+o),B=document.getElementById(pref+'-'+d);if(!A||!B)return;
+    const a=caja(A,base),b=caja(B,base);let x1,y1,x2,y2,p;
+    if(Math.abs((a.x+a.w/2)-(b.x+b.w/2))<40){const up=b.y<a.y;x1=a.x+a.w/2;y1=up?a.y:a.y+a.h;x2=b.x+b.w/2;y2=up?b.y+b.h:b.y;p=`M${x1},${y1} L${x2},${y2}`}
+    else{const der=b.x>a.x;x1=der?a.x+a.w:a.x;y1=a.y+a.h/2;x2=der?b.x:b.x+b.w;y2=b.y+b.h/2;const dx=(x2-x1)*.5;p=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`}
+    h+=`<path class="ar ${cl} trazo" style="--len:600;--d:${6+n*.6}" d="${p}"/>`;
+    if(t){const fondo=base.classList.contains('tinta')?'#0F1A33':'#F2ECE1';h+=`<text class="ar-t" x="${(x1+x2)/2}" y="${(y1+y2)/2-7}" text-anchor="middle" paint-order="stroke" stroke="${fondo}" stroke-width="6">${t}</text>`}
+  });svg.innerHTML=h})}
+
+function contar(s){s.querySelectorAll('[data-count]').forEach(el=>{
+  const fin=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,t0=performance.now(),dur=1500;
+  const fmt=v=>v.toLocaleString('es-CO',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  if(quieto){el.textContent=fmt(fin);return}
+  el.textContent=fmt(0);
+  const paso=t=>{const p=Math.min(1,(t-t0-400)/dur);if(p<0){requestAnimationFrame(paso);return}el.textContent=fmt(fin*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)})}
+
+/* coreografías por diapositiva */
+const ESCENAS={
+  's-dia':()=>{
+    const moms=[...document.querySelectorAll('#tel .mom')],xp=document.getElementById('t-xp'),bar=document.getElementById('t-bar'),
+      vuela=document.getElementById('t-vuela'),btn=document.getElementById('t-btn'),racha=document.getElementById('t-racha'),conf=document.getElementById('t-conf');
+    moms.forEach(m=>m.classList.remove('hecho','activo'));xp.textContent='390';bar.style.width='40%';racha.textContent='6';btn.textContent='Empezar';btn.style.background='';conf.classList.remove('ya');
+    conf.innerHTML=Array.from({length:36},(_,k)=>`<i style="left:${Math.random()*100}%;background:${['#F8C94A','#1463A9','#2E9E6A','#D9412B','#6A5AE0'][k%5]};animation-delay:${Math.random()*.5}s"></i>`).join('');
+    let total=390;
+    moms.forEach((m,k)=>{
+      luego(()=>{moms.forEach(x=>x.classList.remove('activo'));m.classList.add('activo');btn.textContent='Jugando…'},1200+k*1700);
+      luego(()=>{m.classList.remove('activo');m.classList.add('hecho');
+        const gana=k===2?20:10;vuela.textContent=`+${gana} XP`;
+        const x=m.offsetLeft+m.offsetWidth-80,y=m.offsetTop+8;vuela.style.left=x+'px';vuela.style.top=y+'px';
+        vuela.style.setProperty('--tx',(120-x)+'px');vuela.style.setProperty('--ty',(80-y)+'px');
+        vuela.classList.remove('ya');void vuela.offsetWidth;vuela.classList.add('ya');
+        luego(()=>{total+=gana;xp.textContent=total;bar.style.width=Math.min(100,40+(total-390)*1.5)+'%';if(k===0)racha.textContent='7'},900);
+      },2300+k*1700);
+    });
+    luego(()=>{btn.textContent='¡Meta del día cumplida!';btn.style.background='#2E9E6A';conf.classList.add('ya')},7600);
+    const txt=document.getElementById('resp-txt'),fases=['INHALA','SOSTÉN','EXHALA'];let f=0;
+    const ciclo=()=>{txt.textContent=fases[f%3];f++;luego(ciclo,4000)};ciclo();
+  },
+  's-motor':()=>{const b=[...document.querySelectorAll('#brazos .brazo')];let k=0;
+    const paso=()=>{b.forEach(x=>x.classList.remove('elige'));b[[0,1,2,1,1,0,1][k%7]].classList.add('elige');k++;luego(paso,900)};luego(paso,1400)},
+  's-conf':()=>{const v=document.getElementById('viaje'),t=document.getElementById('viaje-txt');
+    const ronda=()=>{v.innerHTML='';t.textContent='envías 3 fichas…';
+      const fichas=[0,1,2].map(n=>{const c=document.createElement('span');c.className='chip viaja';c.style.left=(n*26)+'px';c.style.top='8px';v.appendChild(c);return c});
+      luego(()=>fichas.forEach((c,n)=>c.style.transform=`translateX(${190}px)`),500);
+      luego(()=>{t.textContent='…y a tu colega le llegan 9';for(let n=0;n<6;n++){const c=document.createElement('span');c.className='chip viaja';c.style.left=(190+(n%3)*26)+'px';c.style.top=(n<3?-20:36)+'px';c.style.opacity=0;v.appendChild(c);luego(()=>c.style.opacity=1,30+n*70)}},1700);
+      luego(()=>{t.textContent='¿cuánto te devuelve?'},3200);
+      luego(ronda,5400)};
+    luego(ronda,800)},
+};
+function liga(s){const e=s.querySelector('#liga');if(!e)return;const d=[...e.children];d.forEach(x=>x.classList.remove('aqui'));let k=0;
+  const paso=()=>{d.forEach(x=>x.classList.remove('aqui'));d[k%4].classList.add('aqui');k++;luego(paso,k%4===0?1800:900)};luego(paso,1200)}
+
+const panel=document.getElementById('notas');
+function ir(n){
+  timers.forEach(clearTimeout);timers=[];
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('antes',k<i)});
+  const s=slides[i];
+  document.getElementById('cont').textContent=`${String(i+1).padStart(2,'0')}/${slides.length}`;
+  document.getElementById('barra').style.width=`${(i+1)/slides.length*100}%`;
+  history.replaceState(null,'','#'+(i+1));
+  const no=s.querySelector('.notas');panel.innerHTML=no?no.innerHTML:'';
+  contar(s);liga(s);if(!quieto&&ESCENAS[s.id])ESCENAS[s.id]();
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ir(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(i-1)}
+  else if(e.key==='Home')ir(0);else if(e.key==='End')ir(slides.length-1);
+  else if(e.key.toLowerCase()==='n')panel.classList.toggle('ver');
+  else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+document.getElementById('ant').onclick=()=>ir(i-1);document.getElementById('sig').onclick=()=>ir(i+1);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)ir(i+(d<0?1:-1));tx=null});
+dibujar();ir(i);
+if(document.fonts)document.fonts.ready.then(dibujar);
+setTimeout(()=>document.querySelector('.ayuda').style.opacity=0,6000);
+</script>
+</body>
+</html>

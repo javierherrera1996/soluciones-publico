@@ -40,7 +40,7 @@
 .linea { position: relative; }
 .linea svg { display: block; width: 100%; overflow: visible; }
 .linea svg:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 8px; }
-.linea-ejes text { font: 700 12px "Inter", system-ui, sans-serif; fill: var(--secundario); }
+.linea-ejes text { font: 700 12px var(--fuente-cuerpo); fill: var(--secundario); }
 .linea-rejilla line { stroke: var(--rejilla); stroke-width: 1; }
 .linea-serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .linea-punto { stroke: var(--tarjeta); stroke-width: 2; }

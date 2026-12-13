@@ -76,8 +76,8 @@ describe("service worker", () => {
     await disparar("push", { data: null });
     await disparar("push", { data: datosPush("Hola, esto no es JSON") });
     expect(self.registration.showNotification.mock.calls.map(([titulo, o]) => [titulo, o.body])).toEqual([
-      ["Cuidadores Play", ""],
-      ["Cuidadores Play", "Hola, esto no es JSON"],
+      ["ConfiApp", ""],
+      ["ConfiApp", "Hola, esto no es JSON"],
     ]);
   });
 

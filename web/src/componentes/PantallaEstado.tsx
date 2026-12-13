@@ -1,12 +1,15 @@
 import { useSesion } from "../sesion/sesion";
 import { Boton } from "./Boton";
+import { Marca } from "./Marca";
 import { Tarjeta } from "./Tarjeta";
 import "./componentes.css";
 
 export function PantallaCarga() {
   return (
     <div className="pantalla-estado" role="status" aria-live="polite">
-      <p className="marca marca-grande">Cuidadores Play</p>
+      <p>
+        <Marca grande />
+      </p>
       <p className="secundario">Cargando…</p>
     </div>
   );

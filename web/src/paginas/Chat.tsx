@@ -6,8 +6,12 @@ import { Boton } from "../componentes/Boton";
 import { Pill } from "../componentes/Pill";
 import { ErrorApi } from "../lib/api";
 import { useSesion } from "../sesion/sesion";
-import { AVISO, EJEMPLOS, historialParaEnviar, MAX_TEXTO, referenciaCita } from "../chat/chat";
-import type { CitaChat, MensajeChat, MensajeEnPantalla, RespuestaChat } from "../chat/tipos";
+import { AVISO, EJEMPLOS, historialParaEnviar, MAX_TEXTO } from "../chat/chat";
+import type { MensajeChat, MensajeEnPantalla, RespuestaChat } from "../chat/tipos";
+import { AccionesMensaje } from "../chat/AccionesMensaje";
+import { Pensando } from "../chat/Pensando";
+import { RespuestaConCitas } from "../chat/RespuestaConCitas";
+import { marcarConsejo } from "../componentes/consejos/consejos";
 import "../chat/chat.css";
 import "./paginas.css";
 
@@ -33,30 +37,19 @@ function useEnviarChat() {
   });
 }
 
-function Citas({ citas }: { citas: CitaChat[] }) {
-  if (citas.length === 0) return null;
-  return (
-    <div className="chat-citas">
-      <p className="chat-citas-titulo">Lo dice el Manual</p>
-      <ul aria-label="Citas del Manual">
-        {citas.map((c) => (
-          <li key={`${c.entrada}-${c.texto}`}>
-            <blockquote>«{c.texto}»</blockquote>
-            <p className="secundario">{referenciaCita(c.capitulo, c.pagina)}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function Burbuja({ mensaje }: { mensaje: MensajeEnPantalla }) {
   const deLaIA = mensaje.rol === "asistente";
   return (
     <li className={`chat-burbuja chat-burbuja--${deLaIA ? "ia" : "persona"}`}>
       <p className="chat-autor">{deLaIA ? "IA" : "Tú"}</p>
-      <p className="chat-texto">{mensaje.texto}</p>
-      {deLaIA && <Citas citas={mensaje.citas ?? []} />}
+      {deLaIA ? (
+        <>
+          <RespuestaConCitas texto={mensaje.texto} citas={mensaje.citas ?? []} />
+          <AccionesMensaje texto={mensaje.texto} />
+        </>
+      ) : (
+        <p className="chat-texto">{mensaje.texto}</p>
+      )}
     </li>
   );
 }
@@ -65,6 +58,7 @@ export function Chat() {
   const [mensajes, setMensajes] = useState<MensajeEnPantalla[]>([]);
   const [borrador, setBorrador] = useState("");
   const enviar = useEnviarChat();
+  const { perfil } = useSesion();
   const idCampo = useId();
   const final = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLTextAreaElement>(null);
@@ -75,7 +69,10 @@ export function Chat() {
 
   function pedir(conversacion: MensajeEnPantalla[]) {
     enviar.mutate(historialParaEnviar(conversacion), {
-      onSuccess: (r) => setMensajes([...conversacion, { rol: "asistente", texto: r.texto, citas: r.citas }]),
+      onSuccess: (r) => {
+        setMensajes([...conversacion, { rol: "asistente", texto: r.texto, citas: r.citas }]);
+        marcarConsejo(perfil?.id, "preguntar_ia");
+      },
       onError: (e) => {
         // Si el texto trae un dato personal, la pregunta vuelve al campo para corregirla.
         if (e instanceof ErrorApi && e.codigo === "VALIDACION") {
@@ -155,7 +152,7 @@ export function Chat() {
           {enviar.isPending && (
             <li className="chat-burbuja chat-burbuja--ia chat-escribiendo">
               <p className="chat-autor">IA</p>
-              <p className="chat-texto">Escribiendo…</p>
+              <Pensando />
             </li>
           )}
         </ol>

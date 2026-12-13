@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router";
 import { clases } from "../componentes/clases";
 import { useSesion } from "../sesion/sesion";
 import { useSonido } from "../sonidos/sonidos";
+import { avisar } from "../componentes/avisos/avisos";
 import { AvisoCelebracion, CelebracionXP, Confeti, fotoDe, hoyEnBogota, novedades, type Foto, type Novedades } from "./Celebraciones";
 import { clavesGamificacion, useGamificacion } from "./consultas";
 import { EncuestaSatisfaccion } from "./Encuesta";
@@ -84,27 +85,29 @@ function Marcador({ variante }: { variante: "lateral" | "cabecera" }) {
   // Hacia abajo y con un hueco visible mientras falte XP: 149 de 150 no debe parecer un nivel completo.
   const proporcion = (estado.xp_total - nivel.xp_desde) / Math.max(nivel.xp_hasta - nivel.xp_desde, 1);
   const avanceNivel = estado.xp_total >= nivel.xp_hasta ? 100 : Math.min(94, Math.floor(proporcion * 100));
+  // Tres columnas (racha, XP y meta de hoy, con el rótulo bajo el número) y debajo el nivel a todo el ancho.
+  // Los rótulos se quedan en texto pequeño y la descripción completa va en aria-label y en title.
   return (
-    <Link to="/liga" className="marcador marcador-lateral" aria-label={descripcion}>
+    <Link to="/liga" className="marcador marcador-lateral" aria-label={descripcion} title={descripcion}>
       <span className="marcador-fila">
         <span className="marcador-dato">
           <Racha dias={racha.dias} practicoHoy={racha.practico_hoy} crece={rachaSube} />
-          <small className="marcador-rotulo">{racha.dias === 1 ? "día de racha" : "días de racha"}</small>
+          <small className="marcador-rotulo">{racha.dias === 1 ? "día" : "días"}</small>
         </span>
+        <span className="marcador-dato">{xp}</span>
         <span className="marcador-dato">
-          {xp}
-          <small className="marcador-rotulo">en total</small>
-        </span>
-        <span className="marcador-dato">
-          <AnilloMeta meta={meta} lado={40} />
+          <AnilloMeta meta={meta} lado={30} />
           <small className="marcador-rotulo">hoy</small>
         </span>
       </span>
       <span className="marcador-nivel">
-        Nivel {nivel.numero} · {estado.xp_total} de {nivel.xp_hasta} XP para el nivel {nivel.numero + 1}
-      </span>
-      <span className="barra-nivel" aria-hidden="true">
-        <span style={{ width: `${avanceNivel}%` }} />
+        <span className="marcador-nivel-nombre">Nivel {nivel.numero}</span>
+        <span className="barra-nivel" aria-hidden="true">
+          <span style={{ width: `${avanceNivel}%` }} />
+        </span>
+        <span className="marcador-nivel-cifra">
+          {estado.xp_total} de {nivel.xp_hasta} XP
+        </span>
       </span>
     </Link>
   );
@@ -143,6 +146,14 @@ function Celebraciones() {
     guardarFoto(usuarioId, foto);
     if (nuevas.xp > 0 || nuevas.metaCumplida || nuevas.nivelNuevo !== null) setActual(nuevas);
   }, [estado, usuarioId]);
+
+  // Con «reducir movimiento», el «+N XP» que vuela casi no se ve: también sale como aviso breve (sin otro sonido).
+  const xpNueva = actual?.xp ?? 0;
+  useEffect(() => {
+    if (xpNueva > 0 && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      avisar(`+${xpNueva} XP`, { tono: "logro" });
+    }
+  }, [xpNueva]);
 
   const sinXP = useCallback(() => setActual((a) => (a ? { ...a, xp: 0 } : a)), []);
   const sinMeta = useCallback(() => setActual((a) => (a ? { ...a, metaCumplida: false } : a)), []);

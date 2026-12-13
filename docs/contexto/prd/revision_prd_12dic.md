@@ -1,6 +1,6 @@
 # Revisión del PRD actualizado (sábado 12 de diciembre, tarde)
 
-Revisé el archivo "PRD_ Cuidadores Play.docx" que bajó Javi, contra las fuentes oficiales, la mentoría y `aportes_al_prd.md`. La lista de supuestos trae todo junto: lo que ya estaba en los aportes y lo nuevo de esta versión (la sección de juegos de confianza con el método 2SLS, la sección de Azure y el anexo de género y cuidado).
+Revisé el archivo "PRD_ ConfiApp.docx" que bajó Javi, contra las fuentes oficiales, la mentoría y `aportes_al_prd.md`. La lista de supuestos trae todo junto: lo que ya estaba en los aportes y lo nuevo de esta versión (la sección de juegos de confianza con el método 2SLS, la sección de Azure y el anexo de género y cuidado).
 
 ## ¿Una v2 del PRD o un anexo aparte?
 

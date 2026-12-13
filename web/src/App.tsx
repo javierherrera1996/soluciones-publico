@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router";
 import { Rutas } from "./Rutas";
+import { ZonaAvisos } from "./componentes/avisos/ZonaAvisos";
 import { api, fuente } from "./sesion/instancias";
 import { ProveedorSesion } from "./sesion/sesion";
 
@@ -15,6 +16,7 @@ export default function App() {
         <BrowserRouter>
           <Rutas />
         </BrowserRouter>
+        <ZonaAvisos />
       </ProveedorSesion>
     </QueryClientProvider>
   );

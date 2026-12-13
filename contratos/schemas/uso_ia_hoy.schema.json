@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/uso_ia_hoy.schema.json",
+  "title": "GET /v1/admin/uso-ia/hoy: gasto en IA de hoy frente al tope diario (solo admin)",
+  "description": "Sale de la tabla uso_ia, desde la medianoche de Bogotá. Solo agregados por tarea: ninguna persona ni texto.",
+  "type": "object",
+  "properties": {
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "El día de hoy en Bogotá (AAAA-MM-DD)."
+    },
+    "gasto_usd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Lo gastado hoy en llamadas a Claude, en dólares (costo estimado)."
+    },
+    "tope_usd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "El tope diario configurado (IA_LIMITE_DIARIO_USD). Al llegar a él, los juegos con IA responden NO_DISPONIBLE hasta mañana."
+    },
+    "llamadas": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Todas las llamadas de hoy."
+    },
+    "por_tarea": {
+      "type": "array",
+      "description": "Una fila por tarea con uso hoy, de mayor a menor gasto.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tarea": {
+            "type": "string",
+            "minLength": 1,
+            "description": "El valor de uso_ia.juego: chat, conversacion, traducelo_claro, documentos…"
+          },
+          "llamadas": { "type": "integer", "minimum": 0 },
+          "gasto_usd": { "type": "number", "minimum": 0 }
+        },
+        "required": ["tarea", "llamadas", "gasto_usd"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["fecha", "gasto_usd", "tope_usd", "llamadas", "por_tarea"],
+  "additionalProperties": false
+}

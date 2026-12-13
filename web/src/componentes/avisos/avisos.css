@@ -1,0 +1,70 @@
+/* Avisos breves («Toaster»). Solo variables del tema (estilos.css): heredan la paleta y el modo oscuro. */
+.avisos-zona {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(var(--alto-nav, 64px) + 12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px));
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .avisos-zona { left: auto; right: 24px; bottom: 24px; transform: none; }
+}
+.aviso {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radio, 16px);
+  background: var(--vidrio-fuerte);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--borde-suave);
+  border-left: 5px solid var(--verde);
+  box-shadow: var(--sombra-flota);
+  color: var(--texto);
+  animation: aviso-entra 220ms var(--ease-salto, ease-out);
+}
+.aviso--info { border-left-color: var(--azul); }
+.aviso--logro { border-left-color: var(--morado); }
+.aviso-icono {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--verde-fondo);
+  color: var(--verde-texto);
+}
+.aviso--info .aviso-icono { background: var(--azul-fondo); color: var(--azul-texto); }
+.aviso--logro .aviso-icono { background: var(--morado-fondo); color: var(--morado-texto); }
+.aviso-texto { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.aviso-texto strong { font-size: 15px; }
+.aviso-texto span { font-size: 14px; color: var(--secundario); }
+.aviso-cerrar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--secundario);
+  cursor: pointer;
+}
+.aviso-cerrar:hover { background: var(--azul-fondo); color: var(--azul-texto); }
+.aviso-cerrar:focus-visible { outline: 3px solid var(--azul); outline-offset: 0; }
+@keyframes aviso-entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aviso { animation: none; }
+}

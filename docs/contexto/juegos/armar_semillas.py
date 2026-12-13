@@ -1,4 +1,4 @@
-"""Arma las semillas para generar casos de los juegos de Cuidadores Play.
+"""Arma las semillas para generar casos de los juegos de ConfiApp.
 
 Una semilla es el encargo de UN caso: juego, canal, perfil del ciudadano, tema real
 y las frases exactas del Manual que el caso tiene que respetar. Otro proceso (un

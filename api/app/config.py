@@ -25,6 +25,10 @@ class Config(BaseSettings):
     vapid_clave_privada: str = ""  # push: firma los envíos; nunca sale de la API
     vapid_correo: str = ""  # push: contacto que exige VAPID (mailto:)
     cron_secreto: str = ""  # POST /v1/interno/notificaciones/despachar exige X-Cron-Secreto igual a este
+    # Correo de bienvenida por Resend (13-dic). Sin la llave no se envía nada; nunca va al front.
+    resend_api_key: str = ""
+    correo_remitente: str = "ConfiApp <no-responder@confia.javierherreraai.com>"
+    app_url: str = "https://cuidadores-play.vercel.app"  # a donde lleva el botón «Empezar a practicar»
 
     @property
     def origenes(self) -> list[str]:

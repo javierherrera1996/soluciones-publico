@@ -1,4 +1,4 @@
-# Reglas para agentes de código — Cuidadores Play
+# Reglas para agentes de código — ConfiApp
 
 Lee esto antes de escribir código. Después lee [docs/SPEC.md](docs/SPEC.md) y la carpeta `contratos/`.
 

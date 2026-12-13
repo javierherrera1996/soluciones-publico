@@ -1,0 +1,49 @@
+/* Hoy con la sesión completa: aviso y tres extras opcionales. Solo variables de la paleta; el color nunca va solo. */
+
+/* Aviso compacto y tres tarjetas del mismo peso, toda la tarjeta clicable. */
+.cierre-aviso {
+  display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: var(--radio);
+  background: var(--verde-fondo); color: var(--verde-texto); border: 1px solid color-mix(in srgb, var(--verde) 35%, transparent);
+  animation: cierre-aparece 300ms ease-out;
+}
+.cierre-aviso p { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.cierre-extras { display: grid; gap: 10px; }
+.cierre-extras-titulo { font-size: 22px; }
+.cierre-extras-lista { display: grid; gap: 12px; list-style: none; margin: 4px 0 0; padding: 0; }
+.cierre-extras-lista > li { display: grid; }
+.cierre-extra {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; min-height: 88px; padding: 14px 16px;
+  border-radius: 18px; border: 1.5px solid var(--borde-suave, var(--linea)); background: var(--vidrio-fuerte);
+  color: var(--texto); text-decoration: none; box-shadow: var(--sombra-suave);
+  transition: transform 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+}
+.cierre-extra:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--azul) 55%, transparent); }
+.cierre-extra-icono { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; }
+.cierre-extra-azul .cierre-extra-icono { background: var(--azul-fondo); color: var(--azul-texto); }
+.cierre-extra-morado .cierre-extra-icono { background: var(--morado-fondo); color: var(--morado-texto); }
+.cierre-extra-naranja .cierre-extra-icono { background: var(--naranja-fondo); color: var(--naranja-texto); }
+.cierre-extra-cuerpo { display: grid; gap: 4px; min-width: 0; }
+.cierre-extra-fila { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.cierre-extra-fila strong { font-size: 18px; font-weight: 800; }
+.cierre-extra-tiempo {
+  padding: 1px 9px; border-radius: 999px; border: 1px solid var(--linea); color: var(--secundario); font-size: 13px; font-weight: 700;
+}
+.cierre-extra-detalle { color: var(--secundario); font-size: 15px; line-height: 1.4; }
+.cierre-extra-flecha { color: var(--azul-texto); }
+
+@keyframes cierre-sello { from { transform: scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cierre-aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 768px) {
+  .cierre-extras-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cierre-extra { grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; align-items: start; min-height: 180px; padding: 18px; }
+  .cierre-extra-icono { grid-column: 1; }
+  .cierre-extra-flecha { grid-column: 2; grid-row: 1; justify-self: end; }
+  .cierre-extra-cuerpo { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cierre-sello, .cierre-aviso { animation: none; }
+  .cierre-extra { transition: none; }
+  .cierre-extra:hover { transform: none; }
+}

@@ -18,12 +18,25 @@ type TarjetaJuego = {
   entrena: string[];
 };
 
+/** Ícono SVG de trazo (SPEC §15.5: nada de emoji en la interfaz). `d` es el trazo en una caja de 24 × 24. */
+function Icono({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+const ICONO_AUDIO = "M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z";
+const ICONO_CONFIANZA = "M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z";
+const ICONO_PAUSA = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6";
+
 /** Los cuatro juegos de J (SPEC §16). Las rutas son las del contrato entre pantallas. */
 export const JUEGOS: readonly TarjetaJuego[] = [
   {
     ruta: "/jugar/pregunta",
     nombre: "Pregunta del Manual",
-    icono: "📘",
+    icono: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7",
     tipo: "Juego rápido",
     color: "verde",
     tono: "neutro",
@@ -34,7 +47,7 @@ export const JUEGOS: readonly TarjetaJuego[] = [
   {
     ruta: "/jugar/que-le-falto",
     nombre: "¿Qué le faltó?",
-    icono: "🔍",
+    icono: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
     tipo: "Juego rápido",
     color: "verde",
     tono: "neutro",
@@ -45,7 +58,7 @@ export const JUEGOS: readonly TarjetaJuego[] = [
   {
     ruta: "/jugar/termometro",
     nombre: "Termómetro",
-    icono: "🌡️",
+    icono: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7",
     tipo: "Decidir",
     color: "naranja",
     tono: "neutro",
@@ -56,7 +69,7 @@ export const JUEGOS: readonly TarjetaJuego[] = [
   {
     ruta: "/jugar/la-fila",
     nombre: "La fila",
-    icono: "🧍",
+    icono: "M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 21v-6l-1-4h10l-1 4v6M5 21h14",
     tipo: "Juego rápido",
     color: "verde",
     tono: "neutro",
@@ -66,21 +79,21 @@ export const JUEGOS: readonly TarjetaJuego[] = [
   },
 ];
 
-/** /jugar: los cuatro juegos con su tipo y lo que entrenan. */
+/** /jugar («Practicar» en el menú): los juegos con su tipo y lo que entrenan, y abajo los juegos de confianza y la pausa. */
 export function JugarInicio() {
   const tituloRef = useFocoAlMontar<HTMLHeadingElement>();
   const navegar = useNavigate();
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla jugar-catalogo">
       <header className="juego-encabezado">
         <h1 ref={tituloRef} tabIndex={-1} className="juego-foco">
-          Jugar
+          Practicar
         </h1>
         <p className="secundario">Juegos cortos para practicar lo que pide el Manual. Elige uno y dale.</p>
       </header>
       <Tarjeta tono="morado" className="jugar-tarjeta">
         <div className="jugar-tarjeta-cabeza">
-          <span className="jugar-icono" aria-hidden="true">🎧</span>
+          <span className="jugar-icono" aria-hidden="true"><Icono d={ICONO_AUDIO} /></span>
           <div>
             <h2>Escucha y decide</h2>
             <p>Tres escenas con audio. Escucha la reacción de la persona y decide cómo seguir.</p>
@@ -95,7 +108,7 @@ export function JugarInicio() {
             <Tarjeta key={j.ruta} como="li" tono={j.tono} className="jugar-tarjeta" aria-labelledby={idTitulo}>
               <div className="jugar-tarjeta-cabeza">
                 <span className="jugar-icono" aria-hidden="true">
-                  {j.icono}
+                  <Icono d={j.icono} />
                 </span>
                 <div>
                   <h2 id={idTitulo}>{j.nombre}</h2>
@@ -121,6 +134,25 @@ export function JugarInicio() {
           );
         })}
       </ul>
+      <section className="jugar-mas" aria-labelledby="jugar-mas-titulo">
+        <h2 id="jugar-mas-titulo">Más para hacer</h2>
+        <div className="jugar-mas-lista">
+          <Link to="/confianza" className="jugar-mas-enlace">
+            <span className="jugar-icono" aria-hidden="true"><Icono d={ICONO_CONFIANZA} /></span>
+            <span>
+              <strong>Juegos de confianza</strong>
+              <small className="secundario">Decisiones cortas con otras personas del servicio.</small>
+            </span>
+          </Link>
+          <Link to="/pausa" className="jugar-mas-enlace">
+            <span className="jugar-icono" aria-hidden="true"><Icono d={ICONO_PAUSA} /></span>
+            <span>
+              <strong>Pausa activa</strong>
+              <small className="secundario">Dos minutos para ti. También es parte del servicio.</small>
+            </span>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

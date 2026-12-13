@@ -14,6 +14,8 @@ type Props = {
   empezando: boolean;
   alEmpezar: () => void;
   tituloRef?: Ref<HTMLHeadingElement>;
+  /** Debajo de «Tu siguiente paso»: menos peso visual y su botón es secundario (la acción principal está arriba). */
+  compacta?: boolean;
 };
 
 const SITUACION: Record<Situacion, { texto: string; color: "verde" | "azul" | "gris" }> = {
@@ -23,15 +25,15 @@ const SITUACION: Record<Situacion, { texto: string; color: "verde" | "azul" | "g
 };
 
 /** Un momento de la sesión: qué juego, qué habilidad y por qué, y el botón para empezarlo. */
-export function TarjetaMomento({ momento, situacion, empezando, alEmpezar, tituloRef }: Props) {
+export function TarjetaMomento({ momento, situacion, empezando, alEmpezar, tituloRef, compacta = false }: Props) {
   const m = MOMENTO[momento.momento];
   const dimension = DIMENSION[momento.dimension];
   const id = `momento-${momento.momento}`;
   return (
     <Tarjeta
       como="li"
-      tono={situacion === "hecho" ? "verde" : situacion === "ahora" ? "azul" : "neutro"}
-      className={`momento momento-${situacion}`}
+      tono={situacion === "hecho" ? "verde" : situacion === "ahora" && !compacta ? "azul" : "neutro"}
+      className={`momento momento-${situacion}${compacta ? " momento-compacta" : ""}`}
       aria-labelledby={id}
     >
       <div className="momento-arriba">
@@ -55,14 +57,14 @@ export function TarjetaMomento({ momento, situacion, empezando, alEmpezar, titul
       <p className="momento-habilidad">
         {momento.habilidad} <span className="secundario">· {porcentaje(momento.p_dominio)} de dominio</span>
       </p>
-      <p className="secundario momento-motivo">
+      {!compacta && <p className="secundario momento-motivo">
         {momento.motivo === "repaso"
           ? "Ya la dominaste: un repaso corto para que no se olvide."
           : `Es tu habilidad para reforzar en ${dimension?.nombre.toLocaleLowerCase("es-CO") ?? momento.dimension}.`}
-      </p>
+      </p>}
       {situacion !== "hecho" && (
         <Boton
-          variante={situacion === "ahora" ? "principal" : "secundario"}
+          variante={situacion === "ahora" && !compacta ? "principal" : "secundario"}
           className="momento-boton"
           onClick={alEmpezar}
           disabled={empezando}

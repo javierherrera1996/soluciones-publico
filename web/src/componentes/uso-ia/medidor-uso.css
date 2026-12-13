@@ -1,0 +1,25 @@
+/* Medidor de uso de la IA (admin). Solo variables del tema; el estado va también en texto. */
+.medidor-uso { display: grid; gap: 10px; min-width: 0; }
+.medidor-uso-cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.medidor-uso-estado {
+  font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: var(--verde-fondo); color: var(--verde-texto);
+}
+.medidor-uso--alto .medidor-uso-estado { background: var(--naranja-fondo); color: var(--naranja-texto); }
+.medidor-uso--agotado .medidor-uso-estado { background: var(--rojo-fondo); color: var(--rojo-texto); }
+.medidor-uso-cifra strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.medidor-uso-barra { height: 14px; border-radius: 999px; background: var(--linea); overflow: hidden; }
+.medidor-uso-barra span { display: block; height: 100%; border-radius: inherit; background: var(--verde); }
+.medidor-uso--alto .medidor-uso-barra span { background: var(--naranja); }
+.medidor-uso--agotado .medidor-uso-barra span { background: var(--rojo); }
+.medidor-uso-pie { font-size: 13px; }
+.medidor-uso-tabla { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.medidor-uso-tabla th, .medidor-uso-tabla td { padding: 6px 4px; text-align: right; border-top: 1px solid var(--linea); }
+.medidor-uso-tabla thead th { color: var(--secundario); font-size: 13px; border-top: 0; }
+.medidor-uso-tabla th[scope="row"], .medidor-uso-tabla thead th:first-child { text-align: left; font-weight: 600; }
+.medidor-uso-mini { display: block; height: 4px; margin-top: 4px; border-radius: 99px; background: var(--azul-fondo); max-width: 160px; }
+.medidor-uso-mini span { display: block; height: 100%; border-radius: inherit; background: var(--azul); }
+.medidor-uso-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

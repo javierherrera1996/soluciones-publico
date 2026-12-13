@@ -1,4 +1,4 @@
-# SPEC técnico: Cuidadores Play
+# SPEC técnico: ConfiApp
 
 > El [PRD](PRD.md) dice **qué** construimos y **por qué**. Este SPEC dice **cómo**: estructura del repositorio, contratos de la API, esquemas de datos, algoritmos, agentes y despliegue. Es lo que leen las personas y los agentes de código antes de escribir una línea.
 >
@@ -82,6 +82,9 @@ Toda la configuración entra por variables de entorno. Nunca en el código.
 | `CRON_SECRETO` | API | vacía por defecto; el cron lo manda en `X-Cron-Secreto` a `POST /v1/interno/notificaciones/despachar`. Sin ella, esa ruta responde `NO_DISPONIBLE` | Sprint 3 |
 | `POPUP_PROBABILIDAD` | API | `0.5` (por defecto): probabilidad de que el sorteo único de cada persona le asigne la invitación aleatoria a practicar (Z del 2SLS, D17; §7.1) | Sprint 5 |
 | `CONFIANZA_ACTIVA` | API | `true` (por defecto). Con `false`, las rutas de los juegos de confianza responden `NO_DISPONIBLE` (D3); el pop-up y los inicios de práctica siguen | Sprint 5 |
+| `RESEND_API_KEY` | API | vacía por defecto; llave de Resend para el correo de bienvenida. Sin ella no se envía ningún correo. Nunca va al front | 13-dic (correo de bienvenida) |
+| `CORREO_REMITENTE` | API | `ConfiApp <no-responder@confia.javierherreraai.com>` (por defecto); el dominio está verificado en Resend | 13-dic (correo de bienvenida) |
+| `APP_URL` | API | `https://cuidadores-play.vercel.app` (por defecto); a donde lleva el botón «Empezar a practicar» del correo | 13-dic (correo de bienvenida) |
 | `MODEL_RAPIDO` | API | `claude-haiku-5-5` | Sprint 4 |
 | `MODEL_PRECISO` | API | `claude-sonnet-5-5` | Sprint 4 |
 | `MODEL_CHAT`, `MODEL_EVALUADOR`, `MODEL_EVALUADOR_ESCALA`, `EVALUADOR_LECTURAS`, `EVALUADOR_MARGEN_ESCALA` | API | `claude-haiku-5-5`, `claude-haiku-5-5`, `claude-sonnet-5-5`, `1`, `0.1` | 13-dic (§9.3) |
@@ -492,8 +495,17 @@ Base: `/v1`. Todas las respuestas son JSON. Toda ruta, salvo `/salud`, `/v1/demo
 | POST | `/v1/interno/notificaciones/despachar` | cron, con `X-Cron-Secreto` | — | conteo de avisos creados y push enviados (sin contrato: solo lo lee el cron) |
 | GET | `/v1/admin/impacto` | admin (también demo) | — | `impacto_panel` (`?fuente=todos\|sinteticos\|reales`) |
 | GET | `/v1/admin/impacto/csv` | admin (también demo) | — | CSV de los agregados (sin contrato) |
+| GET | `/v1/admin/uso-ia/hoy` | admin (también demo) | — | `uso_ia_hoy`: gasto en IA de hoy (Bogotá) frente a `IA_LIMITE_DIARIO_USD`, con llamadas y gasto por tarea. Solo agregados de `uso_ia` |
 
 FastAPI genera `openapi.json` en `/openapi.json`; se copia a `contratos/openapi.json` en cada cambio de rutas.
+
+#### 5.1.1 Medidor de uso de la IA (`GET /v1/admin/uso-ia/hoy`)
+
+- **Para qué:** el panel del admin muestra cuánto se gastó hoy en IA frente al tope diario. Al llegar al tope, los juegos con IA y el chat responden `NO_DISPONIBLE` hasta mañana (ver `app/agentes/costo.py`).
+- **De dónde sale:** suma `uso_ia.costo_usd` y cuenta filas desde la medianoche de Bogotá, agrupadas por `uso_ia.juego` (la «tarea»: `chat`, `conversacion`, `traducelo_claro`…), de mayor a menor gasto.
+- **Privacidad:** solo agregados por tarea. Nunca devuelve `perfil_id`, nombres ni texto.
+- **Permisos:** admin, también la cuenta demo (solo lee). Un usuario recibe `SIN_PERMISO`.
+- **Front:** `web/src/componentes/uso-ia/consultas.ts` (`useUsoIaHoy`); mock en `web/mocks/uso_ia.ts`.
 
 ### 5.2 Errores
 
@@ -777,6 +789,7 @@ Las diez habilidades se agrupan en tres dimensiones: **técnicas** (protocolos d
 - **LinUCB (HAC-49)** elige el juego entre los posibles, en Python puro (`linucb.py`): un brazo por momento y juego, guardado en `linucb_brazos` (`a_inv` y `b`). Contexto `x` (d = 7): `[1, P(L), días sin practicar/30, racha/30, canal one-hot ventanilla/teléfono/digital]`, con tope de 30 días. `puntaje = θᵀx + α·√(xᵀA⁻¹x)` con `α = 0,5`, y `A⁻¹` se actualiza con Sherman–Morrison. **Recompensa = `P(L)` de la habilidad al terminar − `P(L)` al planear** (nunca XP); se cobra una vez, cuando la API ve el momento hecho.
 - **Hecho:** un momento está hecho si hoy hay un evento `juego_completado` con ese `momento` (o, sin momento, con ese `juego`), o, para `pregunta_manual`, tantas `respuesta_pregunta` de hoy como preguntas pide el momento (3).
 - **Pausa activa:** si el autocuidado está en `aprendiendo`, la sesión sugiere `/pausa` (no se califica ni entra al motor).
+- **Día terminado (los tres momentos hechos):** Hoy muestra un aviso compacto «Sesión de hoy completa» con la XP del día y tres extras opcionales del mismo peso, toda la tarjeta clicable, cada uno con duración estimada y qué vas a hacer: «Caso con la IA» (`/jugar/conversacion`, 3 min), «Escucha y decide» (`/jugar/escucha`, 2 min) y «Juego de confianza» (`/confianza`, 3 min, no da XP). No hay botón principal, porque el día ya está hecho, y se ocultan la barra de avance, los pasos y los consejos. Con calentamiento y reto hechos pero el bonus pendiente, la tarjeta «¡Sesión completa!» deja una sola acción: «Ir por el bonus (XP doble)». Código: `web/src/sesion/hoy/CierreDia.tsx`; el escenario de mocks `?sesion=completa` sirve para verla.
 - **Front:** `/sesion` es la puerta de entrada del usuario (primera pestaña, «Hoy»): tres tarjetas, «Empezar» llama `POST /v1/practica/inicio` con `boton_normal` (o `popup_random` si la URL trae `?origen=popup_random`; un 404 no frena) y abre la ruta del momento. Cada juego, al terminar, vuelve a `/sesion?hecho=<momento>`, que marca el momento y pasa al siguiente. Con calentamiento y reto hechos, celebra. `/progreso` («Mi progreso») muestra un anillo por dimensión con sus habilidades.
 
 ---
@@ -1000,38 +1013,69 @@ En las pruebas se reemplaza `usuario_actual` con `app.dependency_overrides` para
 5. Configuración del token → agregar el claim opcional `email`.
 6. Pegar el ID de aplicación (cliente) y el valor del secreto en Supabase → Authentication → Providers → Azure. La URL del tenant queda vacía en la hackathon y será la de la Alcaldía en producción.
 
+### 14.1 Ingreso con correo y contraseña (13-dic)
+
+- **Front** (`web/src/paginas/IngresoCorreo.tsx`): bajo «Entrar con Google», el botón con borde «Entrar con correo» despliega un formulario con dos pestañas. **Entrar** llama `signInWithPassword`; **Crear cuenta** valida 8 caracteres en el front (Supabase pide 6) y llama `signUp` con `emailRedirectTo` = el origen actual. Si `signUp` devuelve sesión (confirmación apagada), las guardas siguen y la bienvenida (0015) pide nombre, entidad y autorización; si no, muestra «Te enviamos un correo para confirmar tu cuenta…». Los errores de Supabase se traducen en `lib/supabase.ts` (`motivoDeError`): credenciales, correo sin confirmar, correo ya registrado (también el usuario sin identidades que devuelve Supabase con la confirmación prendida), contraseña débil, límite de envíos y red. En modo mocks, entrar y crear cuenta abren la sesión simulada de usuario.
+- **Perfil:** lo crea el mismo disparador `crear_perfil` que para Google. **0016** hace que una cuenta con proveedor `email` nazca siempre `usuario`, aunque su correo esté en `admins_iniciales` (sin confirmación por correo, cualquiera podría registrarse con el correo de un admin). Los admins entran con Google; `crear_demo.py` fija el rol de las cuentas demo después de crearlas.
+- **Pendiente:** «¿Olvidaste tu contraseña?», que depende del envío de correos (el SMTP de Supabase manda unos 2 por hora).
+
 ---
 
 ## 15. Sistema de diseño y pantallas
 
 El boceto está en [Figma](https://www.figma.com/design/a1O1v2WufF0j3bmauVz9VK). Tiene todas las pantallas del MVP en celular (390 px) y en computador (1280 px). Esta sección repite sus reglas para construir sin abrir Figma.
 
-### Letra y colores («Azul vidrio», 13-dic)
+### Letra y colores (identidad B «Cielo», 13-dic)
 
-Basado en el Figma de Valentina: azul institucional de Bogotá con paneles de vidrio esmerilado. Los tokens están en `web/src/estilos.css`.
+El Product Owner eligió la dirección B «Cielo» de la propuesta de identidad (`docs/identidad/diagnostico.md` y `docs/identidad/lamina-b.png`). Sale de los dos colores del logo de Valentina: cielo `#80C0FA` y marino `#011C6B`. Reemplaza al «Azul vidrio» (`#1463A9`) y no copia la paleta verde de Duolingo. Los tokens están en `:root` de `web/src/estilos.css`; el modo oscuro, en `:root[data-tema="oscuro"]`. Todo componente nuevo usa las variables, no colores fijos.
 
-- **Letra:** Inter (Google Fonts). Títulos en ExtraBold o Bold, sin mayúsculas; texto en Medium; interlineado 140 %. Solo las etiquetas pequeñas van en mayúsculas, dentro de píldoras («RETO · 2 MIN»). Botones en sentence case.
+- **Letra:** Atkinson Hyperlegible Next (Braille Institute, licencia OFL) en el cuerpo y en los títulos. Va autoalojada con `@fontsource-variable/atkinson-hyperlegible-next`, sin peticiones a Google Fonts.
+  - **Pesos:** títulos (`h1`, `h2`, `h3`) en 800 y cuerpo en 500, con negrita en 700. Interlineado de 140 % y texto de 17 px.
+  - **Por qué no Nunito:** la lámina B proponía Nunito para los títulos, pero su I mayúscula y su l son palos iguales («Pregúntale a la IA» se leería «lA»). Atkinson distingue «Il1» y «O0».
+  - **Cero barrado:** Atkinson dibuja el cero con barra («1Ø7 XP»). La versión publicada no trae una alternativa OpenType para el cero sin barra (sus rasgos son `ccmp`, `frac`, `locl`, `pnum` y `tnum`), así que se deja como viene.
+  - **Mayúsculas:** solo en las etiquetas pequeñas, dentro de píldoras («RETO · 2 MIN»). Botones en sentence case.
+- **Variables de letra:** `--fuente-cuerpo`, `--fuente-titulos` y `--fuente-marca` (las tres en Atkinson).
 
-| Uso | Claro: acento · texto · fondo | Oscuro: acento · texto · fondo |
-| --- | --- | --- |
-| Acción principal, selección, enlaces y avance | `#1463A9` · `#1463A9` · `#E6F0FA` | `#5AA2EC` (botón `#1F6FC4`) · `#9CCBFA` · `#15305A` |
-| Botón sobre azul y XP ganada | `#F8C94A` con texto `#1B2B4B` | igual |
-| Bien, fortalezas y logros | `#2E9E6A` · `#1A744A` · `#E6F6EE` | `#3CC48A` · `#7BE0B0` · `#10372B` |
-| Racha y «por mejorar» | `#F39C12` · `#A65800` · `#FFF3E0` | · `#FFC073` · `#3A2A12` |
-| Lo que faltó | `#E5484D` · `#B42318` · `#FDECEC` | `#F06469` · `#FF9E9E` · `#3D1A22` |
-| Liga y rol admin | `#7C6CF2` · `#5B46C9` · `#EFECFE` | `#9D8CFF` · `#C9BFFF` · `#251F4D` |
-| Neutros | texto `#1B2B4B`, secundario `#4E5D7A`, línea `#DCE5F2`, tarjeta `#FFFFFF`, fondo `#F5F7FC` | texto `#EAF1FB`, secundario `#AFC0DA`, línea `#26375C`, tarjeta `#13213F`, fondo `#0B1530` |
+| Uso | Variables | Claro | Oscuro |
+| --- | --- | --- | --- |
+| Botón principal (letra marina encima) | `--primario` · `--primario-hover` · `--sobre-primario` | `#80C0FA` · `#6BB4F8` · `#011C6B` | `#80C0FA` · `#A3D2FB` · `#011C6B` |
+| Información, enlaces, selección y avance | `--azul` · `--azul-texto` · `--azul-fondo` | `#2A7FD6` · `#155FB0` · `#D6EAFD` | `#80C0FA` · `#A9D4FC` · `#173A70` |
+| XP y botón sobre el héroe | `--acento` (`--xp`) · `--acento-sobre` | `#FFC94D` · `#011C6B` | igual |
+| Bien, fortalezas y logros | `--verde` · `--verde-texto` · `--verde-fondo` | `#22A06B` · `#137247` · `#E3F6EC` | `#3DBE84` · `#84DDB1` · `#0F3427` |
+| Racha y aviso | `--naranja` (`--racha`) · `--naranja-texto` · `--naranja-fondo` | `#F08C1A` · `#9A4E00` · `#FFF0DC` | `#F59E2E` · `#FFC27A` · `#3A2810` |
+| Lo que faltó, error | `--rojo` · `--rojo-texto` · `--rojo-fondo` | `#E5484D` · `#B42318` · `#FDECEC` | `#F0686C` · `#FFA3A3` · `#3D1A22` |
+| Insignia, liga y rol admin | `--morado` (`--insignia`) · `--morado-texto` · `--morado-fondo` | `#7B6CF0` · `#5443C4` · `#EFECFE` | `#9C98FF` · `#C8C5FF` · `#24215A` |
+| Neutros | `--texto` · `--secundario` · `--apagado` · `--linea` · `--tarjeta` · `--fondo` | `#011C6B` · `#3B4F7E` · `#566A93` · `#C9E1F8` · `#FFFFFF` · `#EAF4FE` | `#F0F6FF` · `#B9CBEA` · `#93A7CC` · `#27427A` · `#12285A` · `#0A1A3F` |
+| Héroe (letra blanca) | `--heroe` | `#1F6FC8` → `#155FB0` → `#0B3479` | igual |
+| Gráficas de impacto: rondas | `--grafica-ronda-1/2/3` | `#3F8FE0` · `#1A5FAE` · `#0B3479` | `#B5DAFC` · `#80C0FA` · `#3F8FE0` |
+| Gráficas de impacto: con y sin invitación | `--grafica-con` · `--grafica-sin` | `#5443C4` · `#2A7FD6` | `#B7A8FF` · `#6BB4F8` |
 
-Contraste AA en los dos temas. El color nunca va solo: siempre lo acompaña un texto.
+- **Reglas de color:**
+  - **El cielo nunca lleva letra blanca** (1,9:1). Encima va el marino (7,9:1).
+  - **`--azul` no es color de texto en claro** (4,1:1): se usa en bordes, barras y gráficos. Para texto, `--azul-texto`.
+  - **Colores fijos permitidos:** las medallas de la liga (oro, plata y bronce, en `liga/liga.css`) y la llama de la racha (`gamificacion/Racha.tsx`, `#F08C1A` y `#FFC94D`). Son semánticos y se ven igual en los dos temas. También se permiten los logos de Google y Microsoft y la ilustración de Pausa activa.
+  - **Contraste AA en los dos temas:** texto normal a 4,5:1, texto grande a 3:1 y gráficos a 3:1. La tabla completa está en `docs/identidad/diagnostico.md`. El color nunca va solo: siempre lo acompaña un texto.
+
+### Logo y wordmark
+
+- **Logo:** el de Valentina, dos personas que se abrazan y forman un corazón, en cielo `#80C0FA` y marino `#011C6B`. Los archivos (en `web/public/marca/`), el componente `Marca.tsx` y los íconos PWA llegan con el PR de la barra lateral.
+  1. Nunca se redibuja, se recolorea, se gira ni se deforma. Siempre a escala proporcional.
+  2. Sobre fondo claro (blanco o celeste) va directo. **Sobre fondo oscuro o azul, siempre en placa blanca** (`--marca-placa`) con esquinas de 0,42 em: si no, la mitad marina desaparece.
+  3. Aire libre alrededor de al menos ¼ de su alto. Mínimo 24 px de alto en pantalla; en la barra lateral, 32 px.
+  4. Solo sale en la marca (barra lateral, cabecera del celular e ingreso), en los íconos y en las láminas. No va de fondo ni de patrón.
+- **Wordmark «ConfiApp»:** «Confi» en `--wordmark-conf` y «App» en `--wordmark-ia`.
+  - **En claro:** marino `#011C6B` e «IA» en `#2A7FD6` (3,7:1 sobre el fondo). El cielo sobre blanco no se lee.
+  - **En oscuro:** blanco e «IA» en el cielo exacto `#80C0FA` (8,8:1).
+  - **Letra:** siempre una con la I mayúscula con remates (Atkinson), para que se lea «IA» y no «lA». Los lectores de pantalla oyen «ConfiApp» de corrido.
 
 ### Formas y componentes
 
 - **Fondo:** malla azul muy suave; encima flotan paneles de vidrio (barra lateral, cabecera, navegación, tarjetas, barra de acción del juego y diálogos) con `backdrop-filter` y sombras difusas en vez de bordes gruesos.
-- **Tarjeta:** vidrio blanco casi opaco, radio 16, borde de 1 px y sombra suave; relleno de 16 × 18 px.
-- **Tarjeta héroe y banner de resultado:** degradado azul profundo con reflejo de vidrio, letra blanca, píldoras de vidrio oscuro y botón principal amarillo. La llevan el momento de ahora en «Hoy», el resumen de la IA y el cierre de los juegos rápidos (puntaje en un círculo blanco).
-- **Botón principal:** azul, radio 14, alto 56, sombra azul suave. **Secundario:** vidrio con borde azul y texto azul.
+- **Tarjeta:** vidrio blanco casi opaco, radio 22 (`--radio`), borde de 1 px y sombra suave; relleno de 16 × 18 px.
+- **Tarjeta héroe y banner de resultado:** degradado azul profundo con reflejo de vidrio, letra blanca, píldoras de vidrio oscuro y botón principal ámbar. La llevan el momento de ahora en «Hoy», el resumen de la IA y el cierre de los juegos rápidos (puntaje en un círculo blanco).
+- **Botón principal:** cielo con letra marina, radio 14, alto 56, sombra azul suave. **Secundario:** vidrio con borde azul y texto azul.
 - **Pill:** radio completo, borde de 1 px y relleno claro; colores Naranja, Azul, Morado, Verde y Gris.
-- **Juego:** XP, racha (llama en píldora), nivel, insignias, confeti y efectos de acierto y error; la XP que vuela es una píldora amarilla. Con `prefers-reduced-motion` casi no se mueve.
+- **Juego:** XP, racha (llama en píldora), nivel, insignias, confeti y efectos de acierto y error; la XP que vuela es una píldora ámbar. Con `prefers-reduced-motion` casi no se mueve.
 - **Componentes en Figma:** Botón/Principal, Botón/Secundario, Botón/Google («ENTRAR CON GOOGLE»), Botón/Microsoft (logo de cuatro cuadros y «ENTRAR CON MICROSOFT»), Campo/Texto, Pill y Nav/Lateral.
 - **Correos de ejemplo:** siempre con el dominio reservado `ejemplo.test`.
 
@@ -1080,6 +1124,15 @@ El marco «06 · Panel» es la primera versión del panel; lo reemplaza A1. Las 
 - **Vidrio esmerilado** (`backdrop-filter`, con fondo sólido si no hay soporte): solo cabecera, navegación, barra de acción del juego (`.juego-pie`) y avance de «Hoy».
 - **Efectos** (`efecto-*` en `componentes.css`): entrada corta de cada juego, salto con brillo verde al acertar, temblor corto al fallar y salto con destello al ganar una insignia o subir de nivel. Siempre van con texto o ✓/✗. Con `prefers-reduced-motion` casi no duran.
 
+### 15.5 Navegación y guía de la acción (13-dic)
+- **5 destinos del usuario:** Hoy (`/sesion?vista=resumen`), Practicar (`/jugar`, con los juegos de confianza y la pausa dentro), Progreso (`/progreso`, con pestañas Habilidades, Mis credenciales y Liga), Pregúntale (`/chat`) y Perfil. Ninguna ruta se borró: `/inicio`, `/liga`, `/credenciales`, `/confianza` y `/pausa` siguen abiertas y dejan resaltado su grupo (`enlaceActivo` en `sesion/rutas.ts`). Un juego con `?momento=` resalta Hoy. Entrar sigue llevando a `/sesion`, que arranca el juego directo.
+- **Barra lateral (768 px o más):** 232 px, el logo (`componentes/Marca.tsx`, un solo componente para cambiarlo), un marcador de una fila (racha, XP y anillo de la meta) con una línea fina de nivel, 4 destinos con ícono SVG y, abajo, Perfil con el avatar y Cerrar sesión. La campana pasa al encabezado del contenido y el rol solo se muestra al admin. El admin conserva su menú.
+- **Barra inferior (celular):** una fila de 5, de 64 px más el área segura.
+- **Hoy:** la tarjeta «Tu siguiente paso» tiene la única acción principal («Empezar tu práctica de hoy (5 min)» o «Continuar: Reto · 2 de 3»), con los pasos Calentamiento, Reto y Bonus. Debajo van las tarjetas de la sesión, compactas y con botón secundario. En 1024 px o más, a la derecha: constancia, meta, nivel, pausa activa y «Ver mi progreso».
+- **Juegos:** una línea «Qué tienes que hacer» arriba (`QUE_HACER` en `CabeceraPractica`).
+- **Invitación de 5 minutos (el instrumento, D17):** solo sale en Hoy, nunca sobre el chat, Progreso, Perfil, un juego ni `/confianza`. Sigue limitada a una vez al día (lo decide la API) y a una vez por pestaña.
+- **Contenedor:** fluido, hasta 1160 px; los párrafos del encabezado llegan a 70 caracteres como máximo.
+
 ## Juegos sin IA: ¿Qué le faltó?, Termómetro, La fila y Pregunta del Manual (12-dic)
 
 Juegos que se califican con reglas fijas, sin IA. Ids: `que_le_falto`, `la_fila` y `pregunta_manual` (rápidos) y `termometro` (decidir). Código en `api/app/juegos/` y `api/app/routers/juegos.py`; pantallas en `web/src/juegos/`, `web/src/pregunta/` y `web/src/paginas/Jugar*` (`/jugar`, `/jugar/pregunta`, `/jugar/que-le-falto`, `/jugar/termometro`, `/jugar/la-fila`). Cada pantalla acepta `?habilidad=<id>&momento=<calentamiento|reto|bonus>`; si llega `momento`, al terminar vuelve a `/sesion?hecho=<momento>`.
@@ -1097,3 +1150,15 @@ Juegos que se califican con reglas fijas, sin IA. Ids: `que_le_falto`, `la_fila`
 - **Al terminar:** `registrar_aciertos` (solo P(L)), una fila en `juegos_respuestas` y el evento `juego_completado` con `{juego, momento, aciertos, total, habilidades, item_id}`. Si la persona repite un caso en la semana (no demo), se califica con `repetido: true` y no cuenta. No toca la tabla `juego` (XP, racha y liga). La lección de Pregunta del Manual usa las rutas de §5.1 para cada pregunta (cada una ya mueve el motor) y al final solo deja `juego_completado` con los aciertos a la primera; las falladas se repiten al final de la lección en el front, sin volver a la API.
 - **Tablas (migración 0011, va después de 0012; pendiente de aplicar en Supabase):** `juegos_items` (id, juego, titulo, habilidades, contenido jsonb con el ítem completo, dificultad_b, estado borrador/aprobado/descartado, actualizado) y `juegos_respuestas` (servidor, caso, juego, momento, respuesta, aciertos, total, creada). Con RLS y sin políticas.
 - **Contenido:** `contenido/juegos/<juego>.json` (`{"juego", "items"}`), cada ítem con el formato `juego_<juego>_contenido`. Se generó con Claude desde las semillas ficticias (`api/app/juegos/generar.py`); las citas se eligen por clave del índice del Manual y se verifican tal cual con `app/preguntas/citas.py`. Se carga con `api/scripts/cargar_juegos.py` (upsert idempotente; `--validar` no se conecta). Antes de usarlo con personas reales, un formador debe revisarlo (D22). Quedaron 21 ¿Qué le faltó?, 11 Termómetros y 11 La fila: 3 escritos a mano, 4 aprobados por la revisión de Claude y los demás corregidos a mano y revisados otra vez por Claude; los que esa revisión objetó se dejaron fuera.
+
+## Correo de bienvenida (13-dic, agente W)
+
+ConfiApp le da la bienvenida por correo a quien completa su registro, entre con Google, con Microsoft o con correo. Código en `api/app/correo/` (`bienvenida.py`, la plantilla; `envio.py`, el envío) y en `PUT /v1/yo/registro` (`api/app/routers/registro.py`). Sin migración.
+
+- **Cuándo:** en `PUT /v1/yo/registro`, la primera vez que el registro pasa de pendiente a completo. Antes de escribir, la ruta lee el estado anterior en la misma operación: autoriza ahora, `perfiles.registro_completo_en` está vacío y la constancia (`autorizaciones_datos`) no tiene ninguna fila con `acepta = true` (`RepositorioRegistro.autorizo_alguna_vez`). Como la constancia nunca se borra, **retirar la autorización y volver a darla no reenvía el correo**, y tampoco guardar otra vez el registro ni aceptar una versión nueva del texto.
+- **Cómo:** con `BackgroundTasks` de FastAPI, después de confirmar el registro, para no demorar la respuesta. `POST https://api.resend.com/emails` con `httpx`, timeout de 5 s y `Authorization: Bearer RESEND_API_KEY`. Si Resend falla, rechaza o no responde, solo queda un aviso en el log (sin el correo ni la llave) y **el registro nunca falla por esto**. Sin `RESEND_API_KEY` no se envía nada.
+- **A quién no:** a la cuenta demo (`es_demo`), a quien no tenga correo y a dominios reservados que nunca reciben correo: `.test`, `.example`, `.invalid`, `.localhost` y `example.com`, `.net` y `.org` (RFC 2606 y 6761).
+- **El correo:** asunto «Te damos la bienvenida a ConfiApp, {primer nombre}» (sin nombre, «Te damos la bienvenida a ConfiApp»). HTML con tablas, estilos en línea, ancho máximo de 560 px y sin imágenes externas; el logo es texto, «Conf» en `#001B6B` e «IA» en `#3A8DDE` (el `#4A9BE8` del logo da 2,9:1 sobre blanco; este da 3,5:1, AA para texto grande). Trae qué es ConfiApp, 3 primeros pasos (sesión de hoy, preguntarle a la IA un caso difícil, activar el recordatorio), el botón «Empezar a practicar» hacia `APP_URL`, «ConfiApp no evalúa tu desempeño: es para aprender» y el pie con el motivo del correo y el tratamiento de datos según la autorización. Va también en texto plano. `armar_bienvenida(nombre, app_url)` es una función pura que devuelve asunto, HTML y texto; el nombre se escapa.
+- **Variables:** `RESEND_API_KEY`, `CORREO_REMITENTE` y `APP_URL` (§3).
+- **Privacidad:** a Resend solo viajan el correo y el **primer nombre** (en el asunto y el cuerpo). Ni apellidos, ni entidad, ni canal, ni el id del perfil, ni resultados. Resend queda como **encargado del tratamiento en Estados Unidos**, igual que Supabase (base de datos e ingreso, East US) y Vercel (front y API). El texto de autorización vigente (`2026-12-13.3`) nombra los correos sobre la cuenta (confirmación, bienvenida y cambios) y a los tres encargados en Estados Unidos. Al cambiar de versión, quien había aceptado la `2026-12-13` vuelve a ver el registro y autoriza de nuevo; el correo de bienvenida no se reenvía.
+- **Pruebas:** `api/tests/test_correo_bienvenida.py`, con Resend simulado (`httpx.MockTransport`): envía en la primera transición, no reenvía, no envía sin llave, a la demo, a `.test` ni sin correo, y un fallo de Resend no rompe el registro; además, la plantilla con y sin nombre y el escape del HTML.

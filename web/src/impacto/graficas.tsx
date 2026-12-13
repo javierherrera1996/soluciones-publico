@@ -14,10 +14,14 @@ import {
 import { MEDIDAS, NOMBRE_RONDA, RONDAS, entero, puntos, topeRedondo, valorMedida } from "./formato";
 import type { Bloque, ComparacionRonda, Distribucion, GrupoIndices, Medida, Ronda } from "./tipos";
 
-export const COLOR_RONDA: Record<Ronda, string> = { base: "#4fbbf5", semana4: "#1393d0", semana8: "#0a6ea8" };
-export const COLOR_CON_INVITACION = "#7b3bb0";
-export const COLOR_SIN_INVITACION = "#1393d0";
-const SUPERFICIE = "#fdfdfb";
+export const COLOR_RONDA: Record<Ronda, string> = {
+  base: "var(--grafica-ronda-1)",
+  semana4: "var(--grafica-ronda-2)",
+  semana8: "var(--grafica-ronda-3)",
+};
+export const COLOR_CON_INVITACION = "var(--grafica-con)";
+export const COLOR_SIN_INVITACION = "var(--grafica-sin)";
+const SUPERFICIE = "var(--grafica-superficie)";
 
 export const TEXTO_PEQUENO = "Grupo pequeño (menos de 10 personas)";
 
@@ -346,10 +350,10 @@ export function LineasSorteo({ comparacion, medida }: { comparacion: Comparacion
           )}
           {SERIES_SORTEO.map((s) => (
             <g key={s.clave}>
-              <path d={trazo(datos[s.clave])} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+              <path d={trazo(datos[s.clave])} fill="none" style={{ stroke: s.color }} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
               {datos[s.clave].map((v, i) =>
                 v === null ? null : (
-                  <circle key={i} cx={x(i)} cy={y(v)} r={activa === i ? 6 : 4.5} fill={s.color} stroke={SUPERFICIE} strokeWidth={2} />
+                  <circle key={i} cx={x(i)} cy={y(v)} r={activa === i ? 6 : 4.5} style={{ fill: s.color, stroke: SUPERFICIE }} strokeWidth={2} />
                 ),
               )}
             </g>

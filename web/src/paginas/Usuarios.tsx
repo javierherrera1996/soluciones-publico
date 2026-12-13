@@ -7,7 +7,8 @@ import { TablaUsuarios } from "../admin/TablaUsuarios";
 import type { UsuarioAdmin } from "../admin/tipos";
 import { useDiferido } from "../admin/useDiferido";
 import { DURACION_AVISO, ESPERA_BUSQUEDA, useCambiarRol, useUsuarios } from "../admin/usuarios";
-import { EstadoCargando, EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import type { Rol } from "../lib/tipos";
 import { useSesion } from "../sesion/sesion";
 import "../admin/admin.css";
@@ -81,7 +82,7 @@ function PaginaUsuarios() {
   const textoBuscado = q.trim();
   let contenido;
   if (lista.isPending) {
-    contenido = <EstadoCargando texto="Cargando personas…" />;
+    contenido = <Esqueleto texto="Cargando personas…" forma="tabla" cuantos={5} />;
   } else if (lista.isError) {
     contenido = (
       <EstadoError

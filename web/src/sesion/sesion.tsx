@@ -19,6 +19,9 @@ export type ValorSesion = {
   reintentar: () => void;
   /** «Probar como usuario» y «Probar como admin». Lanza DemoNoDisponible si falla; undefined si no hay cómo. */
   entrarDemo?: (rol: Rol) => Promise<void>;
+  /** Ingreso y registro con correo y contraseña. Lanzan ErrorCorreo; undefined si no hay cómo. */
+  entrarConCorreo?: (correo: string, clave: string) => Promise<void>;
+  crearCuenta?: (correo: string, clave: string) => Promise<{ conSesion: boolean }>;
   /** Por qué se cerró la sesión sin que la persona lo pidiera (p. ej. «Tu cuenta todavía no tiene perfil»). Lo muestra /ingresar. */
   aviso?: string | null;
   descartarAviso?: () => void;
@@ -124,6 +127,8 @@ export function ProveedorSesion({ fuente, api, children }: Props) {
       cerrarSesion,
       reintentar,
       entrarDemo: fuente.entrarDemo,
+      entrarConCorreo: fuente.entrarConCorreo,
+      crearCuenta: fuente.crearCuenta,
       aviso,
       descartarAviso,
     };

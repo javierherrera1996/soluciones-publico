@@ -1,0 +1,14 @@
+/* Acciones del mensaje del chat: copiar y «¿Te sirvió?». Objetivos de 44 px. Solo variables del tema. */
+.acciones-mensaje { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; border-top: 1px solid var(--linea); padding-top: 6px; }
+.accion-mensaje {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px;
+  padding: 0 10px; border: 0; border-radius: 12px; background: transparent; color: var(--secundario);
+  font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.accion-mensaje:hover { background: var(--azul-fondo); color: var(--azul-texto); }
+.accion-mensaje:focus-visible { outline: 3px solid var(--azul); outline-offset: 0; }
+.accion-pulgar[aria-pressed="true"] { background: var(--azul-fondo); color: var(--azul-texto); }
+.acciones-valorar { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+.acciones-pregunta { font-size: 14px; color: var(--secundario); margin-right: 4px; }
+.acciones-estado { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--secundario); }
+.acciones-estado:empty { display: none; }

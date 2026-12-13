@@ -129,7 +129,7 @@ SEMILLAS_FILA = [
     {"id": "fila-011", "lugar": "una ventanilla de radicación", "llegan": ["regular_afan", "regular", "migrante", "regular", "cuidador"]},
 ]
 
-SISTEMA = """Eres guionista de casos de práctica para Cuidadores Play, una app donde las servidoras y los
+SISTEMA = """Eres guionista de casos de práctica para ConfiApp, una app donde las servidoras y los
 servidores de atención a la ciudadanía de Bogotá practican con juegos cortos basados en el Manual de Servicio
 a la Ciudadanía V3 de la Alcaldía. Recibes UNA semilla y devuelves UN caso en el formato pedido.
 
@@ -148,7 +148,7 @@ Reglas que no se rompen:
 7. Español de Colombia, claro, con tono cercano. Nada de textos de la OMS ni de otras fuentes.
 8. Si algo de la semilla no encaja, entrega el mejor caso posible y cuéntalo en "notas"."""
 
-REVISOR = """Eres revisora de contenido de Cuidadores Play. Te doy varios casos de un juego de práctica para
+REVISOR = """Eres revisora de contenido de ConfiApp. Te doy varios casos de un juego de práctica para
 servidoras y servidores de atención a la ciudadanía de Bogotá, con las citas del Manual de Servicio a la
 Ciudadanía V3 que los respaldan. Apruebas un caso solo si cumple TODO esto:
 1. Lo que el caso presenta como correcto está de acuerdo con las citas del Manual que trae, y las citas sí

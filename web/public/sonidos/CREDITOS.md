@@ -1,6 +1,6 @@
 # Créditos de los sonidos
 
-**Sonidos generados con IA (ElevenLabs, endpoint `sound-generation`)** para Cuidadores Play, el 13 de diciembre de 2026.
+**Sonidos generados con IA (ElevenLabs, endpoint `sound-generation`)** para ConfiApp, el 13 de diciembre de 2026.
 No usan grabaciones de terceros ni voces. Estilo pedido: cristalinos, suaves y modernos, a juego con la vista azul y de vidrio.
 
 Parámetros: `prompt_influence: 0.6` y la duración indicada. Después, con ffmpeg: recorte del silencio al inicio y al final,

@@ -4,7 +4,9 @@ import { ClienteQueryDeRespaldo } from "../admin/ClienteQueryDeRespaldo";
 import { useDiferido } from "../admin/useDiferido";
 import { DURACION_AVISO, ESPERA_BUSQUEDA } from "../admin/usuarios";
 import { Boton } from "../componentes/Boton";
-import { EstadoCargando, EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
+import { TarjetaAprobacion } from "../componentes/aprobacion/TarjetaAprobacion";
 import { MENSAJE_DEMO, mensajeError, useCambiarPregunta, useCrearPregunta, usePreguntas } from "../preguntas/consultas";
 import { DetallePregunta, type Decision } from "../preguntas/DetallePregunta";
 import { DialogoPregunta } from "../preguntas/DialogoPregunta";
@@ -132,7 +134,7 @@ function PaginaPreguntas() {
   const textoBuscado = q.trim();
   let contenido;
   if (lista.isPending) {
-    contenido = <EstadoCargando texto="Cargando el banco…" />;
+    contenido = <Esqueleto texto="Cargando el banco…" forma="tabla" cuantos={5} />;
   } else if (lista.isError) {
     contenido = (
       <EstadoError
@@ -204,6 +206,8 @@ function PaginaPreguntas() {
   else if (lista.data) resumen = `${cuantas(lista.data.preguntas.length)} en la lista.`;
 
   const enEdicion = dialogo?.pregunta ?? null;
+  // Las que propuso la IA y esperan una persona: una tarjeta clara por pregunta, con los mismos manejadores.
+  const pendientesIA = (lista.data?.preguntas ?? []).filter((p) => p.estado === "borrador" && p.origen === "ia");
   return (
     <div className="preguntas">
       <header className="preguntas-encabezado">
@@ -230,6 +234,32 @@ function PaginaPreguntas() {
         <p id={ID_NOTA_DEMO} className="preguntas-nota-demo">
           {MENSAJE_DEMO}
         </p>
+      )}
+
+      {pendientesIA.length > 0 && (
+        <section className="aprobacion-zona" aria-labelledby="aprobacion-titulo">
+          <h2 id="aprobacion-titulo" className="aprobacion-zona-titulo">
+            Esperan tu aprobación · {pendientesIA.length}
+          </h2>
+          <div className="aprobacion-rejilla">
+            {pendientesIA.map((pregunta) => {
+              const esta = decision.variables?.id === pregunta.id;
+              return (
+                <TarjetaAprobacion
+                  key={pregunta.id}
+                  pregunta={pregunta}
+                  guardando={esta && decision.isPending ? ((decision.variables?.cambio.estado as Decision | undefined) ?? null) : null}
+                  ocupado={decision.isPending}
+                  bloqueada={esDemo}
+                  error={esta && decision.isError ? mensajeError(decision.error, esDemo) : null}
+                  alAprobar={() => decidir(pregunta, "aprobada")}
+                  alRechazar={() => decidir(pregunta, "descartada")}
+                  alEditar={(boton) => abrirDialogo(pregunta, boton)}
+                />
+              );
+            })}
+          </div>
+        </section>
       )}
 
       <FiltrosPreguntas

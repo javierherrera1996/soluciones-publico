@@ -1,4 +1,4 @@
-# Contexto para la IA que construye Cuidadores Play
+# Contexto para la IA que construye ConfiApp
 
 Paquete armado el sábado 12 de diciembre de 2026 en la tarde. En el repositorio `soluciones` vive en `docs/contexto/`. Todo lo que hay aquí sale de fuentes públicas u oficiales, o son conteos nuestros sobre ellas, sin datos de personas.
 

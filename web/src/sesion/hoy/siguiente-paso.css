@@ -1,0 +1,35 @@
+/* Hoy (SPEC §15.5): «Tu siguiente paso» con una sola acción principal, los pasos de la sesión y, en escritorio,
+   dos columnas: la acción y la sesión a la izquierda; la constancia a la derecha. */
+.hoy-columnas { display: grid; gap: 20px; min-width: 0; }
+.hoy-principal, .hoy-lateral { display: grid; gap: 16px; align-content: start; min-width: 0; }
+@media (min-width: 1024px) {
+  .hoy-columnas { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 24px; }
+  .hoy-lateral { position: sticky; top: 24px; }
+}
+.hoy-heroe { display: grid; gap: 12px; }
+.hoy-heroe h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.hoy-heroe-rotulo { opacity: 0.85; }
+.hoy-heroe-detalle { font-size: 17px; max-width: 65ch; }
+.hoy-heroe-boton { width: 100%; min-height: 56px; font-size: 18px; }
+@media (min-width: 768px) { .hoy-heroe-boton { width: auto; justify-self: start; padding-inline: 28px; } }
+.hoy-subtitulo { font-size: 18px; font-weight: 800; }
+
+.hoy-pasos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hoy-pasos li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgb(255 255 255 / 0.14); font-weight: 700; font-size: 15px; }
+.hoy-paso-marca { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgb(255 255 255 / 0.2); font-size: 13px; font-weight: 800; }
+.hoy-paso-hecho .hoy-paso-marca { background: var(--verde); color: #fff; }
+.hoy-paso-ahora { box-shadow: inset 0 0 0 2px currentColor; }
+.hoy-paso-ahora .hoy-paso-marca { background: var(--acento); color: var(--acento-sobre); }
+.sesion-celebra .hoy-pasos li { background: color-mix(in srgb, var(--verde) 12%, transparent); }
+
+.hoy-detalle { display: grid; gap: 12px; }
+@media (min-width: 1024px) { .hoy-detalle .sesion-momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.momento-compacta { gap: 8px; padding: 16px; }
+.momento-compacta h2 { font-size: 19px; }
+.momento-compacta .momento-juego { font-size: 15px; }
+
+.hoy-constancia { display: grid; gap: 14px; }
+.hoy-constancia-fila { display: flex; align-items: center; gap: 12px; }
+.hoy-constancia-fila p { display: grid; gap: 2px; font-size: 14px; }
+.hoy-constancia-nivel { font-size: 14px; }
+.hoy-columnas .hoy-lateral .sesion-pausa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }

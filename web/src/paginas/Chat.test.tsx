@@ -29,14 +29,14 @@ describe("Pregúntale a la IA", () => {
   it("un ejemplo envía la pregunta y muestra la respuesta con sus citas", async () => {
     abrirApp("/chat");
     fireEvent.click(await screen.findByRole("button", { name: /Técnico/ }));
-    expect(screen.getByText("Escribiendo…")).toBeTruthy();
+    expect(screen.getAllByText("Buscando en el Manual…").length).toBeGreaterThan(0);
     const citas = await screen.findByRole("list", { name: "Citas del Manual" });
     expect(within(citas).getAllByRole("listitem")).toHaveLength(respuesta.citas.length);
     expect(screen.getByText(`«${respuesta.citas[0].texto}»`)).toBeTruthy();
     expect(screen.getAllByText("Manual de Servicio a la Ciudadanía, capítulo III, página 31")).toHaveLength(1);
     const conversacion = screen.getByRole("list", { name: "Conversación" });
     expect(within(conversacion).getByText(EJEMPLOS[0].texto)).toBeTruthy();
-    expect(screen.queryByText("Escribiendo…")).toBeNull();
+    expect(screen.queryAllByText("Buscando en el Manual…")).toHaveLength(0);
     expect(screen.queryByRole("heading", { name: "Para empezar, toca un ejemplo" })).toBeNull();
   });
 

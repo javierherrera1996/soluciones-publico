@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Boton } from "../componentes/Boton";
-import { EstadoCargando, EstadoError } from "../componentes/EstadoSeccion";
+import { EstadoError } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import { Pill } from "../componentes/Pill";
 import { Tarjeta } from "../componentes/Tarjeta";
 import { useDescargarCsv, usePanelAprendizaje } from "../panel/consultas";
@@ -56,7 +57,7 @@ export function Aprendizaje() {
       </div>
 
       {panel.isPending ? (
-        <EstadoCargando texto="Calculando el panel…" />
+        <Esqueleto texto="Calculando el panel…" forma="tabla" cuantos={5} />
       ) : panel.isError ? (
         <EstadoError
           titulo="No pudimos traer el panel"

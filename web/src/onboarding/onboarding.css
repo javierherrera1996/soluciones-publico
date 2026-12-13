@@ -124,7 +124,7 @@
 .bienvenida-dos { display: grid; gap: 12px; }
 @media (min-width: 640px) { .bienvenida-dos { grid-template-columns: 1fr 1fr; } }
 .bienvenida-autorizacion { display: grid; gap: 6px; }
-.bienvenida-texto summary { color: var(--azul); font-weight: 700; cursor: pointer; min-height: 32px; }
+.bienvenida-texto summary { color: var(--azul-texto); font-weight: 700; cursor: pointer; min-height: 32px; }
 .bienvenida-texto p {
   max-height: 180px;
   overflow: auto;

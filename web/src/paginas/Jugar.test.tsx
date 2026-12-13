@@ -72,15 +72,15 @@ const noEncontrado = (mensaje: string) =>
 const boton = (nombre: string | RegExp) => screen.getByRole("button", { name: nombre });
 
 describe("/jugar", () => {
-  it("muestra los cuatro juegos con su tipo y lo que entrenan, y el menú tiene «Jugar»", async () => {
+  it("muestra los cuatro juegos con su tipo y lo que entrenan, y el menú tiene «Practicar»", async () => {
     abrir("/jugar");
-    expect(await screen.findByRole("heading", { level: 1, name: "Jugar" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Practicar" })).toBeTruthy();
     for (const nombre of ["Pregunta del Manual", "¿Qué le faltó?", "Termómetro", "La fila"]) {
       expect(screen.getByRole("heading", { level: 2, name: nombre })).toBeTruthy();
     }
     expect(screen.getAllByText("Decidir")).toHaveLength(1);
     expect(screen.getAllByText("Manejo de conflicto").length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Jugar" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Practicar" }).length).toBeGreaterThan(0);
 
     fireEvent.click(boton("Jugar La fila"));
     expect(await screen.findByText(laFila.contexto)).toBeTruthy();
@@ -130,7 +130,7 @@ describe("¿Qué le faltó?", () => {
     abrir("/jugar/que-le-falto");
     expect(await screen.findByText("Por hoy ya jugaste todos los casos de este juego. Vuelve mañana.")).toBeTruthy();
     fireEvent.click(boton("Volver a jugar"));
-    expect(await screen.findByRole("heading", { level: 1, name: "Jugar" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Practicar" })).toBeTruthy();
   });
 
   it("la segunda partida avisa que ya lo había jugado", async () => {
@@ -314,6 +314,6 @@ describe("Pregunta del Manual", () => {
     expect(await screen.findByText("No hay preguntas para hoy.")).toBeTruthy();
     expect(enviados.some((e) => e.ruta.endsWith("/leccion"))).toBe(false);
     fireEvent.click(boton("Volver a jugar"));
-    expect(await screen.findByRole("heading", { level: 1, name: "Jugar" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Practicar" })).toBeTruthy();
   });
 });

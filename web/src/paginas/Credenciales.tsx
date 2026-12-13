@@ -1,6 +1,11 @@
+import { useEffect } from "react";
 import { Link } from "react-router";
+import { PestanasProgreso } from "../progreso/PestanasProgreso";
 import { Boton } from "../componentes/Boton";
-import { EstadoCargando, EstadoError } from "../componentes/EstadoSeccion";
+import { EstadoError } from "../componentes/EstadoSeccion";
+import { avisar } from "../componentes/avisos/avisos";
+import { marcarConsejo } from "../componentes/consejos/consejos";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import { Pill } from "../componentes/Pill";
 import { Tarjeta } from "../componentes/Tarjeta";
 import { useGamificacion } from "../gamificacion/consultas";
@@ -17,6 +22,28 @@ const INSIGNIAS = [
   { id: "estrategica", nombre: "Buen criterio", icono: "◆" },
 ] as const;
 
+const CLAVE_INSIGNIAS = "confia:insignias-vistas";
+
+/** Las insignias ganadas que la persona todavía no había visto en este navegador (y las deja como vistas). */
+export function insigniasNuevas(usuario: string, ganadas: readonly string[]): string[] {
+  const clave = `${CLAVE_INSIGNIAS}:${usuario}`;
+  let vistas: string[] = [];
+  try {
+    vistas = JSON.parse(localStorage.getItem(clave) ?? "[]") as string[];
+  } catch {
+    vistas = [];
+  }
+  const nuevas = ganadas.filter((id) => !vistas.includes(id));
+  if (nuevas.length > 0) {
+    try {
+      localStorage.setItem(clave, JSON.stringify([...vistas, ...nuevas]));
+    } catch {
+      // Sin almacenamiento: se avisará de nuevo en la próxima visita.
+    }
+  }
+  return nuevas;
+}
+
 export function Credenciales() {
   const { perfil } = useSesion();
   const dominio = useDominioDimensiones();
@@ -28,6 +55,20 @@ export function Credenciales() {
   });
   const ganadas = insignias.filter(({ intentos }) => intentos >= META).length;
   useSonido(ganadas > 0 && "insignia");
+  const usuario = perfil?.id ?? "";
+  const idsGanadas = dominio.data ? insignias.filter(({ intentos }) => intentos >= META).map(({ id }) => id).join(",") : "";
+
+  // Visitar las credenciales cuenta como uno de los primeros pasos.
+  useEffect(() => marcarConsejo(usuario, "credenciales"), [usuario]);
+
+  // «Insignia desbloqueada: …» como aviso breve, una sola vez por insignia (el sonido ya lo pone useSonido).
+  useEffect(() => {
+    if (!usuario || !idsGanadas) return;
+    for (const id of insigniasNuevas(usuario, idsGanadas.split(","))) {
+      const insignia = INSIGNIAS.find((i) => i.id === id);
+      if (insignia) avisar(`Insignia desbloqueada: ${insignia.nombre}`, { tono: "logro", detalle: "La ves en «Mis insignias»." });
+    }
+  }, [usuario, idsGanadas]);
   const record = habito.data?.racha.record;
   const fecha = new Intl.DateTimeFormat("es-CO", {
     dateStyle: "long",
@@ -36,15 +77,16 @@ export function Credenciales() {
 
   return (
     <div className="pagina credenciales">
+      <PestanasProgreso />
       <header className="pagina-encabezado">
         <div>
           <h1>Mis credenciales</h1>
-          <p className="secundario">Reconocimientos por tu práctica en Cuidadores Play.</p>
+          <p className="secundario">Reconocimientos por tu práctica en ConfiApp.</p>
         </div>
         <Link to="/progreso" className="sesion-enlace">Ver mi progreso</Link>
       </header>
 
-      {dominio.isPending && <EstadoCargando texto="Buscando tus insignias…" />}
+      {dominio.isPending && <Esqueleto texto="Buscando tus insignias…" forma="tarjetas" cuantos={4} />}
       {dominio.isError && (
         <EstadoError titulo="No pudimos cargar tus credenciales" mensaje="Intenta de nuevo en un momento."
           alReintentar={() => void dominio.refetch()} reintentando={dominio.isFetching} />
@@ -81,12 +123,12 @@ export function Credenciales() {
           {ganadas === INSIGNIAS.length ? (
             <>
               <Tarjeta className="credenciales-constancia" aria-labelledby="constancia-titulo">
-                <p>Cuidadores Play{perfil?.es_demo ? " · Cuenta de demostración" : ""}</p>
+                <p>ConfiApp{perfil?.es_demo ? " · Cuenta de demostración" : ""}</p>
                 <h2 id="constancia-titulo">Constancia de práctica</h2>
                 <p className="credenciales-persona">{perfil?.nombre?.trim() || "Participante"}</p>
                 <p>Completó al menos tres prácticas en cada dimensión de atención ciudadana: técnica, socioemocional y estratégica.</p>
                 <p>Generada el {fecha}.</p>
-                <small>Reconocimiento interno de Cuidadores Play, sin acreditación institucional.</small>
+                <small>Reconocimiento interno de ConfiApp, sin acreditación institucional.</small>
               </Tarjeta>
               <div className="credenciales-acciones">
                 <Boton onClick={() => window.print()}>Imprimir o guardar en PDF</Boton>

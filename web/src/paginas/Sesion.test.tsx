@@ -167,7 +167,8 @@ describe("Sesión de hoy", () => {
       ),
     );
     abrir();
-    expect(await screen.findByRole("heading", { name: "¡Todo listo por hoy!" })).toBeTruthy();
+    expect(await screen.findByText("Sesión de hoy completa.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Escucha y decide/ })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Empezar/ })).toBeNull();
     expect(screen.queryByRole("button", { name: "Tomar una pausa" })).toBeNull();
   });

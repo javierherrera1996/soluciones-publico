@@ -3,7 +3,7 @@ import { clases } from "./clases";
 import "./componentes.css";
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** principal: verde con borde inferior #46A302 · secundario: fondo de tarjeta, borde gris y texto azul. */
+  /** principal: fondo --primario y letra --sobre-primario · secundario: fondo de tarjeta, borde gris y texto azul. */
   variante?: "principal" | "secundario";
   icono?: ReactNode;
 };

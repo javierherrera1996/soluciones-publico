@@ -1,5 +1,7 @@
 import { Link } from "react-router";
-import { EstadoCargando, EstadoError } from "../componentes/EstadoSeccion";
+import { PestanasProgreso } from "../progreso/PestanasProgreso";
+import { EstadoError } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import { Pill } from "../componentes/Pill";
 import { Tarjeta } from "../componentes/Tarjeta";
 import { Anillo } from "../progreso/Anillo";
@@ -24,18 +26,18 @@ export function Progreso() {
 
   return (
     <div className="pagina progreso">
+      <PestanasProgreso />
       <header className="pagina-encabezado">
         <div>
           <h1>Mi progreso</h1>
           <p className="secundario">Cuánto dominas cada habilidad. Solo tú lo ves y no sirve para evaluarte.</p>
         </div>
         <div className="progreso-acciones">
-          <Link to="/sesion" className="sesion-enlace">Ir a la sesión de hoy</Link>
-          <Link to="/credenciales" className="sesion-enlace">Ver mis credenciales</Link>
+          <Link to="/sesion?vista=resumen" className="sesion-enlace">Ir a la sesión de hoy</Link>
         </div>
       </header>
 
-      {consulta.isPending && <EstadoCargando texto="Cargando tu progreso…" />}
+      {consulta.isPending && <Esqueleto texto="Cargando tu progreso…" forma="tarjetas" cuantos={4} />}
       {consulta.isError && (
         <EstadoError
           titulo="No pudimos cargar tu progreso"

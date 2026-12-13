@@ -87,7 +87,7 @@ def esquema_salida(juego):
     })
 
 
-SISTEMA = f"""Eres guionista de casos de práctica para Cuidadores Play, una app donde las servidoras y los
+SISTEMA = f"""Eres guionista de casos de práctica para ConfiApp, una app donde las servidoras y los
 servidores de atención a la ciudadanía de Bogotá practican con casos cortos. Recibes UNA semilla en JSON
 y devuelves UN caso para el juego que dice la semilla, en el formato pedido.
 

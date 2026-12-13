@@ -159,7 +159,7 @@ DESCRIPCION_GRUPOS = (
 def instrucciones(cantidad: int, habilidades: Sequence[Habilidad]) -> str:
     """El prompt de sistema, en español y en lenguaje claro."""
     lista = "\n".join(f"- {h.id}: {h.nombre}" for h in habilidades) or "- (no hay habilidades: usa null)"
-    return f"""Trabajas para Cuidadores Play, una app donde las servidoras y los servidores que atienden a la \
+    return f"""Trabajas para ConfiApp, una app donde las servidoras y los servidores que atienden a la \
 ciudadanía en Bogotá practican con preguntas cortas. Una persona instructora subió un documento. Tu tarea es \
 proponer preguntas de práctica que salgan solo de ese documento. Una persona las revisa antes de publicarlas.
 

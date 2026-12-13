@@ -1,8 +1,8 @@
-// Service worker de Cuidadores Play (HAC-26 y HAC-40): muestra los avisos push y abre la app al tocarlos.
+// Service worker de ConfiApp (HAC-26 y HAC-40): muestra los avisos push y abre la app al tocarlos.
 // No guarda nada en caché ni intercepta pedidos: la app siempre pide sus datos a la API.
 // main.tsx no lo registra con VITE_USE_MOCKS=true, porque MSW usa su propio service worker en el mismo alcance.
 
-const TITULO_POR_DEFECTO = "Cuidadores Play";
+const TITULO_POR_DEFECTO = "ConfiApp";
 const ICONO = "/iconos/icono-192.png";
 const MENSAJE_AVISO_NUEVO = "cuidadores-play:aviso-nuevo"; // igual que en src/notificaciones/consultas.ts
 

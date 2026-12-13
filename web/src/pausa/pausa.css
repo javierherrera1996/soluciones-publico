@@ -12,8 +12,8 @@
 .respiracion-circulo { width: 220px; height: 220px; display: grid; place-items: center; }
 .respiracion-circulo span {
   width: 100%; height: 100%; border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, #e6f0fa 0%, #a9cdf0 55%, #1463a9 100%);
-  border: 2px solid #0a3a6e;
+  background: radial-gradient(circle at 50% 45%, var(--azul-fondo) 0%, var(--marca-cielo) 55%, var(--primario-profundo) 100%);
+  border: 2px solid var(--azul-texto);
   transform: scale(0.5);
   transition: transform 4s ease-in-out;
 }

@@ -8,7 +8,7 @@ export type Tema = "claro" | "oscuro";
 
 export const CLAVE_TEMA = "cuidadores-tema";
 const CONSULTA_OSCURO = "(prefers-color-scheme: dark)";
-const COLOR_BARRA: Record<Tema, string> = { claro: "#1463A9", oscuro: "#0B1530" };
+const COLOR_BARRA: Record<Tema, string> = { claro: "#011C6B", oscuro: "#0B1530" };
 
 export function leerPreferencia(): PreferenciaTema {
   try {

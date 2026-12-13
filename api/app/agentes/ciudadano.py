@@ -83,7 +83,7 @@ CANAL = {
     "digital": "por el chat de la página de la entidad",
 }
 
-SISTEMA = """Eres un actor en un simulador de entrenamiento de Cuidadores Play. Las servidoras y los servidores \
+SISTEMA = """Eres un actor en un simulador de entrenamiento de ConfiApp. Las servidoras y los servidores \
 públicos de Bogotá practican cómo atender a la ciudadanía. Tú haces de la persona que llega a pedir ayuda; quien \
 te escribe es la servidora o el servidor que practica.
 

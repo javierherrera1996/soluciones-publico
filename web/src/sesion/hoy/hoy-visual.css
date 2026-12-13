@@ -23,7 +23,7 @@
     box-shadow: var(--sombra-suave);
   }
 }
-.sesion-barra { background: linear-gradient(90deg, var(--azul), #4aa3ec); }
+.sesion-barra { background: linear-gradient(90deg, var(--azul), var(--azul-brillo)); }
 .sesion-celebra { animation: efecto-acierto 640ms var(--ease-salto) backwards; }
 
 /* Mi progreso: los anillos entran en escalera. */

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { ClienteQueryDeRespaldo } from "../admin/ClienteQueryDeRespaldo";
 import { Boton } from "../componentes/Boton";
-import { EstadoCargando, EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { EstadoError, EstadoVacio } from "../componentes/EstadoSeccion";
+import { Esqueleto } from "../componentes/esqueleto/Esqueleto";
 import { Tarjeta } from "../componentes/Tarjeta";
 import { ErrorApi, MENSAJE_INESPERADO } from "../lib/api";
 import { useSesion } from "../sesion/sesion";
@@ -125,7 +126,7 @@ function PanelDeImpacto() {
           reintentando={consulta.isFetching}
         />
       ) : !panel ? (
-        <EstadoCargando texto="Cargando el panel…" />
+        <Esqueleto texto="Cargando el panel…" forma="tabla" cuantos={5} />
       ) : panel.personas.total === 0 ? (
         <EstadoVacio titulo="Todavía no hay jugadores">
           <p>

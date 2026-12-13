@@ -52,7 +52,7 @@
   border: 1.5px solid var(--linea);
 
   border-radius: 16px;
-  box-shadow: 0 12px 32px rgb(19 31 36 / 0.18);
+  box-shadow: 0 12px 32px rgb(1 28 107 / 0.18);
 }
 /* 768 px o más: al lado de la barra lateral, arriba. */
 @media (min-width: 768px) {

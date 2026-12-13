@@ -200,11 +200,10 @@ describe("Resultados", () => {
 });
 
 describe("Menú", () => {
-  it("el usuario ve «Confianza» en la navegación", async () => {
-    abrirApp("/inicio");
-    await waitFor(() => expect(screen.getAllByRole("link", { name: "Confianza" }).length).toBeGreaterThan(0));
-    for (const enlace of screen.getAllByRole("link", { name: "Confianza" })) {
-      expect(enlace.getAttribute("href")).toBe("/confianza");
-    }
+  it("el usuario llega a los juegos de confianza desde «Practicar»", async () => {
+    abrirApp("/jugar");
+    const enlace = await screen.findByRole("link", { name: /Juegos de confianza/ });
+    expect(enlace.getAttribute("href")).toBe("/confianza");
+    await waitFor(() => expect(screen.getAllByRole("link", { name: "Practicar" }).length).toBeGreaterThan(0));
   });
 });

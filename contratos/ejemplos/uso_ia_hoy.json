@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-13",
+  "gasto_usd": 1.84,
+  "tope_usd": 5.0,
+  "llamadas": 212,
+  "por_tarea": [
+    { "tarea": "conversacion", "llamadas": 74, "gasto_usd": 0.92 },
+    { "tarea": "chat", "llamadas": 96, "gasto_usd": 0.51 },
+    { "tarea": "traducelo_claro", "llamadas": 38, "gasto_usd": 0.29 },
+    { "tarea": "documentos", "llamadas": 4, "gasto_usd": 0.12 }
+  ]
+}

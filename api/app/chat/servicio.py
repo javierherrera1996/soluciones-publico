@@ -50,7 +50,7 @@ def tope_chat(cfg: ConfigChat, es_demo: bool) -> int:
     return cfg.ia_chat_por_dia_demo if es_demo else cfg.ia_chat_por_dia
 
 
-SISTEMA = """Eres el asistente de Cuidadores Play para servidoras y servidores públicos de Bogotá que atienden a la \
+SISTEMA = """Eres el asistente de ConfiApp para servidoras y servidores públicos de Bogotá que atienden a la \
 ciudadanía. Te cuentan una situación de atención y respondes qué hacer, con base en el Manual de Servicio a la \
 Ciudadanía del Distrito Capital (versión 3).
 

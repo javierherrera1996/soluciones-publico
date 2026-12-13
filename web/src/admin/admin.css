@@ -220,7 +220,7 @@
   color: var(--texto);
 }
 .dialogo-rol[open] { display: grid; gap: 12px; }
-.dialogo-rol::backdrop { background: rgb(19 31 36 / 0.55); }
+.dialogo-rol::backdrop { background: var(--velo-suave); }
 .dialogo-rol-acciones { display: grid; gap: 12px; margin-top: 8px; }
 
 /* A1 · Panel: acceso a Personas */

@@ -44,7 +44,7 @@ function Ubicacion() {
 }
 
 /** La invitación sola, con /sesion como destino. */
-function montar(token: string = TOKEN_SIMULADO.usuario, ruta = "/inicio") {
+function montar(token: string = TOKEN_SIMULADO.usuario, ruta = "/sesion?vista=resumen") {
   const clienteQuery = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   const fuente: FuenteSesion = {
     leer: async () => ({ usuarioId: token, token }),
@@ -57,9 +57,11 @@ function montar(token: string = TOKEN_SIMULADO.usuario, ruta = "/inicio") {
       <ProveedorSesion fuente={fuente} api={api}>
         <MemoryRouter initialEntries={[ruta]}>
           <Routes>
-            <Route path="/inicio" element={<InvitacionPractica />} />
             <Route path="/confianza/*" element={<InvitacionPractica />} />
-            <Route path="/sesion" element={<Ubicacion />} />
+            <Route path="/chat" element={<InvitacionPractica />} />
+            <Route path="/progreso" element={<InvitacionPractica />} />
+            <Route path="/perfil" element={<InvitacionPractica />} />
+            <Route path="/sesion" element={<><InvitacionPractica /><Ubicacion /></>} />
           </Routes>
         </MemoryRouter>
       </ProveedorSesion>
@@ -107,8 +109,8 @@ describe("Invitación a practicar", () => {
     await waitFor(() => expect(pedidos.at(-1)).toBe('POST /v1/confianza/popup/respuesta {"acepto":false}'));
   });
 
-  it("nunca sale en /confianza (ni sobre el consentimiento)", async () => {
-    for (const ruta of ["/confianza", "/confianza/resultados"]) {
+  it("solo sale en Hoy: nunca en /confianza, el chat, Progreso ni Perfil", async () => {
+    for (const ruta of ["/confianza", "/confianza/resultados", "/chat", "/progreso", "/perfil"]) {
       montar(TOKEN_SIMULADO.usuario, ruta);
       await new Promise((r) => setTimeout(r, 50));
       expect(screen.queryByRole("dialog")).toBeNull();
@@ -130,8 +132,8 @@ describe("Invitación a practicar", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("en la app sale sobre el inicio del usuario; al admin nunca se le pregunta", async () => {
-    abrirApp("/inicio");
+  it("en la app sale en «Hoy» del usuario; al admin nunca se le pregunta", async () => {
+    abrirApp("/sesion?vista=resumen");
     expect(await screen.findByRole("dialog", { name: "¿Practicamos 5 minutos ahora?" })).toBeTruthy();
     cleanup();
     window.sessionStorage.clear();

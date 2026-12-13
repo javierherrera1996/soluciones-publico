@@ -94,7 +94,7 @@
 /* Subtítulos del .vtt con el mismo aire de la app (el video no los trae quemados). */
 .reel-dia .reel-dia-video::cue {
   background: rgba(255, 255, 255, 0.94);
-  color: #1b2b4b;
-  font-family: "Inter", system-ui, sans-serif;
+  color: #011c6b;
+  font-family: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   font-weight: 800;
 }

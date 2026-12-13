@@ -65,7 +65,7 @@ export function CelebracionXP({ cantidad, alTerminar }: { cantidad: number; alTe
   );
 }
 
-const COLORES = ["var(--verde)", "var(--azul)", "var(--naranja)", "var(--rojo)", "var(--morado)", "#ffc800"];
+const COLORES = ["var(--verde)", "var(--azul)", "var(--naranja)", "var(--rojo)", "var(--morado)", "var(--acento)"];
 
 /** Confeti de la meta diaria: 36 papelitos con CSS. Con movimiento reducido, no sale. */
 export function Confeti({ alTerminar }: { alTerminar: () => void }) {

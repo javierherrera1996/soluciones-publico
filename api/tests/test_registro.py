@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from test_practica import ADMIN, ADMIN_DEMO, USUARIO, cumple, error, ok
 
 from app.auth import usuario_actual
+from app.correo.envio import Enviador, enviador_correo
 from app.main import app
 from app.registro import texto_autorizacion as texto
 from app.registro.repositorio import FilaRegistro, UltimaAutorizacion, repositorio_registro
@@ -51,6 +52,9 @@ class RepoRegistroFalso:
         filas = [f for f in self.constancia if f.perfil_id == perfil_id]
         return UltimaAutorizacion(filas[-1].acepta, filas[-1].version_texto, filas[-1].creado) if filas else None
 
+    def autorizo_alguna_vez(self, perfil_id):
+        return any(f.perfil_id == perfil_id and f.acepta for f in self.constancia)
+
     def guardar(self, perfil_id, nombre, entidad, canal, completo_en):
         self.perfiles[perfil_id] = replace(
             self.perfiles[perfil_id], nombre=nombre, entidad=entidad, canal=canal, registro_completo_en=completo_en
@@ -85,6 +89,7 @@ def cliente(repo, perfil) -> TestClient:
     app.dependency_overrides[usuario_actual] = lambda: perfil
     app.dependency_overrides[repositorio_registro] = lambda: repo
     app.dependency_overrides[ahora_utc] = lambda: AHORA
+    app.dependency_overrides[enviador_correo] = lambda: Enviador(llave="", remitente="", app_url="")  # sin correo
     return TestClient(app)
 
 

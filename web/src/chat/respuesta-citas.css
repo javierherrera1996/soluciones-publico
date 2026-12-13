@@ -1,0 +1,27 @@
+/* Respuesta con citas: chips numerados y tarjetas al pie. Solo variables del tema. */
+.citas-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.citas-chips-rotulo { font-size: 13px; font-weight: 800; color: var(--secundario); margin-right: 2px; }
+.cita-chip {
+  min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--verde-borde); background: var(--verde-fondo); color: var(--verde-texto);
+  font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums;
+}
+.cita-chip:hover, .cita-chip--activa { background: var(--verde); border-color: var(--verde); color: var(--verde-sobre); }
+.cita-chip:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.citas-tarjetas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cita-tarjeta {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 8px;
+  border-radius: 12px; border: 2px solid transparent; transition: border-color 200ms ease, background-color 200ms ease;
+}
+.cita-tarjeta:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.cita-tarjeta--activa { border-color: var(--verde); background: var(--verde-fondo); }
+.cita-numero {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--verde); color: var(--verde-sobre); font-weight: 800; font-size: 14px;
+}
+.cita-tarjeta blockquote {
+  margin: 0; padding: 6px 10px; border-left: 4px solid var(--verde); background: var(--verde-fondo);
+  border-radius: 8px; color: var(--texto); font-size: 0.92rem;
+}
+.cita-tarjeta p { margin: 2px 0 0; font-size: 0.8rem; }
+@media (prefers-reduced-motion: reduce) { .cita-tarjeta { transition: none; } }

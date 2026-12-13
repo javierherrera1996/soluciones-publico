@@ -1,7 +1,7 @@
 // Invitación a practicar al abrir la app (D17). Es el instrumento de la evaluación de impacto: su texto es neutro
 // (solo invita a practicar) y no recuerda el estudio, la medición ni los juegos de confianza. A quien le tocó en el
-// sorteo le sale como mucho una vez al día (lo decide la API) y aquí, además, una sola vez por pestaña. Nunca sale en
-// /confianza ni sobre el consentimiento. Se registra por separado: mostrada (popup/visto), respuesta
+// sorteo le sale como mucho una vez al día (lo decide la API) y aquí, además, una sola vez por pestaña. Solo sale en
+// «Hoy» (/sesion?vista=resumen, SPEC §15.5): nunca sobre el chat, Progreso, Perfil, un juego, /confianza ni el consentimiento. Se registra por separado: mostrada (popup/visto), respuesta
 // (popup/respuesta) e inicio (la pantalla /sesion?origen=popup_random llama POST /v1/practica/inicio).
 import { QueryClientContext } from "@tanstack/react-query";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
@@ -37,12 +37,12 @@ export function InvitacionPractica() {
 
 function Invitacion() {
   const { perfil } = useSesion();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const navegar = useNavigate();
   const id = perfil?.id ?? "";
   // Se lee una vez por persona: al marcarla abajo no se vuelve a leer, así la invitación abierta no se cierra sola.
   const salioAntes = useMemo(() => (id ? yaSalio(id) : true), [id]);
-  const fueraDeLugar = pathname.startsWith("/sesion") || pathname.startsWith("/confianza") || pathname.startsWith("/jugar");
+  const fueraDeLugar = !(pathname === "/sesion" && new URLSearchParams(search).get("vista") === "resumen");
   const popup = usePopup(perfil?.rol === "usuario" && !salioAntes && !fueraDeLugar);
   const visto = useMarcarPopupVisto();
   const responder = useResponderPopup();

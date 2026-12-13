@@ -149,5 +149,6 @@
 .practica-reel p { margin: 0; font-size: 0.875rem; }
 .practica-reel video { display: block; width: 100%; max-height: 320px; }
 
-.sesion-audio { justify-self: center; margin-top: 6px; }
 .progreso-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.practica-hoy li[data-hecho] { background: var(--verde-fondo); color: var(--verde-texto, var(--verde)); }
+.practica-hoy li[data-hecho]::before { content: "✓ "; content: "✓ " / ""; }

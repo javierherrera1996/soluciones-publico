@@ -1,4 +1,4 @@
-"""Punto de entrada de la API de Cuidadores Play (local: uvicorn app.main:app; Vercel lo detecta solo)."""
+"""Punto de entrada de la API de ConfiApp (local: uvicorn app.main:app; Vercel lo detecta solo)."""
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -18,11 +18,12 @@ from app.routers import juegos
 from app.routers import gamificacion, aprendizaje
 from app.routers import chat
 from app.routers import registro
+from app.routers import uso_ia
 
 
 def crear_app() -> FastAPI:
     cfg = config()
-    app = FastAPI(title="Cuidadores Play API", version="0.1.0")
+    app = FastAPI(title="ConfiApp API", version="0.1.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.origenes,
@@ -49,6 +50,7 @@ def crear_app() -> FastAPI:
     app.include_router(aprendizaje.router)
     app.include_router(chat.router)
     app.include_router(registro.router)
+    app.include_router(uso_ia.router)
     return app
 
 

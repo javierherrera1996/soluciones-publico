@@ -1,211 +1,244 @@
-# Cuidadores Play
+<p align="center">
+  <img src="web/public/marca/logo-confia-256.png" alt="Logo de ConfiApp" width="170" height="128">
+</p>
 
-**Equipo Soluciones · Hackathon GovTech 2026 · Reto Empleabilidad de la Secretaría General de la Alcaldía Mayor de Bogotá**
+<h1 align="center">ConfiApp</h1>
 
-Cuidadores Play convierte la formación en atención ciudadana de la estrategia *Cuidadores de la Confianza* en una práctica diaria de 5 minutos, con tono de juego. Cada día el servidor público ve un reel corto, atiende a un ciudadano simulado por IA y recibe retroalimentación por criterio; un motor adaptativo elige el siguiente reto según lo que esa persona domina, y unos juegos de economía del comportamiento miden la confianza.
+<p align="center">
+  <strong>La confianza se practica.</strong><br>
+  Cinco minutos al día para que lo que se aprende en <em>Cuidadores de la Confianza</em> llegue a cada ventanilla de Bogotá.
+</p>
 
-| Documento | Para qué sirve |
-| --- | --- |
-| [docs/PRD.md](docs/PRD.md) | **Qué** construimos y **por qué**: problema, usuarios, requisitos, juegos, viabilidad y riesgos |
-| [docs/SPEC.md](docs/SPEC.md) | **Cómo** lo construimos: estructura, API, base de datos, algoritmos, agentes y despliegue |
-| [AGENTS.md](AGENTS.md) | Reglas que lee cualquier agente de código antes de tocar el repositorio |
-| [Presentación](https://claude.ai/artifact/QDSMytFygzUTYP3LLsRZ7e) | Del problema al producto, para el jurado |
-| [Boceto en Figma](https://www.figma.com/design/a1O1v2WufF0j3bmauVz9VK) | Todas las pantallas del MVP, usuario y admin, en celular y computador; las reglas y los enlaces a cada marco están en [SPEC §15](docs/SPEC.md) |
+<p align="center">
+  <a href="https://cuidadores-play.vercel.app"><img alt="App en producción" src="https://img.shields.io/badge/app-en%20producci%C3%B3n-2A7FD6"></a>
+  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-011C6B"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-011C6B">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-011C6B">
+</p>
+
+<p align="center">
+  <a href="https://cuidadores-play.vercel.app"><strong>Probar la app</strong></a> ·
+  <a href="presentacion/ConfIA-presentacion.pdf">Presentación</a> ·
+  <a href="docs/PRD.md">PRD</a> ·
+  <a href="docs/SPEC.md">Especificación técnica</a>
+</p>
+
+<p align="center"><sub>Equipo Soluciones · Hackathon GovTech 2026 · Reto Empleabilidad de la Secretaría General de la Alcaldía Mayor de Bogotá</sub></p>
 
 ---
 
-## Cómo vamos a construirlo
+## Contenido
 
-Trabajamos con **Scrum** y construimos el producto **por capas**: primero algo pequeño que funcione de punta a punta y esté desplegado, y en cada sprint le agregamos una capa nueva. Cada sprint termina con un **MVP desplegado** que se puede usar y mostrar. Si el tiempo se acaba, presentamos el último MVP terminado.
+- [Resumen](#resumen)
+- [El problema](#el-problema)
+- [La solución](#la-solución)
+- [Funcionalidades](#funcionalidades)
+- [Motor adaptativo](#motor-adaptativo)
+- [Evaluación de impacto](#evaluación-de-impacto)
+- [Arquitectura](#arquitectura)
+- [Privacidad y ética](#privacidad-y-ética)
+- [Calidad](#calidad)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Arrancar en local](#arrancar-en-local)
+- [Estado y próximos pasos](#estado-y-próximos-pasos)
+- [Documentación](#documentación)
+- [Equipo](#equipo)
+- [Cómo contribuir](#cómo-contribuir)
+- [Licencia](#licencia)
 
-```
-Sprint 1 ── Base desplegada ── front + back + base de datos, sin IA
-Sprint 2 ── Front de juego ─── se ve y se siente como un juego
-Sprint 3 ── Datos ──────────── la app aprende de cada persona
-Sprint 4 ── Modelos ────────── la IA conversa y califica
-Sprint 5 ── Juegos ─────────── sesión variada y medición de la confianza
-Sprint 6 ── Videos ─────────── el reel del día, y la demo congelada
-```
+## Resumen
 
-Se entra con **Google o Microsoft** (Supabase Auth) y hay dos roles: **usuario**, el servidor que practica, y **admin**, la Secretaría General, que ve el panel y gestiona personas y casos. Todo se ve en el celular y en el computador.
+ConfiApp convierte la formación en atención ciudadana de la estrategia distrital *Cuidadores de la Confianza* en una práctica diaria de cinco minutos, con tono de juego. Cada día, el servidor público hace un calentamiento, un reto y un bonus basados en el *Manual de Servicio a la Ciudadanía*. Un motor adaptativo elige el siguiente reto según lo que esa persona domina. La IA hace de ciudadano simulado y da retroalimentación por criterio. La Secretaría General ve el avance en agregado, con los cuatro indicadores oficiales del reto.
 
-**Stack de hoy:**
+La práctica **no evalúa el desempeño de nadie**: es para aprender.
 
-- **App:** front en React + Vite y API en FastAPI (Python 3.12), desplegados como dos proyectos de Vercel (plan Pro); solo `main` despliega.
-- **Datos e ingreso:** Supabase, con Postgres (migraciones de Alembic hasta la 0014), ingreso con Google y Microsoft y tareas programadas con `pg_cron` y `pg_net`.
-- **IA:** Claude por la API de Anthropic, `claude-haiku-5-5` y `claude-sonnet-5-5`, con tope de gasto diario en `uso_ia`.
-- **Archivos y avisos:** los reels, la voz y los efectos son archivos estáticos pregenerados. Los avisos son web push con VAPID.
+**Pruébala:** entra a [cuidadores-play.vercel.app](https://cuidadores-play.vercel.app) y toca «Probar como usuario» para jugar sin cuenta. El panel de la Secretaría está en el enlace «Ver panel de administración (demo)». Todos los datos de las cuentas de prueba son ficticios.
 
-**Azure:** es la arquitectura que proponemos para la Alcaldía, documentada pero no desplegada. Usa Static Web Apps, Container Apps, PostgreSQL Flexible, Entra ID, Blob con Front Door y Claude en Foundry, y costaría entre USD 0,54 y 0,73 por servidor al mes. El diagrama, la migración y los costos están en el [PRD, «Arquitectura en Azure»](docs/PRD.md#arquitectura-en-azure). La API ya está en Docker (`api/Dockerfile`) y toda la configuración entra por variables de entorno.
+## El problema
 
-### El equipo
+*Cuidadores de la Confianza* ya funciona. Forma a servidores y contratistas del Distrito en tres capacidades: **técnicas** (protocolos, atención diferencial, peticiones y lenguaje claro), **socioemocionales** y **estratégicas**. Ya hay más de 7.000 servidores formados (Alcaldía de Bogotá, noviembre de 2025), pero el modelo tiene tres límites:
 
-| Persona | Rol en Scrum | Parte del sistema | Carpeta |
-| --- | --- | --- | --- |
-| Javier | Product Owner | Back, despliegue y agentes de IA | `api/`, despliegue |
-| Persona 1 · [__] | Desarrollo | Base de datos, motor adaptativo y simulación | `api/app/db`, `api/app/motor` |
-| Persona 3 · [__] | Desarrollo | Front: app y panel | `web/` |
-| Persona 4 · [__] | Desarrollo | Contenido, reels, video y pitch | `contenido/`, `reels/` |
-| [__] | Scrum Master (puede rotar) | Cuida el tiempo, los eventos y los bloqueos | — |
+- **Escala.** El crecimiento depende de un equipo central de seis personas.
+- **Continuidad.** Entre sesiones no hay práctica ni refuerzo, y menos del 30 % de lo que se aprende en una capacitación llega al puesto de trabajo (ATD).
+- **Autonomía.** Las entidades y los funcionarios no pueden autogestionar lo aprendido.
 
-Cada persona dirige de 2 a 3 agentes de código en paralelo, uno por issue y cada uno en su propio *worktree* de git (ver [AGENTS.md](AGENTS.md)).
+> **Pregunta del reto:** ¿cómo diseñar una herramienta que acompañe a los servidores públicos en su día a día, fortaleciendo sus habilidades técnicas, socioemocionales y estratégicas, para mejorar la calidad del servicio a la ciudadanía?
 
-### Los eventos de Scrum en la hackathon
+## La solución
 
-| Evento | Cuándo | Duración |
+Un gimnasio diario para la atención ciudadana: **juega** cinco minutos, **aprende** con un motor que se adapta a cada persona y **muestra** el cambio a la Secretaría.
+
+| Momento | Duración | Qué pasa |
 | --- | --- | --- |
-| Planeación del sprint | Al empezar cada sprint | 10 min: objetivo y quién hace qué |
-| Daily | Cada hora | 5 min de pie: qué hice, qué sigue, qué me bloquea |
-| Revisión del sprint | Al cerrar el sprint | 10 min: demo del MVP desplegado; el Product Owner lo acepta o no |
-| Retrospectiva | Después de la revisión | 5 min: una cosa que mejorar |
+| Calentamiento | 1 min | Un juego rápido, sin escribir: *Pregunta del Manual*, *¿Qué le faltó?* o *La fila* |
+| Reto | 3 min | Decidir con el *Termómetro del ciudadano*, o producir: conversación con un ciudadano simulado por IA o *Tradúcelo claro* |
+| Bonus | opcional | Un juego más, con XP doble, en otra dimensión |
 
-**Definición de terminado** (para cualquier issue): está en `main` por un pull request revisado por otra persona, sus pruebas pasan, está desplegado, funciona en un celular, no tiene claves ni datos reales en el código y se puede mostrar en la revisión.
+Si la persona necesita reforzar el autocuidado, la sesión sugiere una **pausa activa** guiada. Con el día terminado, Hoy ofrece tres extras opcionales del mismo peso: un caso con la IA, *Escucha y decide* y el juego de confianza.
 
-Las ideas nuevas **no entran al sprint en curso**: van al backlog en Linear con su criterio de aceptación, y el Product Owner decide en qué sprint entran.
+## Funcionalidades
 
----
+### Para el servidor público
 
-## Los sprints, uno por uno
+- **Ingreso sin fricción:** con Google, con correo y contraseña (y confirmación por correo), o sin cuenta con «Probar como usuario». El ingreso con Microsoft queda listo para activarse con la cuenta institucional.
+- **Registro con autorización de datos** (Ley 1581 de 2012). El texto está versionado: si cambia, la persona vuelve a autorizar. Cada autorización y cada retiro quedan como constancia. Al registrarse llega un correo de bienvenida.
+- **Juegos basados en el Manual:** *Pregunta del Manual*, *¿Qué le faltó?*, *La fila*, *Termómetro del ciudadano*, *Conversación con el ciudadano*, en la que el ánimo del ciudadano cambia según cómo le respondas, y *Tradúcelo claro*, que pasa un texto a lenguaje claro.
+- ***Escucha y decide*:** llamadas con audio en las que se elige cómo seguir la atención, con transcripción accesible.
+- **Retroalimentación por criterio,** con evidencia: lo que hiciste bien, lo que faltó y cómo mejorarlo.
+- **Pregúntale a la IA:** el servidor plantea una situación y recibe pasos concretos con **citas del Manual verificadas al pie de la letra**. Las conversaciones no se guardan.
+- **Hábito:** XP y niveles, racha con bonus diario, meta del día, insignias por dimensión, liga semanal, *Mis credenciales*, reels de 30 segundos y sonidos de juego.
+- **Accesible:** funciona en celular y computador, se instala como app (PWA), admite notificaciones web, modo claro y oscuro, contraste AA, tipografía Atkinson Hyperlegible y la preferencia de reducir movimiento.
 
-Horarios de Bogotá; suponemos que la entrega cierra el domingo a las 9:50 a. m. El trabajo de los sprints siguientes empieza antes, en ramas aparte: por ejemplo, los agentes de IA se construyen desde el sábado aunque entren al producto en el sprint 4. Así nadie espera.
+### Para la Secretaría General
 
-### Sprint 1 · Base desplegada · sábado 2:00 a 5:00 p. m.
+- **Panel de aprendizaje** con los cuatro indicadores oficiales del reto: uso activo mensual, recordación a tres meses, cuidadores recurrentes y satisfacción laboral. Se exportan a CSV.
+- **Panel de impacto** con el diseño experimental, el resultado principal (ITT), el efecto en quienes practican (LATE) y el poder estadístico.
+- **Gestión de contenido:** personas, casos y preguntas. Toda pregunta generada con IA necesita aprobación humana antes de publicarse.
+- **Control del gasto en IA:** un medidor del gasto del día frente al tope diario.
 
-**Objetivo:** front, back y base de datos funcionando juntos en una URL pública, sin costo y sin IA.
+Mientras no haya piloto, los paneles muestran **datos sintéticos de demostración, rotulados como tales**.
 
-**Qué puede hacer la persona usuaria:** entra con Google o Microsoft (o con una cuenta demo), ve su racha, abre un caso escrito ("Llevo dos horas esperando y nadie me dice qué papel me falta"), responde por texto, ve una respuesta modelo, se autoevalúa con los cuatro criterios de la rúbrica (empatía, claridad, solución, plazo) y su racha sube. Un admin entra, ve la lista de personas con su rol y puede cambiarlo.
+## Motor adaptativo
 
-**Cómo trabajamos en paralelo:**
-
-1. **Los primeros 30 minutos, los cuatro juntos**, dejamos en `contratos/` las rutas de la API, los formatos JSON y las tablas (punto de partida: [SPEC §4 a §6](docs/SPEC.md)).
-2. **Después, cada quien por su lado, sin esperar a nadie:**
-
-| Quién | Qué hace | Mientras tanto trabaja contra |
+| Pieza | Pregunta que responde | Cómo |
 | --- | --- | --- |
-| Javier | Repositorio, FastAPI con `/salud`, `/v1/yo`, `/v1/casos/siguiente`, `/v1/respuestas`, `/v1/juego` y `/v1/admin/usuarios`; verificación del token de Supabase y del rol; ingreso con Google y Microsoft; cuentas demo; API y front en Vercel; GitHub Actions | — |
-| Front | Ingreso, rutas por rol, diseño responsivo (celular y computador) y pantallas de inicio, caso, respuesta modelo, autoevaluación y lista de usuarios del admin | Un servidor falso (MSW) que responde con `contratos/ejemplos/` |
-| Base de datos | Esquema, migraciones con Alembic, datos semilla y `pgvector` en Supabase; tabla `perfiles` con el rol, disparador que la llena al primer ingreso y RLS en todas las tablas | Su propio proyecto de Supabase |
-| Contenido | 5 casos con respuesta modelo y la rúbrica con anclas de 0, 0,5 y 1 | El formato JSON de `contratos/` |
+| **BKT** (*Bayesian Knowledge Tracing*) | ¿Cuánto domina? | Estima la probabilidad de dominar cada habilidad y se actualiza con cada respuesta |
+| **Elo** | ¿Qué tan difícil? | Elige casos con 60 a 80 % de probabilidad de acierto: ni aburrido ni frustrante |
+| **LinUCB** | ¿Qué juego le sirve? | Aprende qué formato le funciona a cada persona. Su recompensa es lo aprendido, nunca la XP |
 
-3. **A las 4:30 p. m. se conecta todo:** el front apunta a la API real y la API a Supabase.
+El reto va a la habilidad más débil de la dimensión más débil. Si hay un repaso vencido, va primero.
 
-**Terminado cuando:** desde la URL pública alguien entra con Google (Microsoft pasó al sprint 2), completa un caso, su autoevaluación queda guardada en Supabase y la racha sube a 1; un admin ve la lista de personas y cambia un rol.
-**Si se atrasa:** el front se publica con datos falsos y la API se conecta al empezar el sprint 2; si Google ya funciona, Microsoft puede entrar al empezar el sprint 2.
+## Evaluación de impacto
 
-### Sprint 2 · Front de juego · sábado 5:00 a 8:00 p. m.
+La confianza se mide jugando, no preguntando. Cuatro juegos clásicos de economía del comportamiento (*Confía y triplica*, *Reparte*, *La oferta* y *Fondo común*) usan diez fichas y decisiones reales entre colegas, con consentimiento previo. Miden; no enseñan ni califican.
 
-**Objetivo:** que la misma práctica se vea y se sienta como un juego.
+Para saber si practicar **causa** más confianza, un sorteo invita a la mitad de las personas a practicar más. Luego se comparan los índices de ambos grupos frente a la línea base: el resultado principal es el efecto de la invitación (ITT) y el secundario, el efecto en quienes sí practican (LATE). Todo el impacto que se muestra hoy es simulado; los resultados reales llegan con el piloto.
 
-- **Front:** pantallas con el diseño del boceto de Figma (Nunito, colores vivos, tarjetas con relieve), animaciones de racha y XP, app instalable en el celular (PWA).
-- **Datos:** XP, meta diaria y liga semanal con datos de ejemplo.
-- **Contenido:** 10 casos en total; empieza el contenido de los juegos y la plantilla de reel.
-- **Javier:** revisión e integración continua; ingreso con Microsoft (pasó del sprint 1); en su rama, el ciudadano simulado y el evaluador.
+## Arquitectura
 
-**Terminado cuando:** la app se instala en el celular, se ve como el boceto y la racha y el XP se animan al terminar un caso.
+Una sola API en el centro: la app nunca habla directamente con la IA.
 
-### Sprint 3 · Datos · sábado 8:00 a 11:00 p. m.
+```mermaid
+flowchart LR
+  U[Servidor público o admin<br/>celular o computador] --> W[App y panel<br/>React · Vite · PWA<br/>Vercel]
+  W --> A[API FastAPI<br/>Python 3.12 · Vercel]
+  W --> S[Supabase Auth<br/>Google · correo]
+  A --> DB[(PostgreSQL<br/>Supabase)]
+  A --> C[Claude · Anthropic<br/>Haiku y Sonnet]
+  A --> M[Resend<br/>correos de la cuenta]
+  DB -- pg_cron --> A
+  W -. estáticos .-> R[Audios, reels y sonidos<br/>pregenerados]
+```
 
-**Objetivo:** que la app aprenda de cada persona con los datos que ya genera, y que la Alcaldía los vea.
-
-- **Datos:** motor adaptativo (BKT para el dominio, Elo para la dificultad y selección del caso con probabilidad de acierto cercana a 0,7), alimentado por la autoevaluación; simulador de servidores sintéticos y gráfica *adaptativo contra orden fijo*.
-- **Front:** panel básico con práctica semanal y dominio por habilidad.
-- **Sesión diaria y tres dimensiones** (migración 0009, [SPEC §8.5 y §8.6](docs/SPEC.md)): las preguntas se ordenan en diez habilidades y tres dimensiones (técnicas, socioemocionales y estratégicas); el usuario entra a `/sesion` (calentamiento, reto y bonus elegidos por la dimensión más débil y LinUCB) y ve su avance en `/progreso`.
-- **Javier:** carga del contenido a `pgvector`.
-- **Contenido:** jugadores sintéticos, textos de consentimiento y 10 respuestas calificadas a mano para probar al evaluador.
-- **Banco de preguntas y avisos** (contratos y migración 0005 ya en `contratos/` y [SPEC §4 y §5.1](docs/SPEC.md)): preguntas con su fuente (las de los cursos de ejemplo, las que escribe el admin y las que la IA propone desde un documento, que siempre aprueba una persona), el motor alimentado también por esas respuestas, y notificaciones en la app y push.
-
-**Terminado cuando:** después de dos casos, el tercero cambia según el dominio; el panel muestra datos; la gráfica compara el motor con un orden fijo.
-
-> Si para el jurado pesa más ver la IA temprano, los sprints 3 y 4 se pueden intercambiar.
-
-### Sprint 4 · Modelos · sábado 11:00 p. m. a domingo 2:00 a. m.
-
-**Objetivo:** que la IA haga lo que hasta ahora hacía la persona: conversar como ciudadano y calificar.
-
-- **Javier:** ciudadano simulado (Claude Haiku) y evaluador con tres lecturas (Claude Sonnet), con reintentos y respuestas de respaldo.
-- **Datos:** el motor usa la calificación de la IA en lugar de la autoevaluación; selector LinUCB.
-- **Front:** chat con el ciudadano y retroalimentación por criterio.
-- **Contenido:** prueba del evaluador contra las 10 respuestas calificadas a mano.
-
-**Terminado cuando:** una persona conversa hasta 6 turnos, recibe su calificación en menos de 10 segundos y su dominio se actualiza con ella.
-**Si se atrasa:** el evaluador lee una sola vez; si falla, vuelve la autoevaluación.
-
-### Sprint 5 · Juegos · domingo 2:00 a 5:00 a. m.
-
-**Objetivo:** una sesión variada y la medición de la confianza.
-
-- **Front:** sesión de calentamiento, reto y bonus; juegos *¿Qué le faltó?* y *Termómetro del ciudadano*; pantallas de los juegos de confianza (dictador, ultimátum y confianza).
-- **Javier:** juego *Tradúcelo claro* (usa el evaluador), índices de confianza por entidad, pop-up aleatorio y cálculo 2SLS sobre los jugadores sintéticos (D17).
-- **Datos:** lógica de los juegos de confianza y formato del juego en LinUCB.
-- **Contenido:** contenido final de los juegos.
-
-**Terminado cuando:** una sesión tiene calentamiento, reto y bonus, y el panel muestra los índices de confianza y el efecto estimado de practicar (2SLS), con los jugadores sintéticos.
-
-### Sprint 6 · Videos · domingo 5:00 a 7:00 a. m.
-
-**Objetivo:** el reel del día antes del reto, y la demo congelada.
-
-- **Contenido:** reels hechos a mano con voz de ElevenLabs, servidos como archivos estáticos del front (`web/public/reels`).
-- **Javier:** guionista y verificador para generar reels desde el contenido oficial, con cada frase citada.
-- **Front:** reproductor del reel en la pantalla de inicio.
-- **Datos:** prueba del flujo completo, respuestas de respaldo y etiqueta `sprint6` en la rama `demo`.
-
-**Terminado cuando:** a las 7:00 a. m. la demo corre completa dos veces seguidas y queda congelada.
-
-### Entrega · domingo 7:00 a 9:30 a. m.
-
-Video de 2 minutos, pitch y entrega en la plataforma. Media hora antes de presentar, alguien abre la app para despertar el servidor gratuito.
-
-### Después de la hackathon: sprints de 2 semanas
-
-| Sprint | Objetivo |
+| Capa | Tecnología |
 | --- | --- |
-| 7 · Migración a Azure | El mismo código en la arquitectura de Azure de la Alcaldía (Bicep y azd), con el tenant de Entra ID de la Alcaldía y Claude en Microsoft Foundry |
-| 8 · Lista para piloto | Autorización de datos, material oficial y evaluador calibrado con unas 100 respuestas |
-| 9 a 10 · Piloto cerrado | Una entidad, unos 50 servidores y línea base de confianza |
-| 11 a 13 · Piloto ampliado | 500 servidores, confianza en las semanas 4 y 8 e informe del piloto |
+| App y panel | React 19, Vite y TypeScript; PWA con notificaciones web; desplegada en Vercel |
+| API | FastAPI, Python 3.12, SQLAlchemy 2 y Pydantic v2; desplegada en Vercel |
+| Datos | PostgreSQL en Supabase, con migraciones de Alembic y seguridad por fila |
+| Ingreso | Supabase Auth. La API verifica el token en cada petición y lee el rol de la tabla `perfiles`; el front nunca lo envía |
+| IA | Claude por la API de Anthropic, con un modelo por tarea: **Haiku** para el ciudadano, el chat y el evaluador, y **Sonnet** solo cuando el evaluador duda o para contenido que revisa una persona. Tope de gasto diario y registro del costo de cada llamada |
+| Correo | Resend, desde un dominio verificado, para la confirmación de la cuenta y la bienvenida |
+| Tareas programadas | `pg_cron` y `pg_net` en Supabase: emparejamiento de los juegos de confianza y notificaciones |
+| Contenedores | `api/Dockerfile` y `docker-compose.yml` para desarrollo local |
 
----
+**Propuesta para la Alcaldía:** el mismo código en Azure, con Microsoft Entra ID (cuenta institucional), Static Web Apps, Container Apps con la misma imagen Docker de la API, Container Apps Jobs para las tareas programadas, PostgreSQL Flexible con pgvector, y Front Door con Blob Storage para los archivos estáticos.
 
-## Qué agrega cada sprint, capa por capa
+**Costo estimado por servidor al mes,** con infraestructura e IA: US$0,31 con 500 servidores, US$0,16 con 5.000 y US$0,12 con 20.000. El detalle y la comparación entre usar siempre el mejor modelo o un modelo por tarea están en el [PRD](docs/PRD.md).
 
-| Capa | 1 · Base | 2 · Front | 3 · Datos | 4 · Modelos | 5 · Juegos | 6 · Videos |
-| --- | --- | --- | --- | --- | --- | --- |
-| Front | Pantallas simples | Diseño de Figma, animaciones, PWA | Panel básico | Chat y retroalimentación | Juegos, liga y confianza | Reproductor del reel |
-| Back | Casos, respuestas y racha | XP y meta diaria | Motor adaptativo y eventos | Sesiones con IA y respaldo | Lógica de juegos y confianza | Generación de reels |
-| Datos | Tablas mínimas y 5 casos | 10 casos | Dominio y jugadores sintéticos | Calificaciones con evidencia | Resultados de juego y confianza | Contenido en pgvector y reels |
-| IA | — | — | — (solo algoritmos) | Ciudadano y evaluador | *Tradúcelo claro* | Guionista y verificador |
-| Calificación | Autoevaluación | Igual | Igual, alimenta al motor | Evaluador de IA | Igual | Igual |
-| Despliegue | Vercel y Supabase (con ingreso) | Igual | Igual | + clave de Claude | Igual | + reels estáticos en el front |
+## Privacidad y ética
 
----
+- **Ningún dato personal llega al modelo de IA.** Un filtro rechaza correos, teléfonos y números de documento antes de cada llamada.
+- **El admin solo ve agregados de 10 personas o más.** Los puntajes no sirven para evaluar el desempeño.
+- **Las preguntas generadas con IA necesitan aprobación humana** antes de publicarse.
+- **Encargados del tratamiento declarados:** Supabase, Vercel y Resend, en Estados Unidos, nombrados en el texto de autorización. A Resend solo llegan el correo y el primer nombre.
+- **Sin conexión con Power BI:** los agregados se exportan a CSV.
+- **Contenido generado con IA rotulado:** las ilustraciones no muestran personas reales ni logos, y las voces y los sonidos están acreditados.
+
+## Calidad
+
+- **Integración continua en cada cambio:** 1.689 pruebas de la API (pytest), 398 del front (Vitest), build del front y validación de los contratos JSON Schema con sus ejemplos.
+- **Solo `main` despliega,** y se llega a `main` por pull request con la CI en verde.
+- **Contratos primero:** la API y el front comparten los esquemas de `contratos/`, que validan en CI.
+
+## Estructura del repositorio
+
+```text
+api/            API FastAPI: rutas, motor adaptativo, agentes de IA, correo y migraciones de Alembic
+web/            App del servidor público y panel de la Secretaría (React + Vite), con mocks para trabajar sin back
+contratos/      Contratos de la API en JSON Schema y ejemplos validados en CI
+contenido/      Casos, juegos, preguntas, rúbrica y datos de simulación
+docs/           PRD, especificación técnica, identidad visual y contexto del reto
+presentacion/   Presentación para el jurado y grafo del proyecto
+```
 
 ## Arrancar en local
 
+Requisitos: Python 3.12, Node 22 y Docker.
+
 ```bash
-# base de datos local
+# Base de datos local (PostgreSQL con pgvector)
 docker compose up -d db
 
-# back
+# API
 cd api
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt   # dependencias y pytest
-cp .env.example .env            # DATABASE_URL, SUPABASE_URL, SUPABASE_ANON_KEY y DEMO_*
-alembic upgrade head            # cuando existan las migraciones (HAC-4)
+pip install -r requirements-dev.txt
+cp .env.example .env            # DATABASE_URL, SUPABASE_*, DEMO_* y, opcionales, ANTHROPIC_API_KEY y RESEND_API_KEY
+alembic upgrade head
 uvicorn app.main:app --reload   # http://localhost:8000/salud
 
-# front
+# App
 cd web
 npm install
-cp .env.example .env            # VITE_API_URL, VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY o VITE_USE_MOCKS=true
+cp .env.example .env            # VITE_API_URL y VITE_SUPABASE_*, o VITE_USE_MOCKS=true para usarla sin back
 npm run dev                     # http://localhost:5173
 ```
 
-Despliegue gratis paso a paso: [SPEC §12](docs/SPEC.md).
+Sin `ANTHROPIC_API_KEY`, los juegos con IA responden con un aviso y el resto funciona. Sin `RESEND_API_KEY`, no se envía el correo de bienvenida. El despliegue paso a paso está en la [especificación técnica](docs/SPEC.md).
+
+## Estado y próximos pasos
+
+**En producción y probado (13 de diciembre de 2026):** app y API en línea con la base conectada; ingreso con Google, correo y cuentas demo; registro con autorización de datos; sesión diaria armada por el motor; juegos, chat con el Manual y llamadas con audio; racha, XP, liga e insignias; juegos de confianza; y paneles de aprendizaje e impacto.
+
+**Lo que falta,** y solo se puede hacer con la Alcaldía:
+
+| Etapa | Objetivo |
+| --- | --- |
+| Lista para piloto | Revisión de un formador para el contenido generado con IA, calibración del evaluador con unas 100 respuestas reales, activación del ingreso institucional y validación jurídica de la transferencia de datos |
+| Piloto cerrado | Una entidad, unos 50 servidores y línea base de confianza |
+| Piloto ampliado | 500 servidores, confianza medida en las semanas 4 y 8, informe con efectos reales (ITT y LATE) y costo real de la IA |
+| Integración | Paso a Azure con Entra ID e interoperabilidad con los sistemas del Distrito y los registros de capacitación |
+
+## Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [docs/PRD.md](docs/PRD.md) | **Qué** se construyó y **por qué**: problema, usuarios, requisitos, juegos, arquitectura, Azure y costos, viabilidad y riesgos |
+| [docs/SPEC.md](docs/SPEC.md) | **Cómo** está construido: API, base de datos, algoritmos, agentes de IA, despliegue y sistema de diseño |
+| [presentacion/](presentacion/) | Presentación para el jurado en [PDF](presentacion/ConfIA-presentacion.pdf) y en HTML (`index.html`, se abre en el navegador), y el grafo del proyecto (`grafo.html`) |
+| [contratos/](contratos/) | Contratos de la API en JSON Schema |
+| [AGENTS.md](AGENTS.md) | Reglas para los agentes de código que trabajan en el repositorio |
+| [Figma](https://www.figma.com/design/a1O1v2WufF0j3bmauVz9VK) | Pantallas del MVP y referencias de diseño |
+
+## Equipo
+
+**Equipo Soluciones.** Lo construimos en 36 horas con Scrum, en seis sprints de unas tres horas, cada uno cerrado con un MVP desplegado. Cada persona dirigió varios agentes de código en paralelo, uno por tarea y cada uno en su propia rama.
+
+| Persona | Rol |
+| --- | --- |
+| Javier | Product Owner: producto, back, despliegue y agentes de IA |
+| Valentina | Diseño UX/UI e identidad visual |
+| Daniel | Presentación y grafo del proyecto |
+| Javier S. | Ilustraciones y animaciones |
 
 ## Cómo contribuir
 
-1. Toma un issue de Linear del sprint en curso y crea la rama `cp-<n>-<descripcion>`.
-2. Lee [AGENTS.md](AGENTS.md) y [docs/SPEC.md](docs/SPEC.md); si vas a cambiar `contratos/`, avísalo en el grupo.
-3. Abre un pull request pequeño, con pruebas y CI en verde, y pide revisión a otra persona.
-4. Al cerrar cada sprint, el Product Owner etiqueta `main` como `sprintN`.
+1. Crea una rama desde `main` para cada tarea.
+2. Lee [AGENTS.md](AGENTS.md) y la [especificación técnica](docs/SPEC.md). Si vas a cambiar `contratos/`, avísale al equipo.
+3. Abre un pull request pequeño, con pruebas y la CI en verde, y pide revisión a otra persona.
+
+## Licencia
+
+El código se publica bajo la [licencia MIT](LICENSE).
+
+El *Manual de Servicio a la Ciudadanía* es de la Alcaldía Mayor de Bogotá y se cita con fines formativos. El nombre, el logo y la identidad visual de ConfiApp son del Equipo Soluciones. Las ilustraciones, voces y sonidos generados con IA están rotulados como tales.

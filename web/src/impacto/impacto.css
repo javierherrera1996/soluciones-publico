@@ -126,7 +126,7 @@
   border: 1px solid var(--linea);
   border-radius: 12px;
   background: var(--tarjeta);
-  box-shadow: 0 4px 14px rgba(19, 31, 36, 0.12);
+  box-shadow: 0 4px 14px rgb(1 28 107 / 0.12);
   font-size: 14px;
   transform: translate(-50%, calc(-100% - 12px));
   pointer-events: none;

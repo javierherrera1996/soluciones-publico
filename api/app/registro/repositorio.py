@@ -10,7 +10,7 @@ from pathlib import Path
 from uuid import UUID
 
 from fastapi import Depends
-from sqlalchemy import desc, insert, select, update
+from sqlalchemy import desc, exists, insert, select, update
 from sqlalchemy.orm import Session
 
 from app.db import modelos as m
@@ -56,6 +56,19 @@ class RepositorioRegistro:
             .limit(1)
         ).first()
         return UltimaAutorizacion(*fila) if fila else None
+
+    def autorizo_alguna_vez(self, perfil_id: UUID) -> bool:
+        """Hay alguna fila `acepta = true` en su constancia. Como la constancia nunca se borra, dice si ya completó
+        el registro antes, aunque después haya retirado la autorización (decide el correo de bienvenida)."""
+        return bool(
+            self.sesion.scalar(
+                select(
+                    exists().where(
+                        m.AutorizacionDatos.perfil_id == perfil_id, m.AutorizacionDatos.acepta.is_(True)
+                    )
+                )
+            )
+        )
 
     def guardar(
         self, perfil_id: UUID, nombre: str, entidad: str | None, canal: str | None, completo_en: datetime | None

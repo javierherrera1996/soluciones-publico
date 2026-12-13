@@ -1,6 +1,11 @@
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { entrarDemo, type OpcionesDemo } from "../lib/demo";
-import { AVISO_REGRESO_FALLIDO, quitarParametrosDeRegreso } from "../lib/supabase";
+import {
+  AVISO_REGRESO_FALLIDO,
+  crearCuentaConCorreo,
+  entrarConCorreo,
+  quitarParametrosDeRegreso,
+} from "../lib/supabase";
 import type { Rol } from "../lib/tipos";
 
 /** Lo mínimo que el front necesita de una sesión: quién es (para la caché) y su token (para la API). */
@@ -22,6 +27,10 @@ export interface FuenteSesion {
    * de la URL y devuelve un aviso si ese regreso no terminó en sesión.
    */
   revisarRegreso?: () => Promise<string | null>;
+  /** «Entrar con correo», pestaña Entrar. Lanza ErrorCorreo con el motivo; sin esta función, no hay cómo. */
+  entrarConCorreo?: (correo: string, clave: string) => Promise<void>;
+  /** «Entrar con correo», pestaña Crear cuenta. conSesion = false si Supabase pide confirmar el correo. */
+  crearCuenta?: (correo: string, clave: string) => Promise<{ conSesion: boolean }>;
 }
 
 function aSesion(s: Session | null): Sesion | null {
@@ -44,6 +53,8 @@ export function fuenteSupabase(cliente: SupabaseClient, opciones: OpcionesDemo):
       await cliente.auth.signOut({ scope: "local" });
     },
     entrarDemo: (rol) => entrarDemo(cliente.auth, rol, opciones),
+    entrarConCorreo: (correo, clave) => entrarConCorreo(cliente.auth, correo, clave),
+    crearCuenta: (correo, clave) => crearCuentaConCorreo(cliente.auth, correo, clave),
     async revisarRegreso() {
       // initialize() devuelve el resultado de la inicialización que ya corrió (detectSessionInUrl).
       const { error } = await cliente.auth.initialize();
@@ -96,6 +107,16 @@ export function fuenteSimulada(almacen: () => Storage = () => window.localStorag
     async entrarDemo(rol) {
       almacen().setItem(CLAVE_SIMULADA, rol);
       avisar();
+    },
+    // En modo mocks, entrar y crear cuenta con correo siempre salen bien y abren la sesión de usuario.
+    async entrarConCorreo() {
+      almacen().setItem(CLAVE_SIMULADA, "usuario");
+      avisar();
+    },
+    async crearCuenta() {
+      almacen().setItem(CLAVE_SIMULADA, "usuario");
+      avisar();
+      return { conSesion: true };
     },
   };
 }

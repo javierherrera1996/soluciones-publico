@@ -104,13 +104,29 @@
   place-items: center;
   flex: none;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primario), var(--primario-profundo));
-  color: #fff;
+  background: linear-gradient(135deg, var(--primario), var(--primario-hover));
+  color: var(--sobre-primario);
   font-weight: 700;
   line-height: 1;
 }
 
-.marca { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--azul-texto); }
+/* Marca: logo de Valentina + wordmark «Confi» (marino) «App» (azul). En oscuro, «Confi» en
+   blanco, «App» en azul cielo y el logo en una placa blanca redondeada. El logo mide 1,6 veces la letra. */
+.marca {
+  --marca-conf: #011c6b; --marca-ia: #2a7fd6; --marca-placa: transparent; --marca-placa-relleno: 0;
+  display: inline-flex; align-items: center; gap: 0.4em; min-width: 0; margin: 0;
+  font-weight: 800; font-size: 20px; line-height: 1; letter-spacing: -0.01em; color: var(--marca-conf);
+}
+:root[data-tema="oscuro"] .marca { --marca-conf: #fff; --marca-ia: #80c0fa; --marca-placa: #fff; --marca-placa-relleno: 0.14em 0.2em; }
+.marca-placa { display: inline-grid; place-items: center; flex: none; padding: var(--marca-placa-relleno); border-radius: 0.4em; background: var(--marca-placa); }
+.marca-logo { display: block; width: auto; height: 1.6em; }
+.marca-texto { white-space: nowrap; color: var(--marca-conf); }
+.marca-ia { color: var(--marca-ia); }
+.marca-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* /ingresar por debajo de 1024 px: el logo va sobre el panel azul (ingresar.css). */
+@media (max-width: 1023.98px) {
+  .ingreso-logo .marca { --marca-conf: #fff; --marca-ia: #80c0fa; --marca-placa: #fff; --marca-placa-relleno: 0.14em 0.2em; }
+}
 .marca-grande { font-size: 32px; }
 
 /* Pantallas de carga y de error. */
@@ -197,7 +213,7 @@
 @media (max-width: 359.98px) {
   .nav-inferior a::before { width: 18px; height: 18px; }
 }
-.lateral-nav a[href="/sesion"], .nav-inferior a[href="/sesion"] { --icono: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E"); }
+.lateral-nav a[href^="/sesion"], .nav-inferior a[href^="/sesion"] { --icono: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E"); }
 .lateral-nav a[href="/inicio"], .nav-inferior a[href="/inicio"] { --icono: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z%22/%3E%3C/svg%3E"); }
 .lateral-nav a[href="/progreso"], .nav-inferior a[href="/progreso"] { --icono: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 3v18h18%22/%3E%3Cpath d=%22m7 15 4-4 3 3 5-6%22/%3E%3C/svg%3E"); }
 .lateral-nav a[href="/liga"], .nav-inferior a[href="/liga"] { --icono: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z%22/%3E%3Cpath d=%22M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3%22/%3E%3C/svg%3E"); }
@@ -219,15 +235,18 @@
   .marco-contenido { padding-inline: 12px; }
 }
 
-/* 768 px o más: barra lateral de vidrio de 260 px. */
+/* 768 px o más: barra lateral de vidrio de 280 px (--ancho-lateral), fija al bajar y con scroll propio si no cabe. */
 @media (min-width: 768px) {
   .marco { display: grid; grid-template-columns: var(--ancho-lateral) minmax(0, 1fr); }
   .marco-cabecera, .nav-inferior { display: none; }
   .marco-lateral {
     position: sticky;
     top: 0;
+    align-self: start;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -291,7 +310,10 @@
 .lateral-pie { color: var(--secundario); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .lateral-persona { margin-top: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
 .lateral-persona-texto { display: grid; gap: 2px; min-width: 0; }
-.lateral-persona-texto strong { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lateral-persona-texto strong {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: break-word;
+}
 
 /* Apariencia (Perfil): claro, oscuro o como el dispositivo. */
 .selector-tema { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
@@ -362,7 +384,67 @@
 .heroe-azul h2, .heroe-azul h3, .heroe-azul p, .heroe-azul strong, .heroe-azul li, .momento-ahora h2, .momento-ahora h3, .momento-ahora p, .momento-ahora strong, .momento-ahora li, .ia-resumen.tarjeta-azul h2, .ia-resumen.tarjeta-azul h3, .ia-resumen.tarjeta-azul p, .ia-resumen.tarjeta-azul strong, .ia-resumen.tarjeta-azul li, .resumen-juego h2, .resumen-juego h3, .resumen-juego p, .resumen-juego strong, .resumen-juego li { color: #fff; }
 .heroe-azul .secundario, .momento-ahora .secundario, .ia-resumen.tarjeta-azul .secundario, .resumen-juego .secundario { color: rgb(255 255 255 / 0.86); }
 .heroe-azul .pill, .momento-ahora .pill, .ia-resumen.tarjeta-azul .pill, .resumen-juego .pill { background: rgb(4 22 54 / 0.32); border-color: rgb(255 255 255 / 0.28); color: #fff; }
-.heroe-azul .boton-principal, .momento-ahora .boton-principal, .ia-resumen.tarjeta-azul .boton-principal, .resumen-juego .boton-principal { background: var(--acento); color: var(--acento-sobre); box-shadow: 0 8px 20px rgb(4 22 54 / 0.3); }
-.heroe-azul .boton-principal:hover:not(:disabled), .momento-ahora .boton-principal:hover:not(:disabled), .ia-resumen.tarjeta-azul .boton-principal:hover:not(:disabled), .resumen-juego .boton-principal:hover:not(:disabled) { background: var(--acento-hover); }
+.heroe-azul .boton-principal, .momento-ahora .boton-principal, .ia-resumen.tarjeta-azul .boton-principal, .resumen-juego .boton-principal { background: var(--heroe-boton); color: var(--heroe-boton-sobre); box-shadow: 0 8px 20px rgb(4 22 54 / 0.3); }
+.heroe-azul .boton-principal:hover:not(:disabled), .momento-ahora .boton-principal:hover:not(:disabled), .ia-resumen.tarjeta-azul .boton-principal:hover:not(:disabled), .resumen-juego .boton-principal:hover:not(:disabled) { background: var(--heroe-boton-hover); }
 .heroe-azul .boton-secundario, .momento-ahora .boton-secundario, .ia-resumen.tarjeta-azul .boton-secundario, .resumen-juego .boton-secundario { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.5); color: #fff; }
-.heroe-azul :focus-visible, .momento-ahora :focus-visible, .ia-resumen.tarjeta-azul :focus-visible, .resumen-juego :focus-visible { outline-color: var(--acento); }
+.heroe-azul :focus-visible, .momento-ahora :focus-visible, .ia-resumen.tarjeta-azul :focus-visible, .resumen-juego :focus-visible { outline-color: var(--heroe-boton); }
+
+/* SPEC §15.5 (13-dic): el usuario tiene 5 destinos. Barra lateral delgada con aire, marcador compacto de una fila,
+   Perfil abajo con el avatar, la campana en el encabezado del contenido y un contenedor fluido de hasta 1160 px. */
+.marco-utilidades { display: none; }
+.marco-usuario .nav-inferior a { font-size: 12px; white-space: nowrap; }
+@media (max-width: 359.98px) { .marco-usuario .nav-inferior a { font-size: 11px; letter-spacing: -0.01em; } }
+.marco-usuario .marco-contenido > .pagina,
+.marco-usuario .marco-contenido > .jugar-catalogo { max-width: 1160px; margin-inline: auto; width: 100%; }
+.marco-usuario .pagina-encabezado p { max-width: 70ch; }
+@media (min-width: 768px) {
+  .marco-usuario .marco-lateral { gap: 20px; padding: 24px 16px 18px; }
+  .marco-usuario .marco-lateral .marca { font-size: 20px; }
+  .marco-usuario .marco-lateral nav::before { display: none; }
+  .marco-usuario .marco-contenido { padding-top: 12px; }
+  .marco-usuario .marco-utilidades { display: flex; justify-content: flex-end; max-width: 1160px; margin: 0 auto 4px; }
+}
+@media (min-width: 1200px) { .marco-usuario .marco-contenido { padding-inline: 48px; } }
+.marco-usuario .marco-lateral-arriba { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+/* Marcador de la barra (13-dic): 3 columnas (racha, XP total, meta de hoy) con el rótulo bajo el número y, debajo,
+   «Nivel N» y «X de Y XP» con la barra a todo el ancho. 16 px de aire por dentro: nada toca el borde. */
+.marco-usuario .marcador-lateral { display: grid; gap: 12px; padding: 16px; min-width: 0; font-size: 15px; }
+.marco-usuario .marcador-lateral .marcador-xp, .marco-usuario .marcador-lateral .racha { font-size: 18px; }
+.marco-usuario .marcador-lateral .marcador-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.marco-usuario .marcador-lateral .marcador-dato,
+.marco-usuario .marcador-lateral .marcador-dato:first-child {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  min-width: 0; min-height: 56px; padding: 6px 2px; border-radius: 12px; background: var(--azul-fondo);
+}
+.marco-usuario .marcador-lateral .marcador-dato:first-child { background: var(--naranja-fondo); }
+.marco-usuario .marcador-lateral .marcador-xp { display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1; }
+.marco-usuario .marcador-lateral .marcador-xp small,
+.marco-usuario .marcador-lateral .marcador-rotulo { font-size: 12px; font-weight: 700; line-height: 1.1; color: var(--secundario); }
+.marco-usuario .marcador-nivel {
+  display: grid; grid-template-columns: auto minmax(0, auto); grid-template-areas: "nombre cifra" "barra barra";
+  justify-content: space-between; align-items: baseline; gap: 6px 8px; font-size: 13px;
+}
+.marco-usuario .marcador-nivel-nombre { grid-area: nombre; }
+.marco-usuario .marcador-nivel-cifra { grid-area: cifra; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.marco-usuario .marcador-nivel .barra-nivel { grid-area: barra; height: 6px; }
+.lateral-persona-perfil { display: grid; gap: 0; min-height: 40px; align-content: center; color: var(--texto); text-decoration: none; border-radius: 8px; }
+.lateral-persona-perfil small { color: var(--secundario); font-size: 12px; font-weight: 600; }
+.lateral-persona-perfil:hover strong, .lateral-persona-perfil.active strong { color: var(--azul-texto); }
+.lateral-persona-perfil strong {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: break-word;
+}
+.marco-usuario .lateral-persona { padding-top: 14px; border-top: 1px solid var(--borde-suave); }
+.marco-usuario .lateral-persona .enlace { justify-self: start; font-size: 13px; }
+
+/* «Qué tienes que hacer» arriba de cada juego. */
+.que-hacer { padding: 10px 14px; border-radius: 12px; background: var(--azul-fondo); color: var(--texto); font-size: 15px; }
+
+/* La columna de la barra lateral se pinta en el marco, a todo el alto de la página: nunca se ve cortada, ni en una
+   captura de página completa. La barra misma queda fija al bajar (sticky, 100dvh) y hace scroll por dentro si no cabe. */
+@media (min-width: 768px) {
+  .marco {
+    background: linear-gradient(to right, var(--vidrio) calc(var(--ancho-lateral) - 1px), var(--borde-suave) 0 var(--ancho-lateral), transparent 0);
+  }
+  .marco .marco-lateral { background: transparent; border-right: 0; }
+}

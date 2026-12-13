@@ -4,19 +4,16 @@ import { InvitacionPractica } from "../confianza/InvitacionPractica";
 import { CelebracionesJuego, MarcadorJuego } from "../gamificacion/Marcador";
 import { Campana } from "../notificaciones/Campana";
 import { CabeceraPractica } from "../sesion/hoy/CabeceraPractica";
-import { NAVEGACION, type Enlace } from "../sesion/rutas";
+import { enlaceActivo, NAVEGACION, type Enlace } from "../sesion/rutas";
 import { useSesion } from "../sesion/sesion";
 import { Avatar } from "./Avatar";
+import { clases } from "./clases";
+import { Marca } from "./Marca";
 import { PillRol } from "./Pill";
 import "./componentes.css";
 
-/** Enlaces que se suman a NAVEGACION (sesion/rutas.ts) para cada rol. */
+/** Enlaces que se suman a NAVEGACION (sesion/rutas.ts) para cada rol. El usuario ya tiene sus 5 destinos ahí. */
 const ENLACES_EXTRA: Partial<Record<Rol, readonly Enlace[]>> = {
-  usuario: [
-    { ruta: "/confianza", etiqueta: "Confianza" },
-    { ruta: "/jugar", etiqueta: "Jugar" },
-    { ruta: "/chat", etiqueta: "Pregúntale" },
-  ],
   admin: [
     { ruta: "/preguntas", etiqueta: "Preguntas" },
     { ruta: "/documentos", etiqueta: "Documentos" },
@@ -26,82 +23,103 @@ const ENLACES_EXTRA: Partial<Record<Rol, readonly Enlace[]>> = {
 };
 
 /**
- * Marco de las pantallas con sesión (SPEC §15).
- * 768 px o más: barra lateral de 260 px. Menos: una columna, cabecera corta y navegación abajo.
+ * Marco de las pantallas con sesión (SPEC §15.5).
+ * 768 px o más: barra lateral de 280 px con logo, marcador compacto, los destinos y abajo Perfil y salir.
+ * Menos: cabecera corta y una sola fila de 5 destinos abajo. El admin conserva su menú de siempre.
  */
 export function Marco() {
   const { perfil, cerrarSesion } = useSesion();
   const ubicacion = useLocation();
   if (!perfil) return null;
+  const esUsuario = perfil.rol === "usuario";
   const enlaces = [...NAVEGACION[perfil.rol], ...(ENLACES_EXTRA[perfil.rol] ?? [])];
+  // En escritorio, Perfil del usuario va abajo con su avatar; arriba quedan los 4 destinos de práctica.
+  const enlacesLaterales = esUsuario ? enlaces.filter((e) => e.ruta !== "/perfil") : enlaces;
   const salir = () => void cerrarSesion();
+  const claseEnlace = (enlace: Enlace) => () =>
+    clases(enlaceActivo(enlace, ubicacion.pathname, ubicacion.search) && "active");
+  const enlace = (e: Enlace) => (
+    <NavLink key={e.ruta} to={e.destino ?? e.ruta} className={claseEnlace(e)}>
+      {e.etiqueta}
+    </NavLink>
+  );
 
   return (
-    <div className="marco">
+    <div className={clases("marco", esUsuario && "marco-usuario")}>
       <aside className="marco-lateral">
         <div className="marco-lateral-arriba">
-          <p className="marca">Cuidadores Play</p>
-          <PillRol rol={perfil.rol} />
-          <Campana />
-          {perfil.rol === "usuario" && <MarcadorJuego variante="lateral" />}
+          <Marca />
+          {!esUsuario && <PillRol rol={perfil.rol} />}
+          {!esUsuario && <Campana />}
+          {esUsuario && <MarcadorJuego variante="lateral" />}
         </div>
         <nav aria-label="Principal">
           <ul className="lateral-nav">
-            {enlaces.map((enlace) => (
-              <li key={enlace.ruta}>
-                <NavLink to={enlace.ruta}>{enlace.etiqueta}</NavLink>
-              </li>
+            {enlacesLaterales.map((e) => (
+              <li key={e.ruta}>{enlace(e)}</li>
             ))}
           </ul>
         </nav>
-        <p className="lateral-animo">
-          <strong>Cada acción cuenta</strong>
-          <span>Construimos confianza un reto a la vez.</span>
-        </p>
+        {!esUsuario && (
+          <p className="lateral-animo">
+            <strong>Cada acción cuenta</strong>
+            <span>Construimos confianza un reto a la vez.</span>
+          </p>
+        )}
         <div className="lateral-persona">
           <Avatar nombre={perfil.nombre} correo={perfil.correo} />
           <div className="lateral-persona-texto">
-            <strong>{perfil.nombre ?? perfil.correo}</strong>
+            {esUsuario ? (
+              <NavLink to="/perfil" className="lateral-persona-perfil" aria-label={`Perfil de ${perfil.nombre ?? perfil.correo}`}>
+                <strong>{perfil.nombre ?? perfil.correo}</strong>
+                <small>Ver mi perfil</small>
+              </NavLink>
+            ) : (
+              <strong>{perfil.nombre ?? perfil.correo}</strong>
+            )}
             <button type="button" className="enlace" onClick={salir}>
               Cerrar sesión
             </button>
           </div>
         </div>
-        <p className="lateral-pie">Bogotá · Servicio</p>
+        {!esUsuario && <p className="lateral-pie">Bogotá · Servicio</p>}
       </aside>
 
       <header className="marco-cabecera">
-        <p className="marca">Cuidadores Play</p>
+        <Marca />
         <div className="marco-cabecera-derecha">
-          {perfil.rol === "usuario" && <MarcadorJuego variante="cabecera" />}
+          {esUsuario && <MarcadorJuego variante="cabecera" />}
           <Campana />
-          <PillRol rol={perfil.rol} />
-          <button type="button" className="enlace" onClick={salir}>
-            Salir
-          </button>
+          {!esUsuario && <PillRol rol={perfil.rol} />}
+          {!esUsuario && (
+            <button type="button" className="enlace" onClick={salir}>
+              Salir
+            </button>
+          )}
         </div>
       </header>
 
       <main className="marco-contenido">
-        {perfil.rol === "usuario" && ubicacion.pathname.startsWith("/jugar/") && (
-          <CabeceraPractica search={ubicacion.search} />
+        {esUsuario && (
+          <div className="marco-utilidades">
+            <Campana />
+          </div>
+        )}
+        {esUsuario && ubicacion.pathname.startsWith("/jugar/") && (
+          <CabeceraPractica pathname={ubicacion.pathname} search={ubicacion.search} />
         )}
         <Outlet />
       </main>
-      {perfil.rol === "usuario" && <CelebracionesJuego />}
+      {esUsuario && <CelebracionesJuego />}
 
       <nav
         className="nav-inferior"
         aria-label="Principal"
         style={{ gridTemplateColumns: `repeat(${enlaces.length}, minmax(0, 1fr))` }}
       >
-        {enlaces.map((enlace) => (
-          <NavLink key={enlace.ruta} to={enlace.ruta}>
-            {enlace.etiqueta}
-          </NavLink>
-        ))}
+        {enlaces.map(enlace)}
       </nav>
-      {perfil.rol === "usuario" && <InvitacionPractica />}
+      {esUsuario && <InvitacionPractica />}
     </div>
   );
 }

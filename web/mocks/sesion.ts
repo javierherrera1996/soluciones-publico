@@ -15,8 +15,20 @@ function negar(request: Request): Response | undefined {
   return undefined;
 }
 
+/**
+ * Escenario de demostración: con `?sesion=completa` en la dirección de la página, la sesión de hoy llega ya hecha
+ * (calentamiento, reto y bonus), para ver y fotografiar la pantalla Hoy del día terminado.
+ */
+function sesionDeHoy() {
+  const fecha = fechaBogota();
+  const pagina = typeof location === "undefined" ? "" : location.search;
+  if (new URLSearchParams(pagina).get("sesion") !== "completa") return { ...sesionHoy, fecha };
+  const momentos = sesionHoy.momentos.map((m) => ({ ...m, estado: "hecho" }));
+  return { ...sesionHoy, fecha, momentos, hechos: momentos.length, completa: true };
+}
+
 export const manejadoresSesion = [
-  http.get("*/v1/sesion/hoy", ({ request }) => negar(request) ?? HttpResponse.json({ ...sesionHoy, fecha: fechaBogota() })),
+  http.get("*/v1/sesion/hoy", ({ request }) => negar(request) ?? HttpResponse.json(sesionDeHoy())),
 
   http.get("*/v1/yo/dominio", ({ request }) => negar(request) ?? HttpResponse.json(dominio)),
 

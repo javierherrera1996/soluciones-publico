@@ -1,0 +1,27 @@
+/* Tarjetas de aprobación de las preguntas de la IA. Solo variables del tema. */
+.aprobacion-zona { display: grid; gap: 12px; }
+.aprobacion-zona-titulo { font-size: 18px; }
+.aprobacion-rejilla { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.aprobacion {
+  display: grid; gap: 10px; align-content: start; padding: 16px; min-width: 0;
+  border-radius: var(--radio, 16px); background: var(--vidrio, var(--tarjeta));
+  border: 1px solid var(--borde-suave, var(--linea)); border-left: 5px solid var(--morado);
+  box-shadow: var(--sombra-suave);
+}
+.aprobacion-cabeza { display: flex; flex-wrap: wrap; gap: 6px; }
+.aprobacion-origen, .aprobacion-cita { font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.aprobacion-origen { background: var(--morado-fondo); color: var(--morado-texto); }
+.aprobacion-cita--ok { background: var(--verde-fondo); color: var(--verde-texto); }
+.aprobacion-cita--falta { background: var(--naranja-fondo); color: var(--naranja-texto); }
+.aprobacion-enunciado { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.aprobacion-opciones { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 15px; }
+.aprobacion-correcta { color: var(--verde-texto); font-weight: 700; }
+.aprobacion-marca { font-size: 13px; }
+.aprobacion-fuente {
+  margin: 0; padding: 8px 10px; border-left: 4px solid var(--verde); background: var(--verde-fondo);
+  border-radius: 8px; font-size: 14px; color: var(--texto); overflow-wrap: anywhere;
+}
+.aprobacion-aviso { font-size: 14px; color: var(--naranja-texto); }
+.aprobacion-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.aprobacion-acciones .boton { min-height: 44px; }
+.aprobacion-error { color: var(--rojo-texto); font-size: 14px; }
