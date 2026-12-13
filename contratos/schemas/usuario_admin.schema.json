@@ -20,6 +20,10 @@
         "null"
       ],
       "format": "date"
+    },
+    "registro_completo": {
+      "type": "boolean",
+      "description": "Completó «Tu registro» con la autorización de datos (0015)."
     }
   },
   "required": [

@@ -35,6 +35,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 ROLES = ("admin", "usuario")
 CANALES = ("ventanilla", "telefono", "digital")
+CANALES_REGISTRO = ("presencial", "telefonico", "virtual", "escrito")  # 0015: el canal que declara cada persona
 DIMENSIONES = ("tecnica", "socioemocional", "estrategica")  # las tres de la hoja del reto (0007)
 RONDAS_CONFIANZA = ("base", "semana4", "semana8")
 JUEGOS_CONFIANZA = ("dictador", "ultimatum", "confianza", "bienes_publicos")
@@ -133,7 +134,10 @@ class Perfil(Base):
     """Quien entra (SPEC §14). Lo crea el disparador `crear_perfil` al primer ingreso."""
 
     __tablename__ = "perfiles"
-    __table_args__ = (CheckConstraint(_en("rol", ROLES), name="perfiles_rol_check"),)
+    __table_args__ = (
+        CheckConstraint(_en("rol", ROLES), name="perfiles_rol_check"),
+        CheckConstraint(_en("canal", CANALES_REGISTRO), name="perfiles_canal_check"),  # 0015
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)  # = auth.users.id
     correo: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
@@ -143,6 +147,10 @@ class Perfil(Base):
     es_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=text("false"))
     servidor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("servidores.id"), unique=True)
     creado: Mapped[datetime] = _creado()
+    # 0015: lo que la persona declara en «Tu registro»; null hasta que lo complete.
+    entidad: Mapped[str | None] = mapped_column(Text)
+    canal: Mapped[str | None] = mapped_column(Text)
+    registro_completo_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     servidor: Mapped[Servidor | None] = relationship()
 
@@ -801,6 +809,23 @@ class EncuestaSatisfaccion(Base):
     creado: Mapped[datetime] = _creado()
 
 
+class AutorizacionDatos(Base):
+    """Constancia de cada autorización o retiro (Ley 1581 de 2012). Nunca se sobrescribe: retirar agrega una fila."""
+
+    __tablename__ = "autorizaciones_datos"
+    __table_args__ = (
+        CheckConstraint("char_length(user_agent) <= 300", name="autorizaciones_datos_user_agent_check"),
+        Index("autorizaciones_datos_perfil_creado_idx", "perfil_id", "creado"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    perfil_id: Mapped[uuid.UUID] = _perfil_dueno()
+    version_texto: Mapped[str] = mapped_column(Text, nullable=False)
+    acepta: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    user_agent: Mapped[str | None] = mapped_column(Text)  # recortado; sin IP
+    creado: Mapped[datetime] = _creado()
+
+
 TABLAS_SPRINT_1 = (
     "entidades",
     "servidores",
@@ -832,6 +857,7 @@ TABLAS_IMPACTO = ("fotos_dominio",)  # 0014
 
 TABLAS_JUEGOS = ("juegos_items", "juegos_respuestas")
 TABLAS_GAMIFICACION = ("liga_semanal", "preferencias_juego", "encuesta_satisfaccion")  # 0013
+TABLAS_REGISTRO = ("autorizaciones_datos",)  # 0015
 
 TABLAS = (
     *TABLAS_SPRINT_1,
@@ -842,4 +868,5 @@ TABLAS = (
     *TABLAS_GAMIFICACION,
     *TABLAS_JUEGOS,
     *TABLAS_IMPACTO,
+    *TABLAS_REGISTRO,
 )

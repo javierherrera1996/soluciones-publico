@@ -28,14 +28,14 @@ def _alembic(*args: str) -> str:
     return r.stdout
 
 
-def test_una_sola_cadena_y_0014_es_la_cabeza():
+def test_una_sola_cadena_y_0015_es_la_cabeza():
     from alembic.config import Config as ConfigAlembic
     from alembic.script import ScriptDirectory
 
     guion = ScriptDirectory.from_config(ConfigAlembic(str(API / "alembic.ini")))
-    assert guion.get_heads() == ["0014"]
+    assert guion.get_heads() == ["0015"]
     assert [r.revision for r in guion.walk_revisions()] == [
-        "0014", "0011", "0013", "0009", "0012", "0008", "0007", "0006", "0005", "0004", "0003", "0002", "0001",
+        "0015", "0014", "0011", "0013", "0009", "0012", "0008", "0007", "0006", "0005", "0004", "0003", "0002", "0001",
     ]
 
 
@@ -69,7 +69,7 @@ def test_genera_todas_las_migraciones_en_una_transaccion(sql):
     assert "-- Running upgrade  -> 0001" in sql
     pares = (("0001", "0002"), ("0002", "0003"), ("0003", "0004"), ("0004", "0005"), ("0005", "0006"),
              ("0006", "0007"), ("0007", "0008"), ("0008", "0012"), ("0012", "0009"), ("0009", "0013"),
-             ("0013", "0011"), ("0011", "0014"))
+             ("0013", "0011"), ("0011", "0014"), ("0014", "0015"))
     for anterior, siguiente in pares:
         assert f"-- Running upgrade {anterior} -> {siguiente}" in sql
     assert sql.count("BEGIN;") == 1
@@ -387,3 +387,22 @@ def test_0013_crea_la_liga_semanal_y_el_ranking_opcional(sql, sql_bajada):
     for tabla in ("liga_semanal", "preferencias_juego", "encuesta_satisfaccion"):
         assert f"drop table public.{tabla}" in sql_bajada
         assert f"alter table public.{tabla} enable row level security" in sql
+
+
+def test_0015_agrega_el_registro_y_la_constancia_de_autorizaciones(sql, sql_bajada):
+    perfiles = _columnas(_tablas_creadas(sql)["perfiles"])
+    assert perfiles["entidad"].rstrip(",") == "entidad text"
+    assert "check (canal in ('presencial','telefonico','virtual','escrito'))" in perfiles["canal"]
+    assert perfiles["registro_completo_en"].rstrip(",") == "registro_completo_en timestamptz"
+    autorizaciones = _columnas(_tablas_creadas(sql)["autorizaciones_datos"])
+    assert "references public.perfiles(id) on delete cascade" in autorizaciones["perfil_id"]
+    assert "acepta boolean not null" in autorizaciones["acepta"]
+    assert "version_texto text not null" in autorizaciones["version_texto"]
+    assert "ip" not in autorizaciones and "check (char_length(user_agent) <= 300)" in autorizaciones["user_agent"]
+    assert "alter table public.autorizaciones_datos enable row level security" in sql
+    # No toca el disparador que crea el perfil.
+    assert sql.index("create trigger al_crear_usuario") < sql.index("-- Running upgrade 0014 -> 0015")
+    assert "crear_perfil" not in sql[sql.index("-- Running upgrade 0014 -> 0015"):]
+    assert "drop table public.autorizaciones_datos" in sql_bajada
+    for columna in ("entidad", "canal", "registro_completo_en"):
+        assert f"alter table public.perfiles drop column {columna}" in sql_bajada

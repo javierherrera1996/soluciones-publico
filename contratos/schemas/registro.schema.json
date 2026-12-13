@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/registro.schema.json",
+  "title": "Registro de la persona y autorización de datos (GET, PUT /v1/yo/registro y POST /v1/yo/registro/retirar)",
+  "description": "registro_completo = autoriza el texto vigente y ya guardó su registro. autoriza = su última respuesta fue sí a la versión vigente. version_texto y autorizado_en son de la última fila de la constancia (autorizó o retiró); null si nunca respondió.",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80
+    },
+    "correo": {
+      "type": "string",
+      "format": "email"
+    },
+    "entidad": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canal": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "presencial",
+        "telefonico",
+        "virtual",
+        "escrito",
+        null
+      ]
+    },
+    "autoriza": {
+      "type": "boolean"
+    },
+    "version_texto": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "autorizado_en": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "registro_completo": {
+      "type": "boolean"
+    },
+    "texto": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responsable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resumen": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "responsable",
+        "resumen",
+        "completo"
+      ],
+      "additionalProperties": false
+    },
+    "entidades": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "nombre",
+    "correo",
+    "entidad",
+    "canal",
+    "autoriza",
+    "version_texto",
+    "autorizado_en",
+    "registro_completo",
+    "texto",
+    "entidades"
+  ],
+  "additionalProperties": false
+}

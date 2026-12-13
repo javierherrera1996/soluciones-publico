@@ -19,6 +19,7 @@ def test_modelos_de_todas_las_tablas():
         *modelos.TABLAS_GAMIFICACION,
         *modelos.TABLAS_JUEGOS,
         *modelos.TABLAS_IMPACTO,
+        *modelos.TABLAS_REGISTRO,
     }
     for tabla in modelos.Base.metadata.sorted_tables:
         CreateTable(tabla).compile(dialect=postgresql.dialect())
@@ -82,3 +83,15 @@ def test_lo_que_es_del_perfil_se_borra_con_el_y_lo_demas_queda_en_null():
 def test_imagen_vacia_se_guarda_como_null_de_sql():
     # El null de JSON lo rechazaría preguntas_imagen_check; sin imagen debe ir NULL de SQL.
     assert modelos.Pregunta.__table__.c.imagen.type.none_as_null is True
+
+
+def test_0015_registro_en_perfiles_y_autorizaciones_que_no_se_sobrescriben():
+    perfil = modelos.Perfil.__table__.c
+    for columna in ("entidad", "canal", "registro_completo_en"):
+        assert perfil[columna].nullable is True
+    assert set(modelos.CANALES_REGISTRO) == {"presencial", "telefonico", "virtual", "escrito"}
+    autorizacion = modelos.AutorizacionDatos.__table__.c
+    assert {c.name for c in autorizacion} == {"id", "perfil_id", "version_texto", "acepta", "user_agent", "creado"}
+    [llave] = autorizacion.perfil_id.foreign_keys
+    assert llave.ondelete == "CASCADE"
+    assert autorizacion.acepta.nullable is False and autorizacion.user_agent.nullable is True

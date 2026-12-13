@@ -26,7 +26,16 @@ class ConfigJuegosIA(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", protected_namespaces=())
 
     model_rapido: str = "claude-haiku-5-5"  # MODEL_RAPIDO: el ciudadano simulado
-    model_preciso: str = "claude-sonnet-5-5"  # MODEL_PRECISO: el evaluador
+    model_preciso: str = "claude-sonnet-5-5"  # MODEL_PRECISO: el modelo caro (creador de preguntas)
+    # Modelo por tarea: el barato por defecto y el caro solo cuando hay duda (PRD, «Arquitectura en Azure»).
+    # Para volver al esquema anterior (tres lecturas con Sonnet): MODEL_EVALUADOR=claude-sonnet-5-5 y
+    # EVALUADOR_LECTURAS=3.
+    model_evaluador: str = "claude-haiku-5-5"  # MODEL_EVALUADOR: la lectura de todos los días
+    model_evaluador_escala: str = "claude-sonnet-5-5"  # MODEL_EVALUADOR_ESCALA: solo si hay duda ("" la apaga)
+    # EVALUADOR_LECTURAS: 1 es el modo escalonado; con 2 o más, mediana y consenso entre lecturas, sin escalar.
+    evaluador_lecturas: int = Field(1, ge=1, le=5)
+    # EVALUADOR_MARGEN_ESCALA: se escala si un criterio queda a esta distancia del umbral de acierto (0,7).
+    evaluador_margen_escala: float = Field(0.1, ge=0, le=0.5)
     # Por llamada. Con un reintento, el evaluador cabe en unos 45 s, antes de que Vercel corte la función.
     llm_timeout_s: float = Field(20.0, gt=0, le=55)
     ciudadano_esfuerzo: Literal["low", "medium", "high"] = "low"
@@ -64,7 +73,7 @@ PRECIO_DESCONOCIDO = max(PRECIOS.values())
 class Uso:
     """Lo que gastó una llamada. `tokens_entrada` suma la entrada normal y la de caché."""
 
-    agente: str  # 'ciudadano' o 'evaluador'
+    agente: str  # 'ciudadano', 'evaluador' o 'chat'
     modelo: str
     tokens_entrada: int
     tokens_salida: int

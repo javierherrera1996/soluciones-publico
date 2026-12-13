@@ -94,6 +94,7 @@ export type ClienteApi = {
   get<T>(ruta: string): Promise<T>;
   post<T>(ruta: string, cuerpo?: unknown): Promise<T>;
   patch<T>(ruta: string, cuerpo?: unknown): Promise<T>;
+  put<T>(ruta: string, cuerpo?: unknown): Promise<T>;
 };
 
 /** Cliente de la API: agrega `Authorization: Bearer <token>` y lanza ErrorApi si algo falla. */
@@ -135,5 +136,6 @@ export function crearClienteApi({ baseUrl, obtenerToken, fetch: hacerFetch }: Op
     get: (ruta) => pedir("GET", ruta),
     post: (ruta, cuerpo) => pedir("POST", ruta, cuerpo),
     patch: (ruta, cuerpo) => pedir("PATCH", ruta, cuerpo),
+    put: (ruta, cuerpo) => pedir("PUT", ruta, cuerpo),
   };
 }

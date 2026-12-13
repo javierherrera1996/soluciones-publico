@@ -1,0 +1,12 @@
+{
+  "nota": "Respaldo si la tabla entidades está vacía. Entidades distritales de Bogotá (nombres públicos, sin logos).",
+  "entidades": [
+    "Secretaría General",
+    "Secretaría de Movilidad",
+    "Secretaría de Hacienda",
+    "Secretaría de Salud",
+    "Secretaría de Educación",
+    "Secretaría de Integración Social",
+    "Secretaría de Gobierno"
+  ]
+}

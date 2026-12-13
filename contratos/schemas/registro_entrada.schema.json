@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuidadores-play.vercel.app/contratos/registro_entrada.schema.json",
+  "title": "PUT /v1/yo/registro",
+  "description": "Nombre de 2 a 80 caracteres, sin correos ni números de documento (la API lo valida). Si autoriza es true, version_texto debe ser la vigente (registro.texto.version).",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "entidad": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "canal": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "presencial",
+        "telefonico",
+        "virtual",
+        "escrito",
+        null
+      ]
+    },
+    "autoriza": {
+      "type": "boolean"
+    },
+    "version_texto": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "nombre",
+    "autoriza"
+  ],
+  "additionalProperties": false
+}

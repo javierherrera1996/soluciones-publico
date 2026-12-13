@@ -1,9 +1,8 @@
-// Bienvenida (onboarding) de la primera vez: qué vio cada persona, su entidad, su canal y la autorización de datos.
-//
-// TODO(API): la API no tiene todavía un endpoint para que cada persona actualice su propio perfil (entidad o canal)
-// ni para guardar la autorización de tratamiento de datos (Ley 1581 de 2012). Mientras tanto todo queda en
-// localStorage, con una clave por usuario (perfil.id), y nada se envía al backend. Cuando exista, por ejemplo,
-// PATCH /v1/yo con {entidad, canal, autorizacion_datos_en}, enviar estos datos allí y dejar esto solo como caché.
+// Bienvenida (onboarding) de la primera vez. La fuente de verdad del registro (nombre, entidad, canal y
+// autorización de datos) es la API: GET/PUT /v1/yo/registro (ver registro.ts). Aquí solo queda:
+// - en localStorage, si ya vio la intro (para no repetirle los pasos 1 y 2);
+// - en memoria, si eligió «Ahora no» en esta visita (la próxima vez que abra la app se lo vuelve a pedir) o si
+//   pidió «Ver de nuevo la bienvenida» desde Perfil.
 
 export const CANALES = [
   { valor: "presencial", etiqueta: "Presencial" },
@@ -14,27 +13,14 @@ export const CANALES = [
 
 export type Canal = (typeof CANALES)[number]["valor"];
 
-/** Entidades del piloto (datos de ejemplo). */
-export const ENTIDADES = [
-  "Secretaría de Movilidad",
-  "Secretaría de Salud",
-  "Secretaría de Hacienda",
-  "Secretaría de Educación",
-  "Secretaría de Integración Social",
-  "Secretaría General",
-  "Otra entidad",
-] as const;
-
 export type DatosBienvenida = {
-  /** true cuando terminó o saltó la bienvenida: no vuelve a salir. */
+  /** true cuando ya vio la intro (pasos 1 y 2): si el registro sigue pendiente, la bienvenida abre en «Tu registro». */
   visto: boolean;
-  entidad: string | null;
-  canal: Canal | null;
-  /** Fecha ISO en que autorizó el tratamiento de datos; null = pendiente. */
-  autorizado_en: string | null;
+  /** «Ahora no» en esta visita: no la muestra hasta que vuelva a abrir la app. */
+  pospuesta: boolean;
+  /** «Ver de nuevo la bienvenida» (Perfil): la muestra desde el paso 1 aunque el registro esté completo. */
+  forzada: boolean;
 };
-
-const VACIO: DatosBienvenida = { visto: false, entidad: null, canal: null, autorizado_en: null };
 
 /** En las pruebas la bienvenida no se muestra (las de otras pantallas no la esperan); sus pruebas la activan. */
 export const ajustesBienvenida = { activa: import.meta.env.MODE !== "test" };
@@ -43,40 +29,71 @@ export const claveBienvenida = (usuarioId: string) => `cuidadores-play:bienvenid
 
 const oyentes = new Set<() => void>();
 const avisar = () => oyentes.forEach((oyente) => oyente());
+const pospuestas = new Set<string>();
+const forzadas = new Set<string>();
 
 export function escucharBienvenida(oyente: () => void): () => void {
   oyentes.add(oyente);
   return () => oyentes.delete(oyente);
 }
 
-export function leerBienvenida(usuarioId: string): DatosBienvenida {
+function vioIntro(usuarioId: string): boolean {
   try {
     const crudo = localStorage.getItem(claveBienvenida(usuarioId));
-    if (!crudo) return VACIO;
-    const datos = JSON.parse(crudo) as Partial<DatosBienvenida>;
-    const canal = CANALES.some((c) => c.valor === datos.canal) ? (datos.canal as Canal) : null;
-    return {
-      visto: datos.visto === true,
-      entidad: typeof datos.entidad === "string" ? datos.entidad : null,
-      canal,
-      autorizado_en: typeof datos.autorizado_en === "string" ? datos.autorizado_en : null,
-    };
+    return crudo ? (JSON.parse(crudo) as { visto?: unknown }).visto === true : false;
   } catch {
-    return VACIO;
+    return false;
   }
 }
 
-export function guardarBienvenida(usuarioId: string, cambios: Partial<DatosBienvenida>): void {
-  const datos = { ...leerBienvenida(usuarioId), ...cambios };
+export function leerBienvenida(usuarioId: string): DatosBienvenida {
+  return { visto: vioIntro(usuarioId), pospuesta: pospuestas.has(usuarioId), forzada: forzadas.has(usuarioId) };
+}
+
+/** Firma de lo guardado: cambia cuando cambia algo (para useSyncExternalStore). */
+export function firmaBienvenida(usuarioId: string): string {
+  const d = leerBienvenida(usuarioId);
+  return `${d.visto}|${d.pospuesta}|${d.forzada}`;
+}
+
+function marcarVisto(usuarioId: string): void {
   try {
-    localStorage.setItem(claveBienvenida(usuarioId), JSON.stringify(datos));
+    localStorage.setItem(claveBienvenida(usuarioId), JSON.stringify({ visto: true }));
   } catch {
-    // Sin almacenamiento (modo privado estricto): la bienvenida puede volver a salir; no es grave.
+    // Sin almacenamiento (modo privado estricto): la intro puede volver a salir; no es grave.
   }
+}
+
+/** Terminó la bienvenida (registro guardado) o pasó de la intro al registro. */
+export function terminarIntro(usuarioId: string): void {
+  marcarVisto(usuarioId);
+  forzadas.delete(usuarioId);
   avisar();
 }
 
-/** «Ver de nuevo la bienvenida» (Perfil): conserva entidad, canal y autorización; solo vuelve a mostrarla. */
+/** «Ahora no»: el registro queda pendiente y la bienvenida vuelve la próxima vez que abra la app. */
+export function posponerBienvenida(usuarioId: string): void {
+  marcarVisto(usuarioId);
+  forzadas.delete(usuarioId);
+  pospuestas.add(usuarioId);
+  avisar();
+}
+
+/** «Ver de nuevo la bienvenida» (Perfil): la vuelve a mostrar desde el paso 1. */
 export function reiniciarBienvenida(usuarioId: string): void {
-  guardarBienvenida(usuarioId, { visto: false });
+  try {
+    localStorage.removeItem(claveBienvenida(usuarioId));
+  } catch {
+    // nada
+  }
+  pospuestas.delete(usuarioId);
+  forzadas.add(usuarioId);
+  avisar();
+}
+
+/** Para pruebas: olvida lo que está en memoria. */
+export function reiniciarMemoriaBienvenida(): void {
+  pospuestas.clear();
+  forzadas.clear();
+  avisar();
 }

@@ -5,6 +5,8 @@ basados en las entradas del Manual que más se parecen a la pregunta.
 - Las entradas del Manual también van como datos. La IA solo puede citar frases de esas entradas; cada cita que
   devuelve se comprueba con `cita_en_texto` y se descarta si no aparece tal cual.
 - No se guarda el contenido de la conversación; solo el uso (tokens y costo) en `uso_ia`, con `juego="chat"`.
+- Modelo: `MODEL_CHAT`, Haiku por defecto. El riesgo es bajo porque responde con el Manual recuperado y cada cita
+  se verifica letra por letra; el system prompt va con caché.
 """
 
 from __future__ import annotations
@@ -36,6 +38,7 @@ class ConfigChat(BaseSettings):
     ia_chat_por_dia_demo: int = Field(200, ge=0)  # IA_CHAT_POR_DIA_DEMO
     chat_max_tokens: int = Field(3_000, ge=1_000, le=16_000)
     chat_esfuerzo: Literal["low", "medium", "high"] = "low"
+    model_chat: str = "claude-haiku-5-5"  # MODEL_CHAT: el barato basta (Manual recuperado y citas verificadas)
 
 
 @lru_cache
@@ -175,7 +178,7 @@ def responder(cliente: Any, indice: IndiceManual, mensajes: list[MensajeChat], c
     """Busca en el Manual, llama a la IA y verifica las citas. Lanza ErrorIA si la IA no da una salida usable."""
     entradas = indice.buscar(consulta_de(mensajes))
     datos, usos = llamar_json(
-        cliente, agente=AGENTE, modelo=cfg_ia.model_preciso, sistema=SISTEMA, mensaje=material(entradas, mensajes),
+        cliente, agente=AGENTE, modelo=cfg.model_chat, sistema=SISTEMA, mensaje=material(entradas, mensajes),
         esquema=ESQUEMA, esfuerzo=cfg.chat_esfuerzo, max_tokens=cfg.chat_max_tokens, respaldo=True,
         validar=_validar,
     )

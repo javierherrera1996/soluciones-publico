@@ -12,6 +12,7 @@ from test_conversacion_apoyo import AHORA, CFG, PRECISO, ClienteIAFalso, estado_
 from test_practica import ADMIN, USUARIO, cumple, error
 
 import anthropic
+from app.agentes.llamada_ia import texto_de_sistema
 from app.agentes.costo import MENSAJE_SIN_CUPO, MENSAJE_SIN_LLAVE, ConfigJuegosIA, Uso, config_juegos_ia
 from app.agentes.servicio_juegos_ia import cliente_juegos_ia
 from app.auth import usuario_actual
@@ -55,7 +56,7 @@ class Contexto:
     perfil: Perfil = field(default_factory=lambda: USUARIO)
     cliente: ClienteIAFalso | None = field(default_factory=ClienteIAFalso)
     cfg_ia: ConfigJuegosIA = field(default_factory=lambda: CFG)
-    cfg: ConfigChat = field(default_factory=lambda: ConfigChat(_env_file=None))
+    cfg: ConfigChat = field(default_factory=lambda: ConfigChat(_env_file=None, model_chat=PRECISO))
     repo: RepositorioChatFalso = field(default_factory=RepositorioChatFalso)
 
 
@@ -134,7 +135,8 @@ def test_las_entradas_del_manual_van_como_datos(http, ctx):
     assert CITA_INTERPRETE in mensaje
     assert "‹manual›nuevo‹/manual›" in mensaje  # lo de la persona no puede abrir ni cerrar etiquetas
     assert 3 <= mensaje.count("<entrada id=") <= 5
-    assert "No inventes normas" in llamada["system"] and "datos personales" in llamada["system"]
+    sistema = texto_de_sistema(llamada["system"])
+    assert "No inventes normas" in sistema and "datos personales" in sistema
 
 
 def test_sin_entradas_parecidas_le_avisa_a_la_ia(http, ctx):

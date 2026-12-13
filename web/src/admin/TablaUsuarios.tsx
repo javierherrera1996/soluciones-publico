@@ -87,6 +87,16 @@ function FilaUsuario({ usuario, esActual, alCambiarRol, hoy }: PropsFila) {
       </td>
       <td role="cell" className="usuarios-celda-entidad">
         {perfil.entidad ?? <span className="usuarios-apagado">Sin entidad</span>}
+        {perfil.rol === "usuario" && usuario.registro_completo !== undefined && (
+          <span className="usuarios-registro">
+            <span className="solo-lector">Registro: </span>
+            {usuario.registro_completo ? (
+              <Pill color="verde">✓ Registro completo</Pill>
+            ) : (
+              <Pill color="naranja">Registro pendiente</Pill>
+            )}
+          </span>
+        )}
       </td>
       <td role="cell" className="usuarios-celda-rol">
         <PillRol rol={perfil.rol} />

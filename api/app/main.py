@@ -17,6 +17,7 @@ from app.routers import impacto
 from app.routers import juegos
 from app.routers import gamificacion, aprendizaje
 from app.routers import chat
+from app.routers import registro
 
 
 def crear_app() -> FastAPI:
@@ -47,6 +48,7 @@ def crear_app() -> FastAPI:
     app.include_router(gamificacion.router)
     app.include_router(aprendizaje.router)
     app.include_router(chat.router)
+    app.include_router(registro.router)
     return app
 
 

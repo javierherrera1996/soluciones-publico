@@ -24,6 +24,7 @@ import { manejadoresGamificacion } from "../src/gamificacion/mocks";
 import { manejadoresPanel } from "../src/panel/mocks";
 import { manejadoresSesion } from "./sesion";
 import { manejadoresChat } from "./chat";
+import { manejadoresRegistro } from "./registro";
 
 function rolDe(request: Request): Rol | null {
   const cabecera = request.headers.get("Authorization") ?? "";
@@ -93,4 +94,5 @@ export const manejadores = [
   ...manejadoresGamificacion,
   ...manejadoresPanel,
   ...manejadoresChat,
+  ...manejadoresRegistro,
 ];

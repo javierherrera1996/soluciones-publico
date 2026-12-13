@@ -12,7 +12,7 @@ import { ContextoSesion, type ValorSesion } from "./sesion";
 
 afterEach(cleanup);
 
-const apiFalsa: ClienteApi = { get: vi.fn(), post: vi.fn(), patch: vi.fn() };
+const apiFalsa: ClienteApi = { get: vi.fn(), post: vi.fn(), patch: vi.fn(), put: vi.fn() };
 
 function sesion(yo: Yo | null, cambios: Partial<ValorSesion> = {}): ValorSesion {
   return {

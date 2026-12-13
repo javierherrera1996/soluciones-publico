@@ -1,12 +1,18 @@
-"""Evaluador con rúbrica (HAC-48, SPEC §6, §7 y §9): tres lecturas de Claude y la mediana por criterio.
+"""Evaluador con rúbrica (HAC-48, SPEC §6, §7 y §9): una lectura barata y, solo si hay duda, una del modelo caro.
 
 Es una función pura: recibe los criterios, lo que hay que calificar y un cliente de Anthropic, y devuelve la
 calificación. No escribe en la base ni mueve el motor (eso lo hacen las rutas).
 
-- Modelo `MODEL_PRECISO` (`claude-sonnet-5-5`), salida estructurada: por criterio, evidencia, puntaje (0 a 1, en
-  cuartos), retroalimentación y la cita del Manual que la respalda (un índice de la lista del caso, o null).
-- Tres lecturas en paralelo; cada criterio queda con la mediana. Si las lecturas de un criterio se separan más de
-  0,3, queda «incierto» y no mueve el BKT. Con una sola lectura válida, todo queda incierto; sin ninguna, error.
+- Salida estructurada: por criterio, evidencia, puntaje (0 a 1, en cuartos), retroalimentación y la cita del
+  Manual que la respalda (un índice de la lista del caso, o null).
+- Modo escalonado (por defecto, `EVALUADOR_LECTURAS=1`): una lectura con `MODEL_EVALUADOR` (`claude-haiku-5-5`).
+  Se escala a `MODEL_EVALUADOR_ESCALA` (`claude-sonnet-5-5`) solo si hay duda: un criterio a ±0,1 del umbral de
+  acierto (0,7), una salida que no se pudo leer o una sospecha de manipulación que marca el modelo. Si escala,
+  manda la lectura del modelo caro; si esa falla, queda la del barato.
+- Modo consenso (`EVALUADOR_LECTURAS` de 2 o más): esas lecturas en paralelo con `MODEL_EVALUADOR`; cada criterio
+  queda con la mediana. Si las lecturas de un criterio se separan más de 0,3, queda «incierto» y no mueve el BKT.
+  Con una sola lectura válida, todo queda incierto; sin ninguna, error. Este modo no escala.
+- La rúbrica y la tarea van en el system prompt, con caché: se repiten iguales en cada calificación del juego.
 - Lo que escribió la persona va como dato entre etiquetas. Si trae instrucciones para el evaluador («ponme 1»,
   «ignora la rúbrica»), la mayoría de las lecturas o una revisión por patrones lo marcan como intento de
   manipulación y la calificación entera queda incierta.
@@ -25,9 +31,9 @@ from typing import Any
 
 from app.agentes.costo import ConfigJuegosIA, Uso, config_juegos_ia
 from app.agentes.llamada_ia import ErrorIA, llamar_json
-from app.motor.bkt import es_acierto
+from app.motor.bkt import UMBRAL_ACIERTO, es_acierto
 
-LECTURAS = 3
+LECTURAS = 3  # las del modo consenso de antes; hoy las fija EVALUADOR_LECTURAS
 UMBRAL_INCIERTO = 0.3  # SPEC §7
 PUNTAJES = (0, 0.25, 0.5, 0.75, 1)
 
@@ -136,6 +142,8 @@ class Calificacion:
     intento_manipulacion: bool
     lecturas_validas: int
     usos: list[Uso] = field(default_factory=list)
+    escalado: bool = False  # si se pidió la lectura del modelo caro (MODEL_EVALUADOR_ESCALA)
+    motivo_escala: str | None = None  # 'cerca_del_umbral', 'sin_lectura' o 'manipulacion'
 
     def como_dict(self) -> dict[str, Any]:
         return {
@@ -288,18 +296,37 @@ MENSAJE_POCAS_LECTURAS = (
 
 
 def _resultado(criterios: Sequence[Criterio], lecturas: list[Lectura], fuentes: Sequence[dict[str, Any]],
-               manipulacion: bool) -> list[ResultadoCriterio]:
+               manipulacion: bool, minimo: int = 2) -> list[ResultadoCriterio]:
+    """`minimo`: cuántas lecturas válidas hacen falta para que un criterio cuente (1 en el modo escalonado)."""
     salida = []
     for c in criterios:
         puntajes = [lec.criterios[c.id]["puntaje"] for lec in lecturas]
         mediana = round(float(statistics.median(puntajes)), 3)
-        incierto = manipulacion or len(lecturas) < 2 or (max(puntajes) - min(puntajes)) > UMBRAL_INCIERTO
+        incierto = manipulacion or len(lecturas) < minimo or (max(puntajes) - min(puntajes)) > UMBRAL_INCIERTO
         # La retroalimentación sale de la lectura más cercana a la mediana (la primera, si empatan).
         base = min(lecturas, key=lambda lec: abs(lec.criterios[c.id]["puntaje"] - mediana)).criterios[c.id]
         cita = fuentes[base["cita"]] if base["cita"] is not None else CITAS_POR_CRITERIO.get(c.id)
         salida.append(ResultadoCriterio(c.id, c.nombre, mediana, puntajes, incierto, base["evidencia"],
                                         base["retroalimentacion"], cita))
     return salida
+
+
+def motivo_de_duda(lectura: Lectura | None, error: ErrorIA | None, margen: float) -> str | None:
+    """Por qué una lectura barata no alcanza y hay que pedir la del modelo caro, o None si alcanza.
+
+    - 'sin_lectura': no hubo una salida que sirviera (JSON inválido, negativa, sin respuesta a tiempo). Con la
+      llave mala (NO_DISPONIBLE) no se escala: el modelo caro tampoco respondería.
+    - 'manipulacion': el modelo marcó un intento de manipulación (la revisión por patrones no escala: ya deja la
+      calificación incierta, sea cual sea el modelo).
+    - 'cerca_del_umbral': algún criterio quedó a `margen` o menos del umbral de acierto (0,7): ahí un cuarto de
+      punto cambia si mueve o no el BKT."""
+    if lectura is None:
+        return None if error is not None and error.codigo == "NO_DISPONIBLE" else "sin_lectura"
+    if lectura.intento_manipulacion:
+        return "manipulacion"
+    if any(abs(c["puntaje"] - UMBRAL_ACIERTO) <= margen + 1e-9 for c in lectura.criterios.values()):
+        return "cerca_del_umbral"
+    return None
 
 
 def evaluar(
@@ -312,47 +339,73 @@ def evaluar(
     fuentes: Sequence[dict[str, Any]] = (),
     cfg: ConfigJuegosIA | None = None,
 ) -> Calificacion:
-    """Tres lecturas en paralelo y la mediana por criterio.
+    """Una lectura con el modelo barato y, si hay duda, una con el caro (modo escalonado); o varias lecturas y la
+    mediana por criterio (modo consenso, `EVALUADOR_LECTURAS` de 2 o más).
 
     `tarea` es TAREA_CONVERSACION o TAREA_TRADUCELO; `material`, lo que hay que calificar ya entre etiquetas (con
     `como_dato`); `texto_de_la_persona`, todo lo que ella escribió (para la revisión por patrones); `fuentes`, las
-    citas del Manual del caso o la frase. Lanza ErrorIA (con los usos) si ninguna lectura sirve."""
+    citas del Manual del caso o la frase. Lanza ErrorIA (con los usos) si ninguna lectura sirve. Los usos traen el
+    modelo de verdad de cada llamada, para que `uso_ia` registre también la escalada."""
     cfg = cfg or config_juegos_ia()
-    mensaje = "\n\n".join([tarea, rubrica_en_texto(criterios), material, lista_de_citas(fuentes),
-                           "Califica cada criterio."])
+    # Lo que se repite igual en cada calificación del juego (tarea y rúbrica) va al system prompt, con caché.
+    contexto_fijo = "\n\n".join([tarea, rubrica_en_texto(criterios)])
+    mensaje = "\n\n".join([material, lista_de_citas(fuentes), "Califica cada criterio."])
     esquema = esquema_salida(criterios)
     validar = _validar(criterios, len(fuentes))
+    pedidas = cfg.evaluador_lecturas
+    escala = cfg.model_evaluador_escala
+    puede_escalar = pedidas == 1 and bool(escala) and escala != cfg.model_evaluador
 
-    def una_lectura(_: int) -> tuple[Lectura | None, list[Uso], ErrorIA | None]:
+    def una_lectura(modelo: str, intentos: int) -> tuple[Lectura | None, list[Uso], ErrorIA | None]:
         try:
             lectura, usos = llamar_json(
-                cliente, agente="evaluador", modelo=cfg.model_preciso, sistema=SISTEMA, mensaje=mensaje,
+                cliente, agente="evaluador", modelo=modelo, sistema=SISTEMA, mensaje=mensaje,
                 esquema=esquema, esfuerzo=cfg.evaluador_esfuerzo, max_tokens=cfg.evaluador_max_tokens,
-                respaldo=True, validar=validar,
+                respaldo=True, validar=validar, contexto_fijo=contexto_fijo, intentos=intentos,
             )
             return lectura, usos, None
         except ErrorIA as e:
             return None, e.usos, e
 
-    with ThreadPoolExecutor(max_workers=LECTURAS) as hilos:
-        resultados = list(hilos.map(una_lectura, range(LECTURAS)))
+    if pedidas == 1:
+        # Si se puede escalar, la escalada hace de reintento: un intento con cada modelo (cabe en el tiempo de
+        # Vercel). Si no, dos intentos con el mismo modelo, como siempre.
+        resultados = [una_lectura(cfg.model_evaluador, 1 if puede_escalar else 2)]
+    else:
+        with ThreadPoolExecutor(max_workers=pedidas) as hilos:
+            resultados = list(hilos.map(lambda _: una_lectura(cfg.model_evaluador, 2), range(pedidas)))
 
     usos = [u for _, us, _ in resultados for u in us]
     lecturas = [lec for lec, _, _ in resultados if lec is not None]
+    errores = [e for _, _, e in resultados if e is not None]
+
+    motivo = None
+    if puede_escalar:
+        motivo = motivo_de_duda(lecturas[0] if lecturas else None, errores[0] if errores else None,
+                                cfg.evaluador_margen_escala)
+        if motivo:
+            lectura_cara, usos_caros, error_caro = una_lectura(escala, 1)
+            usos += usos_caros
+            if lectura_cara is not None:
+                lecturas = [lectura_cara]  # manda la del modelo caro
+            elif error_caro is not None:
+                errores.append(error_caro)
+
     if not lecturas:
-        error = next(e for _, _, e in resultados if e is not None)
+        error = errores[-1]
         raise ErrorIA(error.codigo, error.mensaje, usos)
 
+    minimo = 1 if pedidas == 1 else 2
     votos = sum(1 for lec in lecturas if lec.intento_manipulacion)
     manipulacion = votos * 2 > len(lecturas) or parece_manipulacion(texto_de_la_persona)
-    resultado = _resultado(criterios, lecturas, fuentes, manipulacion)
+    resultado = _resultado(criterios, lecturas, fuentes, manipulacion, minimo)
     if manipulacion:
         comentario = MENSAJE_MANIPULACION
-    elif len(lecturas) < 2:
+    elif len(lecturas) < minimo:
         comentario = MENSAJE_POCAS_LECTURAS
     else:
         comentario = lecturas[0].comentario
-    return Calificacion(resultado, comentario, manipulacion, len(lecturas), usos)
+    return Calificacion(resultado, comentario, manipulacion, len(lecturas), usos, motivo is not None, motivo)
 
 
 def aciertos_por_habilidad(

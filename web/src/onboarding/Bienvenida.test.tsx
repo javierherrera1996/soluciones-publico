@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-// Bienvenida de la primera vez: aparece una vez, «Saltar» y Esc funcionan, guarda en localStorage y el admin no la ve.
+// Bienvenida y paso «Tu registro»: exige la casilla, guarda con PUT /v1/yo/registro, «Ahora no» lo deja pendiente
+// (y vuelve la próxima vez), Perfil autoriza y retira, y el admin no la ve.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { setupServer } from "msw/node";
@@ -13,7 +14,8 @@ import { URL_API } from "../practica/pruebas-utiles";
 import { Rutas } from "../Rutas";
 import { TOKEN_SIMULADO, type FuenteSesion } from "../sesion/fuentes";
 import { ProveedorSesion } from "../sesion/sesion";
-import { ajustesBienvenida, claveBienvenida, leerBienvenida } from "./almacen";
+import { constanciaMock, reiniciarMockRegistro } from "../../mocks/registro";
+import { ajustesBienvenida, claveBienvenida, leerBienvenida, reiniciarMemoriaBienvenida } from "./almacen";
 
 const servidor = setupServer(...manejadores);
 const ID = yoUsuario.perfil.id;
@@ -21,6 +23,8 @@ const ID = yoUsuario.perfil.id;
 beforeAll(() => servidor.listen());
 beforeEach(() => {
   localStorage.clear();
+  reiniciarMockRegistro();
+  reiniciarMemoriaBienvenida();
   ajustesBienvenida.activa = true;
 });
 afterEach(() => {
@@ -51,82 +55,122 @@ function abrir(ruta: string, rol: Rol = "usuario") {
 
 const dialogo = () => screen.findByRole("dialog", { name: /te damos la bienvenida/i });
 
-describe("Bienvenida (onboarding)", () => {
-  it("aparece la primera vez, recorre los 4 pasos, guarda entidad, canal y autorización, y no vuelve a salir", async () => {
+async function irAlRegistro() {
+  const d = await dialogo();
+  fireEvent.click(within(d).getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(within(d).getByRole("button", { name: "Siguiente" }));
+  expect(within(d).getByRole("heading", { name: "Tu registro" })).toBeTruthy();
+  return d;
+}
+
+describe("Bienvenida y «Tu registro»", () => {
+  it("recorre los 3 pasos; «Empezar» exige la casilla y guarda nombre, entidad, canal y autorización en la API", async () => {
     abrir("/perfil");
     const d = await dialogo();
-    expect(within(d).getByText("Paso 1 de 4")).toBeTruthy();
+    expect(within(d).getByText("Paso 1 de 3")).toBeTruthy();
     expect(document.activeElement?.textContent).toMatch(/te damos la bienvenida/i);
-
     fireEvent.click(within(d).getByRole("button", { name: "Siguiente" }));
     expect(within(d).getByRole("heading", { name: "Cómo funciona" })).toBeTruthy();
-    expect(within(d).getByText(/calentamiento, reto y un bonus/i)).toBeTruthy();
-
     fireEvent.click(within(d).getByRole("button", { name: "Siguiente" }));
+    expect(within(d).getByRole("heading", { name: "Tu registro" })).toBeTruthy();
+
+    // El nombre viene del perfil y se puede editar; el texto completo está a un clic.
+    const nombre = within(d).getByLabelText("Tu nombre") as HTMLInputElement;
+    expect(nombre.value).toBe(yoUsuario.perfil.nombre);
+    fireEvent.change(nombre, { target: { value: "Laura M. Gómez" } });
     fireEvent.change(within(d).getByLabelText("Entidad"), { target: { value: "Secretaría de Salud" } });
     fireEvent.change(within(d).getByLabelText("Canal de atención"), { target: { value: "telefonico" } });
+    expect(within(d).getByText("Ver texto completo")).toBeTruthy();
+    expect(within(d).getByText(/Ley 1581/)).toBeTruthy();
 
-    fireEvent.click(within(d).getByRole("button", { name: "Siguiente" }));
     const casilla = within(d).getByRole("checkbox", { name: /autorizo/i }) as HTMLInputElement;
     expect(casilla.checked).toBe(false);
+    fireEvent.click(within(d).getByRole("button", { name: "Empezar" }));
+    expect(await within(d).findByText(/para completar tu registro marca la casilla/i)).toBeTruthy();
+    expect(constanciaMock).toHaveLength(0);
+
     fireEvent.click(casilla);
     fireEvent.click(within(d).getByRole("button", { name: "Empezar" }));
 
-    // Sigue a la pantalla pedida (Perfil), con la autorización ya registrada.
+    // Sigue a la pantalla pedida (Perfil), con el registro guardado en la API.
     expect(await screen.findByRole("heading", { level: 1, name: "Perfil" })).toBeTruthy();
     expect(screen.queryByRole("dialog")).toBeNull();
-    const datos = leerBienvenida(ID);
-    expect(datos).toMatchObject({ visto: true, entidad: "Secretaría de Salud", canal: "telefonico" });
-    expect(datos.autorizado_en).not.toBeNull();
-    const bloque = screen.getByRole("region", { name: "Autorización de datos" });
-    expect(within(bloque).getByText("Autorizada")).toBeTruthy();
+    expect(constanciaMock.map((f) => f.acepta)).toEqual([true]);
+    const bloque = await screen.findByRole("region", { name: "Autorización de datos" });
+    expect(within(bloque).getByText(/Autorizada/)).toBeTruthy();
+    const misDatos = screen.getByRole("region", { name: "Mis datos" });
+    expect((within(misDatos).getByLabelText("Tu nombre") as HTMLInputElement).value).toBe("Laura M. Gómez");
+    expect((within(misDatos).getByLabelText("Entidad") as HTMLSelectElement).value).toBe("Secretaría de Salud");
 
-    // La segunda vez no aparece.
+    // La segunda vez no aparece: el registro está completo.
     cleanup();
     abrir("/perfil");
     expect(await screen.findByRole("heading", { level: 1, name: "Perfil" })).toBeTruthy();
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("«Saltar» la cierra, no vuelve a salir y deja la autorización pendiente en Perfil", async () => {
+  it("«Ahora no» deja el registro pendiente, sigue a la pantalla y la bienvenida vuelve la próxima vez en «Tu registro»", async () => {
     abrir("/perfil");
-    const d = await dialogo();
-    fireEvent.click(within(d).getByRole("button", { name: "Saltar" }));
+    const d = await irAlRegistro();
+    fireEvent.click(within(d).getByRole("button", { name: "Ahora no" }));
 
     expect(await screen.findByRole("heading", { level: 1, name: "Perfil" })).toBeTruthy();
-    expect(leerBienvenida(ID)).toMatchObject({ visto: true, autorizado_en: null });
-    const bloque = screen.getByRole("region", { name: "Autorización de datos" });
+    expect(constanciaMock).toHaveLength(0);
+    expect(leerBienvenida(ID)).toMatchObject({ visto: true, pospuesta: true });
+    const bloque = await screen.findByRole("region", { name: "Autorización de datos" });
     expect(within(bloque).getByText("Pendiente")).toBeTruthy();
 
-    // Se puede autorizar después desde Perfil.
-    fireEvent.click(within(bloque).getByRole("button", { name: /autorizo el tratamiento/i }));
-    expect(await within(bloque).findByText("Autorizada")).toBeTruthy();
-    expect(leerBienvenida(ID).autorizado_en).not.toBeNull();
+    // Próxima visita (la app se vuelve a abrir): la bienvenida vuelve, directo a «Tu registro».
+    cleanup();
+    reiniciarMemoriaBienvenida();
+    abrir("/perfil");
+    const otra = await dialogo();
+    expect(within(otra).getByText("Paso 3 de 3")).toBeTruthy();
+    expect(within(otra).getByRole("heading", { name: "Tu registro" })).toBeTruthy();
   });
 
-  it("Esc equivale a «Saltar» y el foco queda atrapado en el diálogo", async () => {
+  it("«Saltar» en la intro lleva al registro; Esc equivale a «Ahora no» y el foco queda atrapado", async () => {
     abrir("/perfil");
     const d = await dialogo();
     const saltar = within(d).getByRole("button", { name: "Saltar" });
     const siguiente = within(d).getByRole("button", { name: "Siguiente" });
-
     siguiente.focus();
     fireEvent.keyDown(siguiente, { key: "Tab" });
     expect(document.activeElement).toBe(saltar);
     fireEvent.keyDown(saltar, { key: "Tab", shiftKey: true });
     expect(document.activeElement).toBe(siguiente);
 
+    fireEvent.click(saltar);
+    expect(within(d).getByRole("heading", { name: "Tu registro" })).toBeTruthy();
     fireEvent.keyDown(d, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    expect(leerBienvenida(ID).visto).toBe(true);
+    expect(leerBienvenida(ID).pospuesta).toBe(true);
   });
 
-  it("«Ver de nuevo la bienvenida» en Perfil la vuelve a mostrar", async () => {
+  it("en Perfil se autoriza y se retira; cada cambio agrega una fila a la constancia", async () => {
     localStorage.setItem(claveBienvenida(ID), JSON.stringify({ visto: true }));
+    abrir("/sesion");
+    const d = await dialogo();
+    fireEvent.click(within(d).getByRole("button", { name: "Ahora no" }));
+    cleanup();
+    abrir("/perfil");
+    const bloque = await screen.findByRole("region", { name: "Autorización de datos" });
+    fireEvent.click(within(bloque).getByRole("button", { name: /autorizo el tratamiento/i }));
+    expect(await within(bloque).findByText(/Autorizada/)).toBeTruthy();
+    fireEvent.click(within(bloque).getByRole("button", { name: "Retirar autorización" }));
+    expect(await within(bloque).findByText("Retirada")).toBeTruthy();
+    expect(constanciaMock.map((f) => f.acepta)).toEqual([true, false]);
+  });
+
+  it("«Ver de nuevo la bienvenida» en Perfil la vuelve a mostrar desde el paso 1", async () => {
+    localStorage.setItem(claveBienvenida(ID), JSON.stringify({ visto: true }));
+    abrir("/sesion");
+    fireEvent.click(within(await dialogo()).getByRole("button", { name: "Ahora no" }));
+    cleanup();
     abrir("/perfil");
     const bloque = await screen.findByRole("region", { name: "Autorización de datos" });
     fireEvent.click(within(bloque).getByRole("button", { name: "Ver de nuevo la bienvenida" }));
-    expect(await dialogo()).toBeTruthy();
+    expect(within(await dialogo()).getByText("Paso 1 de 3")).toBeTruthy();
   });
 
   it("el admin no la ve", async () => {

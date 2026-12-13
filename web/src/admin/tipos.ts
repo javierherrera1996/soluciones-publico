@@ -8,6 +8,8 @@ export type UsuarioAdmin = {
   racha: number | null;
   /** Fecha "AAAA-MM-DD" o null si nunca ha practicado. */
   ultima_practica: string | null;
+  /** 0015: completó «Tu registro» con la autorización de datos. Opcional en el contrato. */
+  registro_completo?: boolean;
 };
 
 /** Cuántas personas hay por rol. La API cuenta a todos, sin aplicar los filtros. */

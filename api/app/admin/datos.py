@@ -21,9 +21,10 @@ def _consulta() -> Select:
             m.Perfil.rol,
             m.Perfil.proveedor,
             m.Perfil.es_demo,
-            m.Entidad.nombre.label("entidad"),
+            func.coalesce(m.Perfil.entidad, m.Entidad.nombre).label("entidad"),  # 0015: la que declaró, si hay
             m.Juego.racha,
             m.Juego.ultima_practica,
+            m.Perfil.registro_completo_en,
         )
         .select_from(m.Perfil)
         .outerjoin(m.Servidor, m.Servidor.id == m.Perfil.servidor_id)
@@ -42,7 +43,12 @@ def _usuario(fila) -> UsuarioAdmin:
         es_demo=fila.es_demo,
         entidad=fila.entidad,
     )
-    return UsuarioAdmin(perfil=perfil, racha=fila.racha, ultima_practica=fila.ultima_practica)
+    return UsuarioAdmin(
+        perfil=perfil,
+        racha=fila.racha,
+        ultima_practica=fila.ultima_practica,
+        registro_completo=fila.registro_completo_en is not None,
+    )
 
 
 def consulta_lista(rol: Rol | None = None, q: str | None = None, buscar_correo: bool = True) -> Select:

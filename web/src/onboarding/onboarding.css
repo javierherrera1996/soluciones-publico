@@ -107,3 +107,37 @@
   .bienvenida { animation: none; }
   .bienvenida-puntos li { transition: none; }
 }
+
+/* «Tu registro» (0015): nombre, entidad, canal y autorización con su texto completo. */
+.bienvenida-campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--azul) 40%, transparent);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+}
+.bienvenida-campo input[aria-invalid="true"] { border: 2px solid var(--naranja); }
+.bienvenida-dos { display: grid; gap: 12px; }
+@media (min-width: 640px) { .bienvenida-dos { grid-template-columns: 1fr 1fr; } }
+.bienvenida-autorizacion { display: grid; gap: 6px; }
+.bienvenida-texto summary { color: var(--azul); font-weight: 700; cursor: pointer; min-height: 32px; }
+.bienvenida-texto p {
+  max-height: 180px;
+  overflow: auto;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--azul-fondo);
+  font-size: 14px;
+  white-space: pre-line;
+}
+.bienvenida-error { color: var(--naranja-texto); font-size: 14px; font-weight: 600; }
+.bienvenida-error::before { content: "⚠ "; }
+.bienvenida .boton[aria-disabled="true"] { opacity: 0.6; }
+.mis-datos { gap: 12px; }
+.mis-datos form { display: grid; gap: 12px; }
+.autorizacion-retirada { color: var(--secundario); background: var(--fondo, transparent); border-color: var(--linea); }

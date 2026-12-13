@@ -24,7 +24,9 @@ from app.agentes.repositorio_juegos_ia import FilaCaso, FilaConversacion, FilaFr
 RAIZ = Path(__file__).resolve().parents[2]
 RUBRICA = json.loads((RAIZ / "contenido" / "rubrica.json").read_text(encoding="utf-8"))
 AHORA = datetime(2026, 12, 12, 15, 0, tzinfo=UTC)  # 10:00 a. m. en Bogotá
-CFG = ConfigJuegosIA(_env_file=None)
+# Estas pruebas usan el modo consenso (tres lecturas con Sonnet), el de antes del modelo por tarea. El modo
+# escalonado, que es el de por defecto, se prueba en test_modelos_por_tarea.py.
+CFG = ConfigJuegosIA(_env_file=None, model_evaluador="claude-sonnet-5-5", evaluador_lecturas=3)
 RAPIDO, PRECISO = CFG.model_rapido, CFG.model_preciso
 PEDIDO = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
 

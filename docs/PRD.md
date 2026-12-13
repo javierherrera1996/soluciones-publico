@@ -367,7 +367,7 @@ flowchart LR
 | Base de datos | Postgres de Supabase (East US, Virginia del Norte), con 35 tablas creadas por migraciones de Alembic, de la 0001 a la 0014, todas con RLS y sin políticas. | `api/app/db/` |
 | Ingreso y roles | Supabase Auth con Google y Microsoft. La API verifica el token con el JWKS del proyecto y lee el rol (`usuario` o `admin`) de la tabla `perfiles`; el front nunca manda el rol. | `api/app/auth.py`, SPEC §14 |
 | Archivos | Los reels, la voz y los efectos de ElevenLabs se generaron antes y se sirven como archivos estáticos del front. Supabase Storage está disponible, pero hoy no se usa. | `web/public/` |
-| IA | Claude por la API de Anthropic. `claude-haiku-5-5` hace de ciudadano simulado en la conversación. `claude-sonnet-5-5` califica la conversación y Tradúcelo claro (tres lecturas y la mediana) y responde el chat «Pregúntale a la IA». | `api/app/agentes/`, `api/app/chat/` |
+| IA | Claude por la API de Anthropic, con un modelo por tarea (13-dic). `claude-haiku-5-5` hace de ciudadano simulado, responde el chat «Pregúntale a la IA» y hace la lectura del evaluador. `claude-sonnet-5-5` solo entra cuando el evaluador duda y para crear contenido que revisa una persona. Cada modelo se cambia por variable de entorno (`MODEL_RAPIDO`, `MODEL_CHAT`, `MODEL_EVALUADOR`, `MODEL_EVALUADOR_ESCALA`, `EVALUADOR_LECTURAS`). | `api/app/agentes/`, `api/app/chat/` |
 | Control de gasto | Cada llamada deja una fila en `uso_ia` con sus tokens y su costo. Si el gasto del día llega a `IA_LIMITE_DIARIO_USD` (USD 5 por defecto), los juegos con IA responden «no disponible» hasta el día siguiente. También hay un tope de conversaciones y de frases por persona al día. | `api/app/agentes/costo.py` |
 | Datos personales | Antes de llamar al modelo, la API rechaza los textos que parezcan traer un correo, un teléfono o una cédula. | `api/app/agentes/datos_personales.py` |
 | Tareas programadas | `pg_cron` y `pg_net`, en Supabase, llaman a la API con el encabezado `X-Cron-Secreto`: cada hora despachan los avisos y a medianoche emparejan los juegos de confianza. | `api/scripts/cron_*.sql` |
@@ -472,9 +472,11 @@ Precios de lista en USD, región **East US 2**, consultados el **13-dic-2026** e
 | Application Insights y Log Analytics | 0: menos de 5 GB, gratis | 28: 15 GB | 124: 50 GB |
 | Notificaciones (VAPID desde la API) | 0 | 0 | 0 |
 | **Infraestructura** | **~120** | **~470** | **~1.100** |
-| Claude: conversación, Tradúcelo y chat | 244 | 2.438 | 9.752 |
-| **Total al mes** | **~USD 364** | **~USD 2.910** | **~USD 10.850** |
-| **Por servidor al mes** | **USD 0,73** | **USD 0,58** | **USD 0,54** |
+| Claude: conversación, Tradúcelo y chat, con modelo por tarea | 34 | 342 | 1.368 |
+| **Total al mes** | **~USD 154** | **~USD 812** | **~USD 2.468** |
+| **Por servidor al mes** | **USD 0,31** | **USD 0,16** | **USD 0,12** |
+
+Hasta el 12-dic, con Sonnet en el evaluador (tres lecturas) y en el chat, Claude costaba USD 244, 2.438 y 9.752 al mes, y el total era de USD 364, 2.910 y 10.850 (USD 0,73, 0,58 y 0,54 por servidor). La comparación está en «Todo con el mejor modelo o un modelo por tarea», más abajo.
 
 Precios unitarios usados (API de precios de Azure, East US 2):
 
@@ -498,9 +500,9 @@ Precios unitarios usados (API de precios de Azure, East US 2):
   - chat (Sonnet): unos 5.050 tokens de entrada y 490 de salida, por USD 0,015 cada pregunta.
 
   Antes ya se había medido el chat en unos USD 0,016 por pregunta. La muestra es pequeña: los costos hay que medirlos otra vez en el piloto.
-- **Costo por sesión con IA:** una conversación de 6 turnos más las tres lecturas del evaluador cuestan unos USD 0,042. Para Tradúcelo, que aún no tiene llamadas registradas, se supone el mismo costo.
-- **Chat:** 4 preguntas por servidor al mes, a USD 0,016.
-- **Total de IA:** unos **USD 0,49 por servidor al mes**. Claude es el 67 % del costo del piloto y el 90 % del costo a escala.
+- **Costo por sesión con IA:** con modelo por tarea, una conversación de 6 turnos (USD 0,0014) más la calificación escalonada (USD 0,0051) cuestan unos **USD 0,0065**. Antes, con tres lecturas de Sonnet, costaban USD 0,042. Para Tradúcelo se supone el mismo costo.
+- **Chat:** 4 preguntas por servidor al mes, a USD 0,0008 con Haiku (antes, USD 0,016 con Sonnet).
+- **Total de IA:** unos **USD 0,07 por servidor al mes** (antes, USD 0,49). Claude pasa a ser el 22 % del costo del piloto y el 55 % del costo a escala (antes, el 67 % y el 90 %).
 - **Videos y audios:** unos 50 MB por servidor al mes. Cada reel pesa unos 4 MB y Front Door los cachea.
 - **Lo que no se incluye:**
   - el firewall web con reglas administradas, que exige Front Door Premium (USD 330 al mes de base);
@@ -508,7 +510,44 @@ Precios unitarios usados (API de precios de Azure, East US 2):
   - el soporte de Microsoft;
   - las personas que operan la app;
   - la voz y los videos nuevos, que se generan una sola vez.
-- **Cómo bajar el costo de la IA:** con una sola lectura del evaluador en lugar de tres, la IA baja a unos USD 0,21 por servidor al mes. Otra opción es calificar Tradúcelo con Haiku. El tope diario de `uso_ia` ya impide pasarse del presupuesto.
+- **Cómo bajar el costo de la IA:** ya se hizo el 13-dic, con un modelo por tarea (sección siguiente). El tope diario de `uso_ia` sigue impidiendo pasarse del presupuesto y ahora registra también las escaladas a Sonnet.
+
+#### Todo con el mejor modelo o un modelo por tarea
+
+**La regla:** cada agente usa el modelo barato (Haiku 5.5) por defecto. El caro (Sonnet 5.5) solo entra en dos casos: cuando el evaluador duda, o para crear contenido que después revisa una persona. Al evaluador le basta una lectura de Haiku. Escala a Sonnet si un criterio queda a ±0,1 del umbral de acierto (0,7), si la salida no se pudo leer o si Haiku sospecha manipulación; en ese caso manda la lectura de Sonnet. El chat usa Haiku porque responde con el Manual recuperado y cada cita se verifica letra por letra.
+
+| Escenario | Infraestructura | Todo con el mejor modelo (Sonnet 5.5): Claude, total y por servidor | Como estaba el 12-dic: Claude, total y por servidor | Modelo por tarea (hoy): Claude, total y por servidor |
+| --- | --- | --- | --- | --- |
+| Piloto: 500 servidores | 120 | 380 · 500 · **USD 1,00** | 244 · 364 · **USD 0,73** | 34 · 154 · **USD 0,31** |
+| Bogotá: 5.000 servidores | 470 | 3.800 · 4.270 · **USD 0,85** | 2.438 · 2.910 · **USD 0,58** | 342 · 812 · **USD 0,16** |
+| Escala: 20.000 servidores | 1.100 | 15.200 · 16.300 · **USD 0,82** | 9.752 · 10.850 · **USD 0,54** | 1.368 · 2.468 · **USD 0,12** |
+
+Cifras en USD al mes. Por servidor, la IA pasa de USD 0,76 (todo con Sonnet) o USD 0,49 (como estaba) a **USD 0,07**: unas 11 veces menos que todo con Sonnet y 7 veces menos que antes.
+
+**Supuestos de la comparación:**
+
+- Los mismos de arriba: 10 sesiones con IA y 4 preguntas al chat por servidor al mes.
+- **Todo con el mejor modelo:** el ciudadano en Sonnet (USD 0,0048 por turno, con los mismos tokens que Haiku), tres lecturas de Sonnet (USD 0,0136 cada una) y el chat en Sonnet (USD 0,016).
+- **Modelo por tarea:** el ciudadano en Haiku (USD 0,00024 por turno) y una lectura de Haiku (USD 0,001). Se supone que **el 30 % de las calificaciones escala** a una lectura de Sonnet, a USD 0,0136. En el peor caso, si todas escalaran, la IA costaría USD 0,16 por servidor al mes, todavía tres veces menos que antes.
+- No se cuenta el ahorro de la caché del prompt: es una ganancia extra.
+- **Contenido nuevo:** los casos de los juegos y las preguntas siguen con Sonnet, porque los revisa una persona. Es un gasto de una sola vez, no mensual. El generador de casos (`api/app/juegos/generar.py`) corre fuera de línea y podría usar la Batch API, que cuesta la mitad. No se cambió: su flujo genera, revisa y vuelve a generar con lo que objetó la revisión, y pasarlo a lotes es un cambio grande. El creador de preguntas responde mientras la persona espera, así que no puede ir por lotes.
+
+**Costos medidos en la prueba real del 13-dic** (8 llamadas, USD 0,038 en total; precios de la API de Anthropic):
+
+| Llamada | Modelo | Tokens de entrada (normales, escritos en caché, leídos de caché) | Tokens de salida | Costo (USD) |
+| --- | --- | --- | --- | --- |
+| Chat: «llega una persona sorda y no hay intérprete» | Haiku | 4.256 · 1.012 · 0 | 574 | 0,00084 |
+| La misma pregunta, otra vez (caché leída) | Haiku | 4.256 · 0 · 1.012 | 514 | 0,00069 |
+| La misma pregunta | Sonnet | 4.256 · 1.012 · 0 | 497 | 0,0160 |
+| Evaluador, Tradúcelo `tc-001`, respuesta buena | Haiku | 662 · 2.439 · 0 | 1.437 | 0,0011 |
+| Evaluador, la misma frase, respuesta mala (caché leída) | Haiku | 589 · 0 · 2.439 | 1.016 | 0,0006 |
+| Evaluador, respuesta buena | Sonnet | 662 · 2.439 · 0 | 427 | 0,0117 |
+| Evaluador, respuesta mala (caché leída) | Sonnet | 589 · 0 · 2.439 | 504 | 0,0067 |
+
+- **Chat con Haiku:** JSON válido las dos veces. Propuso 4 y 3 citas, y pasaron la verificación literal 3 y 2: las demás se descartaron, como debe ser. Los pasos coinciden con los de Sonnet (hablar de frente, pedir que escriba, buscar intérprete virtual, agendar una cita prioritaria).
+- **Evaluador con Haiku:** JSON válido y separa bien las respuestas. La buena sacó 1 en claridad y en datos; la mala, 0 en los dos. Sonnet coincide en esos criterios. La diferencia está en brevedad: con la respuesta buena (41 palabras frente a 39 de la original), Haiku aplicó el ancla al pie de la letra y le puso 0; Sonnet le puso 1. Ninguna de las dos calificaciones de Haiku escaló.
+- **Caché del prompt:** la tarea y la rúbrica del evaluador (2.439 tokens) y las instrucciones del chat (1.012 tokens) quedan guardadas desde la segunda llamada y se cobran a la décima parte.
+- La muestra es pequeña: hay que medir en el piloto la tasa real de escalada y el acuerdo entre Haiku y Sonnet.
 
 **Créditos y licenciamiento:** estos son precios de lista, sin descuentos. Si la Alcaldía compra Azure con los instrumentos de Colombia Compra Eficiente con Microsoft (los acuerdos marco de nube pública y de licenciamiento, en la Tienda Virtual del Estado Colombiano), se aplican los precios y descuentos de ese acuerdo. Además, puede comprometer un consumo y pagar Claude en Foundry dentro de la misma factura. Hay que verificar con la Dirección de TIC cuál acuerdo está vigente y si hay créditos de Azure disponibles. Las cuentas de Entra ID de los servidores ya existen en el tenant de la Alcaldía, así que el ingreso no suma licencias.
 
@@ -616,7 +655,7 @@ Esta tabla es el stack objetivo del diseño completo. Lo que corre hoy está en 
 
 ### Costo variable por servidor al mes
 
-Las cifras de esta sección y de las dos siguientes son del diseño completo: un reel diario personalizado y 22 sesiones al mes, todas con conversación. El costo de lo que ya está construido, desplegado en Azure, está en «Arquitectura en Azure → Costos mensuales en Azure»: entre USD 0,54 y USD 0,73 por servidor al mes.
+Las cifras de esta sección y de las dos siguientes son del diseño completo: un reel diario personalizado y 22 sesiones al mes, todas con conversación. El costo de lo que ya está construido, desplegado en Azure, está en «Arquitectura en Azure → Costos mensuales en Azure»: entre USD 0,12 y USD 0,31 por servidor al mes con modelo por tarea (antes, entre USD 0,54 y USD 0,73).
 
 Se asumen 22 sesiones al mes, cada una con 6 turnos del ciudadano simulado, 3 lecturas del evaluador y un reel (gancho personal sobre un cuerpo ya generado).
 

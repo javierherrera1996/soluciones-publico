@@ -46,7 +46,7 @@ soluciones/
 | Capa | Tecnología |
 | --- | --- |
 | Back | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, psycopg |
-| Agentes | SDK de Anthropic (`anthropic`): `claude-haiku-5-5` para el ciudadano simulado y `claude-sonnet-5-5` para el evaluador y el chat; sin LangGraph |
+| Agentes | SDK de Anthropic (`anthropic`), con un modelo por tarea (§9.3): `claude-haiku-5-5` para el ciudadano simulado, el chat y la lectura del evaluador; `claude-sonnet-5-5` solo cuando el evaluador duda y para crear contenido; sin LangGraph |
 | Motor | numpy (BKT, Elo y LinUCB propios; pyBKT opcional para calibrar) |
 | Front | React, Vite, TypeScript, TanStack Query, MSW para el servidor falso |
 | Base de datos | PostgreSQL con la extensión `vector` (pgvector) |
@@ -84,6 +84,7 @@ Toda la configuración entra por variables de entorno. Nunca en el código.
 | `CONFIANZA_ACTIVA` | API | `true` (por defecto). Con `false`, las rutas de los juegos de confianza responden `NO_DISPONIBLE` (D3); el pop-up y los inicios de práctica siguen | Sprint 5 |
 | `MODEL_RAPIDO` | API | `claude-haiku-5-5` | Sprint 4 |
 | `MODEL_PRECISO` | API | `claude-sonnet-5-5` | Sprint 4 |
+| `MODEL_CHAT`, `MODEL_EVALUADOR`, `MODEL_EVALUADOR_ESCALA`, `EVALUADOR_LECTURAS`, `EVALUADOR_MARGEN_ESCALA` | API | `claude-haiku-5-5`, `claude-haiku-5-5`, `claude-sonnet-5-5`, `1`, `0.1` | 13-dic (§9.3) |
 | `LLM_TIMEOUT_S` | API | `20` | Sprint 4 |
 | `ELEVENLABS_API_KEY` | API / reels | — | Sprint 6 |
 | `STORAGE_BUCKET` | API | `reels` (Supabase Storage) | Sprint 6 |
@@ -787,7 +788,7 @@ Cada agente es una función pura: recibe datos validados y devuelve datos valida
 | Agente | Modelo | Entrada | Salida |
 | --- | --- | --- | --- |
 | Ciudadano simulado | `MODEL_RAPIDO` | Caso, perfil, historial de turnos | Siguiente mensaje (máx. 60 palabras) y `fin: bool` |
-| Evaluador | `MODEL_PRECISO` | Rúbrica, caso, conversación | `Calificacion` (una llamada por lectura; tres lecturas en paralelo) |
+| Evaluador | `MODEL_EVALUADOR`, y `MODEL_EVALUADOR_ESCALA` si hay duda (§9.3) | Rúbrica, caso, conversación | `Calificacion` (una lectura por defecto; con `EVALUADOR_LECTURAS` > 1, lecturas en paralelo y mediana) |
 | Guionista de reels | `MODEL_PRECISO` | Habilidad, criterio, fragmentos con id | Guion en JSON con escenas y cita por frase |
 | Verificador | `MODEL_RAPIDO` | Guion y fragmentos | `{aprobado, problemas[]}` |
 
@@ -812,7 +813,7 @@ Devuelve SOLO JSON con este esquema: <calificacion.schema.json>
 
 - **Rutas:** `/v1/conversaciones` y `/v1/traducelo` (ver `contratos/README.md`). Reemplazan a las `/v1/sesiones` de §5.1 para no chocar con la sesión del día.
 - **Ciudadano** (`agentes/ciudadano.py`): `MODEL_RAPIDO`, esfuerzo bajo, salida `{mensaje, animo, fin}`; hasta 6 turnos; el caso y los mensajes van como datos entre etiquetas. Abrir la conversación no llama a la IA: el primer mensaje es el enunciado.
-- **Evaluador** (`agentes/evaluador.py`): `MODEL_PRECISO` con respaldo del servidor; tres lecturas en paralelo, mediana por criterio; `incierto` si se separan más de 0,3, si hay menos de dos lecturas o si hay intento de manipulación (patrones o mayoría de lecturas). Cada criterio trae una cita del Manual (la del caso o una fija por criterio).
+- **Evaluador** (`agentes/evaluador.py`): desde el 13-dic, escalonado (§9.3). En modo consenso: tres lecturas en paralelo, mediana por criterio; `incierto` si se separan más de 0,3, si hay menos de dos lecturas o si hay intento de manipulación (patrones o mayoría de lecturas). Cada criterio trae una cita del Manual (la del caso o una fija por criterio).
 - **Motor:** un criterio no incierto con 0,7 o más es un acierto; se mapea a habilidades con `habilidades.criterios`. Al terminar: `registrar_aciertos` y el evento `juego_completado`. En Tradúcelo, la respuesta fuera de tiempo (más de `tiempo_s` + 5 s) se califica pero no mueve el motor.
 - **Propuesta de ajuste a `habilidades.criterios`** (no migrada): empatia → [empatia]; lenguaje_claro → [claridad]; manejo_conflicto → [empatia, solucion]; gestion_peticiones → [solucion, plazo]. Hoy las cuatro reciben los cuatro criterios.
 - **Costo (migración 0012, tabla `uso_ia`):** cada llamada guarda tokens y costo. Variables: `IA_LIMITE_DIARIO_USD` (5), `IA_CONVERSACIONES_POR_DIA` (5) y `_DEMO` (40), `IA_TRADUCELO_POR_DIA` (20) y `_DEMO` (100), `MODEL_RAPIDO`, `MODEL_PRECISO`, `LLM_TIMEOUT_S`, `CIUDADANO_ESFUERZO`, `EVALUADOR_ESFUERZO`. El día se cuenta en hora de Bogotá. Calificar se permite aunque el cupo se haya acabado.
@@ -822,8 +823,18 @@ Devuelve SOLO JSON con este esquema: <calificacion.schema.json>
 
 - **Ruta:** `POST /v1/chat` (rol usuario, también la cuenta demo). Entrada `chat_entrada` (hasta 10 mensajes de 1.000 caracteres; el último es de la persona) y salida `chat_respuesta` (`texto` y hasta 3 `citas` con `entrada`, `capitulo`, `pagina` y `texto`). Pantalla `/chat`, con enlace «Pregúntale» al final del menú del usuario.
 - **Manual:** antes de llamar a la IA se buscan por palabras clave (raíces sin tildes, IDF, título con peso triple y un diccionario corto de sinónimos de ventanilla) de 3 a 5 entradas de `api/app/chat/manual_indice.json`, copia de `docs/contexto/datos/manual_indice.json` (en Vercel la API no ve `docs/`; una prueba exige que sean iguales). Van como datos entre etiquetas, igual que el historial, que llega del navegador.
-- **Modelo:** `MODEL_PRECISO` (`claude-sonnet-5-5`) con respaldo del servidor, esfuerzo bajo, salida estructurada `{texto, citas:[{entrada, texto}]}` por `llamada_ia.llamar_json`. Cada cita se comprueba con `cita_en_texto` contra las citas de su entrada; las que no aparecen tal cual se descartan, y la página y el capítulo los pone la API.
+- **Modelo:** `MODEL_CHAT` (`claude-haiku-5-5`; antes `MODEL_PRECISO`), esfuerzo bajo, system prompt con caché, salida estructurada `{texto, citas:[{entrada, texto}]}` por `llamada_ia.llamar_json`. Cada cita se comprueba con `cita_en_texto` contra las citas de su entrada; las que no aparecen tal cual se descartan, y la página y el capítulo los pone la API.
 - **Privacidad y costo:** el filtro de `agentes/datos_personales.py` rechaza con VALIDACION un correo, un teléfono o una cédula en cualquier mensaje. No se guarda la conversación: solo una fila por llamada en `uso_ia` (`juego="chat"`; el reintento, con agente `chat_reintento`). Topes: el diario de `IA_LIMITE_DIARIO_USD` (NO_DISPONIBLE) y `IA_CHAT_POR_DIA` (30) o `IA_CHAT_POR_DIA_DEMO` (200) por persona (LIMITE). Sin `ANTHROPIC_API_KEY`, NO_DISPONIBLE. Sin migración.
+
+### 9.3 Modelo por tarea (agente K, 13-dic)
+
+- **Regla:** barato por defecto (Haiku 5.5); el caro (Sonnet 5.5) solo cuando hay duda o para contenido que revisa una persona. Cada modelo es una variable de entorno; los precios salen de `PRECIOS` en `agentes/costo.py`.
+- **Evaluador escalonado** (`EVALUADOR_LECTURAS=1`): una lectura con `MODEL_EVALUADOR` y un solo intento. Escala a `MODEL_EVALUADOR_ESCALA` (un intento, con respaldo del servidor) si un criterio queda a `EVALUADOR_MARGEN_ESCALA` (0,1) o menos del umbral 0,7, si no hubo salida válida (salvo llave mala) o si la lectura marca manipulación. Manda la lectura escalada; si falla, queda la barata. Con una sola lectura válida el criterio cuenta (no queda incierto), salvo manipulación. La revisión por patrones no escala: ya deja todo incierto. `Calificacion.escalado` y `motivo_escala` lo dicen (no salen en la API).
+- **Consenso** (`EVALUADOR_LECTURAS` ≥ 2): las lecturas de antes, en paralelo con `MODEL_EVALUADOR`, sin escalar. Volver al esquema anterior: `MODEL_EVALUADOR=claude-sonnet-5-5` y `EVALUADOR_LECTURAS=3`.
+- **Caché:** `llamar_json` manda el system prompt en bloques con `cache_control` en el último. El evaluador pone ahí la tarea y la rúbrica; el material va en el mensaje.
+- **Respaldo del servidor** (`fallbacks: "default"`): solo con los modelos que lo aceptan (`tiene_respaldo`); Haiku va sin la beta.
+- **`uso_ia`:** cada intento deja su fila con el modelo que respondió, también la escalada (agente `evaluador`). Los topes no cambian.
+- **Contenido:** el creador de preguntas sigue con `MODEL_PRECISO` (responde mientras la persona espera). El generador de casos (`app/juegos/generar.py`) sigue con Sonnet en vivo: pasarlo a la Batch API (la mitad del precio) queda propuesto, no hecho.
 
 ---
 

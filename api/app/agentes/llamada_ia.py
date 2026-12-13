@@ -1,4 +1,4 @@
-"""Una llamada a Claude con salida estructurada, para el ciudadano simulado y el evaluador (SPEC §9).
+"""Una llamada a Claude con salida estructurada, para el ciudadano simulado, el evaluador y el chat (SPEC §9).
 
 - Salida estructurada con `output_config.format` (JSON Schema reducido). Sin `temperature`, `top_p`, `top_k` ni
   `tool_choice` forzado.
@@ -25,6 +25,31 @@ log = logging.getLogger(__name__)
 # Respaldo del servidor para Sonnet: si declina por política, Anthropic reintenta con su modelo de respaldo.
 # Haiku 5.5 no tiene respaldo del servidor: se llama sin esta beta.
 BETA_RESPALDO = "server-side-fallback-2026-07-01"
+MODELOS_CON_RESPALDO = frozenset({"claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-5"})
+
+
+def tiene_respaldo(modelo: str) -> bool:
+    """Si el modelo acepta `fallbacks: "default"`. Con Haiku (o cualquier otro) la beta daría error 400."""
+    return modelo in MODELOS_CON_RESPALDO
+
+
+def bloques_de_sistema(sistema: str, contexto_fijo: str | None = None) -> list[dict[str, Any]]:
+    """El system prompt en bloques, con caché (`cache_control`) en el último: las instrucciones y, si hay, el
+    contexto que se repite igual en cada llamada de la misma tarea (p. ej. la rúbrica). Haiku 5.5 y Sonnet 5.5
+    guardan en caché desde 512 fichas; si el prefijo es más corto, la API lo ignora sin error. Lo que cambia en
+    cada llamada (el material, la conversación) va en el mensaje, después del prefijo guardado."""
+    bloques: list[dict[str, Any]] = [{"type": "text", "text": sistema}]
+    if contexto_fijo:
+        bloques.append({"type": "text", "text": contexto_fijo})
+    bloques[-1] = bloques[-1] | {"cache_control": {"type": "ephemeral"}}
+    return bloques
+
+
+def texto_de_sistema(system: Any) -> str:
+    """El texto del system prompt, venga como cadena o como bloques (para pruebas y registros)."""
+    if isinstance(system, str):
+        return system
+    return "\n\n".join(str(b.get("text", "")) for b in system or [])
 
 MENSAJE_TIEMPO = "La IA no respondió a tiempo. Intenta de nuevo."
 MENSAJE_OCUPADA = "La IA está muy ocupada en este momento. Espera un minuto e intenta de nuevo."
@@ -44,15 +69,15 @@ class ErrorIA(Exception):
 
 
 def _crear(cliente: Any, *, modelo: str, max_tokens: int, sistema: str, mensaje: str, esquema: dict[str, Any],
-           esfuerzo: str, respaldo: bool) -> Any:
+           esfuerzo: str, respaldo: bool, contexto_fijo: str | None = None) -> Any:
     argumentos: dict[str, Any] = {
         "model": modelo,
         "max_tokens": max_tokens,
-        "system": sistema,
+        "system": bloques_de_sistema(sistema, contexto_fijo),
         "messages": [{"role": "user", "content": mensaje}],
         "output_config": {"effort": esfuerzo, "format": {"type": "json_schema", "schema": esquema}},
     }
-    if respaldo:
+    if respaldo and tiene_respaldo(modelo):
         argumentos |= {"betas": [BETA_RESPALDO], "fallbacks": "default"}
     try:
         return cliente.beta.messages.create(**argumentos)
@@ -104,14 +129,18 @@ def llamar_json(
     max_tokens: int,
     respaldo: bool,
     validar: Callable[[dict[str, Any]], Any],
+    contexto_fijo: str | None = None,
+    intentos: int = 2,
 ) -> tuple[Any, list[Uso]]:
-    """Hasta dos intentos. `validar` recibe el JSON y devuelve lo que se usa; si lanza ValueError, la salida no
-    sirve y se reintenta. Devuelve (lo validado, usos). Lanza ErrorIA si los dos intentos fallan."""
+    """Hasta `intentos` intentos (dos por defecto). `validar` recibe el JSON y devuelve lo que se usa; si lanza
+    ValueError, la salida no sirve y se reintenta. `respaldo` pide el respaldo del servidor si el modelo lo tiene.
+    `contexto_fijo` va en el system prompt, con caché. Devuelve (lo validado, usos). Lanza ErrorIA si ningún
+    intento sirve."""
     usos: list[Uso] = []
-    for intento in range(2):
+    for intento in range(intentos):
         try:
             respuesta = _crear(cliente, modelo=modelo, max_tokens=max_tokens, sistema=sistema, mensaje=mensaje,
-                               esquema=esquema, esfuerzo=esfuerzo, respaldo=respaldo)
+                               esquema=esquema, esfuerzo=esfuerzo, respaldo=respaldo, contexto_fijo=contexto_fijo)
             usos.append(uso_de(respuesta, agente, modelo))
             datos = _json_de(respuesta)
             try:
@@ -121,7 +150,7 @@ def llamar_json(
                 raise ErrorIA("SALIDA_INVALIDA", MENSAJE_ILEGIBLE, reintentar=True) from e
         except ErrorIA as e:
             e.usos = usos
-            if not e.reintentar or intento == 1:
+            if not e.reintentar or intento == intentos - 1:
                 raise
             if e.codigo == "LLM_NO_DISPONIBLE":
                 time.sleep(1.0)

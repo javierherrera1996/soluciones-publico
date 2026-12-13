@@ -191,10 +191,15 @@ def test_cada_persona_trae_perfil_racha_y_ultima_practica(cliente):
     usuarios = {u["perfil"]["correo"]: u for u in cliente.get("/v1/admin/usuarios").json()["usuarios"]}
     assert usuarios[LAURA.correo] == {
         "perfil": LAURA.model_dump(mode="json"), "racha": 12, "ultima_practica": "2026-12-12",
+        "registro_completo": False,
     }
-    assert usuarios[ANA.correo] == {"perfil": ANA.model_dump(mode="json"), "racha": 0, "ultima_practica": None}
+    assert usuarios[ANA.correo] == {
+        "perfil": ANA.model_dump(mode="json"), "racha": 0, "ultima_practica": None, "registro_completo": False,
+    }
     # Sin servidor: racha y última práctica en null.
-    assert usuarios[MARTA.correo] == {"perfil": MARTA.model_dump(mode="json"), "racha": None, "ultima_practica": None}
+    assert usuarios[MARTA.correo] == {
+        "perfil": MARTA.model_dump(mode="json"), "racha": None, "ultima_practica": None, "registro_completo": False,
+    }
     assert usuarios[ADMIN_DEMO.correo]["perfil"]["es_demo"] is True
 
 

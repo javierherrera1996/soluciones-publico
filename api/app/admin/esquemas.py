@@ -14,6 +14,7 @@ class UsuarioAdmin(BaseModel):
     perfil: Perfil
     racha: int | None = Field(ge=0)
     ultima_practica: date | None
+    registro_completo: bool = False  # 0015: completó «Tu registro» con la autorización de datos
 
 
 class Conteo(BaseModel):

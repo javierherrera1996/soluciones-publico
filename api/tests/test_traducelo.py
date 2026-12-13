@@ -153,7 +153,7 @@ def test_entradas_invalidas(http, ctx):
 
 def test_tope_por_persona_y_demo(http, ctx):
     tope = 2
-    ctx.cfg = ConfigJuegosIA(_env_file=None, ia_traducelo_por_dia=tope, ia_traducelo_por_dia_demo=3)
+    ctx.cfg = CFG.model_copy(update={"ia_traducelo_por_dia": tope, "ia_traducelo_por_dia_demo": 3})
     ctx.cliente.evaluador += [lectura(TODO_1)] * 3 * (tope + 1)
     for _ in range(tope):
         responder_ok(http, {"texto": BUENA})

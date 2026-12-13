@@ -17,6 +17,7 @@ const api: ClienteApi = {
   get: vi.fn(async () => ({ documentos: [] })) as ClienteApi["get"],
   post: vi.fn(),
   patch: vi.fn(),
+  put: vi.fn(),
 };
 
 function Ubicacion() {

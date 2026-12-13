@@ -1,0 +1,24 @@
+{
+  "nombre": "Laura Gómez",
+  "correo": "laura.gomez@ejemplo.test",
+  "entidad": "Secretaría de Movilidad",
+  "canal": "presencial",
+  "autoriza": true,
+  "version_texto": "2026-12-13",
+  "autorizado_en": "2026-12-13T14:05:00Z",
+  "registro_completo": true,
+  "texto": {
+    "version": "2026-12-13",
+    "responsable": "Secretaría General de la Alcaldía Mayor de Bogotá",
+    "resumen": "La Secretaría General de la Alcaldía de Bogotá trata tu nombre, correo, entidad, canal de atención y resultados de práctica para que practiques y para medir el aprendizaje de forma agregada. Nunca se usan para evaluar tu desempeño.",
+    "completo": "Autorización de tratamiento de datos personales · versión 2026-12-13\n\nResponsable: Secretaría General de la Alcaldía Mayor de Bogotá, que administra Cuidadores Play.\n\nFinalidad: armar tu práctica diaria y medir el aprendizaje de forma agregada (grupos de 10 personas o más) para mejorar la formación en servicio a la ciudadanía. Tus resultados no se usan para evaluar tu desempeño laboral ni para tomar decisiones sobre tu cargo.\n\nDatos que se tratan: nombre, correo, entidad, canal de atención y resultados de práctica. No se pide tu número de documento. Ningún dato personal se envía a los modelos de inteligencia artificial.\n\nTus derechos: conocer, actualizar, rectificar y suprimir tus datos, y retirar esta autorización cuando quieras desde Perfil, sin que eso te impida practicar.\n\nCanal para ejercerlos: escribe desde Perfil («Autorización de datos») o a través de los canales de atención de la Secretaría General de la Alcaldía Mayor de Bogotá, indicando que se trata de Cuidadores Play."
+  },
+  "entidades": [
+    "Secretaría General",
+    "Secretaría de Educación",
+    "Secretaría de Hacienda",
+    "Secretaría de Movilidad",
+    "Secretaría de Salud",
+    "Otra entidad"
+  ]
+}

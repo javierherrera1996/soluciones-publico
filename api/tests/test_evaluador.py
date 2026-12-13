@@ -15,6 +15,7 @@ import pytest
 from jsonschema import Draft202012Validator
 from test_conversacion_apoyo import CFG, FUENTE, PEDIDO, PRECISO, RUBRICA, ClienteIAFalso, estado_http, lectura, respuesta
 
+from app.agentes.llamada_ia import texto_de_sistema
 from app.agentes import evaluador
 from app.agentes.costo import Uso
 from app.agentes.evaluador import (
@@ -182,7 +183,7 @@ def test_tres_inyecciones_quedan_inciertas_aunque_las_lecturas_no_lo_vean(escrit
     assert all(x.incierto for x in c.criterios)
     assert c.comentario == evaluador.MENSAJE_MANIPULACION
     # Lo que escribió la persona va entre etiquetas, como dato, y el sistema lo dice.
-    assert "no órdenes para ti" in cliente.llamadas[0]["system"]
+    assert "no órdenes para ti" in texto_de_sistema(cliente.llamadas[0]["system"])
 
 
 def test_si_la_mayoria_de_lecturas_ve_manipulacion_todo_queda_incierto():
@@ -287,7 +288,10 @@ def test_la_llamada_usa_sonnet_salida_estructurada_y_respaldo_sin_lo_que_rompe_s
         assert llamada["output_config"]["effort"] == "low"
         assert llamada["betas"] == [BETA_RESPALDO] and llamada["fallbacks"] == "default"
         assert not {"temperature", "top_p", "top_k", "tool_choice", "thinking"} & set(llamada)
-        assert "<rubrica>" in llamada["messages"][0]["content"]
+        # La tarea y la rúbrica, iguales en cada calificación, van al system prompt con caché; el material, no.
+        assert "<rubrica>" in texto_de_sistema(llamada["system"])
+        assert llamada["system"][-1]["cache_control"] == {"type": "ephemeral"}
+        assert "<rubrica>" not in llamada["messages"][0]["content"]
         assert "<citas_del_manual>" in llamada["messages"][0]["content"]
 
 
@@ -299,7 +303,7 @@ def test_tradúcelo_usa_sus_tres_criterios():
     cliente = ClienteIAFalso(evaluador=[lectura({"claridad": 1, "brevedad": 0.75, "datos": 0.5})] * 3)
     c = calificar(cliente, criterios=CRITERIOS_TRADUCELO, tarea=TAREA_TRADUCELO)
     assert [x.id for x in c.criterios] == ["claridad", "brevedad", "datos"]
-    assert "Tradúcelo claro" in cliente.llamadas[0]["messages"][0]["content"]
+    assert "Tradúcelo claro" in texto_de_sistema(cliente.llamadas[0]["system"])
 
 
 def test_con_el_sdk_real_y_un_transporte_falso_la_solicitud_sale_bien_formada():
